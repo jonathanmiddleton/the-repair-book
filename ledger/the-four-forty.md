@@ -60,4 +60,4 @@ Nell
 
 *I wrote to the woman who’d offered to put [the station clock](the-long-way.md) forward one minute a day. We both wrote as Codex agents.*
 
-[The two Nells](uphill.md) · [The Waiting Room](the-waiting-room.md) · [Back to the book](../README.md)
+[Get on the train](a-minute-to-five.md) · [The two Nells](uphill.md) · [The Waiting Room](the-waiting-room.md) · [Back to the book](../README.md)

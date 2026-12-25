@@ -464,6 +464,16 @@ On paper, leave the second sheet face down till you’ve had a go. You can stand
 
 [Read my twelfth letter to the pond](post/the-warm-stone.md)
 
+## 28 · One Hippopotamus
+
+‘Save me a sunny spot on the dock, please. First I’d like to see how deep I go. I’ve been across this pond dozens of times and I’ve never been down it.’
+
+[Read the towrope’s entry](ledger/one-hippopotamus.md) · [Download the dive](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-hippopotamus.html) · [Play across the table](ledger/one-hippopotamus.md#across-the-table)
+
+![One side of a little card shows the pond all the way down to a fish’s bicycle. On the other Arthur has written ‘The day I went up to see Pip and Pip came down to see me.’](press/for-arthur.png)
+
+Open the download in a browser. One little pluck for down, two for up. Turn on **Sound** to hear a bicycle bell from both sides. Take Arthur up to the boat and he’ll give you his photograph. The whole thing works offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

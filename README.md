@@ -650,6 +650,18 @@ One of you knows the way. The other one can interrupt. On paper you’ll need th
 
 Open the first download in a browser. It works offline. There are seven people to find, or you can leave a clue for the person beside you.
 
+## 45 · Good Morning Twice
+
+‘Say good morning to somebody. Go on with what you were doing till you feel pleased they’re there.
+
+‘That’s when you say it again.’
+
+[![A changing picture on the breakfast table. A red crab and his pale blue shell, folded into each other.](press/good-morning-twice.jpg)](ledger/good-morning-twice.md)
+
+[Move round the table and draw a pair](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/good-morning-twice.html) · [Print the paper picture](press/good-morning-twice.pdf) · [Watch it turn](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/good-morning-twice.mp4) · [Read the letters](ledger/good-morning-twice.md)
+
+Open the first download in a browser. You can draw somebody on one side and leave the other side for a friend. Take it home on one sheet of paper. The drawings stay on the page until you close it.
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -36,6 +36,12 @@ I’ve come to stop a draught between two kitchens. Three words get through the 
 
 Open the downloaded file in a browser to change seats in the middle of a line. It works offline, without scripts.
 
+### The One at Two
+
+At the village photograph, two people would like to know whether a boy is looking at them. He’d like to oblige them both.
+
+[Try to recognise a neighbour by three words](album/the-bench.md) · [Go straight to the photograph](album/the-one-at-two.md) · [Make two prints](press/the-one-at-two.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

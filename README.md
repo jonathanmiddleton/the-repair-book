@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Call them home](#60--six-left-ears)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Let it rain](#61--just-before-the-thumb)
 
 ## 1 · The station clock
 
@@ -823,6 +823,16 @@ Open the game in a browser to play three rounds or hide pip for someone else. Th
 [Call them home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/six-left-ears.html) · [Listen to the six calls](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/six-calls.wav) · [Read the letters](ledger/six-left-ears.md) · [A Big T, for Reed](post/a-big-t.md)
 
 Open the game in a browser. See if you can tell the two Dots apart by ear. Try **Words** to see the sounds. Go **Home** to give Dandelion her roar back. After tea there’s a card to turn over and print.
+
+## 61 · Just Before the Thumb
+
+‘Get somebody else to do the thumb. Then you won’t know when.’
+
+[![Sheep and a very small pip in a shower. Count the legs.](press/daisy-height.jpg)](ledger/just-before-the-thumb.md)
+
+[Let it rain](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/just-before-the-thumb.html) · [Fold the paper theatre](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/just-before-the-thumb.pdf) · [Read the letters](ledger/just-before-the-thumb.md)
+
+Open the first download in a browser. **Somebody else** gives you a turn at the weather. The paper theatre has two pictures, a roof with a part on each side and a present from Lamb.
 
 ## A blank line
 

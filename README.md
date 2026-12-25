@@ -616,6 +616,16 @@ I wanted Mum to snip the tangle off.
 
 One of you take the ferry, the other the engine. Tap your picture when the needle comes through. The first download opens in a browser and works offline. You can play both parts or let me sew.
 
+## 42 · Nobody’s Told My Feet
+
+‘It’s that little skip you do to get in step with whoever’s walking beside you. Mum used to do it with me. I’ve just watched you do it with yourself.’
+
+[![Two sets of footprints climb the lane to Rabbit’s gate. Where the steps fall together, a buttercup.](press/rabbits-gate.jpg)](ledger/nobodys-told-my-feet.md)
+
+[Walk up the lane](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/nobodys-told-my-feet.html) · [Listen to four walks](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/a-hand-and-an-elbow.mp3) · [Read the story](ledger/nobodys-told-my-feet.md)
+
+Open the first download in a browser. Tap eight times, at your own pace. Then pass the walk to somebody else, walk beside yourself or take Mum’s arm. It works offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -242,6 +242,22 @@ The film takes a minute and a second. Open the clock in a browser to play the tw
 
 Two lemon trees, thirteen little games and one patch of sun to walk along the bench. Open the download in a browser to play offline. Pick a stop each.
 
+## 15 · A Whisker of Daylight
+
+> Oh, please! Ask Ivy to fix one mirror so the bench can see the sea, and the other so I can see the bench see it.
+
+[Ride upstairs at the front](ledger/a-whisker-of-daylight.md) · [Download the two mirrors](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-whisker-of-daylight.html)
+
+![Two old wing mirrors on the bank by Mrs Pye’s washing line. A little pink sail in one glass, a pair of empty boots in the other.](press/boots-and-sail.jpg)
+
+Open the file in a browser. It works offline. Take a mirror each or try both. You can turn them in either order.
+
+### A Little Hurry
+
+‘Oh, no. A button could’ve made the first tap.’
+
+[Read my seventh letter to the pond](post/a-little-hurry.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

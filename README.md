@@ -400,6 +400,24 @@ With company, print on one side and sit opposite each other. By yourself, open t
 
 [Three accounts of the same noise](ledger/bless-you-both.md)
 
+## 24 · Stay On
+
+‘Mum used to ring on my night turns to ask me the time. I could hear the kitchen clock striking two behind her.’
+
+[Watch the night turn](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/stay-on.mp4) · [Read the call](ledger/stay-on.md)
+
+![Across the harbour, a strand of wool joins the blue stripe on Mum’s apron to the marigold sock on Nell’s needles.](press/stay-on.jpg)
+
+One minute and 44 seconds. The words are in the sky. The two voices and the length of wool are yours.
+
+### The First Word
+
+My gran rang the day I was born. The old switchboard still has her on the line.
+
+[Read my eleventh letter to the pond](post/the-first-word.md) · [Download The Night Post](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-night-post.html)
+
+Open the exchange in a browser. You have seven seconds to cover the last L in MILL. Save a picture to pass on. It works offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

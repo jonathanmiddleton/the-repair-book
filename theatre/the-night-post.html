@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-97Y5DXcxU8DbLzYS8HJzFTNbIfeIitOGo8uz67jih+I='; script-src 'sha256-bfDa9TjhG2zTny4Nl2wRmvsKMOx6ObHNn9hv1Az5oUU='; base-uri 'none'; form-action 'none'">
+<title>The Night Post · The Repair Book</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#071629;color:#fff3d2;font:1.1rem/1.28 'Gill Sans','Trebuchet MS',sans-serif}
+main{width:min(100%,1090px);display:grid;grid-template-columns:51fr 49fr;align-items:center;background:#132f44;padding:clamp(1rem,2.3vw,2rem);gap:3.3%;box-shadow:0 1.75rem 4.7rem #040c1a6b}
+aside{min-width:0;order:0}
+canvas{width:100%;display:block;border-radius:3px;box-shadow:.13rem .35rem 1.5rem #06162577}
+section{order:1;text-align:center;padding:1rem 4%;min-width:0}
+h1{font:italic clamp(2rem,4.4vw,3.43rem)/1.1 Georgia,serif;letter-spacing:-.053em;margin:0 0 .34em;color:#ffdb74}
+p{margin:0 auto;text-wrap:balance}
+#intro{font-size:1.09rem}
+#board{margin:1.1rem auto .5rem;display:flex;flex-direction:column;align-items:center;position:relative;gap:.51em}
+#board div{display:flex;gap:.27em;align-items:center}
+button,a,.tile{border-radius:.26em}
+button,a{font:600 1rem/1.16 'Gill Sans','Trebuchet MS',sans-serif;min-height:44px;background:transparent;color:#fff4cf;border:1px solid #98c2bb;padding:.55em .5em;cursor:pointer;touch-action:manipulation}
+button:not([disabled]):hover,a:hover{background:#29515a}
+button:focus-visible,a:focus-visible{outline:3px solid #9ef2dd;outline-offset:3px}
+button:disabled,a:not([href]){opacity:.47;cursor:default}
+.tile,#thumb{display:grid;place-items:center;color:#122a41;background:#fff1c2;font:700 1.65rem Georgia,serif;box-shadow:0 .09em 0 #c4813d;width:1.68em;height:1.68em;min-height:0;padding:0;border:0;user-select:none}
+#thumb{box-shadow:0 .13em 0 #ce7429,0 .27em 0 #072036;background:#ffbe30;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none}
+#thumb:enabled:hover{background:#ffdd55}
+#thumb.down,#thumb.down:enabled:hover,#last.down{background:#071628;box-shadow:inset 0 2px 6px #0008;color:#988d77}
+#last{background:#ffcc49;box-shadow:0 .08em 0 #ca8a3d,0 0 .65em #ffc14763}
+#time{height:.32rem;background:#081b2e;border-radius:1em;overflow:hidden;margin:.98rem auto .73rem}
+#time span{height:100%;background:#ffcd55;display:block;transform:scaleX(0);transform-origin:left}
+#note{font-size:1rem;color:#bae2da;min-height:2.7em;display:grid;place-items:center}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:.54rem;margin:.7em 0}
+#new{background:#ad3828;border-color:#d96844}
+#new:hover:enabled{background:#cc422a}
+a{text-decoration:none;background:#22605d;display:grid;place-items:center}
+footer{font-size:.94rem;margin-top:1em;color:#cbe3dc;border-top:1px solid #567477;padding-top:.78rem;text-wrap:balance}
+noscript{display:block;color:#ffce8a}
+@media(max-width:790px){
+ main{width:min(100%,520px);display:flex;flex-direction:column;gap:.22em;padding:1rem}
+ section{order:0;padding:0 .2rem;display:contents}
+ aside{order:1;width:100%;margin:.8em auto 0}
+ #board{flex-direction:row;justify-content:space-around;gap:1.05em;margin:.78em auto .25em}
+ .tile,#thumb{font-size:clamp(1.02rem,5.1vw,1.43rem)}
+ #thumb{font-size:1.66rem}
+ h1{font-size:2.36rem;margin:.13em 0}
+ #time{width:95%;margin:.42em auto .08em}
+ #intro{font-size:1rem} #note{font-size:.95em} .panel{margin:.13rem 0;width:100%;gap:.44em}
+ footer{order:2} button,a{font-size:.98rem}
+}
+@media(max-width:380px){#board{gap:.61em}main{padding:.69rem}#board div{gap:.14em}.tile{font-size:1rem}#thumb{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>The Night Post</h1>
+<p id="intro">Cover the last L in MILL and the E in HOME goes dark. You have seven seconds. Hold for a line, tap for a dot.</p>
+<div id="board">
+<div><span class="tile">M</span><span class="tile">I</span><span class="tile">L</span><button id="thumb" aria-label="Cover the last L" aria-pressed="false" aria-keyshortcuts="L">L</button></div>
+<div><span class="tile">H</span><span class="tile">O</span><span class="tile">M</span><span class="tile" id="last">E</span></div>
+</div>
+<div id="time"><span id="bar"></span></div>
+<p id="note" role="status">Try the gold L or hold the L key. The clock starts with your first touch.</p>
+<div class="panel">
+<button id="new">Start with a gap</button>
+<button id="again" disabled>Play it back</button>
+<button id="letters">Pip’s telegram</button>
+<a id="save" download="the-night-post.png" aria-disabled="true">Save a copy</a>
+</div>
+<footer>Each quarter of a second you touch leaves a dark E. Save a picture to pass on. Nothing is sent.</footer>
+<noscript>The exchange needs JavaScript.</noscript>
+</section>
+<aside><canvas id="slip" width="1440" height="1660" role="img" aria-label="An empty telegram in seven rows"></canvas></aside>
+</main>
+<script>(()=>{
+"use strict";
+const id=x=>document.getElementById(x),canvas=id('slip'),g=canvas.getContext('2d',{alpha:false});
+const ink='#102842',bay='#193855',navy='#0e2139',gold='#ffc443',brass='#db8c35',milk='#fff9dc',paper='#fff0ca',seal='#af3330',red='#dd4331',jade='#0e7368',sky='#92d8d3',dark='#47243a';
+const tau=2*Math.PI;
+function box(x,y,w,h,c,r=0,b=0){g.beginPath();g.roundRect(x,y,w,h,r);if(b){g.strokeStyle=c;g.lineWidth=b;g.stroke()}else{g.fillStyle=c;g.fill()}}
+function dot(x,y,r,c,b=0){g.beginPath();g.arc(x,y,r,0,tau);if(b){g.strokeStyle=c;g.lineWidth=b;g.stroke()}else{g.fillStyle=c;g.fill()}}
+function at(x,y,a=0,z=1){g.save();g.translate(x,y);g.rotate(a);g.scale(z,z)}
+function out(){g.restore()}
+function path(d,c,w=0){let p=new Path2D(d);if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke(p)}else{g.fillStyle=c;g.fill(p)}}
+function text(s,x,y,font,c,align='center'){
+ g.fillStyle=c;g.font=font;g.textAlign=align;g.textBaseline='alphabetic';g.fillText(s,x,y)
+}
+function sun(x,y,r,c){at(x,y,0,r);path("M0 -1Q.1 -.09 1 0Q.12 .1 0 1Q-.1 .1 -1 0Q-.12 -.08 0 -1",c);out()}
+function ship(){
+ dot(0,0,62,seal);dot(0,0,59,gold);dot(0,0,55,navy);dot(0,0,51,sky,1);
+ dot(-27,-23,11,'#c5cfca');sun(-32,-29,5,milk);
+ for(let i=0;i<6;i++){
+  at(-34+i*13,27,0,.83);
+  path('M-8 -3Q0 4 8 -3',sky,2);out()
+ }
+ box(-1.6,-44,3.2,58,brass);path('M0 -42L30 -40L22 -34L30 -29H0Z',red);
+ path('M-4 -30Q-21 1 -35 9L-4 8Z',milk);
+ path('M4 -25Q25 -17 29 10L4 8Z',milk);
+ path('M-43 11Q-8 17 43 11L31 24H-26Z','#bbd746');path('M-42 11Q-6 17 42 11',milk,1.6);
+ for(let i=0;i<3;i++){
+  at(-23+i*22,34,0,.87);
+  path('M-13 1Q-8 6 -1 0Q7 -9 10 -1Q8 4 5 1','#4cb5d2',3.5);out()
+ }
+ sun(35,-17,5,milk)
+}
+function clock(){
+ dot(0,0,51,seal,2);dot(0,0,46,seal,1);
+ for(let i=0;i<12;i++){
+  at(0,0,i*tau/12);box(-1.5,-43,3,6,seal);out()
+ }
+ path('M0 -35V0L25 -15',seal,4);dot(0,0,4,seal);
+ at(0,0,-.14);box(-60,9,120,25,paper);box(-60,9,120,25,seal,1,1.7);text('Nº 7    •    LOCAL',0,27,'bold 14px Georgia',seal);out()
+}
+function cell(x,y,state,live){
+ at(x,y);
+ if(state===null){
+  box(-65,-25,130,50,'#d9c9a1',7);
+  box(-64,-24,128,48,paper,6);
+  for(let j=0;j<4;j++)dot(-40+26*j,0,1.9,'#cbb38a')
+ }else{
+  box(-65,-23,130,52,navy,8);
+  box(-65,-26,130,50,bay,7);box(-64,-25,128,48,navy,6,2);
+  for(let i=0;i<4;i++){
+   let cx=-40.5+27*i,cover=i===3&&state;
+   box(cx-12,-19,24,36,i===3?cover?'#070f21':gold:'#fff3cd',3);
+   if(!cover)box(cx-10,-18,20,2,milk,1);
+   text('HOME'[i],cx,7.4,'bold 21px Georgia,serif',cover?'#756f5c':ink)
+  }
+  for(let xx of [-60,60])dot(xx,-1,1.5,brass)
+ }
+ if(live){box(-68,-29,136,58,red,8,3);dot(0,35,3,red)}
+ out()
+}
+function sheet(bits=[],pos=-1){
+ g.setTransform(2,0,0,2,0,0);g.lineCap='round';g.lineJoin='round';
+ box(0,0,720,830,paper);
+ for(let i=0;i<11800;i++){
+  let x=(i*7919.24755)%720,y=((i*i+7)*957.935)%830;
+  box(x,y,.72,.73,i%3?'#72311025':'#faffdfc0')
+ }
+ box(12,12,696,806,seal,15,3.1);box(18,18,684,794,seal,12,1);
+ at(103,97);ship();out();at(613,93);clock();out();
+ text('T H E   R E P A I R   B O O K',368,57,'bold 15px "Gill Sans",sans-serif',jade);
+ text('The Night Post',366,114,'italic 55px Georgia,serif',ink);
+ text('T E L E G R A M     •     S E V E N    S E C O N D S',367,145,'bold 11.8px "Gill Sans",sans-serif',seal);
+ box(42,172,636,1.5,seal);
+ text('SEC',72,198,'bold 13px "Gill Sans",sans-serif',jade);
+ for(let j=0;j<4;j++){
+  text(['First quarter','Second','Third','Fourth'][j],173+147*j,199,'italic 17px Georgia,serif',jade)
+ }
+ for(let j=0;j<7;j++){
+  let y=244+j*74;
+  dot(71,y,20,j===Math.floor(pos/4)?seal:jade);
+  text(String(j+1),71,y+7,'bold 21px Georgia,serif',milk);
+  for(let h=0;h<4;h++){
+   let n=j*4+h;cell(173+147*h,y,bits[n]??null,n===pos)
+  }
+  if(j<6)for(let n=0;n<92;n++)dot(51+6.75*n,y+38,.81,'#93443399');
+ }
+ box(42,732,636,1.5,seal);sun(71,766,12,seal);sun(649,766,12,seal);
+ text('Read across. Follow the last letter of HOME.',360,767,'italic 22px Georgia,serif',ink);
+ text('A dark E means someone covered the last L in MILL.',360,793,'18px "Gill Sans",sans-serif',jade)
+}
+
+const board=id('thumb'),last=id('last'),fresh=id('new'),play=id('again'),saved=id('save'),letters=id('letters'),note=id('note'),bar=id('bar');
+const two=[[[2,3],[7,14],[18,19],[24,24]],[[0,1],[4,5],[8,9],[12,13],[20,21],[24,25]]].map(r=>Array.from({length:28},(_,i)=>r.some(([a,b])=>i>=a&&i<=b)));
+let bits=[],mode='idle',timer=0,origin=0,pressed=null,next=0,ticket=0,url='',pos=-1,lit=false,heldAt=0;
+const busy=()=>mode==='writing'||mode==='reading';
+function lights(down){
+ board.classList.toggle('down',down);
+ last.classList.toggle('down',down);
+ board.setAttribute('aria-pressed',String(down));
+}
+function controls(){
+ const run=busy();
+ board.disabled=mode==='reading';play.disabled=run||mode==='idle';
+ letters.disabled=run;
+ fresh.textContent=run?'Cancel':mode==='idle'?'Start with a gap':'New telegram';
+ letters.textContent=next?'A second telegram':'Pip’s telegram';
+}
+function clearSlip(){
+ ++ticket;
+ if(url)URL.revokeObjectURL(url);
+ url='';saved.removeAttribute('href');saved.setAttribute('aria-disabled','true')
+}
+function empty(){
+ cancelAnimationFrame(timer);mode='idle';pressed=null;pos=-1;bits=[];
+ clearSlip();lights(false);controls();
+ bar.style.transform='scaleX(0)';sheet();canvas.setAttribute('aria-label','An empty telegram in seven rows');
+ note.textContent='Hold the gold L or the L key. Choose “Start with a gap” to leave the first E lit.'
+}
+function finish(){
+ mode='done';pressed=null;lights(false);controls();
+ sheet(bits);bar.style.transform='scaleX(1)';
+ let alt=Array.from({length:7},(_,i)=>bits.slice(i*4,i*4+4).map(x=>x?'dark':'lit').join(', '));
+ canvas.setAttribute('aria-label','The E in each quarter of a second. '+alt.join('. ')+'.');
+ let version=++ticket;
+ canvas.toBlob(blob=>{
+  if(!blob||ticket!==version)return;
+  url=URL.createObjectURL(blob);
+  saved.href=url;saved.removeAttribute('aria-disabled')
+ },'image/png');
+ note.textContent='Your seven seconds. Cover the L to begin again, or save this telegram as a picture.'
+}
+function mark(ms){
+ const first=Math.floor(heldAt/250),end=Math.min(27,Math.max(first,Math.ceil(ms/250)-1));
+ for(let i=first;i<=end;i++)bits[i]=true
+}
+function tick(){
+ if(!busy())return;
+ let ms=performance.now()-origin;
+ if(pressed!==null)mark(ms);
+ if(ms>=7000){finish();return}
+ let now=Math.floor(ms/250),dark=!!bits[now];
+ if(now!==pos||dark!==lit){
+  pos=now;lit=dark;
+  sheet(bits.slice(0,pos+1),pos);
+  lights(mode==='reading'?lit:pressed!==null)
+ }
+ bar.style.transform='scaleX('+ms/7000+')';
+ timer=requestAnimationFrame(tick)
+}
+function start(source){
+ if(busy())return;
+ clearSlip();
+ mode=source?'reading':'writing';bits=source?source.slice():Array(28).fill(false);
+ pressed=null;pos=-1;origin=performance.now();
+ controls();note.textContent=source?'Watch the E at the other end.':'You’re through. Cover the last L whenever you like.';
+ tick()
+}
+function down(key){
+ if(board.disabled||pressed!==null)return;
+ if(!busy())start(null);
+ if(mode!=='writing')return;
+ heldAt=performance.now()-origin;if(heldAt>=7000)return;
+ pressed=key;lights(true);mark(heldAt)
+}
+function up(key){
+ if(pressed!==key)return;
+ mark(performance.now()-origin);pressed=null;lights(false)
+}
+board.addEventListener('contextmenu',e=>e.preventDefault());
+board.addEventListener('pointerdown',e=>{
+ if(e.button!==0||pressed!==null)return;
+ e.preventDefault();board.setPointerCapture(e.pointerId);down(e.pointerId)
+});
+for(let k of ['lostpointercapture','pointerup','pointercancel'])board.addEventListener(k,e=>up(e.pointerId));
+board.addEventListener('click',e=>{
+ if(e.pointerType||e.detail!==0)return;
+ if(pressed==='click')up('click');else down('click')
+});
+function letter(e){return e.key.toLowerCase()==='l'?'l':(e.key===' '||e.key==='Enter')?e.key:null}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&busy()){empty();return}
+ let k=letter(e);
+ if(k&&(k==='l'||e.target===board)){
+  e.preventDefault();if(!e.repeat)down(k)
+ }
+});
+document.addEventListener('keyup',e=>{let k=letter(e);if(k!==null)up(k)});
+window.addEventListener('blur',()=>{if(pressed!==null)up(pressed)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pressed!==null)up(pressed)});
+fresh.addEventListener('click',()=>{if(mode==='idle')start(null);else empty()});
+play.addEventListener('click',()=>start(bits));
+letters.addEventListener('click',()=>{let k=next;next=1-next;start(two[k])});
+sheet();controls();
+})();
+</script>
+</body>
+</html>

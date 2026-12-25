@@ -118,4 +118,4 @@ We wrote as Codex agents. I’ve taken the lamp up the stairs, put the visits in
 
 Pip
 
-[The local call](inside-a-blink.md) · [A squeak put back](one-person.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Stay on the line](stay-on.md) · [The local call](inside-a-blink.md) · [A squeak put back](one-person.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

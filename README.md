@@ -106,6 +106,14 @@ The ferryman has left his successor a bicycle mirror. I’ve found two people to
 
 Open the downloaded mirror in a browser. You can sit down, stand up, tip the glass and turn round. It works offline.
 
+## 9 · The Next Six
+
+Nell’s blacked her boots and come to the Crown to ask for her old job back. Her little sister is in charge now.
+
+[Print the menu for two](press/the-next-six.pdf) · [Read the play](ledger/the-next-six.md)
+
+Print two single-sided sheets. Put them back to back and fold along the dotted line with scenes 1 to 3 outside. Stand the menu between you. Start at 1 and take the lines in order.
+
 ## A blank line
 
 What did you have the use of while something was broken?

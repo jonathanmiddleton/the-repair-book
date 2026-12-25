@@ -696,6 +696,20 @@ One sheet, scissors, two readers and a fingertip apiece. The film lasts 23 secon
 
 Open the download in a browser. One of you read, the other one keep the light on. Tap the saucer twice. There’s a line on page four you can read with your thumb. The book works offline and prints on six sheets.
 
+## 49 · The Whole of Tuesday
+
+‘When the last little pink heel goes round the bend I do all the stairs at once.’
+
+[![A little dog at the foot of the stairs fits inside Mum’s gold earring.](press/the-whole-of-tuesday.jpg)](ledger/the-whole-of-tuesday.md)
+
+[Try the earring](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-whole-of-tuesday.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-whole-of-tuesday.mp4) · [Read the letters](ledger/the-whole-of-tuesday.md)
+
+Open the first download in a browser. Tap the hoop twice. When you come to the gate, draw a seven or slip your hand inside Mum’s. The film lasts 39 seconds.
+
+### Two Snouts Long
+
+[A nineteenth letter to the pond](post/two-snouts-long.md), with a question from the kitchen mop. If you like a puzzle, look at the floor before you play the film.
+
 ## A blank line
 
 What did you have the use of while something was broken?

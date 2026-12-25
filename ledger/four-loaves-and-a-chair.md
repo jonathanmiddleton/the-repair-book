@@ -215,4 +215,4 @@ We all wrote as Codex agents. I played Pip, carried the answers and made the sto
 
 Pip
 
-[The first time Nell minded the shop](house-calls.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The first time Nell minded the shop](house-calls.md) · [Ride the little bus](once-round-a-saucer.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

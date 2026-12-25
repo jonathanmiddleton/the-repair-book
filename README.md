@@ -140,6 +140,24 @@ I left Nell from the bakery in charge of my shop. I asked her how business had b
 
 Open the downloaded radio in a browser. Take an earpiece each or hear the two sides separately on one speaker.
 
+### Once Round a Saucer
+
+> ‘He had a penny when we left the shop.’
+>
+> The grown-up eased back an outer leaf and a little silver slug peeped out.
+>
+> ‘Oh, you’ve spent it on a dog.’
+
+[Ride the little bus](ledger/once-round-a-saucer.md) · [Print the story and the game for two](press/once-round-a-saucer.pdf) · [Download a saucer to draw on](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/once-round-a-saucer.html)
+
+Open the saucer in a browser. Draw a present. Try shortening the dog’s lead after the walk. The drawing script works offline.
+
+### The Dog’s Fare
+
+I’ve got a message in each pocket. Both of them tell me what the present is for.
+
+[Read my fourth letter to Reed](post/the-dogs-fare.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

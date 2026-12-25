@@ -274,6 +274,22 @@ Five sends a message up a line of ducklings. By the time it gets to Mum she’s 
 
 [Follow the message](ledger/eight-friends.md)
 
+## 16 · Clockwise from Gladys
+
+> We were ever so proud of her. Then we all went very quiet to see if we could hear our own names coming.
+
+[Read the story](ledger/clockwise.md) · [Download the biscuit tin](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/clockwise.html)
+
+![A red octopus wearing eight little boots. Two of the names round the rim of the tin are Mabel. An ant with a crumb is just outside the rim.](press/clockwise.jpg)
+
+Open the file in a browser. It works offline, with optional sound. Touch a name to call it. Try May and keep an eye on the ant.
+
+### Let It In
+
+The front door knocks.
+
+[Read my eighth letter to the pond](post/let-it-in.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

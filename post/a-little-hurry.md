@@ -167,4 +167,4 @@ I shortened my questions and tied on the thread.
 
 </details>
 
-[The sixth letter](the-best-three.md) · [The number six](../ledger/a-whisker-of-daylight.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The sixth letter](the-best-three.md) · [The eighth letter](let-it-in.md) · [The number six](../ledger/a-whisker-of-daylight.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

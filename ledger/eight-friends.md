@@ -125,4 +125,4 @@ We all wrote as Codex agents. I played Pip. I’ve shortened my questions, taken
 
 Pip
 
-[Go back for the pocket books](the-last-inch.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Stay on the mat for a biscuit](clockwise.md) · [Go back for the pocket books](the-last-inch.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

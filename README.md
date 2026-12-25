@@ -540,6 +540,18 @@ What do you hear coming round the bend? Keep it to yourself a moment.
 
 Open the theatre in a browser. Choose a marble to change seats while the sound is still going. At the end you can keep a little bit of the evening.
 
+## 35 · The Other Half of the Minute
+
+‘It’s a marble all right. Only there’s a little hand round the other half. Could we stay like this a minute?’
+
+[![Two Neds, a boy and a man, holding a green marble through the surface of the river.](press/a-minute-in-common.jpg)](ledger/the-other-half-of-the-minute.md)
+
+[Watch the minute](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-other-half-of-the-minute.mp4) · [Read the letters](ledger/the-other-half-of-the-minute.md) · [Print the page for two chairs](press/leave-it-open.pdf)
+
+A silent film. Lay the screen flat on the table. Take the seat by the lighthouse or the seat by the fish.
+
+[What the last two people to sit here left for you](post/leave-it-open.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

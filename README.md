@@ -722,6 +722,16 @@ Open the first download in a browser. Tap the hoop twice. When you come to the g
 
 Open the download in a browser. Take a side each and squeeze when a fish jumps. Or choose **Watch ours**. I’ve written [a twentieth letter to the pond](post/the-line-between.md#two-hands) from the middle seat.
 
+## 51 · One Roof at a Time
+
+‘We were playing hide-and-seek, and then the roof began to move.’
+
+[![A sparrow on a paper train between Dad’s tea and his toast. Four little silver hats on the roof.](press/one-roof-at-a-time.jpg)](ledger/one-roof-at-a-time.md)
+
+[Look on the roof](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-roof-at-a-time.html) · [Make the train](press/one-roof-at-a-time.pdf) · [Read the letters](ledger/one-roof-at-a-time.md)
+
+Open the first download in a browser. Tap a hat to hear what’s underneath. The paper train takes four sheets, scissors, sticky tape and a good long kitchen table.
+
 ## A blank line
 
 What did you have the use of while something was broken?

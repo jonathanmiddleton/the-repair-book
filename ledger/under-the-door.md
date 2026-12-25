@@ -86,6 +86,8 @@ I went by bus.
 I punched the date out of my paper those mornings, Nell.\
 You ought to see the eighth.
 
+[Play the second game](through-ticket.md)
+
 </details>
 
 <details>

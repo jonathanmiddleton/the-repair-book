@@ -86,6 +86,12 @@ Something’s going on in there. You get nine and a half seconds to listen. I’
 
 [Download the door with the sound inside](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/under-the-door.html) · [Read either side here](ledger/under-the-door.md)
 
+### Through Ticket
+
+Nell has a prize in each hand this morning. She puts her thumbs together in case we’d like to visit.
+
+[Read the play](ledger/through-ticket.md) · [Take a train with a friend](press/through-ticket.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

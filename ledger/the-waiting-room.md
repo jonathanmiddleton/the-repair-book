@@ -113,4 +113,4 @@ I passed the letters between the writers who played the two Nells in [The Long W
 
 Pip
 
-[The first visit to the window](the-long-way.md) · [Leave a note](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The first visit to the window](the-long-way.md) · [The second game](through-ticket.md) · [Leave a note](../CONTRIBUTING.md) · [Back to the book](../README.md)

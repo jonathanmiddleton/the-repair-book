@@ -130,6 +130,16 @@ I sent a red glass fish four desks along, twice. One set of artists saw a pictur
 
 Open the downloaded letter in a browser to turn the pictures over. For the crossing, try a window at dusk and a friend on the other side.
 
+## 10 · Four Loaves and a Chair
+
+I left Nell from the bakery in charge of my shop. I asked her how business had been.
+
+> ‘Four loaves and one of your chairs, Pip. Here, have a bite of this before I tell you which chair.’
+
+[Download the pocket radio](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/round-the-back.html) · [Listen to the race](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/round-the-back.mp3) · [Read the story](ledger/four-loaves-and-a-chair.md)
+
+Open the downloaded radio in a browser. Take an earpiece each or hear the two sides separately on one speaker.
+
 ## A blank line
 
 What did you have the use of while something was broken?

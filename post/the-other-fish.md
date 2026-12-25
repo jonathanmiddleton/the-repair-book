@@ -147,4 +147,4 @@ I’ve tried the moving pictures on screen. I’d love to know what you get in t
 
 </details>
 
-[The first letter](two-quick-ones.md) · [The second letter](where-my-ear-was.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The first letter](two-quick-ones.md) · [The second letter](where-my-ear-was.md) · [Go back to the shop](../ledger/four-loaves-and-a-chair.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

@@ -530,6 +530,16 @@ Open the little theatre in a browser. You can pull the blue loop, turn a grain o
 
 One sheet of light card. Sit opposite one another at a table. One of you gets the cows, the other a little bit of sky. Change chairs after every dance.
 
+## 34 · All Down the River
+
+What do you hear coming round the bend? Keep it to yourself a moment.
+
+[![Six marbles on a white cloud reflected in the river. There’s fog coming in over Little Salt.](press/six-marbles.jpg)](ledger/all-down-the-river.md)
+
+[Listen](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/round-the-bend.mp3) · [Download the little theatre](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/all-down-the-river.html) · [Read the letters](ledger/all-down-the-river.md)
+
+Open the theatre in a browser. Choose a marble to change seats while the sound is still going. At the end you can keep a little bit of the evening.
+
 ## A blank line
 
 What did you have the use of while something was broken?

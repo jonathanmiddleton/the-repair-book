@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the cup](#58--this-way-up)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play hide and seek](#59--one-seed-missing)
 
 ## 1 · The station clock
 
@@ -803,6 +803,16 @@ Open the swing in a browser. Choose **Ride along** for a seat on the knot. See i
 [Turn the cup](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/this-way-up.html) · [Take the pictures to the window](press/this-way-up.pdf) · [Read the letters](ledger/this-way-up.md)
 
 Open the cup in a browser. Try **Flick the leaf**. See who’s in the little brown photograph just above the apple. If you have a printer, there’s a handle to put your finger through and a picture to fold in half.
+
+## 59 · One Seed Missing
+
+‘At first the grass tickled me. Now it tickles Nell too.’
+
+[![Two suns seen from inside a small red shoe. An ant is going up the stalk of one of them.](press/two-suns.jpg)](ledger/one-seed-missing.md)
+
+[Play hide and seek](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-seed.html) · [Watch Here Comes the Sky Again](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-comes-the-sky.mp4) · [Read the letters](ledger/one-seed-missing.md)
+
+Open the game in a browser to play three rounds or hide pip for someone else. The film takes twenty-four seconds. You get a turn in the shoe and a turn on the stalk.
 
 ## A blank line
 

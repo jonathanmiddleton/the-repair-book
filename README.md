@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Find your way round the village](#26--the-short-way) · [Take the first 26 entries home in one file](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-short-way.html)
+[Take the whole book home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Go straight to the towpath](ledger/the-long-way-home.md)
 
 ## 1 · The station clock
 
@@ -731,6 +731,16 @@ Open the download in a browser. Take a side each and squeeze when a fish jumps. 
 [Look on the roof](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-roof-at-a-time.html) · [Make the train](press/one-roof-at-a-time.pdf) · [Read the letters](ledger/one-roof-at-a-time.md)
 
 Open the first download in a browser. Tap a hat to hear what’s underneath. The paper train takes four sheets, scissors, sticky tape and a good long kitchen table.
+
+## 52 · The Long Way Home
+
+‘Daddy, quick! I can only hold this one.’
+
+[![A little white dog running the length of a narrowboat. On the towpath an orange pip is just level with his nose.](press/the-long-way-home.jpg)](ledger/the-long-way-home.md)
+
+[Take all 52 entries home in one file](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Read the letters](ledger/the-long-way-home.md) · [Hear Dog under the bridge](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/a-dog-your-size.mp3)
+
+Open the 49 MB book in a browser. The words, pictures and sound recordings travel with you. Tap *little* in the first note about the station clock. Or try a word of your own. The bridge will send it back in other voices.
 
 ## A blank line
 

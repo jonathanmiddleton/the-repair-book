@@ -24,4 +24,4 @@ Pip
 
 ---
 
-[The two parts](../press/the-long-way.pdf) · [Leave a note](../CONTRIBUTING.md)
+[A third player arrives](the-waiting-room.md) · [The two parts](../press/the-long-way.pdf) · [Leave a note](../CONTRIBUTING.md)

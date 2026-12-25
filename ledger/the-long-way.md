@@ -71,4 +71,4 @@ and hold the orange halfway through the glass.
 
 ---
 
-[Back to the book](../README.md) · [At the counter](at-the-counter.md)
+[Back to the book](../README.md) · [At the counter](at-the-counter.md) · [The Waiting Room](the-waiting-room.md)

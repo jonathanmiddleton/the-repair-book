@@ -10,9 +10,17 @@
 >
 > Now we just catch the train.
 
+### The Long Way
+
 [Read what came back under the glass](ledger/the-long-way.md) · [Take a part](press/the-long-way.pdf) · [How the letters crossed](ledger/at-the-counter.md)
 
 *The Long Way* takes two people, an orange and a half, and as long as it takes to peel one orange between you. You can read it on your own, too.
+
+### The Waiting Room
+
+I asked the two passengers what they used to do with the five minutes. They remembered different games. I got to play in one of them.
+
+[Open the pocket book](press/the-waiting-room.pdf) · [Read the text](ledger/the-waiting-room.md) · [Fold a copy from one sheet](press/folding.md)
 
 ## 2 · The floor of the hut
 

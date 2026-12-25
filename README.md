@@ -50,6 +50,12 @@ At the village photograph, two people would like to know whether a boy is lookin
 
 [Open the envelopes](album/for-seven.md) · [Play it with a scarf and seven people](album/across-the-camera.md) · [Download the proof sheet](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/for-seven.html)
 
+## 5 · Alterations
+
+Nell Preece has brought a green coat to the shop. She’d like a word with the tailor alone. I have my dinner to get on with.
+
+[Come round to my side of the counter](ledger/alterations.md) · [Stay for a fitting](press/a-fitting.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

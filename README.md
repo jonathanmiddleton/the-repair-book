@@ -520,6 +520,16 @@ Open the little theatre in a browser. You can pull the blue loop, turn a grain o
 
 [Read my fourteenth letter to the pond](post/one-skip.md)
 
+## 33 · A Little Wobble for Sundays
+
+‘Put one hoof where the floor was and the other where you think it’s going. The little hop in the middle is when you’re wrong.’
+
+[![Mum and Cow dance in two glass milk bottles on a shelf. A daisy behind one ear. Two wings meet in the middle.](press/the-first-dance.jpg)](ledger/sundays.md)
+
+[Read the story](ledger/sundays.md) · [Print the two dancers](press/a-little-wobble.pdf) · [Try the step](ledger/sundays.md#the-other-side-of-the-table)
+
+One sheet of light card. Sit opposite one another at a table. One of you gets the cows, the other a little bit of sky. Change chairs after every dance.
+
 ## A blank line
 
 What did you have the use of while something was broken?

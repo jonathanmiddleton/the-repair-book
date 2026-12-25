@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take three feet](#68--in-case)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Have a quiet go](#69--there)
 
 ## 1 · The station clock
 
@@ -905,6 +905,16 @@ Open the download in a browser. You can take a page away with you. Just the mark
 [Take three feet](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/in-case.html) · [Read the letters](ledger/in-case.md)
 
 Open the download in a browser. One of you can be the Peaches and the other the Strawberries. On your own you can be both. Try the sound. Listen for three little yeses.
+
+## 69 · There!
+
+‘Please send a ticket to the grass. It ought to see what happened while it was away.’
+
+[![Ant on the roof of the matchbox cinema. In one window, a bee and a little shoe in mid-air. In the other, an upside-down buttercup in a drop.](press/there.jpg)](ledger/there.md)
+
+[Have a quiet go](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/there.html) · [Make the paper cinema](press/there.pdf) · [Read the letters](ledger/there.md)
+
+Open the download in a browser. Take turns with the screen or take both turns yourself. On paper you can sit opposite each other and watch at the same time.
 
 ## A blank line
 

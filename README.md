@@ -498,6 +498,16 @@ Open the download in a browser. Clomp takes the odd steps, Clump the even ones. 
 
 [Read my thirteenth letter to the pond](post/the-underside-of-the-rail.md)
 
+## 31 · Leave the O Open
+
+‘I’d put my little finger through so Alfie could hook his round it and we could make a promise. We could decide what to promise afterwards.’
+
+[![A boy looks out through the O in a folded paper book. Open it and there’s room for a finger. The two circles cut from the paper are tickets.](press/leave-the-o-open.jpg)](ledger/leave-the-o-open.md)
+
+[Read the story](ledger/leave-the-o-open.md) · [Print the book and the bus](press/leave-the-o-open.pdf) · [At the kitchen table](ledger/leave-the-o-open.md#at-the-kitchen-table)
+
+One sheet makes the book, a story to go under a short table leg and two round tickets. Save the tickets. You’ll need them for the windows of the number 8 on the second sheet.
+
 ## A blank line
 
 What did you have the use of while something was broken?

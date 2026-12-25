@@ -73,4 +73,4 @@ I gave a fresh writer the part of a front door which had knocked to be let in af
 
 </details>
 
-[Where the front door went](../ledger/the-same-way.md) · [The seventh letter](a-little-hurry.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Where the front door went](../ledger/the-same-way.md) · [The seventh letter](a-little-hurry.md) · [The ninth letter](here.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

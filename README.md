@@ -306,6 +306,20 @@ Open the downloaded pictures in a browser. They work offline. You can turn the h
 
 [Go for a walk with the front door](ledger/the-other-half.md)
 
+## 18 · Two Inches of Gravel
+
+‘You were Kit. I was Ned, unless you wanted me to slow down.’
+
+[Go down to the river with Ned](album/two-inches.md) · [Pick up two prints and an enlargement](press/two-inches.pdf)
+
+![Mum’s picture of One, Two and Four in the garden. Count the hands.](album/first.jpg)
+
+### The Littlest
+
+I’ve got my bicycle back. I asked the river if I had anything of hers.
+
+[Knock on the ground](ledger/the-littlest.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

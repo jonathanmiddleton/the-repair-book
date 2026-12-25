@@ -82,4 +82,4 @@ I gave another writer a coat, the hall and me filling in for the door. I told th
 
 Pip
 
-[The three pictures](the-same-way.md) · [Back to the book](../README.md)
+[The three pictures](the-same-way.md) · [A ride on the crossbar](../album/two-inches.md) · [Back to the book](../README.md)

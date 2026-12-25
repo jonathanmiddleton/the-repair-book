@@ -104,6 +104,6 @@ Here you are.
 
 ---
 
-[Who took whose picture?](across-the-camera.md) · [Pass the camera yourself](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/for-seven.html) · [Back to the book](../README.md)
+[Who took whose picture?](across-the-camera.md) · [Pass the camera yourself](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/for-seven.html) · [Years later, two of the prints](two-inches.md) · [Back to the book](../README.md)
 
 *Download the proof sheet to try the handoff in a browser. It works offline without scripts.*

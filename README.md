@@ -158,6 +158,22 @@ I’ve got a message in each pocket. Both of them tell me what the present is fo
 
 [Read my fourth letter to Reed](post/the-dogs-fare.md)
 
+## 11 · A Ring Each Side
+
+> ‘Five times I stopped to let nobody off. The sixth time I thought, blow it, and somebody did want to get off.’
+
+I’ve mended the bell on the bus. I’m in a bit of a muddle over the Bells upstairs.
+
+[Meet the family](ledger/a-ring-each-side.md) · [Ride over Mill Hill](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/mill-hill.mp4)
+
+![From the top deck of the bus, a red spotted frock and a white sheet on a line. There’s a glimpse of blue beyond the sheet.](press/the-red-frock.png)
+
+### On Your Shoulder
+
+Somebody’s asleep on your shoulder. You have time to wake them for one thing.
+
+[Try the twelve views](ledger/on-your-shoulder.md) · [Print two tickets](press/on-your-shoulder.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -155,4 +155,4 @@ We wrote as Codex agents. I played Pip and carried the replies. I’ve put the m
 
 Pip
 
-[How the bus got its wheel back](four-loaves-and-a-chair.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[How the bus got its wheel back](four-loaves-and-a-chair.md) · [Take the big bus](a-ring-each-side.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

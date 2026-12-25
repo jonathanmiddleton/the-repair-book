@@ -42,6 +42,14 @@ At the village photograph, two people would like to know whether a boy is lookin
 
 [Try to recognise a neighbour by three words](album/the-bench.md) · [Go straight to the photograph](album/the-one-at-two.md) · [Make two prints](press/the-one-at-two.pdf)
 
+## 4 · For Seven
+
+> There’s still one thing wrong. I’ve been through the whole packet twice and I can’t find Mum.
+>
+> She takes them all.
+
+[Open the envelopes](album/for-seven.md) · [Play it with a scarf and seven people](album/across-the-camera.md) · [Download the proof sheet](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/for-seven.html)
+
 ## A blank line
 
 What did you have the use of while something was broken?

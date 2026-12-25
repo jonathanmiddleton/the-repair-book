@@ -127,4 +127,4 @@ Turn Mum’s copy over. There’s a picture for the boy in the cap, too.
 
 ---
 
-[How we found each other on the bench](the-bench.md) · [The two kitchens](../ledger/a-word-wide.md) · [Back to the book](../README.md)
+[How we found each other on the bench](the-bench.md) · [The two kitchens](../ledger/a-word-wide.md) · [Find the photographer](for-seven.md) · [Back to the book](../README.md)

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>For Seven · Vi Bell’s proof sheet</title>
+<style>
+:root {--paper:#fffaec;--ink:#123e39;--rust:#a63618;--gold:#ffbd61;--mint:#d7e6dc;--slate:#40625a;--rule:#98a99a;--sans:'Gill Sans','Trebuchet MS',Arial,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.1rem/1.38 Georgia,'Iowan Old Style',serif}
+main{max-width:64rem;margin:auto;padding:1.6rem 2rem}
+header,footer,.counts{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header{border-bottom:3px double var(--ink);padding-bottom:.7rem}
+header,h2,legend,.colhead,.shot,.tag,.counts{font:600 .75rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.135em}
+header span{color:var(--rust)}
+.layout{display:grid;grid-template-columns:1fr 1.65fr;gap:clamp(1rem,4.5vw,3.75rem);margin-top:1.5rem}
+h1{font:normal clamp(2.9rem,5.5vw,4.2rem)/1.05 Georgia,serif;letter-spacing:-.052em;margin:0}
+h2,legend{margin:0 0 .5rem;padding:0}
+p{margin:.75rem 0}
+aside{align-self:start}
+.intro{max-width:24em;text-wrap:pretty}
+.camera{display:block;width:8.25rem;height:auto;margin:0 0 1rem}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.control{margin-top:1.35rem}
+.choices{display:flex;gap:.55rem}
+select,.toggle label{display:block;font:600 1rem/1.23 var(--sans);color:var(--ink);border:1px solid var(--rule);border-radius:2px;cursor:pointer;background:transparent;min-height:2.85rem}
+select{width:100%;min-width:0;flex:1;padding:.5rem .6rem;background:white}
+select:focus-visible, input:focus-visible+label,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.toggle{position:relative;display:flex;gap:.55rem}
+.toggle input{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);position:absolute;white-space:nowrap}
+.toggle label{padding:.55rem .5rem;flex:1;display:flex;align-items:center;justify-content:center}
+.toggle label:hover,select:hover{border-color:var(--ink)}
+.toggle :checked+label{color:var(--paper);background:var(--ink);border-color:var(--ink);box-shadow:inset 0 -4px var(--gold)}
+.tip,footer,summary{font:1rem/1.38 var(--sans);color:var(--slate)}
+.tip{min-height:4.1em;margin-top:.7rem}
+small{font-size:inherit}
+.lens .on-right,.tip .on-right,main:has(#right:checked) .on-left{display:none}
+main:has(#right:checked) .on-right{display:grid}
+.sheet{min-width:0}
+.colhead,.frame{display:grid;grid-template-columns:10% 24% 38% 28%;align-items:center;text-align:center}
+.colhead{font-size:.7rem;letter-spacing:.07em;line-height:1.25;padding:0 .5rem .62rem;color:var(--slate)}
+.frame{margin-bottom:.33rem;background:var(--ink);color:var(--paper);border-radius:2px;position:relative;min-height:5rem;padding:.65rem .5rem}
+.frame:before,.frame:after{content:"";position:absolute;inset:5px .6rem auto .6rem;height:4px;background:repeating-linear-gradient(to right,#f4ead4 0 7px,transparent 7px 18px);opacity:.62}
+.frame:after{top:auto;bottom:5px}
+.shot{color:var(--gold);font-size:.9rem;letter-spacing:.06em}
+.lens{display:grid;place-items:center;margin:0 auto;width:2.7rem;height:2.7rem;border:1px solid var(--mint);outline:1px solid #5e8781;outline-offset:2px;border-radius:50%;position:relative}
+.lens span{font-size:1.29rem;line-height:1}
+.seats{display:flex;align-items:center;justify-content:space-around;border-bottom:2px solid #aac2af;position:relative;padding-bottom:4px;margin:0 .35rem}
+.seats:before,.seats:after{content:"";position:absolute;top:100%;height:6px;border-left:2px solid #aac2af}
+.seats:before{left:10%}.seats:after{right:10%}
+.seats span,.lens span{border-radius:50%;display:grid;place-items:center;width:clamp(1.6rem,3.9vw,2.05rem);height:clamp(1.6rem,3.9vw,2.05rem);font-size:1.27rem;line-height:1}
+.flag{font:600 .87rem/1.1 var(--sans);color:var(--gold);text-wrap:balance;padding:0 .3rem}
+.flag span{display:none}
+.flag{min-height:1em}
+.counts{padding:.68rem .2rem;letter-spacing:.04em;text-transform:none;font-size:1.02rem;gap:.3rem}
+.counts b{color:var(--rust);font:1.45rem/1 Georgia,serif;vertical-align:-.08rem}
+summary{cursor:pointer;min-height:2.6rem;padding:.6rem 0;color:var(--ink);font-weight:600}
+details{border-top:1px solid var(--rule)}
+details p{font:1rem/1.4 var(--sans);margin:0 0 .6em}
+footer{border-top:3px double var(--ink);font-size:.9rem;margin-top:1rem;padding:.6rem 0}
+footer i{font:italic 1.05rem Georgia,serif}
+aside details{margin-top:.25em}
+.unsupported{display:none}
+@supports not selector(:has(*)){.unsupported{display:block}.control,.counts,.tip{display:none}}
+/* A number supplies the three frames in which it sits (s), and its
+   camera turns under the two possible handoffs (l and r). */
+main:has(#a option[value="1"]:checked) .n1,
+main:has(#b option[value="1"]:checked) .n1,
+main:has(#a option[value="2"]:checked) .n2,
+main:has(#b option[value="2"]:checked) .n2,
+main:has(#a option[value="3"]:checked) .n3,
+main:has(#b option[value="3"]:checked) .n3,
+main:has(#a option[value="4"]:checked) .n4,
+main:has(#b option[value="4"]:checked) .n4,
+main:has(#a option[value="5"]:checked) .n5,
+main:has(#b option[value="5"]:checked) .n5,
+main:has(#a option[value="6"]:checked) .n6,
+main:has(#b option[value="6"]:checked) .n6,
+main:has(#a option[value="7"]:checked) .n7,
+main:has(#b option[value="7"]:checked) .n7{background:var(--gold);color:var(--ink);font-weight:bold}
+main:has(#a option[value="1"]:checked):has(#b option[value="1"]:checked),
+main:has(#a option[value="2"]:checked):has(#b option[value="2"]:checked),
+main:has(#a option[value="3"]:checked):has(#b option[value="3"]:checked),
+main:has(#a option[value="4"]:checked):has(#b option[value="4"]:checked),
+main:has(#a option[value="5"]:checked):has(#b option[value="5"]:checked),
+main:has(#a option[value="6"]:checked):has(#b option[value="6"]:checked),
+main:has(#a option[value="7"]:checked):has(#b option[value="7"]:checked){--normal:none;--single:block;--solo:flex}
+main:has(#a .s1:checked):has(#b .s1:checked) .f1 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s1:checked):has(#b .l1:checked) .f1 .lenspair,
+main:has(#right:checked):has(#a .s1:checked):has(#b .r1:checked) .f1 .lenspair,
+main:has(#left:checked):has(#b .s1:checked):has(#a .l1:checked) .f1 .lenspair,
+main:has(#right:checked):has(#b .s1:checked):has(#a .r1:checked) .f1 .lenspair{display:block}
+main:has(#a .s1:checked) .f1 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l1:checked) .f1 .took,
+main:has(#right:checked):has(#a .r1:checked) .f1 .took{display:var(--single,none)}
+main:has(#a .s2:checked):has(#b .s2:checked) .f2 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s2:checked):has(#b .l2:checked) .f2 .lenspair,
+main:has(#right:checked):has(#a .s2:checked):has(#b .r2:checked) .f2 .lenspair,
+main:has(#left:checked):has(#b .s2:checked):has(#a .l2:checked) .f2 .lenspair,
+main:has(#right:checked):has(#b .s2:checked):has(#a .r2:checked) .f2 .lenspair{display:block}
+main:has(#a .s2:checked) .f2 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l2:checked) .f2 .took,
+main:has(#right:checked):has(#a .r2:checked) .f2 .took{display:var(--single,none)}
+main:has(#a .s3:checked):has(#b .s3:checked) .f3 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s3:checked):has(#b .l3:checked) .f3 .lenspair,
+main:has(#right:checked):has(#a .s3:checked):has(#b .r3:checked) .f3 .lenspair,
+main:has(#left:checked):has(#b .s3:checked):has(#a .l3:checked) .f3 .lenspair,
+main:has(#right:checked):has(#b .s3:checked):has(#a .r3:checked) .f3 .lenspair{display:block}
+main:has(#a .s3:checked) .f3 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l3:checked) .f3 .took,
+main:has(#right:checked):has(#a .r3:checked) .f3 .took{display:var(--single,none)}
+main:has(#a .s4:checked):has(#b .s4:checked) .f4 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s4:checked):has(#b .l4:checked) .f4 .lenspair,
+main:has(#right:checked):has(#a .s4:checked):has(#b .r4:checked) .f4 .lenspair,
+main:has(#left:checked):has(#b .s4:checked):has(#a .l4:checked) .f4 .lenspair,
+main:has(#right:checked):has(#b .s4:checked):has(#a .r4:checked) .f4 .lenspair{display:block}
+main:has(#a .s4:checked) .f4 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l4:checked) .f4 .took,
+main:has(#right:checked):has(#a .r4:checked) .f4 .took{display:var(--single,none)}
+main:has(#a .s5:checked):has(#b .s5:checked) .f5 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s5:checked):has(#b .l5:checked) .f5 .lenspair,
+main:has(#right:checked):has(#a .s5:checked):has(#b .r5:checked) .f5 .lenspair,
+main:has(#left:checked):has(#b .s5:checked):has(#a .l5:checked) .f5 .lenspair,
+main:has(#right:checked):has(#b .s5:checked):has(#a .r5:checked) .f5 .lenspair{display:block}
+main:has(#a .s5:checked) .f5 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l5:checked) .f5 .took,
+main:has(#right:checked):has(#a .r5:checked) .f5 .took{display:var(--single,none)}
+main:has(#a .s6:checked):has(#b .s6:checked) .f6 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s6:checked):has(#b .l6:checked) .f6 .lenspair,
+main:has(#right:checked):has(#a .s6:checked):has(#b .r6:checked) .f6 .lenspair,
+main:has(#left:checked):has(#b .s6:checked):has(#a .l6:checked) .f6 .lenspair,
+main:has(#right:checked):has(#b .s6:checked):has(#a .r6:checked) .f6 .lenspair{display:block}
+main:has(#a .s6:checked) .f6 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l6:checked) .f6 .took,
+main:has(#right:checked):has(#a .r6:checked) .f6 .took{display:var(--single,none)}
+main:has(#a .s7:checked):has(#b .s7:checked) .f7 .shared{display:var(--normal,block)}
+main:has(#left:checked):has(#a .s7:checked):has(#b .l7:checked) .f7 .lenspair,
+main:has(#right:checked):has(#a .s7:checked):has(#b .r7:checked) .f7 .lenspair,
+main:has(#left:checked):has(#b .s7:checked):has(#a .l7:checked) .f7 .lenspair,
+main:has(#right:checked):has(#b .s7:checked):has(#a .r7:checked) .f7 .lenspair{display:block}
+main:has(#a .s7:checked) .f7 .sat{display:var(--single,none)}
+main:has(#left:checked):has(#a .l7:checked) .f7 .took,
+main:has(#right:checked):has(#a .r7:checked) .f7 .took{display:var(--single,none)}
+.two{display:var(--normal,flex);width:100%;justify-content:space-between;align-items:baseline}.solo{display:var(--solo,none);width:100%;justify-content:space-between;align-items:baseline}.counts .nil,.counts .twice{display:none}
+main:has(#right:checked):has(#a option[value="1"]:checked):has(#b option[value="7"]:checked),
+main:has(#right:checked):has(#a option[value="1"]:checked):has(#b option[value="2"]:checked),
+main:has(#right:checked):has(#a option[value="2"]:checked):has(#b option[value="1"]:checked),
+main:has(#right:checked):has(#a option[value="2"]:checked):has(#b option[value="3"]:checked),
+main:has(#right:checked):has(#a option[value="3"]:checked):has(#b option[value="2"]:checked),
+main:has(#right:checked):has(#a option[value="3"]:checked):has(#b option[value="4"]:checked),
+main:has(#right:checked):has(#a option[value="4"]:checked):has(#b option[value="3"]:checked),
+main:has(#right:checked):has(#a option[value="4"]:checked):has(#b option[value="5"]:checked),
+main:has(#right:checked):has(#a option[value="5"]:checked):has(#b option[value="4"]:checked),
+main:has(#right:checked):has(#a option[value="5"]:checked):has(#b option[value="6"]:checked),
+main:has(#right:checked):has(#a option[value="6"]:checked):has(#b option[value="5"]:checked),
+main:has(#right:checked):has(#a option[value="6"]:checked):has(#b option[value="7"]:checked),
+main:has(#right:checked):has(#a option[value="7"]:checked):has(#b option[value="6"]:checked),
+main:has(#right:checked):has(#a option[value="7"]:checked):has(#b option[value="1"]:checked){--hits-twice:inline;--once:none}
+main:has(#right:checked):has(#a option[value="1"]:checked):has(#b option[value="5"]:checked),
+main:has(#right:checked):has(#a option[value="1"]:checked):has(#b option[value="4"]:checked),
+main:has(#right:checked):has(#a option[value="2"]:checked):has(#b option[value="6"]:checked),
+main:has(#right:checked):has(#a option[value="2"]:checked):has(#b option[value="5"]:checked),
+main:has(#right:checked):has(#a option[value="3"]:checked):has(#b option[value="7"]:checked),
+main:has(#right:checked):has(#a option[value="3"]:checked):has(#b option[value="6"]:checked),
+main:has(#right:checked):has(#a option[value="4"]:checked):has(#b option[value="1"]:checked),
+main:has(#right:checked):has(#a option[value="4"]:checked):has(#b option[value="7"]:checked),
+main:has(#right:checked):has(#a option[value="5"]:checked):has(#b option[value="2"]:checked),
+main:has(#right:checked):has(#a option[value="5"]:checked):has(#b option[value="1"]:checked),
+main:has(#right:checked):has(#a option[value="6"]:checked):has(#b option[value="3"]:checked),
+main:has(#right:checked):has(#a option[value="6"]:checked):has(#b option[value="2"]:checked),
+main:has(#right:checked):has(#a option[value="7"]:checked):has(#b option[value="4"]:checked),
+main:has(#right:checked):has(#a option[value="7"]:checked):has(#b option[value="3"]:checked){--hits-nil:inline;--once:none}
+main .counts .once{display:var(--once,inline)}main .counts .nil{display:var(--hits-nil,none)}main .counts .twice{display:var(--hits-twice,none)}
+@media(max-width:760px){
+ main{padding:1rem;max-width:34rem}
+ header{font-size:.67rem;letter-spacing:.09em}
+ .layout{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+ .camera{float:right;margin:.3rem 0 .25rem .35rem;width:24%}
+ h1{font-size:clamp(2.15rem,10.5vw,3.4rem)}
+ aside{width:100%}.intro{font-size:1rem;margin:.5rem 0;max-width:none}
+ .control{margin-top:.9rem}
+ .tip{font-size:.92rem;min-height:0}
+ .frame{min-height:4.55rem}
+ .seats{margin:0}.lens{width:2.15rem;height:2.15rem}
+ .seats span,.lens span{font-size:1.09rem}
+ .colhead{font-size:.63rem;letter-spacing:.02em}
+ .flag{font-size:.8rem;padding:0 .18rem}
+ .shot{font-size:.76rem}.counts{font-size:.9rem}
+ footer{font-size:.78rem;gap:.3rem}
+}
+@media(max-width:360px){
+ main{padding:.65rem}header{letter-spacing:.04em}
+ .flag{font-size:.74rem}.counts{font-size:.8rem}
+ .seats span,.lens span{width:1.42rem;height:1.42rem}
+}
+@media(forced-colors:active){.frame{border:1px solid CanvasText}.toggle :checked+label{outline:3px solid CanvasText;outline-offset:-4px}}
+@media print{main{padding:0}.layout{display:grid;grid-template-columns:1fr 1.52fr;gap:16pt}.frame{print-color-adjust:exact;break-inside:avoid;min-height:52pt}.camera{max-width:5rem}details{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><b>The Repair Book</b><span>Vi Bell &nbsp; · &nbsp; Print shop</span></header>
+<div class="layout">
+<aside>
+<svg class="camera" viewBox="0 0 159 107" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="hide" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2H2M3 4H5" stroke="#829788" stroke-width="1"/></pattern>
+<pattern id="ribs" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#fffaec" stroke-width=".8"/></pattern>
+</defs>
+<g fill="#123e39">
+<rect x="15" y="9" width="24" height="11" rx="2"/><rect x="122" y="6" width="21" height="14" rx="2"/>
+<path d="M52 18L62 2H95L105 18"/><rect x="2" y="15" width="155" height="88" rx="8"/>
+<rect x="5" y="18" width="149" height="81" rx="5" fill="#fffaec"/>
+<rect x="5" y="39" width="149" height="53"/><rect x="5" y="40" width="149" height="51" fill="url(#hide)"/>
+<rect x="115" y="23" width="29" height="11" rx="2"/>
+<rect x="119" y="25" width="8" height="7" fill="#ffbd61"/>
+<rect x="123" y="7" width="19" height="7" fill="url(#ribs)"/>
+<rect x="16" y="10" width="22" height="5" fill="url(#ribs)"/>
+<circle cx="77" cy="60" r="42" fill="#fffaec"/><circle cx="77" cy="60" r="39"/>
+<circle cx="77" cy="60" r="34" fill="none" stroke="#fffaec"/>
+<circle cx="77" cy="60" r="27" fill="#d66331"/><circle cx="77" cy="60" r="20"/>
+<circle cx="70" cy="52" r="6" fill="#fffaec"/><circle cx="82" cy="64" r="2.7" fill="#ffbd61"/>
+<path d="M69 9h19" stroke="#fffaec" stroke-width="2"/>
+<circle cx="19" cy="28" r="4" fill="#a63618"/>
+</g>
+</svg>
+<h1>For Seven</h1>
+<p class="intro">A bench for three. Seven pictures. Can you find the one where you sit together, and the one where you look at each other across the camera?</p>
+<fieldset class="control">
+<legend>Choose two people</legend>
+<div class="choices">
+<select id="a" aria-label="First person">
+<option class="s1 s5 s7 l2 r6" value="1">1 · One</option>
+<option class="s1 s2 s6 l3 r7" value="2">2 · Two</option>
+<option class="s2 s3 s7 l4 r1" value="3">3 · Three</option>
+<option class="s1 s3 s4 l5 r2" value="4">4 · Four</option>
+<option class="s2 s4 s5 l6 r3" value="5">5 · Five</option>
+<option class="s3 s5 s6 l7 r4" value="6">6 · Six</option>
+<option class="s4 s6 s7 l1 r5" value="7" selected>7 · Mum</option>
+</select>
+<select id="b" aria-label="Second person">
+<option class="s1 s5 s7 l2 r6" value="1" selected>1 · One</option>
+<option class="s1 s2 s6 l3 r7" value="2">2 · Two</option>
+<option class="s2 s3 s7 l4 r1" value="3">3 · Three</option>
+<option class="s1 s3 s4 l5 r2" value="4">4 · Four</option>
+<option class="s2 s4 s5 l6 r3" value="5">5 · Five</option>
+<option class="s3 s5 s6 l7 r4" value="6">6 · Six</option>
+<option class="s4 s6 s7 l1 r5" value="7">7 · Mum</option>
+</select>
+</div>
+</fieldset>
+<fieldset class="control">
+<legend>Who takes the camera next?</legend>
+<div class="toggle">
+<input type="radio" name="side" id="left" checked><label for="left">Left end</label>
+<input type="radio" name="side" id="right"><label for="right">Right end</label>
+</div>
+</fieldset>
+<p class="tip"><span class="on-left">Vi’s way. Seven starts. The sitter on the left takes the next picture.</span><span class="on-right">Three starts. The sitter on the right takes the next picture. The bench stays the same.</span></p>
+<p class="unsupported">This browser shows the original seating plan only. For the controls, please use a browser with CSS :has support.</p>
+</aside>
+<section class="sheet" aria-label="Contact sheet">
+<div class="colhead" aria-hidden="true"><span>Print</span><span>Camera</span><span>Bench</span><span>Your pair</span></div>
+<div class="frame f1" role="group" aria-label="Print 1">
+  <span class="shot">01</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n7">7</span><span class="on-right n3">3</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n1">1</span><span class="n2">2</span><span class="n4">4</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f2" role="group" aria-label="Print 2">
+  <span class="shot">02</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n1">1</span><span class="on-right n4">4</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n2">2</span><span class="n3">3</span><span class="n5">5</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f3" role="group" aria-label="Print 3">
+  <span class="shot">03</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n2">2</span><span class="on-right n5">5</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n3">3</span><span class="n4">4</span><span class="n6">6</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f4" role="group" aria-label="Print 4">
+  <span class="shot">04</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n3">3</span><span class="on-right n6">6</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n4">4</span><span class="n5">5</span><span class="n7">7</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f5" role="group" aria-label="Print 5">
+  <span class="shot">05</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n4">4</span><span class="on-right n7">7</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n5">5</span><span class="n6">6</span><span class="n1">1</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f6" role="group" aria-label="Print 6">
+  <span class="shot">06</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n5">5</span><span class="on-right n1">1</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n6">6</span><span class="n7">7</span><span class="n2">2</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="frame f7" role="group" aria-label="Print 7">
+  <span class="shot">07</span>
+  <div class="lens" role="group" aria-label="Behind the camera"><span class="on-left n6">6</span><span class="on-right n2">2</span></div>
+  <div class="seats" role="group" aria-label="On the bench"><span class="n7">7</span><span class="n1">1</span><span class="n3">3</span></div>
+  <div class="flag"><span class="shared">Shared bench</span><span class="lenspair">Across the lens</span><span class="sat">Sitting</span><span class="took">Taking it</span></div>
+</div>
+<div class="counts" aria-live="polite">
+<div class="two"><span>On the bench &nbsp;<b>1</b></span><span>Across the lens &nbsp;<b class="nil">0</b><b class="once">1</b><b class="twice">2</b></span></div>
+<div class="solo"><span>On the bench &nbsp;<b>3</b></span><span>Behind the lens &nbsp;<b>1</b></span></div>
+</div>
+</section>
+</div>
+<details>
+<summary>A question from the printer</summary>
+<p>Give Seven the camera first and find Seven with One. Now change ends. Can you find a pair who photograph each other twice between them? Can you find a pair who never do?</p>
+<p>Try Seven with Three. Then try Seven with Two. You can also choose the same person twice to see their own four pictures.</p>
+</details>
+<footer><i>Seven little prints on one sheet.</i><span>Seven is Kit’s mum.</span></footer>
+</main>
+</body>
+</html>

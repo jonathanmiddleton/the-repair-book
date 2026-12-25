@@ -474,6 +474,18 @@ On paper, leave the second sheet face down till you’ve had a go. You can stand
 
 Open the download in a browser. One little pluck for down, two for up. Turn on **Sound** to hear a bicycle bell from both sides. Take Arthur up to the boat and he’ll give you his photograph. The whole thing works offline.
 
+## 29 · One Ticket for Two Readers
+
+‘While the snails cross, I read aloud. Yesterday they all turned round and crossed back again to hear the end.’
+
+[![Two copies of one book with a red thread between them. The blue cover shows a starfish in a boot. The yellow cover shows two boots over a puddle full of moon.](press/willow.jpg)](press/the-sixth-puddle.pdf)
+
+[Read the picture book](press/the-sixth-puddle.pdf) · [Print the sheets and the ticket](press/willow-sheets.pdf) · [Where I found the missing pages](ledger/willow.md)
+
+*The Little Brown Boot* starts on page one, *The Sixth Puddle* on page seven. On paper, start from either cover. You can sew the book through three stars.
+
+[Let the kitchen door swing shut](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-haddock.mp3)
+
 ## A blank line
 
 What did you have the use of while something was broken?

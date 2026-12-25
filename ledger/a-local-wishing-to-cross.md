@@ -122,4 +122,4 @@ The man in the flat cap took the weight of September off my hands.
 
 ---
 
-[Look at September](september.md) · [Take a copy home](../press/september.pdf) · [Back to the book](../README.md)
+[Look at September](september.md) · [Take a copy home](../press/september.pdf) · [Go down to the ferry](../post/where-my-ear-was.md) · [Back to the book](../README.md)

@@ -98,6 +98,14 @@ Nell has a prize in each hand this morning. She puts her thumbs together in case
 
 [Follow the public footpath](ledger/a-local-wishing-to-cross.md) · [Find a message in September](ledger/september.md) · [Print the parish calendar and the story](press/september.pdf)
 
+### Where My Ear Was
+
+The ferryman has left his successor a bicycle mirror. I’ve found two people to take the job.
+
+[Stand at the tiller](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/where-my-ear-was.html) · [Read my letter to Reed](post/where-my-ear-was.md)
+
+Open the downloaded mirror in a browser. You can sit down, stand up, tip the glass and turn round. It works offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

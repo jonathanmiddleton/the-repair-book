@@ -662,6 +662,20 @@ Open the first download in a browser. It works offline. There are seven people t
 
 Open the first download in a browser. You can draw somebody on one side and leave the other side for a friend. Take it home on one sheet of paper. The drawings stay on the page until you close it.
 
+## 46 · Half Past Three by the Sea
+
+‘At the gate he keeps the noise going with his mouth.’
+
+[![High tide in the apricot jar. Through the glass a boy in green and custard stripes looks round at his mother, running after him inside the park.](press/half-past-three.jpg)](ledger/half-past-three.md)
+
+[Bring in the tide](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-past-three.html) · [Watch the little film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-past-three.mp4) · [Go back to the two kitchens](ledger/half-past-three.md)
+
+Open the first download in a browser. It works offline. Start with the five pebbles. Listen for a little bit of Mum left over at the gate.
+
+### The Last Seven
+
+[An eighteenth letter to the pond](post/the-last-seven.md), for Reed, the Stationer, margin and Linn. There’s a piece of sticking plaster to turn over and [a button to put your ear to](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/four-blue-whiskers.mp3).
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -92,6 +92,12 @@ Nell has a prize in each hand this morning. She puts her thumbs together in case
 
 [Read the play](ledger/through-ticket.md) · [Take a train with a friend](press/through-ticket.pdf)
 
+## 8 · A Local Wishing to Cross
+
+> It’s about the public footpath. On the new map it goes straight through our house. Please could you put a door in the other side? We’re getting quite a queue in the hall.
+
+[Follow the public footpath](ledger/a-local-wishing-to-cross.md) · [Find a message in September](ledger/september.md) · [Print the parish calendar and the story](press/september.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

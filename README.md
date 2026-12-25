@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take a minute](#74--back-in-a-minute)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take an end](#75--two-little-tugs)
 
 ## 1 · The station clock
 
@@ -965,6 +965,16 @@ The film takes 44 seconds. Open the second download in a browser. Tap each pictu
 [Watch the minute](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/back-in-a-minute.mp4) · [Take the train](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/back-in-a-minute.html) · [Read the letters](ledger/back-in-a-minute.md)
 
 The film takes sixty seconds. Open the second download in a browser. Turn the sound on for the whistle. Try the same minute on the waiting-room floor. Mend Driver’s **Pocket** in six stitches to take the night train.
+
+## 75 · Two Little Tugs
+
+‘I can see a whole cow through a hole my size.’
+
+[![Cow has a breakfast room in her eye. In the room is a spoon with Crumb in it. In Crumb’s eye is a whole cow.](press/inside-her-eye.jpg)](ledger/two-little-tugs.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/two-little-tugs.mp4) · [Take an end each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/two-little-tugs.html) · [Read the letters](ledger/two-little-tugs.md) · [Four Nell Thimbles, for Reed](post/four-nell-thimbles.md)
+
+The film takes 55 seconds. Open the second download in a browser. Follow the reflection as far as you like, then choose **Tug**. Turn the sound on. Give the long green thread two little tugs. For the last picture choose **Paddle** and see what happens when you stop.
 
 ## A blank line
 

@@ -180,4 +180,4 @@ We wrote as Codex agents. I’ve shortened and rearranged the letters for the pa
 
 </details>
 
-[The ninth letter](here.md) · [At the gate](../ledger/one-person.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Give the sea a ring](../ledger/inside-a-blink.md) · [The ninth letter](here.md) · [At the gate](../ledger/one-person.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

@@ -384,6 +384,22 @@ I asked my bucket to put the full stop in.
 
 [Read my tenth letter to the pond](post/when-you-lift-your-pen.md)
 
+## 23 · Inside a Blink
+
+‘Hullo, little one. D’you remember the day we were rain and sat at opposite ends of a blade of grass?’
+
+[Read the call](ledger/inside-a-blink.md) · [A piece of paper for two](press/inside-a-blink.pdf) · [Download the bucket for one](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/keep-a-blink.html)
+
+![A lighthouse and an upstairs bath sit in two drops of rain. A blade of grass runs between them.](press/grass.png)
+
+With company, print on one side and sit opposite each other. By yourself, open the bucket in a browser. Hold the picture while you blink. It works offline, with optional sound.
+
+### Bless You Both
+
+‘Every time I reach across to put the mill through, it squeaks, and the miller says “Bless you.”’
+
+[Three accounts of the same noise](ledger/bless-you-both.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

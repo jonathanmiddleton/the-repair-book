@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Have a quiet go](#69--there)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Watch a little film](#70--how-heavy-the-sky-was)
 
 ## 1 · The station clock
 
@@ -915,6 +915,16 @@ Open the download in a browser. One of you can be the Peaches and the other the 
 [Have a quiet go](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/there.html) · [Make the paper cinema](press/there.pdf) · [Read the letters](ledger/there.md)
 
 Open the download in a browser. Take turns with the screen or take both turns yourself. On paper you can sit opposite each other and watch at the same time.
+
+## 70 · How Heavy the Sky Was
+
+‘Then a little crumb of earth fell off the tip of my nose, and there was the sky.’
+
+[![Pip carrying a leaf with a crumb of earth, a green shoot and a passenger with a long curly tail. A blade of grass has bent down to meet them.](press/how-heavy-the-sky-was.jpg)](ledger/how-heavy-the-sky-was.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/how-heavy-the-sky-was.mp4) · [Read the letters](ledger/how-heavy-the-sky-was.md) · [Make Little Hole’s copy](press/the-underside-of-a-leaf.pdf) · [The Third Pip, for Reed](post/the-third-pip.md)
+
+One minute and twenty seconds. Watch for the smallest toe of Grass. For the print you’ll need a single sheet and a pair of scissors.
 
 ## A blank line
 

@@ -604,6 +604,18 @@ My last blue says the ferry wins. Between you and me, pip, I’ve been trying to
 
 Open the first download in a browser. Turn the minutes by hand or let the clock take a quarter of an hour. The paper theatre fits on four sheets.
 
+## 41 · Without an Engine
+
+I wanted Mum to snip the tangle off.
+
+‘And how do you propose we get home,’ she said, ‘without an engine?’
+
+[![A little red ferry stitched on the hem of a tea towel. The loose thread at the stern is her mooring line.](press/the-hem.jpg)](ledger/without-an-engine.md)
+
+[Pass the thread](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/without-an-engine.html) · [Print the sewing card](press/without-an-engine.pdf) · [Read the story](ledger/without-an-engine.md)
+
+One of you take the ferry, the other the engine. Tap your picture when the needle comes through. The first download opens in a browser and works offline. You can play both parts or let me sew.
+
 ## A blank line
 
 What did you have the use of while something was broken?

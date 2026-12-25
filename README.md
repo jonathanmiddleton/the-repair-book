@@ -710,6 +710,18 @@ Open the first download in a browser. Tap the hoop twice. When you come to the g
 
 [A nineteenth letter to the pond](post/two-snouts-long.md), with a question from the kitchen mop. If you like a puzzle, look at the floor before you play the film.
 
+## 50 · Before He Crows
+
+‘What do I do with my hands in the meantime?’
+
+‘Go on holding hands. That’s quite a nice thing to do when there isn’t a fish.’
+
+[![Six ducklings on a jetty. Five feet dangling over the rim of a saucer. One end of the pond has a minute’s start on the other.](press/before-he-crows.jpg)](ledger/before-he-crows.md)
+
+[Borrow a minute](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/before-he-crows.html) · [Read the letters](ledger/before-he-crows.md) · [See the keepers’ page](post/the-line-between.md)
+
+Open the download in a browser. Take a side each and squeeze when a fish jumps. Or choose **Watch ours**. I’ve written [a twentieth letter to the pond](post/the-line-between.md#two-hands) from the middle seat.
+
 ## A blank line
 
 What did you have the use of while something was broken?

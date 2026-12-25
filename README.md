@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Bring the hug](#63--im-bringing-the-hug)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take the ribbon](#64--dont-wait-for-oh)
 
 ## 1 · The station clock
 
@@ -853,6 +853,16 @@ Print the first two pages on opposite sides of one sheet for two people to take 
 [Watch the little film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/im-bringing-the-hug.mp4) · [Read the letters](ledger/im-bringing-the-hug.md) · [Listen to the bottom stair](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/hello-love.wav)
 
 Thirty seconds. Stay for the back of Snail.
+
+## 64 · Don’t Wait for Oh
+
+‘Do hang a teaspoon on the hook. There’s a crumb down here, and every time I say “After you,” he says “After you,” and we’ve been at it since breakfast.’
+
+[![A purple hook hangs from a spotted ribbon inside a cinnamon bun. It opens its one white eye when it’s time to pull.](press/a-little-hiccup.jpg)](ledger/dont-wait-for-oh.md)
+
+[Take the ribbon](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/dont-wait-for-oh.html) · [Read the letters](ledger/dont-wait-for-oh.md) · [A word for three hands](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-between-three.html) · [One Between Three, for Reed](post/one-between-three.md)
+
+Open either download in a browser. On the ribbon, try **By ear** to play the four seconds we sent through the post. At the three windows, take one each. The middle one gets the squeak.
 
 ## A blank line
 

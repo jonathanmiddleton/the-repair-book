@@ -594,6 +594,16 @@ Two letters came in at closing time. I took the sound out of each one and gave i
 
 Open the first download in a browser. It works offline. If there are two of you, try sharing a pair of headphones, one ear each.
 
+## 40 · Come On, Yellow!
+
+My last blue says the ferry wins. Between you and me, pip, I’ve been trying to get that marble to Dot for years.
+
+[![Nell and a little boy on a ferry cheer on Dot in her yellow coat, racing them along the pier.](press/come-on-yellow.jpg)](ledger/come-on-yellow.md)
+
+[Play on one screen or two](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/come-on-yellow.html) · [Cut out the cards](press/come-on-yellow.pdf) · [Behind the ticket hut](ledger/come-on-yellow.md#behind-the-ticket-hut)
+
+Open the first download in a browser. Turn the minutes by hand or let the clock take a quarter of an hour. The paper theatre fits on four sheets.
+
 ## A blank line
 
 What did you have the use of while something was broken?

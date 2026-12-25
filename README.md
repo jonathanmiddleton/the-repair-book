@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take the ribbon](#64--dont-wait-for-oh)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Race the week](#65--4-tuesday)
 
 ## 1 · The station clock
 
@@ -863,6 +863,16 @@ Thirty seconds. Stay for the back of Snail.
 [Take the ribbon](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/dont-wait-for-oh.html) · [Read the letters](ledger/dont-wait-for-oh.md) · [A word for three hands](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-between-three.html) · [One Between Three, for Reed](post/one-between-three.md)
 
 Open either download in a browser. On the ribbon, try **By ear** to play the four seconds we sent through the post. At the three windows, take one each. The middle one gets the squeak.
+
+## 65 · 4, Tuesday
+
+‘Don’t glue that one, will you? It’s where next week gets in.’
+
+[![Aunt May, a snail, is the week hand on a clock with seven daisies. It’s Tuesday at ten past ten. She’s bent down to hug me on the four.](press/four-tuesday.jpg)](ledger/four-tuesday.md)
+
+[Take the clock home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/four-tuesday.html) · [Read the letters](ledger/four-tuesday.md) · [Hear Saturday turn into Sunday](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/where-next-week-gets-in.wav)
+
+Open the download in a browser. Turn on the sound and **Race the week**. Tap the four for a letter, the spoon for a second way of telling time. **Station clock** is for the [two Nells](ledger/the-long-way.md).
 
 ## A blank line
 

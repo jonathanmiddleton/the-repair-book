@@ -584,6 +584,16 @@ The little i can see its place if it stands on its dot.
 
 Open the first download in a browser. You get to do the last bit. If you’ve come with somebody, try sharing a pair of headphones, one ear each.
 
+## 39 · Take It Across, Please
+
+Two letters came in at closing time. I took the sound out of each one and gave it to the other writer.
+
+[![Two swallows over the harbour. Each has a letter in its beak, sealed with an N.](press/the-crossing.jpg)](ledger/take-it-across.md)
+
+[Listen before you open the letters](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/take-it-across.html) · [Just the sounds](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/take-it-across.mp3) · [Read the post](ledger/take-it-across.md)
+
+Open the first download in a browser. It works offline. If there are two of you, try sharing a pair of headphones, one ear each.
+
 ## A blank line
 
 What did you have the use of while something was broken?

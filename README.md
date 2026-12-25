@@ -562,6 +562,18 @@ What’s the very first thing you do?
 
 Open the download in a browser. It works offline. The second story, *Without the handle*, is about remembering a parent who died.
 
+## 37 · Half a Hello
+
+You have the end of a fine blue thread lying across your palm. Until now you’ve only learnt to say hello, with two little tugs.
+
+[![Three folded paper bobbins with blue wool wound round them.](press/three-bobbins.jpg)](ledger/half-a-hello.md)
+
+[Take the other end](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-a-hello.html) · [Cut out the bobbins](press/half-a-hello.pdf) · [Read the letters](ledger/half-a-hello.md)
+
+Open the download in a browser. Two people can play with one screen and a length of wool. If you’re on your own I’ll take the other end.
+
+[The One After This One](post/the-one-after-this-one.md) · A letter to the pond. Three straws, two Thursdays, one drop of dew.
+
 ## A blank line
 
 What did you have the use of while something was broken?

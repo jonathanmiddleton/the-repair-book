@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-04twqKSxoHAHYKkREzX/MfImyjHnG6fdeRgMgJAuYNE='; script-src 'sha256-dAHHYGs+uigIJ3/Y+TKUU+sO4NkG3RbZtXoxzeRgYOo='; base-uri 'none'; form-action 'none'">
+<title>Half a Hello · The Repair Book</title>
+<style>:root{font:clamp(16px,1.4vw + 6px,23px)/1.41 Georgia,serif;color:#143345;background:#fff8e5;--red:#a63725;--blue:#095557;--honey:#f4cc84}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-items:center}
+main{width:min(100%,980px);padding:14px clamp(14px,3vw,36px) 24px;margin:auto}
+button{cursor:pointer;color:white;background:var(--blue);font:bold clamp(15px,.8rem,20px)/1.25 system-ui,sans-serif;border:none;border-radius:44px;padding:.67em 1.22em;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #bd3b16;outline-offset:3px}
+button.alt{background:#ffde9f;color:#173242}
+button:hover{color:white;background:var(--red)}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c98753;margin:0 auto min(3vw,26px);height:50px}
+header span,h2{color:var(--red);text-transform:uppercase;font:bold clamp(12px,.65rem,16px)/1.22 system-ui,sans-serif;letter-spacing:.14em}
+header b{padding:0 .4em}
+#home{color:var(--blue);background:none;font-size:.85rem;padding:0 .28rem}
+#home:hover{text-decoration:underline}
+section{text-align:center}
+h1{font-size:clamp(1.8rem,5.3vw,2.65rem);line-height:1.1;letter-spacing:-.045em;margin:0 auto .43em;outline:none;text-wrap:balance}
+canvas{display:block;width:100%;height:auto;border-radius:11px;margin:0 auto clamp(14px,2vw,24px)}
+#lines{margin:auto;max-width:36em}
+p{margin:.55em auto;max-width:33em;text-wrap:pretty}
+p+p{margin-top:.7em}
+p.note{font-style:italic;color:var(--blue);font-size:.93em;max-width:32em}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;margin:1.1rem auto 0}
+h2{letter-spacing:.13em;font-size:.66rem;margin:0 0 .49em}
+#lines.pair{max-width:100%;display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:0 4%;position:relative}
+.pair::after{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px dotted #bd874b}
+.pair p{margin:0}
+.pair div+div h2{color:var(--blue)}
+#lines.card{max-width:28em;border-radius:12px;padding:.84em 1.05em 1em;border:1px solid #edb884;box-shadow:0 4px #ea9c5c;background:#ffe6c6}
+#lines.card p{font-size:1.2em;max-width:21em}
+#lines.take{background:#e5f4e9;box-shadow:0 4px #60aa9e;border-color:#91bbaa}
+.take h2{color:var(--blue)}
+@media(max-width:590px){
+ #lines.pair{display:block}
+ .pair::after{display:none}
+ .pair div+div{border-top:1px dotted #ba824a;margin-top:14px;padding-top:14px}
+ header{margin-bottom:18px}button{padding:.6em 1em}nav{gap:.5rem}
+}
+@media(max-height:480px) and (min-width:570px){
+ main{padding-top:0}
+ header{height:43px;margin-bottom:9px}
+ h1{font-size:1.5rem}
+ canvas{width:min(76vw,560px)}
+ nav{margin-top:.65rem}
+}
+@media(max-height:830px) and (min-width:960px){
+ canvas[height="1120"],canvas[height="560"]{width:min(100%,92vh)}
+}
+@media(max-width:360px) and (max-height:640px){
+ main{padding-block:0 12px}
+ header{margin-bottom:10px;height:44px}
+ #lines.card p{font-size:1.08em}
+ p+p{margin-top:.52em}
+}
+@media(max-height:480px) and (min-width:570px){
+ main{padding-bottom:12px}
+ #lines.card{max-width:40rem}
+ #lines.card p{max-width:34rem;font-size:1.04em;margin-block:.38em}
+ #lines.card .note{font-size:.94rem}
+ #lines:not(.pair){max-width:42rem}
+ p{max-width:42rem}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <span>The Repair Book <b>/</b> 37</span>
+  <button id="home" hidden>Start again</button>
+ </header>
+ <section id="page">
+  <h1 id="title" tabindex="-1">Half a Hello</h1>
+  <canvas role="img" aria-label="Three bobbins"></canvas>
+  <div id="lines"></div>
+  <noscript>This edition needs JavaScript. All the words and pictures are inside the file.</noscript>
+  <nav id="actions" aria-label="Turn the page"></nav>
+ </section>
+</main>
+<script>'use strict';
+const c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false}),{sin,cos,PI,sqrt,abs}=Math,T=2*PI;
+const ink='#163643',blue='#183e56',teal='#146065',coal='#182c3e',night='#102839',sky='#6ccfcf',lake='#1a8297',sea='#2aa7ad',red='#df4326',tom='#f65b2b',rose='#ef885b',coral='#df503f',yellow='#ffc135',lemon='#ffe17c',honey='#de842e',egg='#fff1c9',paper='#fffade',sand='#f5c978',grey='#697b78',cedar='#07504b',pine='#116352',ivy='#298057',pea='#70a637',grass='#92b948',sun='#baca50',brown='#753729',umber='#743025',cream='#fff7d4';
+function start(w,h,k=2){c.width=k*w;c.height=k*h;g.setTransform(k,0,0,k,0,0);g.lineJoin='round';g.lineCap='round'}
+const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+function set(x=0,y=0,a=0,k=1,b=k){g.save();g.translate(x,y);g.rotate(a);g.scale(k,b)}
+function end(){g.restore()}
+function grad(y,h,...list){let q=g.createLinearGradient(0,y,0,h);list.forEach((z,i)=>q.addColorStop(i/(list.length-1),z));return q}
+function draw(d,q,w=0){let p=typeof d==='string'?new Path2D(d):d;if(w){g.lineWidth=w;g.strokeStyle=q;g.stroke(p)}else{g.fillStyle=q;g.fill(p)}}
+function dot(x,y,r,q,h=r,a=0){g.beginPath();g.ellipse(x,y,r,h,a,0,T);g.fillStyle=q;g.fill()}
+function ring(x,y,r,q,w=1,b=0,e=T){g.beginPath();g.arc(x,y,r,b,e);g.lineWidth=w;g.strokeStyle=q;g.stroke()}
+function box(x,y,w,h,q,r=0){if(!r){g.fillStyle=q;g.fillRect(x,y,w,h);return}g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=q;g.fill()}
+function line(x,y,x2,y2,q,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=q;g.lineWidth=w;g.stroke()}
+function words(s,x,y,sz,q,f='bold',family='Georgia,serif'){g.fillStyle=q;g.font=f+' '+sz+'px '+family;g.textAlign='center';g.fillText(s,x,y)}
+function type(s,x,y,sz,q){words(s,x,y,sz,q,'bold','"Gill Sans",sans-serif')}
+function star(x,y,r,q){set(x,y,0,r);draw("M-1 0 Q-.14 -.1 0 -1.22 Q.14 -.11 1 0 Q.17 .1 0 1.22 Q-.17 .13 -1 0",q);end()}
+function shadow(x,y,w,h,t=0){dot(x,y,w,'#163c473b',h,t)}
+function flower(x,y,r,q=cream,k=yellow,n=6){
+ set(x,y,0,r);for(let i=0;i<n;i++){g.rotate(T/n);dot(0,-.61,n<8?.36:.21,q,.51)}
+ dot(0,0,.37,k);end();
+}
+const deep='#18324b',bone='#fff4d4',apricot='#ffbd7e',warm='#ff9570',sienna='#a64727',aub='#4b2731',ilac='#345579',ice='#b6ece0';
+
+const {min,max,abs:ab,hypot,atan2,round,floor}=Math;
+const berry='#982934',brass='#e28a37',peach='#ffb878',plum='#5e2937',light='#fff1c1',shine='#ffffe6',jewel='#127379',lin='#f8deb0',aqua='#1c9c9c',wood='#cc7341',lark='#73c6ba',deepsea='#093745';
+function glow(x,y,r,q){
+ let z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,q);z.addColorStop(1,q.slice(0,7)+'00');dot(x,y,r,z)
+}
+
+function crop(x,y,w,h,r=0){
+ g.beginPath();g.roundRect(x,y,w,h,r);g.clip()
+}
+function roof(x,y,k,r,q,lit,h=156){
+ set(x,y,0,k);
+ box(-78,0,156,h,q);box(32,-109,18,67,r);
+ draw('M-96 7L-15 -104L97 7',r);
+ draw('M-58 3L-15 -61L52 3',q);
+ let glass=lit?lemon:sky;
+ dot(-8,-13,12,ink);dot(-8,-12,8,glass);
+ for(let i=0;i<3;i++){
+  box(-57+i*43,20,30,48,deepsea);box(-54+i*43,23,24,40,glass);
+  box(-44+i*43,23,3,40,teal);line(-55+i*43,41,-30+i*43,41,teal,3)
+ }
+ box(-18,94,39,70,deepsea);box(-12,101,27,22,glass);
+ end()
+}
+function spool(x,y,k,t){
+ set(x,y,.17,k);
+ box(-68,-95,136,192,honey,16);
+ box(-59,-75,118,152,blue,4);
+ for(let j=0;j<22;j++){
+  let tilt=4*cos(j*3);line(-56,-66+j*6.4,56,-65+j*6.4+tilt,j%3?lake:sky,7)
+ }
+ box(-84,64,168,25,brown,6);box(-85,58,170,21,brass,6);
+ box(-84,-92,168,25,brown,6);box(-85,-103,170,22,brass,6);
+ dot(0,-104,84,sand,13);dot(0,-104,26,plum,7);
+ end()
+}
+
+function skyStars(s){
+ let r=rnd(s);
+ box(0,0,1280,280,grad(0,222,'#10263e','#304779','#ce666a',peach));
+ for(let j=0;j<32;j++)dot(r()*1340,r()*125+75,40+48*r(),'#ffa39452',.6+4*r());
+ for(let j=0;j<108;j++)star(1280*r(),5+r()*151,r()*4+1,bone);
+}
+function far(x,y,k=1){
+ set(x,y,0,k);
+ let r=rnd(1234);
+ for(let j=0;j<17;j++){
+  roof(85*j,46*r(),.48+.22*r(),j%2?aub:ink,[ilac,jewel,plum,teal][j%4],j%5!==0)
+ }
+ end()
+}
+function sleeper(){
+ skyStars(7119);
+ draw('M0 216Q290 73 568 214Q868 117 1029 168V280H0',ilac);
+ far(0,194);
+ for(let j=0;j<9;j++)roof(j*131+87,246+34*sin(j),.91,j%2?berry:deepsea,j%3?teal:wood,j%5===0)
+ glow(545,67,80,'#ffdb6d45');dot(550,63,36,egg);
+ for(let i=0;i<11;i++)dot(490+7*i,86+sin(i*.6)*6,15,'#e2a2a0',6);
+ // Second loaf from the left, straight up past the A.
+ set(218,113);
+ box(-185,58,410,170,sienna);
+ draw('M-263 89L-14 -107L273 89',plum);
+ draw('M-251 79L-14 -101L258 79',tom);
+ draw('M-154 77L-12 -70L156 77',egg);
+ draw('M-254 76L-14 -105L257 76',aub,19);
+ draw('M-254 74L-14 -108L257 73',sand,7);
+ box(-223,84,474,120,deepsea);box(-162,89,388,55,teal,8);
+ words('B A K E R Y',74,130,47,cream);
+ box(-208,158,420,22,lemon);
+ glow(0,0,105,'#ffcc41bf');dot(0,0,44,sienna);dot(0,0,36,yellow);
+ dot(-9,-9,18,lemon);
+ line(0,-36,0,36,sienna,6);line(-36,0,36,0,sienna,6);
+ end();
+ box(801,223,580,58,aub,4);box(796,212,549,31,wood,10);
+ box(801,206,491,16,sand,7);line(805,213,1276,213,lemon,4);
+ shadow(1103,218,134,12);shadow(856,217,50,7);
+ // A purr. Going upstairs, five, three, two, one.
+ let x=879,pts=new Path2D();pts.moveTo(937,146);pts.quadraticCurveTo(911,167,879,164);
+ let y=v=>164-66*((879-v)/592)**2;
+ for(let n of [5,3,2,1]){
+  for(let j=0;j<n;j++){
+   let h=x;for(let i=0;i<38;i++){x=h-i;pts.lineTo(x,y(x)+sin((i/37)*T)*(8+n))}
+  }
+  let u=x-42;pts.lineTo(u,y(u));x=u
+ }
+ pts.quadraticCurveTo(284,99,202,130);
+ draw(pts,'#172c55',7);draw(pts,'#69ede8',4);
+ spool(889,169,.52);
+ set(1101,157);
+ const fur='#267c9e',body='#14567a',glove='#ffc280',tail='#14458c';
+ dot(36,-1,99,body,60,-.04);dot(52,-12,71,fur,43);
+ for(let i=0;i<5;i++)dot(57+11*i,-39+i*i,4,'#1e587e',13,-.72);
+ set(-54,-37,-.22);
+ draw('M-58 8 Q-90 -105 -37 -61 L-12 -43H17 Q85 -124 54 9Z',fur);
+ draw('M-52 -14L-62 -56L-24 -27M22 -27L51 -59L47 -15',rose);
+ dot(0,0,69,fur,57);
+ dot(-18,15,49,'#ffe7b5',39);
+ dot(13,16,46,'#ffe7b5',35);
+ draw('M-42 9 Q-31 19 -22 8 M9 8Q22 19 30 8',ink,4);
+ draw('M-21 28Q-11 38 -6 28Q-2 36 7 30',ink,2.6);
+ dot(-7,24,7,plum,4);
+ for(let j of [-1,1]){
+  dot(j*41,24,9,peach,4);line(j*45,20,j*79,15,cream,2);line(j*48,26,j*78,35,cream,2)
+ }
+ end();
+ for(let [d,w] of [['#163860',47],[tail,40]]){
+  draw("M84 -42C133 -56 155 20 96 34C53 48 -18 33 -51 20",d,w)
+ }
+ let stars=[[84,-42],[118,-35],[133,-3],[110,30],[58,40],[4,36],[-51,22]];
+ stars.forEach(([x,y],i)=>{glow(x,y,23,'#ffbc2944');star(x,y,i===6?17:13,yellow);star(x,y,6,lemon)});
+ for(let [x,y,a] of [[-33,52,.24],[-96,37,-.19]]){
+  set(x,y,a);
+  dot(0,-6,18,body,11);
+  dot(-1,2,15,glove,10);
+  for(let i=0;i<4;i++)dot(-11+6.9*i,6,3,glove,7,-.24);
+  dot(-13,0,5,sand,4);end();
+ }
+ end()
+}
+function tuft(x,y,l,q){
+ set(x,y,0,l);for(let i=-1;i<=1;i++)dot(i*5,-7,3,q,12+i*2,i*.54);end()
+}
+function leaves(x,y,w,q){
+ let r=rnd(6141);
+ for(let i=0;i<w;i+=28)dot(x+i,y+r()*60,28+r()*24,q);
+}
+function tabby(x,y,a,k,tone,stripe){
+ set(x,y,a,k);
+ draw('M-52 0 Q-61 -87 -46 -70L-15 -42L20 -45Q64 -98 54 -34L47 0',tone);
+ draw('M-43 -23L-48 -60L-23 -34M23 -32L47 -58L41 -17',warm);
+ dot(0,1,55,tone,48);
+ dot(0,23,35,bone,29);
+ for(let j of [-1,1]){
+  dot(j*43,4,12,stripe,4,-j*.19);dot(j*42,15,8,stripe,3,-j*.19);
+  dot(j*14,-36,4,stripe,9,-j*.25);
+  line(j*23,12,j*62,8,bone,2);line(j*24,18,j*59,27,bone,2)
+ }
+ dot(0,-32,5,stripe,15);
+ draw('M-34 -4Q-23 -14 -13 -4 M13 -4Q24 -14 34 -4',ink,4.6);
+ dot(0,21,16,aub,16);dot(0,28,11,rose,6);dot(0,3,6,plum,4);dot(-11,5,10,bone,5);dot(11,5,10,bone,5);
+ end();
+}
+function pram(){
+ let r=rnd(248);
+ box(0,0,1280,280,grad(0,172,sky,ice,bone));
+ for(let i=0;i<24;i++)dot(r()*1340,r()*70,22+66*r(),bone,7+6*r());
+ dot(747,45,31,lemon);
+ draw('M0 166Q243 0 671 112Q847 53 1280 139V277H0',pea);
+ for(let j=0;j<4;j++)roof(735+92*j,100+28*cos(j),.61,j%2?sienna:berry,j%3?cream:honey,true);
+ for(let j=0;j<2;j++){
+  let x=j===1?1154:68;
+  for(let i=0;i<7;i++)dot(x+147*sin(i*3.7),62*cos(i*3.7),74,j===1?ivy:pine);
+  draw(j===1?'M1133 190L1152 54L1067 -2H1102L1164 28L1216 -20H1256L1196 56L1182 190':'M0 -40H77L97 151H12Z',brown)
+ }
+ leaves(-10,108,1320,ivy);
+ box(0,146,1280,154,'#94b932');
+ draw('M832 150Q1110 176 1280 266V281H984Q985 212 770 150',lin);
+ for(let i=0;i<90;i++){
+  let y=r()*135,x=806+2.1*y+(r()-.5)*(65+y*1.84);
+  dot(x,149+y,2+y*.05,r()>.45?'#c99860':cream,2+y*.015,.25*(r()-.5))
+ }
+ for(let i=0;i<91;i++){
+  let x=r()*1310,y=r()*130+150;
+  if((x>825&&x<1210)||abs(839+2.1*(y-149)-x)<44+(y-149))continue;
+  tuft(x,y,.4+r()*.72,r()>.4?pea:ivy);
+  if(i%3===0)flower(x,y-8,3+7*r(),i%2?bone:lemon)
+ }
+ for(let x of [0,390,884]){
+  let w=x===884?450:300;
+  for(let y of [78,126])box(x,y,w,15,wood);
+  for(let i=0;i<w;i+=45){
+   set(x+i,155,0);
+   draw('M0 8V-93L15 -109L30 -93V8',apricot);
+   box(22,-93,8,101,wood);dot(12,-70,3,sienna);end();
+  }
+ }
+ // little gate with a bell
+ set(689,156,-.04);
+ box(-15,-129,33,156,sienna,5);dot(1,-128,21,honey);
+ draw('M-72 -45Q-51 -64 -51 -84Q-34 -112 -19 -84Q-19 -64 -2 -45Z',yellow);
+ dot(-37,-45,33,sienna,7);dot(-37,-40,8,honey);line(-38,-98,-38,-113,umber,5);line(-38,-113,0,-113,umber,6);end();
+ // Lace-ups at the grass.
+ for(let j=0;j<2;j++){
+  set(738+j*48,210+j*31,.12-j*.26,.97);
+  shadow(0,9,81,13);
+  box(-66,-3,134,19,deepsea,6);
+  draw("M-65 0L-61 -38Q-34 -23 -17 -40Q1 -59 28 -29C58 -25 68 -20 67 1Z",grad(-47,8,sienna,brown,aub));
+  dot(-38,-33,19,plum,5);
+  for(let i=0;i<3;i++)line(-11+i*11,-39+i*4,2+i*12,-26+i*5,sand,3);
+  draw("M-5 -38Q-31 -66 -20 -20T20 17Q42 21 48 26",lemon,3);end()
+ }
+ // A doll's perambulator
+ set(361,135);
+ shadow(1,120,258,13);
+ for(let j of [-1,1]){
+  let x=j*111;
+  line(x,70,-x,18,ink,10);
+  dot(x,75,50,ink);dot(x,75,38,bone);
+  for(let i=0;i<6;i++)line(x+35*cos(i*PI/6),75+35*sin(i*PI/6),x-35*cos(i*PI/6),75-35*sin(i*PI/6),wood,3);
+  dot(x,75,15,honey);dot(x,75,8,berry)
+ }
+ draw('M-113 27L-206 -72L-262 -72',ink,12);
+ line(-274,-72,-223,-72,red,18);
+ draw('M47 -12L78 -113Q204 -127 220 -5',plum);
+ draw('M123 -15L78 -113Q213 -128 225 -6',tom);
+ draw('M120 -10Q90 -103 78 -113Q170 -120 196 -9',red);
+ line(81,-108,54,-19,egg,8);
+ dot(-1,-4,197,berry,31);
+ dot(2,-13,146,apricot,47);
+ for(let i=0;i<8;i++)dot(i*20-75,-45+11*cos(i*.76),5,sienna,19,.18);
+ tabby(-102,-59,-.18,.9,sand,sienna);
+ tabby(88,-55,.22,.83,apricot,sienna);
+ draw('M-196 -9H222Q203 66 138 68H-118Q-176 60 -196 -9',grad(-7,87,tom,red,berry));
+ box(-201,-15,428,19,berry,9);box(-201,-18,428,11,yellow,5);
+ draw('M-177 18Q15 69 197 17',lemon,4);
+ flower(11,32,28,bone,yellow,9);
+ for(let x of [-140,-74,44,123]){
+  dot(x,-16,20,sand,15);dot(x,-8,17,bone,11);
+  for(let i=-1;i<=1;i++)dot(x+9*i,-6,5,bone,10)
+ }
+ end();
+ leaves(-103,262,287,pine);leaves(1122,262,192,pine);
+ for(let i=0;i<14;i++)flower(150*sin(i*23)+(i%2?25:1254),235+34*cos(i*62),9+6*r(),i%3?cream:warm)
+}
+function wellie(toe=0){
+ let r=rnd(501);
+ skyStars(45);
+ draw('M0 151Q248 -10 588 153 Q927 111 1281 11V280H0',ilac);
+ glow(177,51,75,'#ffdb6d79');dot(177,51,27,egg);
+ far(0,154);
+ draw('M0 120Q216 63 397 148Q721 83 948 158V280H0',pine);
+ draw('M0 189Q223 71 678 124Q801 34 1310 192V290H0',teal);
+ // Road and one light upstairs on the last bus.
+ draw('M-8 85Q201 74 332 126 T795 100',ilac,8);
+ set(112,54,.02);
+ box(-62,-15,116,46,plum,8);box(-60,-17,116,43,red,6);
+ for(let j=0;j<2;j++)for(let i=0;i<6;i++)box(-55+i*18,j*19-13,15,11,(j===0&&i===1)||j===1&&i===5?lemon:deep,2);
+ for(let x of [-40,33])dot(x,28,10,night);
+ glow(58,23,28,'#ffdf6aa5');dot(55,21,4,lemon);end();
+ draw('M0 242Q209 57 530 152Q807 211 1280 59V300H0',deepsea);
+ box(0,197,1280,108,cedar);
+ draw('M527 163Q693 204 442 280H597 Q768 192 527 163',wood);
+ draw('M561 177Q639 200 453 266',sand,3);
+ // Shed
+ set(357,158,-.056);
+ box(-91,-65,160,137,pine);
+ for(let j=0;j<8;j++)box(-86+j*20,-65,4,126,cedar);
+ draw('M-97 -67L-31 -115L81 -57Z',ink);draw('M-105 -67L-41 -120L97 -57',berry);
+ box(-75,-52,49,66,ink);box(-68,-47,35,57,honey);box(-67,-47,32,53,lemon);box(-53,-47,4,58,sienna);box(-67,-27,34,3,sienna);
+ box(-6,-41,61,99,deepsea);box(2,-29,46,86,teal);dot(37,15,4,brass);
+ end();
+ function salad(x,y,s){
+  set(x,y,0,s);
+  for(let j of [-1,1]){
+   set(0,0,0,j,1);
+   dot(32,-19,32,ivy,61,.69);dot(59,-13,26,grass,45,1);dot(44,-34,22,pea,38,.3);
+   dot(24,-43,27,sun,39,.21);dot(29,-24,29,grass,30);dot(37,-6,30,ivy,40,1.4);
+   draw('M6 17Q63 -32 88 -25',pea,4);
+   end()
+  }
+  dot(0,-55,29,'#d8e869');dot(0,-26,31,pea,38);
+  draw('M-4 -38Q-13 -16 9 1',sun,3);
+  end()
+ }
+ for(let j=0;j<6;j++)salad(j*49+210,192,.34);
+ for(let j=0;j<4;j++)salad(j*79+116,228,.54);
+ for(let j=0;j<7;j++)salad(591+j*59,218,.43);
+ for(let i=0;i<6;i++){
+  let x=557+i*67,y=91-21*sin(i);
+  line(x,213,x+53,y-20,wood,6);line(x+79,198,x+17,y-16,wood,5);
+  for(let j=0;j<11;j++){
+   let u=x+j*5+11*sin(j*5),v=181-(186-y)*j/10;
+   dot(u,v,11,j%2?ivy:pea,18,j%2?.5:-.4);
+   if(j%3===1)flower(u+14,v+4,6,coral,yellow)
+  }
+ }
+ for(let j=0;j<10;j++)dot(101*j,277+r()*34,94,deepsea,49);
+ for(let j=0;j<4;j++)salad(298+j*47,276,.62);
+ line(0,236,1280,169,umber,37);line(0,223,1280,156,wood,6);
+ for(let i=0;i<8;i++){
+  let x=i*192-55;
+  box(x,194-6*i,54,151,brown);box(x+4,194-6*i,14,151,sienna)
+ }
+ let string='M-8 238Q125 237 148 227Q246 241 353 221Q449 232 541 204C586 187 580 225 544 215C525 211 524 194 544 203Q641 228 735 195Q841 210 927 182Q995 171 1094 210C1130 225 1162 196 1130 206Q1087 223 1112 215Q1229 226 1323 177';
+ draw(string,deep,8);draw(string,'#29c8fa',5);
+ salad(172,247,1.26);
+ leaves(-40,241,143,ivy);
+ set(1112,69,-.047);
+ // Fence post and a boot perched on it.
+ box(-35,122,75,139,brown);box(-32,142,15,130,wood);line(26,146,26,246,umber,5);
+ dot(3,189,8,plum);dot(2,187,4,sand);
+ draw('M-81 146L-78 87L-168 82C-248 81 -242 12 -211 2L64 -5L69 147Z',grad(0,183,tom,red,berry));
+ draw('M-203 13Q-254 75 -162 73L-67 76Q-45 76 -40 144H-85L-89 92L-177 89Q-249 84 -229 19',berry);
+ draw('M-183 31L-103 31 M36 42L38 112',warm,8);
+ draw('M-217 14Q-206 -5 -184 -3L-112 -6Q-76 9 -48 -2V-10H64V18H-60Q-97 35 -127 19Z',night);
+ draw('M-216 15L-120 15Q-87 29 -50 14L62 11',lemon,6);
+ box(-88,130,164,30,plum,6);box(-92,124,168,28,red,6);line(-86,134,72,134,yellow,6);
+ for(let i=0;i<(toe?0:54);i++)dot(-170+i*4,-11+5*sin(i*.23),1.5,cream);
+ for(let j=0;j<(toe?0:5);j++)star(-161+29*j,-13+5*sin(j*1.56),4,bone);
+ set(toe?-173:18,toe?-12:-18,0,toe?-1:1,1);
+ draw('M27 4H-34Q-43 1 -46 -13',yellow,12);
+ for(let k of [-1,1]){
+  line(-46,-15,-47+k*9,-27,yellow,3);
+  dot(-47+k*9,-27,5,cream);dot(-49+k*9,-27,2,ink)
+ }
+ dot(0,-12,21,honey,20);dot(0,-14,18,lemon,17);
+ draw('M-8 1C-38 -31 17 -42 13 -13C9 6 -15 -9 -4 -18Q1 -21 3 -14',sienna,4);end();end();
+ for(let j=0;j<27;j++)tuft(446+j*33,276+9*cos(j),1+.6*r(),j%2?ivy:pine);
+ for(let j=0;j<10;j++)flower(j*87+347,261+20*sin(j*18),7+r()*7,j%3?lemon:cream)
+}
+
+function thursday(){
+ let r=rnd(221);
+ box(0,0,1280,560,grad(0,380,'#65ccc1',ice,lemon,bone));
+ glow(969,164,212,'#fffcb8ee');dot(969,164,74,cream);
+ for(let i=0;i<68;i++)dot(r()*1280,r()*266+30,r()*34+8,'#ffffab44');
+ draw('M0 277Q134 146 481 232Q736 170 1280 220V500H0',grass);
+ leaves(-10,274,1320,pea);box(0,314,1280,300,ivy);
+ function runner(x,y,s,a,shade,vein){
+  set(x,y,a,s);
+  draw('M0 10 C-104 -54 -151 67 -18 167Q-6 176 0 207Q6 180 37 152C159 4 33 -33 0 10',shade);
+  draw('M-5 1Q7 78 -2 168M2 65L-49 19 M1 66L53 17 M0 113L57 73M0 112L-56 65',vein,4);end()
+ }
+ for(let j=0;j<16;j++)runner(j*90,-42+55*cos(j*3),1.1+.39*sin(j*4),.36*sin(j),ivy,pea);
+ for(let j of [-1,1]){set(j===1?0:1280,0,0,j,1);
+  draw('M0 464Q133 280 49 140Q-59 32 689 -26',cedar,28);
+  for(let i=0;i<13;i++)runner(i*57-7,-46-43*sin(i*4)+(i<3?165:0),i<3?1.42:.47+.46*r(),.39*r()-.08,pine,ivy);
+  for(let i=0;i<9;i++)flower(54+r()*258,(i%3)*25+31,10+13*r(),i%2?coral:tom,yellow,5);
+  end()}
+ // Crinkled leaf
+ let leaf='M-22 338Q86 250 179 352C251 415 476 346 581 396Q886 424 966 277C903 139 1077 111 1118 218Q1320 121 1334 322L1357 625H-28Z';
+ draw(leaf,sun,30);draw(leaf,grad(200,560,pea,grass,ivy));
+ for(let i=0;i<8;i++){
+  set(1095+52*(i%4),245+59*(i%3),.28,r()*.32+.56);
+  dot(0,0,140,pea,97);end()
+ }
+ draw('M1172 220C1446 227 1168 539 777 495Q658 472 496 515Q329 563 -5 393',ivy,53);
+ draw('M1118 246C1375 140 1226 431 1036 458Q914 496 816 486',sun,14);
+ draw('M1267 275Q1193 333 1136 316M1235 345Q1176 389 1042 366M1177 415Q1051 461 901 414M936 479Q871 517 690 553M710 486L602 558',grass,9);
+ // Three paper straws
+ function straw(x,y,x2,y2,col,w=19){
+  let a=Math.atan2(y2-y,x2-x),l=Math.hypot(x2-x,y2-y);
+  set(x,y,a);
+  box(0,-w/2,l,w,cream);set();crop(0,-w/2,l,w);
+  for(let h=-.8*w;h<l+w;h+=1.4*w)line(h,-w,h+w,w,col,w*.64);
+  box(0,w*.22,l,w*.3,'#28364949');end();
+  dot(0,0,w*.22,cream,w/2);dot(0,0,w*.12,ink,.35*w);end()
+ }
+ shadow(672,418,199,29);
+ dot(698,423,138,'#c4f57f',18);dot(704,420,115,sun,13);
+ straw(1022,249,775,320,grass);
+ straw(906,89,689,227,red);
+ straw(429,336,606,351,sea);
+ // One wellie, right way up again.
+ set(701,286);ring(0,0,143,bone,4);
+ g.beginPath();g.arc(0,0,142,0,T);g.clip();
+ box(-155,-163,324,326,grad(-151,144,grass,sky,'#498dba',sky,ice));
+ draw('M-159 -126Q-25 -30 186 -98V-188H-156',teal);
+ for(let j=0;j<4;j++)runner(-135+j*96,-134,.41,-.06,ivy,sun);
+ draw('M-105 -172Q-71 -125 -73 -36',umber,28);
+ draw('M-150 -99Q13 -40 157 -117',sienna,22);
+ draw('M-110 -53H-28V13C-27 38 88 3 91 91L-111 91Z',grad(-34,80,berry,red,tom));
+ draw('M-103 -15L-103 62L-81 84H-113V-24',berry);box(-117,-54,98,22,sienna,7);line(-112,-45,-22,-45,yellow,5);
+ draw('M-106 93L-15 88Q-2 75 8 90L78 97L88 76Q47 69 10 71L-113 74Z',deep);
+ draw('M-112 73Q-31 62 4 71L86 72',lemon,4);
+ draw('M39 46L67 58 M-48 -18 L-48 12',peach,7);
+ set(0,0);g.globalAlpha=.74;
+ straw(95,36,159,0,grass,27);
+ straw(90,-137,36,-98,red,24);
+ straw(-136,59,-107,83,sea,25);
+ end();
+ dot(0,0,145,'#57dacf29');
+ ring(0,0,133,'#b2fbf4',8,.19,1.4);ring(0,0,128,cream,3,.64,1.4);
+ dot(64,-75,36,'#fffce1b4',22,.47);dot(73,-87,18,shine,8,.53);
+ dot(100,-55,6,bone);star(40,-97,12,bone);dot(-107,20,11,'#fffbe6aa',23,.01);end();
+ glow(747,421,87,'#fff291db');star(772,402,21,shine);star(811,366,9,bone);
+ // A very small guest.
+ set(284,376);
+ shadow(23,25,184,21);
+ draw("M-170 6Q-137 -5 -88 -21Q65 -48 90 -61C164 -143 190 -36 149 -19Q120 -9 117 23H-131Z",honey);
+ draw("M-169 6Q-62 -17 -27 -50Q54 -24 110 -77C141 -107 201 -66 151 -35Q125 -22 119 10H-138Z",yellow);
+ for(let x of [-1,1]){
+  set(138+8*x,-65,.3*x);line(0,1,0,-70,yellow,15);dot(0,-73,19,honey);dot(0,-76,17,bone);
+  dot(6,-71,10,deep);dot(10,-76,2.8,shine);end()
+ }
+ dot(124,-42,9,rose,5);
+ draw('M134 -43 Q137 -33 149 -41',plum,4);
+ dot(-20,-65,100,sienna,86,.24);dot(-27,-74,96,lemon,84);
+ draw('M2 10C-86 24 -154 -63 -87 -127C-28 -183 91 -125 52 -42C27 10 -73 -13 -65 -82Q-60 -129 -13 -105C18 -90 -5 -49 -21 -75',wood,20);
+ draw('M-102 -74Q-82 -173 17 -132',bone,7);dot(-103,-49,5,cream);end();
+ leaves(-71,484,520,teal);leaves(773,538,611,cedar);
+ for(let i=0;i<17;i++){
+  runner(31+i*46+(i>9?462:0),478+62*r(),.73,-1+1.5*r(),i%2?pine:cedar,ivy);
+  if(i%2===1)flower(i*50+(i>9?431:0),509+24*sin(i),19+18*r(),tom,yellow,5)
+ }
+ for(let i=0;i<31;i++)star(60+1173*r(),83+304*r(),r()*6,cream);
+}
+function morning(){
+ let r=rnd(78);
+ box(0,0,1280,560,grad(0,190,pine,teal,blue));
+ for(let i=0;i<35;i++)box(i*38,0,6,212,deepsea);
+ for(let j=0;j<10;j++)star(34+j*131,50+26*cos(67*j),9,sand);
+ box(182,0,905,176,brown,7);
+ box(195,0,877,170,grad(0,178,sky,cream,lemon));
+ glow(767,98,168,'#ffdf628f');dot(767,96,59,lemon);dot(767,95,54,cream);
+ set(195,0);crop(0,0,877,167);
+ for(let i=0;i<11;i++)roof(i*102,133+r()*81,.55+.22*r(),i%3?red:sienna,i%2?apricot:teal,true);
+ end();
+ for(let x of [200,571,1067])box(x-11,0,22,165,wood);
+ box(161,148,947,24,sienna,9);box(156,140,954,14,sand,7);
+ box(0,178,1280,382,grad(168,570,apricot,sand,wood));
+ for(let i=0;i<6;i++){
+  box(0,183+i*68,1280,3,brown);box(0,186+i*68,1280,5,apricot);
+  for(let j=0;j<28;j++)dot(r()*1280,193+i*68+r()*49,r()*130,'#a5412633',1.5)
+ }
+ let thread='M-8 131Q130 195 228 210C438 244 565 161 693 178S1057 264 1318 134';
+ draw(thread,'#13669b',9);draw(thread,'#31c0de',5);
+ // The spool and the handle are a whole kitchen apart.
+ set(56,114,-.19);spool(0,0,.97);end();
+ box(1217,-52,130,248,night,24);box(1228,-68,109,249,teal,17);
+ box(1172,104,72,35,aub,9);box(1170,104,66,28,brass,7);
+ line(1183,117,1138,48,umber,17);line(1184,114,1138,45,yellow,10);
+ dot(1183,117,16,honey);dot(1183,117,7,brown);
+ dot(1118,44,31,berry,26);dot(1113,39,28,tom,21);dot(1106,30,14,lemon,6,-.25);
+ let pan='M157 232Q166 183 222 183H1051Q1107 184 1123 232L1239 493Q1258 536 1190 536H79Q0 536 27 490Z';
+ set(0,12);draw(pan,plum);end();
+ draw(pan,deep);draw(pan,blue,12);draw(pan,sky,3);
+ draw('M198 217H1076L1201 505H66Z',grad(227,508,egg,lin));
+ for(let j=0;j<2;j++){
+  for(let i=0;i<5;i++){
+   let x=640+(i-2)*(188+j*32),y=j?414:263;
+   set(x,y,0,.87+.13*j);
+   for(let n=0;n<22;n++)dot(222*(r()-.5),106*(r()-.44),r()*4,brass);
+   shadow(0,23,107,56);dot(0,10,101,umber,61);
+   dot(0,0,101,grad(-78,51,lemon,honey,wood),63);
+   dot(0,-13,98,grad(-76,52,apricot,wood,honey),59);
+   for(let n=0;n<17;n++){
+    let a=T*r(),d=53+39*r();
+    dot(d*cos(a),-15+.54*d*sin(a),2+r()*4,n%3?sienna:brown,1+r()*4,a)
+   }
+   dot(-20,-53,39,'#ffeb9c7c',9,-.19);dot(-63,-39,7,lemon,3,-.7);
+   set(0,-15,.15*sin(i*31+j*67),.89+j*.06,.75);
+   let path='M-11 -44L7 -56L8 -29H47V-13H8L8 21Q8 49 38 31L42 41Q-12 80 -12 26V-13H-53V-29H-11Z';
+   draw(path,sienna,12);draw(path,apricot,4);draw(path,cream);end();
+   if(!j){
+    set(0,-89,0,(i%2?1:-1),1);
+    draw('M0 0C56 -47 -68 -61 -11 -122M25 -12C65 -48 -22 -61 12 -86','#fff8d9a7',7);
+    end()
+   }
+   end()
+  }
+ }
+}
+
+const slips=[
+ [
+  "Draw the thread towards you for two counts. Let it slip back for four. Again, half as far. Once more, just the tiniest bit. Open your hand.",
+  "Let the thread lie across your palm. You can’t see who’s at the other end.",
+  "I wanted to say goodnight, but we’ve only taught the thread to say hello. So I said hello.",
+  "I think you’re falling asleep. I wind the blue thread once round my little finger so I’ll feel it if you wake."
+ ],
+ [
+  "Give two little tugs. Then let the thread run out as far as she takes it, with just enough weight on it for her to feel you there.",
+  "You’re a little girl. You know the person at the other end very well. You can take as much thread as you like.",
+  "My little girl, the first morning she asked me to stop at the school gate. I want her to know she can go on ahead. I’ll stay till she’s round the corner.",
+  "I think you want to come too. I give two little tugs back and take you to see where the cat’s had her kittens."
+ ],
+ [
+  "Two little tugs for hello. Then a gentle pull at every other footfall. If they stop, wait for them.",
+  "You’re walking home alone after the last bus. You can walk on the spot. Somebody you can’t see has the other end.",
+  "Give it to somebody walking home alone after the last bus. I’d like them to know I’ll walk the rest of the way with them.",
+  "I reckon you’re walking me home. I take the long way round by the allotments, in case it’s you that wants the company."
+ ]
+];
+
+function bobbin(x,y,a,q,d,n){
+ set(x,y,a);
+ let card="M-142 -131H-8L0 -123L8 -131H142Q153 -131 153 -120V120Q153 131 142 131H8L0 123L-8 131H-142Q-153 131 -153 120V-120Q-153 -131 -142 -131";
+ set(0,11);draw(card,'#361d35aa');end();
+ for(let j=3;j>=0;j--){
+  set(-j*2,j*2.5);draw(card,sand);draw(card,j===0?q:'#d58c4e',2);end()
+ }
+ draw(card,q);
+ draw('M-120 -108H-83M-120 107H-90M116 -108H86M116 107H86',brown,3);
+ set(-105,-4,-PI/2);words(n,1,14,57,d);end();
+ for(let j=0;j<7;j++)star(110,j*26-80,j===3?12:7,d);
+ box(-60,-140,121,282,blue,11);
+ let r=rnd(63);
+ for(let i=0;i<120;i++){
+  let f=r()-.5,x=f*108,u=x+19*(r()-.5),h=-132-8*r(),k=132+8*r();
+  if(i%9===7){u=-x}
+  let lineD='M'+x+' '+h+'L'+u+' '+k;
+  draw(lineD,blue,9);
+  draw(lineD,[lake,'#167dad','#29b3ce','#33b4be','#6dd2cb','#57b9e6'][i%6],6);
+  draw(lineD,'#abfaff75',1.8)
+ }
+ end()
+}
+function boxOfThree(){
+ box(0,0,1280,430,grad(0,470,'#174c54','#122d40'));
+ for(let i=0;i<42;i++)star(11+i*31,32+357*(.5+.5*cos(i*812)),5+4*sin(i*4),sand);
+ const string='M-23 314C99 489 243 397 235 263M208 139C314 -143 659 135 460 105C285 63 429 -20 561 94L643 148M639 321C651 467 909 418 886 343S761 384 913 390Q1054 399 1065 277M1053 131C1062 33 1192 -18 1326 98';
+ draw(string,night,10);draw(string,sky,6);
+ bobbin(217,211,-.22,apricot,plum,'01');bobbin(643,203,.09,lemon,plum,'02');bobbin(1053,222,.22,ice,teal,'03')
+}
+const solos=[
+ 'It draws across your palm for a count of two. Comes back over a count of four. Again, half as far. Once more, just the tiniest bit. Now it lies there.',
+ 'You feel two little tugs. Then the thread runs out as far as you take it, with just enough weight on it for you to feel the other person there.',
+ 'Two little tugs. Then a gentle pull at every other footfall. If you stop, it waits for you.'
+];
+const roles=[
+ 'A fine blue thread lies across your palm. Someone you can’t see has the other end.',
+ 'You’re a little girl. You have one end of a fine blue thread. Someone you know very well has the other end.',
+ 'You’re walking home alone after the last bus. You have one end of a fine blue thread. Someone you can’t see has the other end.'
+];
+const views=[
+ ['The purr','Blue thread runs from a creature with seven stars on its tail to the round window over the bakery.'],
+ ['Different ends','Two striped kittens yawn at opposite ends of a doll’s pram. A pair of empty shoes by the gate.'],
+ ['The long way','A snail on the toe of a red wellie hanging upside down on a fence post. A blue thread runs along the rail.']
+];
+const el=id=>document.getElementById(id),head=el('title'),panel=el('lines'),buttons=el('actions');
+function add(parent,tag,line='',style=''){
+ let child=document.createElement(tag);if(style)child.className=style;
+ child.textContent=line;parent.append(child);return child
+}
+function page(title,kind=''){
+ el('home').hidden=title==='Half a Hello';panel.className=kind;panel.replaceChildren();buttons.replaceChildren();
+ c.hidden=true;head.textContent=title;
+ window.scrollTo(0,0);head.focus({preventScroll:true})
+}
+function show(drawScene,label,h=280){
+ c.hidden=false;c.setAttribute('aria-label',label);start(1280,h,min(2,max(1,devicePixelRatio)));drawScene()
+}
+const say=(line,style)=>add(panel,'p',line,style);
+const note=line=>say(line,'note');
+const next=(label,run,alt=false)=>add(buttons,'button',label,alt?'alt':'').onclick=run;
+function letter(label,body){
+ let p=add(panel,'div');add(p,'h2',label);add(p,'p',body)
+}
+function cover(){
+ page('Half a Hello');
+ show(boxOfThree,'Three paper bobbins wound with blue wool.',430);
+ say('Take a length of wool and hold an end each. Two little tugs mean hello.');
+ note('Share this screen. Or come on your own and I’ll take the other end.');
+ next('Two of us',()=>send(0));next('On my own',()=>solo(0),true)
+}
+function send(i){
+ page('Bobbin 0'+(i+1),'card');letter('Send  /  Read in secret',slips[i][0]);
+ note('Remember the movement. Wait for the other reader to be ready.');
+ next('Hide my side',()=>pass(i))
+}
+function pass(i){
+ page('Pass it over');say('Give the screen to the person at the other end of the thread.');
+ next('I’m at the other end',()=>feel(i))
+}
+function feel(i){
+ page('Bobbin 0'+(i+1),'card take');letter('Feel  /  Read in secret',slips[i][1]);
+ note('Remember your part. It’s yours to play as you like.');
+ next('Hide my side',()=>play(i))
+}
+function play(i){
+ page('An end each');say('Two little tugs mean hello.');
+ say('Ready? Send the movement. Tell each other what you make of it.');
+ next('Open the picture',()=>inside(i,false));
+ next('Read our parts again',()=>send(i),true)
+}
+function solo(i){
+ page('Bobbin 0'+(i+1),'card take');letter('Two little tugs mean hello',roles[i]);
+ say(solos[i]);note('What do you make of it? What do you do?');
+ next('Open the picture',()=>inside(i,true))
+}
+function inside(i,alone){
+ page(views[i][0],'pair');
+ show([sleeper,pram,()=>wellie(1)][i],views[i][1]);
+ letter('What I meant',slips[i][2]);letter('What I felt',slips[i][3]);
+ next(['A second hand','Try your thumb','Go round again'][i],()=>after(i,alone));
+ next('Back to the thread',()=>alone?solo(i):send(i),true)
+}
+function after(i,alone){
+ if(!i){
+  page('The other palm');
+  show(sleeper,views[0][1]);
+  say('“Feels like you’re letting go of my hand one finger at a time. I leave it open in case you want it back.”');
+  note('Kit sent one little tug. A long, long time later, the other one.');
+  say('“Hello, sleepyhead. I give you the first half of mine and save the rest for morning.”');
+  say('“I lay my cheek in the open palm and fall asleep halfway through a hello.”')
+ }else if(i===1){
+  page('The long kitten');show(pram,views[1][1]);
+  say('“Oh, I do want to come too. I’d been so busy letting her go I’d forgotten she might take me with her.”');
+  note('I took the drawing to the little girl.');
+  say('“I put my thumb over one yawn and there was the long kitten again.”')
+ }else{
+  page('The second time');
+  show(()=>wellie(0),'The snail has travelled from the toe to the heel. There’s a little silver trail.');
+  say('“Just this. The second time we come round by the allotments, it’s me that takes the long way.”');
+  note('What’s moved since we came by?');
+  next('From up on the heel',beans);
+  next('First time round',()=>inside(2,alone),true);return
+ }
+ next((alone?'Next bobbin':'Swap ends')+'  ·  0'+(i+2),()=>alone?solo(i+1):send(i+1));
+ next('See both letters',()=>inside(i,alone),true)
+}
+function beans(){
+ page('Both ways','pair');
+ show(()=>wellie(0),'Beyond the beans, a lettuce at the bottom left and a snail on a boot, top right.');
+ letter('Snail','Dear Pip, that’s the one, bottom left, with the big leaf waving at me. Could you keep looking away till Thursday?');
+ letter('Lettuce','Dear Pip, I can see the red wellie! Did the snail see me wave my biggest leaf?');
+ next('Which Thursday?',()=>{
+  page('The one after this one');
+  say('“Dear Pip, there’s a lovely big drop of dew in the curl of my leaf. Do stay too, and bring three straws.”');
+  note('The Beans spent a whole Thursday making us a shady place to sit.');
+  next('Bring the straws',()=>drink(false))
+ })
+}
+function drink(finish){
+ page(finish?'What came up':'On three','pair');
+ show(thursday,'A red boot the right way up in a drop of dew. Snail has a blue straw. Lettuce has a green one. The red one is yours.',560);
+ if(!finish){
+  letter('Snail','Dear Pip, my wellie’s the right way up in the dewdrop! Shall we all sip together and see who gets the toe?');
+  letter('Lettuce','The red stripy one’s yours. Let’s all sip at once and see what happens to the wellie.');
+  next('One, two, three … sip!',()=>drink(true))
+ }else{
+  letter('Snail','I got the heel! It tastes of rain, with a little bit of last Thursday still on it.');
+  letter('Lettuce','I got the toe! It fits my littlest root.');
+  next('And the red straw?',()=>{
+   page('O');
+   say('I got the hole you put your foot in. I could feel it all round my mouth.');
+   note('“Is that you?”');
+   say('“Dear pip, I think so. I’ve just yawned and out came your voice. Love, O”');
+   next('Half a hello',()=>turn(0))
+  });
+  next('Go back a sip',()=>drink(false),true)
+ }
+}
+const letters=[
+ ['One little tug.',null,'A long, long time later …','The other one'],
+ ['Hello.',[
+  '“Good morning, Kit.”',
+  '“Good morning, pip. I was awake for both ends of that hello.”'
+ ],null,'Who’s at the other end?'],
+ ['A name',[
+  'I asked if there was a name to put on the other end.',
+  '“Put Nell, please. I rather like the thought of Kit knowing my name before I’ve learnt to say it.”'
+ ],null,'Tell Kit'],
+ ['Dear Nell,',['I said your name into my palm and closed my hand round the thread. Did it get a little warmer?'],'Love, Kit','Warm?'],
+ ['Dear Kit,',['Yes. I held it to my cheek and said yours back. How far up your arm did it get?'],'Love, Nell','As far as …'],
+ ['My elbow.',['“That’s where I’d bent it. I’ve straightened it out now. Try again.”'],'Kit','Try again'],
+ ['Dear Kit,',['I’ve said it again, very slowly. Keep your knees straight. I’m aiming for your toes.'],'Love, Nell','K … i …'],
+ ['Dear Nell,',['The K tickled my knees, the i slid down both legs and ten little t’s tapped on the floorboards.','The baker called up, “Come in!”'],'Love, Kit','What shall I put on the counter?'],
+ ['Dear Pip,',['Ten little hot cross buns, please. Leave off the crosses. They’ve brought their own.'],'Love, Nell','Take the tray to both Nells']
+];
+function turn(i){
+ if(i<letters.length){
+  let [title,body,sign,button]=letters[i];
+  page(title);if(body)for(let line of body)say(line);
+  if(sign)note(sign);
+  next(button,()=>turn(i+1));return
+ }
+ page('Breakfast','pair');
+ show(morning,'A tray of ten buns on the counter in the morning sun. Each one has a little t on top.',560);
+ letter('Nell at the bakery','Five in front and five behind, all warming their toes. I’ll fetch a clean tea towel and tuck them in.');
+ letter('Nell on the thread','Five for Kit and five for me. Oh, hang on, pip. Pull up a chair. I can do better sums than that.');
+ next('Back to the beginning',cover)
+}
+el('home').onclick=cover;
+cover()
+</script>
+</body>
+</html>

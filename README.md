@@ -74,6 +74,12 @@ A little boy asleep on a woman’s hip. A red mitten on the step. The bell rings
 
 [Take a side of the door](ledger/halfway.md) · [Make the shop from one sheet](press/halfway.pdf)
 
+## 7 · Any Letters for Me?
+
+Seven envelopes on the tray, all addressed to Nell. You have six words to tell one Nell from another.
+
+[Help me give out the post](ledger/any-letters.md) · [Fold the seven letters and send an eighth](press/any-letters.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

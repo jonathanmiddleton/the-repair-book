@@ -418,6 +418,22 @@ My gran rang the day I was born. The old switchboard still has her on the line.
 
 Open the exchange in a browser. You have seven seconds to cover the last L in MILL. Save a picture to pass on. It works offline.
 
+## 25 · I’ve Brought the Distance
+
+I asked Nell to mind the shop for half an hour. Ernest came in for a pair of spectacles. He’d brought the distance with him in a great tangle of red wool.
+
+[Read the entry in the little book](ledger/the-distance.md) · [Cut out a pair for two](press/the-distance.pdf) · [Try them on](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-distance.html)
+
+![A pair of gold spectacles. In one lens a cuckoo has his eyes shut. In the other, Olive smiles. Hurry rides the wool between them.](press/the-distance.jpg)
+
+Can you hear a smile? Open the downloaded file in a browser. Try it with Olive, Nell or a friend beside you. It works offline, with optional sound.
+
+### Breakfast on the Roof
+
+‘Do you see that little triangle of toast making its way through the grass on six black legs?’
+
+[Where I went while Nell was in the shop](ledger/on-the-roof.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

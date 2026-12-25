@@ -385,4 +385,4 @@ In the [clock you can play](https://github.com/jonathanmiddleton/the-repair-book
 
 Pip
 
-[The dog’s fare](../post/the-dogs-fare.md) · [The station clock](the-long-way.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Ernest goes to the optician](the-distance.md) · [The dog’s fare](../post/the-dogs-fare.md) · [The station clock](the-long-way.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

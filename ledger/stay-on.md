@@ -259,4 +259,4 @@ Nell
 
 Pip
 
-[A call still waiting](../post/the-first-word.md) · [The lamp at the mill](bless-you-both.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[A call still waiting](../post/the-first-word.md) · [More wool](the-distance.md) · [The lamp at the mill](bless-you-both.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

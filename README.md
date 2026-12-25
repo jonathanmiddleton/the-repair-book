@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Pull a thumb](#71--poff)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Hold a picture up to the light](#72--three-clouds-and-a-dog)
 
 ## 1 · The station clock
 
@@ -935,6 +935,16 @@ One minute and twenty seconds. Watch for the smallest toe of Grass. For the prin
 [Pull the thumb](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/poff.html) · [Read the letters](ledger/poff.md) · [Listen to the boat](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/wait-a-whisker.wav)
 
 Open the first download in a browser. Try the sound. Take turns at the top of the stairs. At the very end, hold **Door** down for a wink.
+
+## 72 · Three Clouds and a Dog
+
+‘Tip one drop my way. I’ll put my nose out and see if the waters know each other.’
+
+[![A sailor with two small feet dangling under a red boat. A dog watches the rain. A goldfish in the deep has a little green sun on his nose.](press/three-clouds-and-a-dog.jpg)](ledger/three-clouds-and-a-dog.md)
+
+[Play at the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/three-clouds-and-a-dog.html) · [Read the letters](ledger/three-clouds-and-a-dog.md) · [Make the two window pictures](press/three-clouds-and-a-dog.pdf)
+
+Open the game in a browser. See if you can find Water and Fish. Try **Play together** to leave a spot for somebody else. On paper, print single-sided, fold each sheet in half with the pictures out and hold it up to the light.
 
 ## A blank line
 

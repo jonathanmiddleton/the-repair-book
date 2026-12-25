@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Watch Tom’s walk](#55--further)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Listen behind the tree](#56--no-peeping)
 
 ## 1 · The station clock
 
@@ -773,6 +773,16 @@ The paper copy takes two sheets, scissors and sticky tape. Print on one side onl
 [Watch Tom’s walk](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/further.mp4) · [Choose when to whistle](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/further.html) · [Read the letters](ledger/further.md)
 
 The little film takes 44 seconds. Open the second download in a browser to take your time. You can sit at the gate or round the bend at the postbox. Listen for the boots.
+
+## 56 · No Peeping!
+
+‘Do keep this between us. I’ve heard what goes on at your shop when a hinge starts singing.’
+
+[![Nell and Goose, beak to nose under the apple tree. Nell is upside down. A yellow sock on the branch.](press/beak-to-nose.jpg)](ledger/no-peeping.md)
+
+[Listen behind the tree](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/no-peeping.mp3) · [Take the theatre home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/no-peeping.html) · [Read the letters](ledger/no-peeping.md)
+
+One of them giggles and the other one honks. Who honked? Open the theatre in a browser to have a guess, then take a side each. There’s a wheelbarrow to play too.
 
 ## A blank line
 

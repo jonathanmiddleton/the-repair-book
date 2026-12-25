@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the pages](#67--a-little-bit-of-nothing)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take three feet](#68--in-case)
 
 ## 1 · The station clock
 
@@ -895,6 +895,16 @@ Open the download in a browser. Try the sound, then **Two taps**. Stay for the r
 [Turn the pages](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-bit-of-nothing.html) · [Read the letters](ledger/a-little-bit-of-nothing.md) · [In Both Places, for Reed](post/in-both-places.md)
 
 Open the download in a browser. You can take a page away with you. Just the marks.
+
+## 68 · In Case
+
+‘Yesterday I stepped in a peach. The other five missed it.’
+
+[![An ant hanging on to a strawberry, upside down. Three little gold stars have come out by her feet.](press/in-case.jpg)](ledger/in-case.md)
+
+[Take three feet](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/in-case.html) · [Read the letters](ledger/in-case.md)
+
+Open the download in a browser. One of you can be the Peaches and the other the Strawberries. On your own you can be both. Try the sound. Listen for three little yeses.
 
 ## A blank line
 

@@ -574,6 +574,16 @@ Open the download in a browser. Two people can play with one screen and a length
 
 [The One After This One](post/the-one-after-this-one.md) · A letter to the pond. Three straws, two Thursdays, one drop of dew.
 
+## 38 · The Seat on the Aisle
+
+The little i can see its place if it stands on its dot.
+
+[![K and t on a place card above the breakfast table. A little blue i balances on a yellow dot.](press/the-little-card.jpg)](ledger/the-seat-on-the-aisle.md)
+
+[Take your seat](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-seat-on-the-aisle.html) · [Watch the silent film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-seat-on-the-aisle.mp4) · [Read the programme and the letters](ledger/the-seat-on-the-aisle.md)
+
+Open the first download in a browser. You get to do the last bit. If you’ve come with somebody, try sharing a pair of headphones, one ear each.
+
 ## A blank line
 
 What did you have the use of while something was broken?

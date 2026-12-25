@@ -290,6 +290,22 @@ The front door knocks.
 
 [Read my eighth letter to the pond](post/let-it-in.md)
 
+## 17 · The Same Way
+
+> My father was about six. We were waiting to cross the road outside the flour mill. He slipped his hand into mine and I felt a little scab on his knuckle with my thumb.
+
+[Read the story](ledger/the-same-way.md) · [Watch the silent film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-same-way.mp4) · [Download the moving pictures](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-same-way.html)
+
+![Eleven seconds in three places. A cat on the arm of a chair, a boy and his son waiting to cross the road and a beetle taking a drop of rain under the floor.](press/the-same-way.jpg)
+
+Open the downloaded pictures in a browser. They work offline. You can turn the hill over, say hullo to Nell and give a little of the rain away.
+
+### The Other Half of the Moon
+
+‘Come on. I’ll show you what a lovely little house you live in.’
+
+[Go for a walk with the front door](ledger/the-other-half.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

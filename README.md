@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Open the gate](#62--a-walk-for-two-thumbs)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Bring the hug](#63--im-bringing-the-hug)
 
 ## 1 · The station clock
 
@@ -843,6 +843,16 @@ Open the first download in a browser. **Somebody else** gives you a turn at the 
 [Open the gate](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-walk-for-two-thumbs.html) · [Print both sides](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/a-walk-for-two-thumbs.pdf) · [Read the letters](ledger/a-walk-for-two-thumbs.md) · [Who else is in the envelope?](post/who-else-is-in-the-envelope.md)
 
 Print the first two pages on opposite sides of one sheet for two people to take a walk together. Or open the gate in a browser and try **Send a walk**. Knot’s sent one for Snail. Try **M 2483 3886 5990**.
+
+## 63 · I’m Bringing the Hug
+
+‘Yes, if you’re going the way the heels point. I’m walking backwards so I can see you coming.’
+
+[![Two mice, one in a red hat, one in red slippers, nose to nose.](press/two-sniffs.jpg)](ledger/im-bringing-the-hug.md)
+
+[Watch the little film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/im-bringing-the-hug.mp4) · [Read the letters](ledger/im-bringing-the-hug.md) · [Listen to the bottom stair](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/hello-love.wav)
+
+Thirty seconds. Stay for the back of Snail.
 
 ## A blank line
 

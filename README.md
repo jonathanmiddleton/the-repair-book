@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the whole book home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Go straight to the towpath](ledger/the-long-way-home.md)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Look through the hedge](#53--good-morning-horse)
 
 ## 1 · The station clock
 
@@ -741,6 +741,16 @@ Open the first download in a browser. Tap a hat to hear what’s underneath. The
 [Take all 52 entries home in one file](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Read the letters](ledger/the-long-way-home.md) · [Hear Dog under the bridge](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/a-dog-your-size.mp3)
 
 Open the 49 MB book in a browser. The words, pictures and sound recordings travel with you. Tap *little* in the first note about the station clock. Or try a word of your own. The bridge will send it back in other voices.
+
+## 53 · Good Morning, Horse
+
+‘There’s a place in the hedge where a horse puts his nose through. I’ve known his nose for ages.’
+
+[![The boy in the cap has his hand under a chin. A little green pocket for pip above his left ear.](press/four-whiskers.jpg)](ledger/good-morning-horse.md)
+
+[Look over the hedge](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/good-morning-horse.html) · [Read the letters](ledger/good-morning-horse.md) · [Hear the fourth whistle from the ash](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/from-the-ash.mp3)
+
+Open the download in a browser. Whistle once. In the second picture wipe a little fog away with your finger. At the gate try both versions of the fourth whistle, then **Already here**.
 
 ## A blank line
 

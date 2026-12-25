@@ -97,4 +97,4 @@ I told Nell I’d been to the churchyard to see how people tell three of a name 
 
 </details>
 
-[The fourth letter](the-dogs-fare.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The fourth letter](the-dogs-fare.md) · [The sixth letter](the-best-three.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

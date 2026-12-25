@@ -194,6 +194,22 @@ Nell Pike’s made a hollow under the lip of a drawer for her mother. I’ve gon
 
 Open the file in a browser. Roll the brass button to one end. Tie a thread anywhere on the wire and let somebody else roll the button back. It works offline.
 
+## 13 · A Yard’s Start
+
+Mrs Pike’s new bicycle bell says ‘Mind!’ when you press it and ‘Thanks!’ when you let go. The goose would like to do the thanking herself.
+
+[Open the parcel](ledger/a-yards-start.md) · [Download the crossing](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-yards-start.html)
+
+![A goose on the bridge waves back to a boy on the top deck of a red bus.](press/the-wave.png)
+
+Open the downloaded file in a browser. One thumb each, or use B and G on your own. The bridge works offline, with sound and captions.
+
+### The Best Three
+
+Ivy’s gone upstairs to show the boy what Thursdays look like from down here.
+
+[Read my sixth letter to the pond](post/the-best-three.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

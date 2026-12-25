@@ -14,6 +14,12 @@
 
 *The Long Way* takes two people, an orange and a half, and as long as it takes to peel one orange between you. You can read it on your own, too.
 
+## 2 · The floor of the hut
+
+The carpenter is in a punt. The two keepers, who have just an hour together, are standing on the boards above her head.
+
+[Read the carpenter’s side first](ledger/the-wedge.md) or [begin with the two knocks](post/two-quick-ones.md).
+
 ## A blank line
 
 What did you have the use of while something was broken?

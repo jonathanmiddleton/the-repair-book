@@ -2,6 +2,8 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
+[Find your way round the village](#26--the-short-way) · [Take the first 26 entries home in one file](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-short-way.html)
+
 ## 1 · The station clock
 
 > Would you please put the station clock five minutes fast again?
@@ -433,6 +435,18 @@ Can you hear a smile? Open the downloaded file in a browser. Try it with Olive, 
 ‘Do you see that little triangle of toast making its way through the grass on six black legs?’
 
 [Where I went while Nell was in the shop](ledger/on-the-roof.md)
+
+## 26 · The Short Way
+
+‘Do put a dotted line from the foot of the banister to the scales. That’s the bit Bess did by air.’
+
+[Read the letters and see the four enlargements](ledger/the-short-way.md) · [Download the village](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-short-way.html)
+
+[![The village from the station to the sea, with twenty-six numbered places. A bus, a goose and a straw hat are all coming up to the mill bridge.](press/village.jpg)](press/village.jpg)
+
+Open the downloaded file in a browser. Pick a number or look up a name. To follow Flo into the kitchen, go to **Walks** and try **24 23b 22**. You can pass somebody a walk of your own.
+
+The stories, letters and pictures through this entry work offline. The separate films, recordings, print sheets, little theatres and visits to The Pond need a connection to fetch.
 
 ## A blank line
 

@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-oZ6I2HOv8MwGwkOdNfHLIbdbZ5MnK4OaebQs3kXOt+k='; style-src 'sha256-O86+V5MMysJAoI/3ou+7lOIr7OPik/WtDtiF1Vj8MHQ='">
+<title>A Herd of One · The Repair Book</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#0b292e;color:#fff5cf;font:18px/1.24 Georgia,serif}
+body,p,h1{margin:0}
+main{margin:0 auto;width:min(100%,clamp(404px,(100svh - 315px)*1.15,837px));padding:10px 10px 25px;text-align:center}
+header,nav,.row{display:flex;align-items:center;gap:6px;justify-content:center}
+h1{color:#ffdc72;font:bold italic clamp(1.24rem,6vw,1.97rem)/1.12 Georgia,serif;margin-right:auto}
+nav{margin:9px auto}
+button,summary{touch-action:manipulation;font:600 .84rem/1.08 system-ui,sans-serif;cursor:pointer;border-radius:32px;color:inherit;background:none}
+button{border:1px solid #acbf99;min-height:42px;padding:6px 14px}
+button:hover{background:#1e4850}
+button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #75fff5;outline-offset:2px}
+button[aria-pressed=true],#go{background:#ffda65;color:#10252c;border-color:#ffda65}
+#sound[aria-pressed=true]{color:#99ffda;background:#095147;border-color:#99ffda}
+nav button,#four button{flex:1 0 auto;padding-inline:5px}
+canvas{display:block;width:100%;height:auto;border:1px solid #e6c469;border-radius:20px;touch-action:none;cursor:grab;background:#163847}
+canvas:active{cursor:grabbing}
+canvas.scene{cursor:pointer;touch-action:manipulation}
+#quote{display:grid;place-items:center;min-height:3.18em;margin:4px auto;max-width:32em;padding-inline:5px;font-size:clamp(17px,4vw,20px)}
+#four{margin:6px auto}
+.row{flex-wrap:wrap}
+#how{color:#c3dbbd;margin-top:14px;font-style:italic;font-size:16px}
+details{margin:14px auto;max-width:29em}
+summary{color:#ffdf86}
+details p{margin-top:13px;text-align:left}
+[hidden]{display:none}
+@media(max-width:485px){
+ main{padding:8px}
+ nav{gap:4px}
+ button{padding:5px 10px;font-size:14px}
+ nav button{font-size:clamp(11px,3.48vw,15px);padding:4px 2px}
+ #quote{min-height:3.85em}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>A Herd of One</h1><button id="sound" aria-pressed="false">Sound off</button></header>
+<nav aria-label="Whose cow?">
+<button>Hettie</button><button>Hinge</button><button>Buttercup</button><button>Pocket</button><button>All four</button>
+</nav>
+<canvas width="1200" height="1040" tabindex="0" aria-describedby="how" role="img">Four wax cows and one warm pocket.</canvas>
+<p id="quote" role="status"></p>
+<div class="row" id="four" hidden>
+<button>I</button><button>II</button><button>III</button><button>IV</button>
+</div>
+<div class="row" id="actions">
+<button id="again">Turn over</button><button id="go">Look inside</button><button id="next">Next</button>
+</div>
+<p id="how"></p>
+<details><summary>Pass it on</summary>
+<p>Four people have made me a cow apiece. They’re all called Nell Thimble. I’ve promised to bring the cows back. May I try a little game with you first?</p>
+<p>Each of you take a cow. Turn her in your hands till you find something your friend will remember. Show them. Both have a look inside her story.</p>
+<p>Now pick <b>All four</b>. I’ve put spare copies in the same warm pocket. Can you find the thing you were shown? Turn her every way. Call through one of her keyholes. Put an ear to the other.</p>
+<p>On your own, choose any cow to begin. Try bringing the daisy back. All the pictures wait for you. The sound is optional.</p>
+<p>Love,<br>pip</p>
+</details>
+</main>
+<script>
+"use strict";
+const {min,max,abs,sqrt,hypot,sin,cos,exp,pow,floor,ceil,PI}=Math,TAU=2*PI
+const clamp=x=>min(1,max(0,x)),mix=(a,b,t)=>a+(b-a)*t,ease=u=>clamp(u)**2*(3-2*clamp(u)),step=(t,a,b)=>ease((t-a)/(b-a))
+const add=(p,q)=>p.map((v,i)=>v+q[i]),sub=(p,q)=>p.map((v,i)=>v-q[i]),mul=(p,k)=>p.map(v=>v*k)
+const unit=p=>mul(p,1/hypot(...p)),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2]
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],I=[1,0,0],J=[0,1,0],K=[0,0,1]
+const butter=[255,203,91],milk=[255,230,142],wax=[255,213,113],honey=[242,154,45],gold=[244,177,32],dark=[142,63,20],bead=[64,29,29,1],pollen=[255,240,176],petal=[255,251,220],lip=[251,146,78],ginger=[219,110,32],ivory=[255,239,183],pink=[251,152,109],leaf=[116,154,62],brass=[216,121,37],port=[105,41,27],black=[35,24,39,1],shine=[255,254,227,2],pit=[120,52,18],punch=[245,103,47]
+let pieces=[]
+function egg(c,x,y,z,a,b=a,d=a,u=I,v=J,w=K){
+ pieces.push({c,p:[x,y,z],axes:[mul(u,a),mul(v,b),mul(w,d)]})
+}
+function axis(c,p,r,w,v,k=1){
+ let a=unit(v),b=unit(cross(a,abs(a[1])>.98?K:J)),e=cross(a,b)
+ egg(c,...p,r,w,w*k,a,b,e)
+}
+function span(c,p,q,r,extra=.68,k=1){
+ const v=sub(q,p)
+ axis(c,mul(add(p,q),.5),hypot(...v)*.5+r*extra,r,v,k)
+}
+function pellet(c,p,r){egg(c,...p,r)}
+function cord(c,curve,n,r){
+ let a=curve(0)
+ for(let j=1;j<=n;j++){
+  let b=curve(j/n),q=typeof r==='function'?r(j/n):r
+  span(c,a,b,q,.58);pellet(c,b,q)
+  a=b
+ }
+}
+function daisy(p,r,n=K,k=10){
+ let a=unit(n),b=unit(cross(a,abs(a[1])>.94?I:J)),c=cross(a,b)
+ for(let j=0;j<k;j++){
+  let u=j*TAU/k,d=add(mul(b,cos(u)),mul(c,sin(u)))
+  egg(petal,...add(p,mul(d,r*.61)),r*.5,r*.115,r*.18,d,a,cross(d,a))
+ }
+ egg(gold,...add(p,mul(a,.1*r)),r*.38,r*.2,r*.38,b,a,c)
+}
+function view(az,tilt){
+ let a=[cos(az),0,sin(az)],d=[-sin(az),0,cos(az)]
+ return [a,sub(mul(d,sin(tilt)),mul(J,cos(tilt))),add(mul(J,sin(tilt)),mul(d,cos(tilt)))]
+}
+// An orthographic view. Intersect each pixel's line with the tilted ellipsoid.
+// The gradient at the near root gives a normal for the wax and its highlights.
+function mould(w,h){
+ let n=w*h,s=w/4.88
+ let depth=new Float32Array(n),id=new Uint16Array(n),normal=new Float32Array(n*3)
+ let out=new Uint8ClampedArray(n*4)
+ let CX=w/2,CY=h/2
+ function lay(shape,num,frame){
+  let {p,axes}=shape
+  let x0=CX+s*dot(p,frame[0]),y0=CY+s*dot(p,frame[1]),z0=s*dot(p,frame[2])
+  const [X,Y,Z]=frame.map(e=>axes.map(u=>s*dot(e,u)))
+  let rx=hypot(...X),ry=hypot(...Y)
+  let x1=max(0,ceil(x0-rx)),x2=min(w-1,floor(x0+rx))
+  let y1=max(0,ceil(y0-ry)),y2=min(h-1,floor(y0+ry))
+  let d=cross(X,Y),a=cross(Y,Z),b=cross(Z,X)
+  let zz=dot(d,d),xx=dot(a,a),yy=dot(b,b),xy=dot(a,b),xz=dot(a,d),yz=dot(b,d)
+  let det=dot(d,Z),f=1/zz
+  const A=xx*f,B=yy*f,C=xy*f,D=xz*f,E=yz*f,F=det*det*f
+  const k=D*D-A,l=E*E-B,m=2*(D*E-C)
+  for(let j=y1;j<=y2;j++){
+   let y=j-y0,r=F+l*y*y,t=m*y
+   for(let i=x1;i<=x2;i++){
+    let x=i-x0,g=r+x*(k*x+t)
+    if(g<=0)continue
+    let z=sqrt(g),q=z-x*D-y*E,before=z0+q,index=i+j*w
+    if(depth[index]>=before)continue
+    depth[index]=before;id[index]=num
+    let nx=A*x+C*y+D*q,ny=C*x+B*y+E*q
+    let inv=1/sqrt(nx*nx+ny*ny+z*z)
+    normal[index*3]=nx*inv;normal[index*3+1]=ny*inv;normal[index*3+2]=z*inv
+   }
+  }
+ }
+ // Sample the horizon in several directions to find the soft contact shadows.
+ function shade(frame,polish){
+  let probes=[]
+  for(let j=0;j<(polish?28:7);j++){
+   let r=s*(.054+.53*((j+.4)/(polish?28:7))**2),a=j*2.399963229
+   let dx=Math.round(r*cos(a)),dy=Math.round(r*sin(a))
+   probes.push([dx,dy,dx+dy*w])
+  }
+  let L=probes.length
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   let n=i+w*j,index=4*n,ref=id[n]
+   if(!ref){out[index+3]=0;continue}
+   let c=pieces[ref-1].c
+   let nx=normal[3*n],ny=normal[3*n+1],nz=normal[3*n+2]
+   let oc=0,z=depth[n]
+   for(let l=0;l<L;l++){
+    let v=probes[l],dx=v[0],dy=v[1],k=n+v[2]
+    if(i+dx<0||i+dx>=w||k<0||k>=w*h||!id[k])continue
+    let dz=depth[k]-z,b=dx*nx+dy*ny+dz*nz-1
+    if(b>0){
+     let l2=dx*dx+dy*dy+dz*dz
+     oc+=b/sqrt(l2)/(1+l2*3/(s*s))
+    }
+   }
+   oc=clamp(oc/L*1.78)
+   let key=-.48*nx-.74*ny+.47*nz
+   let half=-.298*nx-.431*ny+.852*nz
+   let rim=clamp(.81*nx-.42*ny-.31*nz)
+   let k=clamp(.52+.52*key)
+   let p=clamp(half),p2=p*p,p4=p2*p2,p8=p4*p4,p16=p8*p8
+   let waxGlow=.12*rim+.1*(1-nz)**2
+   let r=.76+.29*k+waxGlow,g=.54+.49*k+waxGlow,b=.34+.71*k+waxGlow
+   let hi=15*p8+27*p16*p16+36*p16**6+69*rim**4
+   let grain=0
+   if(polish){
+    let x=(i-CX)/s,y=(j-CY)/s,u=z/s
+    let a=x*frame[0][0]+y*frame[1][0]+u*frame[2][0]
+    let d=x*frame[0][1]+y*frame[1][1]+u*frame[2][1]
+    let e=x*frame[0][2]+y*frame[1][2]+u*frame[2][2]
+    let wave=sin(6*a+1.7*sin(7*d)+2*sin(e*4))
+    let rings=sin(137*sqrt((d-.1)**2+.49*(a+.47)**2+.48*e*e)+1.5*wave)
+    let seed=Math.imul(n^(n>>>11),1687872937)
+    grain=wave*1.6+rings*1.7+((seed^(seed>>>8))&255)*.036-4
+    hi+=rings*p16*4
+   }
+   if(c[3]===1){hi=9*p8+198*p16**5+51*rim**3;r=g=b=.75+.31*nz}
+   if(c[3]===2){hi=28;r=g=b=.98}
+   hi=hi*(1-oc)+grain
+   out[index]=(r-.55*oc)*c[0]+hi
+   out[index+1]=(g-.62*oc)*c[1]+hi
+   out[index+2]=(b-.5*oc)*c[2]+hi
+   out[index+3]=255
+  }
+ }
+ function paint(az,tilt,polish=false){
+  id.fill(0);depth.fill(-1e5)
+  let frame=view(az,tilt)
+  s=min(w/4.74,h/4.03)
+  CX=w/2-.158*s*frame[0][0]
+  CY=h/2-.158*s*frame[1][0]
+  // Keep the far horn and the tip of the tail on the paper at oblique angles.
+  let ry=h*.49
+  for(const {p,axes:[a,b,c]} of pieces){
+   let d=frame[1]
+   ry=max(ry,s*(abs(dot(p,d)-.158*d[0])+hypot(dot(d,a),dot(d,b),dot(d,c))))
+  }
+  if(ry>h*.49){s*=h*.49/ry;CX=w/2-.158*s*frame[0][0];CY=h/2-.158*s*frame[1][0]}
+  for(let j=0;j<pieces.length;j++)lay(pieces[j],j+1,frame)
+  shade(frame,polish)
+  return out
+ }
+ return {paint}
+}
+function hooves(n,b,p,t,reach){
+ let {bed,long,light,wide}=b
+ let side=n<2?1:-1,f=n%2?1:-1
+ let walk=side===1&&f===1&&long
+ let x=f*.737-.142,z=(wide?.62:.42)*side
+ if(bed){
+  let u=f<0?.19:-.21
+  egg(wax,x+u,-.638+t,z,.443,.214,.229)
+  egg(honey,x+2.36*u,-.654+t,z,.162,.185,.203)
+  egg(milk,x,-.437+t,z,.245,.231,.24)
+ }else{
+  let boot=p+(walk?.209-.209*reach:0)
+  let a=[x,-.312+t,z],toe=[x+(walk?.52+.174*reach:f*.062),boot,z+side*.08]
+  span(wax,a,toe,.204,.44)
+  egg(butter,...toe,.196,.17,.184)
+  let tx=toe[0]+(walk?.105:.012)
+  let y=boot-.107
+  if(light){
+   span(honey,toe,[tx+.083,y-.142,z+side*.104],.147,.51)
+   egg(dark,tx+.124,y-.144,z+side*.104,.115,.045,.14)
+  }else{
+   axis(honey,[tx,y,z+side*.085],.153,.206,[walk?-.56:-.05,1,0])
+   for(let j of [-1,1])egg(brass,tx+.042,y-.067,z+side*.085+j*.079,.159,.09,.119)
+  }
+ }
+}
+function hole(){
+ // The navel sits on the lowest part of the mould.
+ egg(honey,-.14,-.759,0,.31,.057,.277)
+ egg(milk,-.14,-.787,0,.252,.056,.234)
+ egg(ginger,-.14,-.8,0,.221,.054,.201)
+ egg(bead,-.224,-.826,0,.112,.035,.111)
+ for(let i=0;i<10;i++){
+  let q=i/9
+  egg(bead,-.157+.166*q,-.846+.017*q*q,0,.034,.016,.041+q*.038)
+ }
+ for(let j of [-1,1])pellet(port,[-.136,-.808,.224*j],.019)
+}
+function horn(u,y,short){
+ let k=short?.67:1
+ cord(ivory,q=>[1.012-.078*q,y+.437+.436*q**1.5*k,u*(.32+.33*q-.122*q*q)],24,q=>.161-.139*q)
+}
+function cow(n,reach=0,flower=true){
+ pieces=[]
+ const wide=n===4,bed=n===1,light=n===3,long=n===2||wide,stamp=n===0||n===1||wide
+ let h=bed?.725:light?.603:.545
+ let p=light?-1.22:long?-1.086:-1.17
+ let b={bed,light,long,wide}
+ egg(wax,-.14,0,0,1.30,wide?.954:.774,wide?1.10:.746)
+ egg(butter,.543,.214,0,.63,.664,.615)
+ for(let j=0;j<4;j++)hooves(j,b,p,0,reach)
+ if(wide){
+  for(let side of [-1,1]){
+   const start=pieces.length
+   hole()
+   for(let j=start;j<pieces.length;j++){
+    const q=pieces[j]
+    q.p=add(q.p,[.333*side,-.153,0])
+   }
+  }
+ }else if(stamp)hole()
+ const curl=q=>[-1.231-.48*sin(PI*.83*q),.337+(.17+.16*light)*sin(q*4.6)-.82*q,.044+.092*q]
+ cord(honey,curl,44,.06)
+ axis(butter,curl(1),.216,.112,[.35,1,.21])
+ egg(milk,1.037,h,0,.671,.618,.659)
+ for(let u of [-1,1]){
+  // The back of each ear has just a trace of the mould.
+  let v=[-.37,.2,u]
+  axis(wax,[.857,h+.289,u*.773],.391,.16,v,1.23)
+  if(!long||u===1)axis(lip,[.943,h+.282,u*.845],.248,.112,v,1.12)
+  if(u===1&&long){
+   cord(honey,q=>[1.018,h+.29+.129*q*cos(q*8.8),.85+.163*q*sin(q*8.8)],17,.034)
+  }
+  horn(u,h,(n===0||wide)&&u<0)
+  let x=1.484,z=u*.426
+  egg(bead,x,h+.103,z,.105,.136,.114)
+  pellet(shine,[x+.044,h+.162,z+u*.073],.029)
+  pellet(shine,[x+.087,h+.09,z+u*.052],.012)
+  span(honey,[1.375,h+.3,.435*u],[1.435,h+.322,.323*u],.035)
+  egg(pink,1.372,h-.047,.492*u,.13,.081,.117)
+ }
+ egg(lip,1.665,h-.228,0,.407,.327,.552)
+ for(let u of [-1,1]){
+  let x=1.981,z=u*.246
+  egg(ginger,x,h-.115,z,.076,.073,.084)
+  egg(port,x+.031,h-.107,z,.05,.049,.06)
+ }
+ cord(port,q=>{
+  let z=.54*(q-.5),y=-.13+z*z*.8
+  return [1.664+.406*sqrt(1-(z/.553)**2-(y/.331)**2),h-.228+y,z]
+ },19,.018)
+ if(light||wide){
+  for(let i=-5;i<=5;i++){
+   if(i===-3)continue
+   let z=.077*i,y=.209
+   let x=1.654+.39*sqrt(1-(z/.566)**2-(y/.327)**2)
+   span(dark,[x-.033,h-.228+y+.046,z-.016],[x+.031,h-.228+y-.032,z+.008],.019,.31)
+  }
+ }
+ for(let j of [0,-1,1])axis(butter,[1.28,h+.512,.134*j],.24,.107,[.922,-.465,.145*j])
+ if(long&&flower)daisy([1.36,-1.273,wide?.694:.49],.187,unit([.2,.98,.29]))
+ if(!bed&&!wide){
+  cord(brass,q=>[.78-.369*cos(TAU*q),.295+.65*cos(TAU*q),.631*sin(TAU*q)],68,.051)
+  cord(honey,q=>[.805-.369*cos(TAU*q),.315+.65*cos(TAU*q),.637*sin(TAU*q)],67,.026)
+  span(brass,[1.097,-.298,.035],[1.184,-.425,.04],.059)
+  egg(gold,1.166,-.466,.04,.162,.146,.163)
+  egg(honey,1.166,-.567,.04,.206,.069,.207)
+  egg(port,1.166,-.597,.04,.178,.047,.178)
+  egg(brass,1.166,-.638,.04,.069)
+ }
+ if(wide){
+  // Four bells, from shoulder to flank.
+  for(let i=0;i<4;i++){
+   let x=-.92+i*.487,dx=(x+.14)/1.30
+   for(let u of [-1,1]){
+    let z=u*1.10*sqrt(1-dx*dx)
+    if(u<0){
+     daisy([x,.03,z],.185,unit([.47*dx,.04,-1]))
+     continue
+    }
+    let c=[gold,brass,honey,ivory][i]
+    egg(c,x,-.025,z,.156,.149,.093)
+    egg(dark,x,-.042,z+u*.087,.019,.06,.011)
+    egg(pit,x,-.087,z+u*.087,.028)
+    pellet(pollen,[x-.058,.052,z+u*.065],.023)
+    if(i<3){
+     cord(brass,q=>{
+      let a=x+.485*q
+      return [a,-.032-.093*sin(q*PI),u*1.086*sqrt(1-((a+.14)/1.30)**2)]
+     },14,.026)
+    }
+   }
+  }
+ }
+ return pieces
+}
+const grass=[124,178,62],sprig=[51,131,86],sea=[43,107,165],glass=[27,163,171],coat=[39,104,178],blue=[76,151,218],cordon=[219,65,33],scarlet=[181,48,24],wood=[165,67,42],bark=[104,38,38],leather=[130,63,42]
+const faces=[[249,176,118],[188,102,60],[244,153,87],[137,71,42]]
+function sculpture(x,y,z,k,f){
+ let a=pieces.length
+ f()
+ for(let j=a;j<pieces.length;j++){
+  let item=pieces[j]
+  item.p=add(mul(item.p,k),[x,y,z])
+  item.axes=item.axes.map(u=>mul(u,k))
+ }
+}
+function smile(x,y,z,r,c=bead){
+ cord(c,t=>[x+(t-.5)*2*r,y+.65*r*(2*t-1)**2,z-.08*r*(2*t-1)**2],10,.119*r)
+}
+function seed(hat=1,step=0){
+ egg(honey,0,0,0,.43,.479,.42)
+ egg(honey,.006,.195,0,.335,.457,.317)
+ cord(honey,t=>[.094*t,.39+.37*t,0],13,t=>.256-.207*t)
+ for(let j of [-1,1]){
+  egg(bead,j*.15,.029,.392,.072,.089,.047)
+  pellet(shine,[j*.15-.022,.064,.433],.02)
+  egg(lip,j*.241,-.09,.335,.08,.055,.043)
+  egg(ginger,j*.231,-.481+step*.081*j,.13,.142,.108,.173)
+  let hand=[.506*j,.16*j*step,.28]
+  span(honey,[j*.296,-.222,.01],hand,.062)
+  pellet(butter,hand,.094)
+ }
+ smile(0,-.177,.385,.11)
+ if(hat)littleHat()
+}
+function littleHat(){
+  cord(butter,t=>[-.022+.26*t*t,.514+t*.613,0],24,t=>.38*(1-t)+.052)
+  egg(milk,0,.499,0,.502,.099,.495)
+  for(let i=0;i<17;i++){
+   let u=i/17*TAU
+   if(sin(u)>.89)continue
+   axis(petal,[.423*cos(u),.412,.423*sin(u)],.214,.104,[cos(u),-.083,sin(u)],.62)
+  }
+  egg(gold,.246,1.15,0,.113)
+}
+function nell(j,wave=0){
+ const c=faces[j],hair=[wood,black,brass,bead][j],k=[.11,.12,.19,.093][j]
+ for(let side of [-1,1]){
+  egg(bark,side*.155,-.676,.06,.153,.11,.208)
+  let v=side===(j%2?1:-1)?wave:0
+  const hand=[side*(.397+v*.18),-.394+.616*v,.084+v*.09]
+  span(blue,[.205*side,-.077,0],hand,.122,.34)
+  pellet(c,hand,.121)
+ }
+ egg(coat,0,-.311,0,.359,.416,.308)
+ for(let m=0;m<3;m++)pellet(gold,[.03,-.254-m*.142,.296-.021*m*m],.035)
+ egg(j%2?gold:cordon,0,-.091,.08,.352,.112,.303)
+ egg(hair,0,.349,-.062,.449,.467,.401)
+ egg(c,0,.314,0,.412,.429,.423)
+ for(let i of [-1,1]){
+  egg(c,.399*i,.278,0,.076,.101,.083)
+  egg(bead,.148*i,.296,.395,.059,.067,.036)
+  pellet(shine,[i*.148-.013,.322,.426],.015)
+  egg(pink,.236*i,.201,.332,.058,.034,.024)
+  span(hair,[i*.114,.4,.394],[i*.206,.42,.35],.018)
+ }
+ smile(0,.148,.388,.088)
+ for(let u=-3;u<=3;u++)egg(hair,u*.111,.614-.014*u*u,.18,k,.161,.115)
+ if(j===1||j===2)for(let i of [-1,1])egg(hair,i*.436,.448,-.06,.189,.166,.144)
+ if(j===3)for(let i=-2;i<=2;i++)egg(hair,i*.151,.727-i*i*.018,0,.159)
+ if(j===0)egg(hair,-.199,.805,-.107,.214)
+ daisy([.234,.646,.276],.132,K,7)
+}
+function meadow(t){
+ for(let j=0;j<16;j++){
+  let x=(j%2?1:-1)*(1.31+.21*cos(j*3)+.64*sin(j*.32)**2)
+  let y=-1.612+j*.12,z=-.25-j*.04
+  span(sprig,[x,y-.22,z],[x,y,z],.022)
+  daisy([x,y,z],.114*(1+.24*sin(9*j+t)),[.3,0,1],6)
+ }
+}
+function stile(){
+ for(let j of [-1,1]){
+  egg(wood,.16+j*1.63,-.155,-.42,.104,1.25,.1)
+  pellet(honey,[.16+j*1.63,.981,-.42],.149)
+ }
+ for(let j=0;j<4;j++)egg(wood,.16,.431-j*.399,-.48,1.84,.131,.115)
+ span(leather,[-1.39,-.8,-.47],[1.68,.533,-.47],.111)
+}
+function lane(t){
+ pieces=[]
+ let u=step(t,0,.57),v=step(t,.59,1)
+ stile()
+ for(let j=0;j<7;j++){
+  let x=-1.62+j*.59
+  egg(wood,x,.72,-1,.051,.649,.052)
+  egg(sprig,x,1.12+.165*cos(j),-1,.301,.654-j%2*.19,.287)
+  for(let k=0;k<3;k++)pellet(honey,[x+.167*sin(j+k*9),1.053+k*.144,-.75],.091)
+ }
+ meadow(2*t)
+ sculpture(1.85-.55*v,-.396+.155*abs(sin(17*v)),.408,.845,()=>nell(0,.77))
+ sculpture(-.504+.603*u,.25-1.01*u+.096*abs(sin(13*u)),1,.27+.96*u,()=>seed(v>.93,sin(24*u)))
+ if(v<.93)sculpture(1.197-1.09*v,-.47-.31*v+1.021*sin(PI*v),1.2,.63+.55*v,()=>{
+  littleHat()
+ })
+}
+function field(n,t){
+ pieces=[]
+ stile();meadow(t)
+ for(let j=0;j<4;j++){
+  let active=n===j||n<0
+  let y=active?.13+.185*abs(sin(4*t)):-.05
+  sculpture(-1.391+1.033*j,y-.148*cos(3*j),.2+j*.077,j%2?.824:.857,()=>nell(j,active?1:.11))
+  let x=-1.391+1.033*j
+  egg(gold,x,-1.29,.36,.153,.145,.15)
+  egg(honey,x,-1.357,.36,.197,.06,.191)
+  egg(dark,x,-1.41,.36,.07)
+ }
+}
+const stair=[173,74,26],shale=[20,95,127],cuff=[132,197,218],plum=[105,34,49]
+function clothes(i){
+ let bluecoat=[coat,sea,coat,sea][i]
+ egg(bluecoat,0,-.06,0,.347,.865,.187)
+ for(let s of [-1,1]){
+  span(bluecoat,[.221*s,.49,0],[.4*s,-.281,0],.127)
+  axis(cuff,[.399*s,-.27,0],.07,.121,[.18*s,-.85,0])
+  span(shale,[.255*s,-.713,.012],[.155*s,.52,0],.145)
+  span(cuff,[.062*s,.39,.16],[.223*s,.592,.085],.095)
+  span(bluecoat,[.25*s,-.51,.124],[.193*s,-.078,.139],.1)
+  if(i!==1||s>0)span(cuff,[.093*s,-.207,.182],[.284*s,-.167,.194],.027)
+ }
+ if(i===1){
+  egg(black,-.208,-.321,.236,.081,.065,.023)
+  for(let j of [-1,1])span(cuff,[-.219+.043*j,-.388,.245],[-.234+.072*j,-.452,.251],.015)
+ }
+ for(let m=0;m<4;m++)pellet(gold,[0,.213-m*.224,.188],.042)
+
+}
+function key(curl=0){
+ for(let j=0;j<51;j++)pellet(gold,[.196*cos(TAU*j/51),.196*sin(TAU*j/51),0],.056)
+ span(honey,[.185,0,0],[.938,0,0],.062)
+ for(let j=0;j<2;j++)span(gold,[.68+.188*j,0,0],[.68+.188*j,-.166,0],.067)
+ cord(gold,s=>[.956+.337*s+.16*s*cos(TAU*s+curl),.031+.157*s*sin(TAU*s+curl),0],27,.029)
+}
+function hall(found=-1,open=0){
+ pieces=[]
+ if(open>0){
+  // Let the curl turn once more than the key.
+  let z=step(open,0,.71)*TAU
+  let door=step(open,.56,1)
+  for(let j=0;j<4;j++){
+   let x=-.46+.6*j,y=-1.19+.38*j
+   egg(stair,x,y,-.15,.99,.175,.445)
+   egg(honey,x,y+.077,-.149,.95,.126,.452)
+  }
+  for(let j=0;j<=12;j++){
+   let x=-1.758+j*.053
+   egg(wood,x,-.78,.68,.149,.196,.151)
+   egg(scarlet,x,-.773,.755,.111,.167,.137)
+   egg(milk,x+.13+door*.68,-.773,.602,.101,.141,.126)
+  }
+  pellet(honey,[-.91+door*.68,-.774,.657],.073)
+  daisy([-1.44,-.764,.905],.122)
+  for(let j=0;j<8;j++)pellet(brass,[-.72+.151*j,-1.245,.36],.063)
+  let x=-.113+.194*door
+  sculpture(x,.43,.6,1.24,()=>{
+   key(TAU*step(open,.71,1))
+   let pivot=pieces.length
+   for(let j=pivot-1;j>=0;j--){
+    let p=pieces[j].p
+    if(abs(p[2])>.001)break
+    let [bx,by]=p;bx-=.52
+    p[0]=bx*cos(z)-by*sin(z)
+    p[1]=bx*sin(z)+by*cos(z)
+    let rot=([a,b,c])=>[a*cos(z)-b*sin(z),a*sin(z)+b*cos(z),c]
+    pieces[j].axes=pieces[j].axes.map(rot)
+   }
+  })
+  if(door>.1)sculpture(.903,.193,.471,.78,()=>cord(gold,q=>[.404*q*cos(q*9),.404*q*sin(q*9),0],27,.055))
+  return
+ }
+ pellet(gold,[.157,1.624,-.243],.163)
+ egg(wood,.12,1.615,-.615,2.052,.15,.185)
+ for(let j=0;j<4;j++){
+  let x=.157+(j-1.5)*1.006
+  let up=j===found
+  span(leather,[x,1.021+(up?.3:0),-.166],[.157,1.659,-.32],.035)
+  sculpture(x,.398+(up?.36:0),.013,1,()=>clothes(j))
+  if(!up)continue
+  if(j===0){
+   egg(butter,x,-.807,.15,.371,.142,.243)
+   egg(honey,x-.044,-.778,.375,.067,.067,.018)
+   egg(honey,x+.023,-.778,.373,.086,.027,.027)
+  }
+  if(j===1)sculpture(x-.483,-.781,.2,.731,()=>key())
+  if(j===2)daisy([x,-.77,.29],.252)
+  if(j===3){
+   egg(gold,x,-.755,.1,.21,.215,.221)
+   egg(honey,x,-.866,.1,.286,.066,.295)
+   pellet(port,[x,-.962,.1],.076)
+  }
+ }
+ for(let j=0;j<2;j++)egg(leather,-1.034+.309*j,-1.316-.286*j,0,1.067,.16,.342)
+
+}
+const W=1200,H=1040
+const green='#103f42',lagoon='#116665',lemon='#ffcf62',iv='#ffedc5',night='#081e32',shade='#0a2631',cherry='#d94632',blush='#ff9f73'
+const scale=W/4.74,originX=W*.5-.158*scale
+const backgrounds=[['#173859','#16566a','#337675'],['#222944','#344163','#5e5161'],['#0d4042','#08685e','#27876f'],['#322743','#643345','#9b4845'],['#132843','#104366','#087574']]
+function pen(ctx){
+ let g=ctx
+ function begin(){g.save()}
+ function end(){g.restore()}
+ function path(p,c,l=0){
+  let d=typeof p==='string'?new Path2D(p):p
+  if(l){g.strokeStyle=c;g.lineWidth=l;g.stroke(d)}
+  else{g.fillStyle=c;g.fill(d)}
+ }
+ function grad(y,h,...a){
+  let q=g.createLinearGradient(0,y,0,h)
+  a.forEach((c,i)=>q.addColorStop(i/(a.length-1),c));return q
+ }
+ function box(x,y,w,h,c,r=0){
+  g.fillStyle=c
+  if(!r)g.fillRect(x,y,w,h)
+  else{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+ }
+ function line(x,y,u,v,c,b=3){
+  g.strokeStyle=c;g.lineWidth=b;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+ }
+ function dot(x,y,r,c,h=r,a=0){
+  g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,h,a,0,TAU);g.fill()
+ }
+ function star(x,y,r,c){
+  begin();g.translate(x,y);g.scale(r,r)
+  path('M0 -1.35Q.13 -.19 1 0Q.12 .14 0 1.35Q-.12 .14 -1 0Q-.13 -.18 0 -1.35',c)
+  end()
+ }
+ function glow(x,y,r,h,c){
+  let q=g.createRadialGradient(0,0,0,0,0,1)
+  q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00')
+  begin();g.translate(x,y);g.scale(r,h);dot(0,0,1,q);end()
+ }
+ function sky(t){
+  box(0,0,W,H,grad(50,H,night,'#366581','#ffb755'))
+  glow(644,230,502,356,'#ffc3379f')
+  dot(644,239,143,lemon)
+  for(let j=0;j<11;j++)box(178*j-200,128+67*sin(5*j),212,17,'#ffefc744',9)
+  path('M0 183Q357 172 658 521Q928 210 1201 271V1044H0Z','#427773')
+  path('M0 423Q604 160 1201 467V1044H0Z','#628954')
+  path('M0 713Q601 357 1202 663V1044H-2Z',grad(466,1033,'#a2ba51','#217355'))
+ }
+ function stage(y=852){
+  glow(601,y,536,118,'#08182cb0')
+  glow(560,y,382,66,'#0e10228a')
+ }
+ function board(n,tone=0){
+  box(0,0,W,H,grad(0,1026,...backgrounds[n]))
+  glow(521,353,543,481,'#fff5e623')
+  for(let x=0;x<1200;x+=9)line(x,0,x,H,'#fffdea09',3)
+  for(let i=0;i<180;i++){
+   let x=i*719%1231,y=i*227%1061
+   dot(x,y,1+(i%3),'#fffdef2a')
+  }
+  for(let j=0;j<2;j++){
+   begin()
+   if(j){g.translate(W,H);g.rotate(PI)}
+   for(let k=1;k<=4;k++){
+    let x=52+101*k,y=77-5*k
+    star(x,y,k%2?7:12,'#ffdd885e')
+   }
+   line(54,194,54,399,'#fff6bd51',3)
+   line(194,52,395,52,'#fff3c55a',4)
+   g.translate(94,94)
+   for(let k=0;k<9;k++){g.rotate(TAU/9);dot(0,-22,7,iv,15)}
+   dot(0,0,12,lemon)
+   end()
+  }
+ }
+ function waxCow(tile,n){
+  board(n)
+  stage(862+(n===1?-116:n===3?42:0))
+  g.drawImage(tile,0,0,W,H)
+ }
+ function hallway(tile,open,t){
+  box(0,0,W,H,grad(0,988,'#2b203b','#643047','#a05945'))
+  for(let j=0;j<20;j++){
+   box(j*61,0,7,H,'#fec27819')
+   for(let k=0;k<9;k++)star(j*61+33,k*122+43,7,'#febd6a3b')
+  }
+  box(0,706,1200,344,grad(706,1000,'#3f2331','#a05433'))
+  for(let j=-6;j<7;j++)line(612+j*126,703,612+j*254,1050,'#431937',7)
+  line(0,705,1200,705,'#fc8f61',8)
+  if(open){
+   glow(595,230,509,467,'#ffac5952')
+   box(30,51,1140,426,'#31172cb0',75)
+   for(let j=0;j<13;j++)star(77+j*87,111+42*sin(j*2.7),9+(j%3)*3,lemon)
+   glow(738,514,228,208,'#ffce69a9')
+  }else glow(604,170,670,573,'#ffbe606f')
+  g.drawImage(tile,0,0,W,H)
+ }
+ function pond(tile,t){
+  box(0,0,W,H,grad(0,562,'#17698c','#7bcec7','#ffdb87'))
+  glow(273,196,266,242,'#fff79692')
+  dot(272,184,100,lemon)
+  path('M0 177Q375 219 665 482Q927 148 1212 275V567H0Z',lagoon)
+  path('M0 348Q632 157 1218 458V586H0Z','#729347')
+  box(0,485,W,59,'#acc455')
+  glow(588,475,395,69,'#074236bb')
+  let w=759,h=w*H/W,x=222,y=-50
+  g.drawImage(tile,x,y,w,h)
+  box(0,508,W,535,grad(504,1040,'#73b4ad','#25657a','#0c364e'))
+  begin();g.globalAlpha=.77
+  g.translate(x,1016-y);g.scale(1,-1)
+  g.drawImage(tile,0,0,w,h)
+  end()
+  for(let i=0;i<82;i++){
+   let a=i*1361%1201+16*sin(t*9+i),b=519+i*191%535
+   line(a-44,b,a+i%21*5,b,i%3?'#55cbcc49':'#fffde258',4+2*(i%4))
+  }
+  let px=791+176*t,py=510+141*t
+  for(let j=0;j<3;j++){
+   let r=49+j*26+13*sin(8*t-j)
+   begin();g.strokeStyle='#ffefb389';g.lineWidth=3;g.beginPath()
+   g.ellipse(px,py+15,r,r*.23,0,.09,3.46);g.stroke();end()
+  }
+  for(let j=0;j<12;j++){
+   let a=j*PI/6
+   dot(px+36*sin(a),py+12*cos(a),22,iv,9,-a*.51)
+  }
+  dot(px,py,24,'#8bae4b',15)
+  if(t>.03){
+   begin();g.globalAlpha=.79*step(t,0,.38)
+   let cy=py+78
+   for(let j=0;j<12;j++){
+    let a=j*PI/6
+    dot(px+29*sin(a),cy+29*cos(a),9,'#fffbe5',20,-a)
+   }
+   dot(px,cy,19,lemon);end()
+  }
+ }
+ function seam(tile,t){
+  board(3);stage(946)
+  g.drawImage(tile,0,0,W,H)
+  let length=step(t,0,.88)
+  if(length===0)return
+  let p=new Path2D(),x=0,y=0
+  p.moveTo(666,455)
+  for(let j=0;j<=120*length;j++){
+   let a=j/120
+   x=666+376*sin(a*3.8)+163*sin(a*8.3)
+   y=455-317*sin(a*4.9)+max(0,t-1)*a*1190
+   p.lineTo(x,y)
+  }
+  path(p,shade,27);path(p,'#bde85f',16)
+  dot(x,y,43,lemon);dot(x,y,31,green)
+  if(t>.86){
+   let f=step(t,.86,1)
+   glow(x+39,y-32,96*f,114*f,'#fff598cb')
+   star(x+39,y-32,27*f,iv)
+  }
+ }
+ function gate(tile,n,t){
+  sky(t)
+  if(n===0){
+   path('M526 408Q496 576 232 1040H934Q638 732 560 408Z',grad(507,1040,'#e3aa4d','#86342c'))
+   for(let j=0;j<8;j++)dot(514+88*sin(1324*j),404+95*j,29,lemon,11)
+  }
+  for(let j=0;j<13;j++){
+   let x=j*167%1203
+   dot(x,886+91*sin(8*j),68,green,43)
+   star(x,872+91*sin(8*j),17,lemon)
+  }
+  g.drawImage(tile,0,0,W,H)
+ }
+ function draw(tile,n,detail,t,u,az,tilt){
+  g.lineCap=g.lineJoin='round'
+  if(!detail)waxCow(tile,n)
+  else if(n===0||n===4)gate(tile,n,t)
+  else if(n===1)hallway(tile,t>0,t)
+  else if(n===2)pond(tile,t)
+  else seam(tile,t)
+ }
+ return draw
+}
+function studio(make,az,tilt,polish){
+ const image=make.image
+ const img=image.getContext('2d')
+ const data=img.createImageData(image.width,image.height)
+ data.data.set(make.engine.paint(az,tilt,polish))
+ img.putImageData(data,0,0)
+ return image
+}
+function select(n,detail,t,u,az,tilt){
+ if(!detail)cow(n)
+ else{
+  az=0;tilt=.053
+  if(n===0)lane(t)
+  if(n===1)hall(u,t)
+  if(n===2){cow(2,t,false);tilt=.112;az=-.38}
+  if(n===3){cow(3);az=-1.57;tilt=.19}
+  if(n===4)field(u,t)
+ }
+ return [az,tilt]
+}
+// The bells, the hinge, the tip of a shoe and a long piece of moo.
+function sounds(){
+ const rate=24000,stock=new Map(),live=new Set()
+ let context=null
+ function wave(i){
+  if(stock.has(i))return stock.get(i)
+  let duration=[2,1.85,1.7,2.55,.62,.33,1.99,.8][i]
+  let buf=context.createBuffer(1,floor(duration*rate),rate),a=buf.getChannelData(0)
+  let seed=23,p=0,f=0,d=0
+  for(let j=0;j<a.length;j++){
+   let t=j/rate
+   seed=(Math.imul(1664525,seed)+1013904223)>>>0
+   let x=seed/2147483648-1
+   f+=.028*(x-f);d+=.4*(x-d)
+   let z=0
+   if(i<4){
+    const hz=[715,476,891,582][i]
+    for(let q of [0,[.22,.39,.18,.51][i]]){
+     let m=t-q
+     if(m<0)continue
+     let v=m*TAU*hz
+     z+=(q?.38:1)*(.16*sin(v)*exp(-3.7*m)+.09*sin(v*1.918)*exp(-5.1*m)+.049*sin(v*2.84)*exp(-3.1*m)+.17*d*exp(-59*m))
+    }
+   }
+   if(i===4){
+    p+=TAU/rate*(574+473*sin(4.4*t)+27*sin(77*t)+41*f)
+    z=(.108*sin(p)+.052*sin(2*p)+.049*d)*step(t,0,.042)*step(t,.59,.29)
+   }
+   if(i===5){
+    p+=TAU/rate*(152+169*exp(-105*t))
+    z=(.22*sin(p)+.078*sin(p*2.25)+.31*d+.41*f)*exp(-t*16)
+   }
+   if(i===6){
+    let hz=126+29*step(t,.23,.76)-55*step(t,1,1.96)-16*step(t,.01,.23)+1.64*sin(35*t)+f*5
+    p+=TAU/rate*hz
+    for(let k=1;k<=14;k++){
+     let b=k*hz,open=step(t,.45,.67)
+     let amp=.051/(k*k)+.103*exp(-(((b-260-106*open)/98)**2))+.079*exp(-(((b-611-149*open)/124)**2))
+     z+=sin(k*p+.06*k)*amp
+    }
+    z=(z*(1+.54*f)+.023*d+.14*f)*step(t,0,.19)*step(t,1.98,1.58)
+   }
+   if(i===7){
+    z=.52*f*exp(-70*(t-.23)**2)
+    for(let q of [0,.12,.15,.29]){
+     let m=t-q
+     if(m>=0)z+=(.096*sin(TAU*m*(451-811*q+1673*m))+.074*x)*exp(-m/.071)
+    }
+   }
+   a[j]=.84*Math.tanh(1.39*z)*step(t,duration,duration-.025)
+  }
+  stock.set(i,buf);return buf
+ }
+ function stop(){
+  for(const s of live)s.stop()
+  live.clear()
+ }
+ function play(i,t=0,level=1){
+  if(!context||context.state==='closed')return
+  const s=context.createBufferSource(),amp=context.createGain()
+  s.buffer=wave(i);amp.gain.value=level
+  s.connect(amp);amp.connect(context.destination)
+  live.add(s);s.onended=()=>live.delete(s)
+  s.start(context.currentTime+t)
+ }
+ function start(){
+  if(!context)context=new AudioContext()
+  return context.resume()
+ }
+ return {start,stop,play}
+}
+;(()=>{
+ const el=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const canvas=el('canvas'),paint=pen(canvas.getContext('2d'))
+ function create(w){
+  let image=document.createElement('canvas')
+  image.width=w;image.height=Math.round(w*H/W)
+  return {image,engine:mould(w,image.height)}
+ }
+ const fast=create(464),full=create(1200)
+ const again=el('#again'),go=el('#go'),next=el('#next'),four=el('#four')
+ const tabs=all('nav button'),choices=all('#four button'),sound=el('#sound')
+ const audio=sounds(),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let on=false,n=0,detail=false,az,tilt,t=0,u=-1,up=true,drag=null,frame=0,finish=null
+ const poses=[[-.57,.24],[-.62,.23],[-.56,.125],[-1.25,.47],[-.49,.22]]
+ const names=['Hettie','Hinge','Buttercup','Pocket','A Herd of One']
+ const notes=[
+  'I set her on the gate latch while I was doing her horns. Have a look at her tummy.',
+  'I tucked her feet under like a loaf. She’s keeping a little keyhole warm.',
+  'Three short legs and one long one. I rubbed her left ear smooth. There’s a curl in the right to catch the music.',
+  'On tiptoe, please. Those stitches are from my pocket. Can you see where it’s coming undone?',
+  'I put four spares in one warm pocket. Listen for four bells, each walking home at its own pace.'
+ ]
+ const under=[
+  'A keyhole for a navel. I can see you coming up the lane with the tickets, pip.',
+  'That’s where the squeak goes. I’ve left a little light on in the hall.',
+  'Lift her toe a whisker. We want to be able to slip the daisy out again.',
+  'See those four little points? Follow the seam over her left nostril. The thin end of a moo would fit through there.',
+  'Two keyholes! Would you call through one? Put your ear to the other.'
+ ]
+ const answers=[
+  '‘Here, pip! Put your ear to the other keyhole. I’ve got my mouth to this one and we keep kissing noses.’',
+  '‘Me?’ Oh, pip, would you move that daisy half an inch? We’ve been holding this foot up for ages.',
+  '‘Pip! I’m in here! We’ve taken four steps already. Look along her left side. We’re keeping count in daisies!’',
+  '‘Here, pip! All four of us! Did the daisy come through? We pushed it out under her foot for you.’'
+ ]
+ const finds=['The key’s in the pocket of my blue coat. Oh, pip. I’ve done it again. Try the one with the hole.',
+  'A little pat of butter. Put it in the shade for me.',
+  'There it is, down in the hem! It opens the back door of the matchbox.',
+  'A daisy with somebody’s thumbprint in the middle.',
+  'A little brass bell. Quick, put your thumb on the clapper!']
+ function hear(i,q,g){if(on)audio.play(i,q,g)}
+ function pressed(b,v){b.setAttribute('aria-pressed',String(v))}
+ sound.onclick=async()=>{
+  on=!on
+  pressed(sound,on);sound.textContent=on?'Sound on':'Sound off'
+  if(!on){audio.stop();return}
+  try{await audio.start();hear(n%4,0,.62)}
+  catch{on=false;pressed(sound,false);sound.textContent='No sound here';sound.disabled=true}
+ }
+ function render(polish=true){
+  let [a,b]=select(n,detail,t,u,az,tilt)
+  paint(studio(polish?full:fast,a,b,polish),n,detail,t,u,a,b)
+ }
+ function labels(){
+  let title=names[n],line=up?notes[n]:under[n],hint='Drag to turn her, or use the arrow keys on the picture.'
+  let button=['Look inside','Look inside','To the water','Find the gap','Call Nell!'][n]
+  let other=up?'Turn over':'Stand up'
+  let choose=false
+  if(detail){
+   other='Back to wax';hint='Tap the picture or use the gold button.'
+   if(n===0){
+    title='An orange pip and Nell at the orchard gate'
+    line=t===0?'Tip Hettie a little and you come running. Stop at the first tinkle of her bell.':
+     t<1?'Ting! I’ve stopped. Who’s that coming after me?':'Ting! It’s Nell with my hat. She pinched a little off the end of Hettie’s left horn to make it.'
+    button=t===0?'Tip Hettie':t<1?'Second tinkle':'Back up the lane'
+   }
+   if(n===1){
+    choose=t===0
+    title=choose?'Four blue coats hanging on one peg':'A brass curl hooks the end of the key to the stair'
+    line=choose?finds[u+1]:'‘You’re late,’ says the stair. ‘I know,’ says the squeak. From downstairs that sounds like just one squeak.'
+    button=choose?'Turn the key':'To the hall'
+    if(choose)hint='Try a coat, from left to right.'
+   }
+   if(n===2){
+    title='Buttercup and the cow in the water'
+    line=t===0?'Buttercup, Buttercup, down by the blue, you take one step and she’ll take one too.':'Let’s float the daisy face down for her. The cow in the water must be tired of seeing the backs of flowers.'
+    button=t===0?'One step':'One step back'
+   }
+   if(n===3){
+    title='A stitch missing over Pocket’s left nostril'
+    line=t===0?'Just there, the thin end of a moo. I wonder how long it is.':'As long as the walk to the stile and back. Slip your little finger through the loop. Two little tugs and you’re in the field with us.'
+    if(u===0)line='There’s one. I think somebody’s holding the other end.'
+    button=t===0?'Pull gently':u===0?'Tug again':'One little tug'
+   }
+   if(n===4){
+    title='Four Nells waving from the orchard gate'
+    choose=true;hint='Pick a Nell, from left to right.'
+    button='Call again'
+    line=u<0?'‘Nell!’ Four little bells. Four little waves.':answers[u]
+   }
+  }
+  canvas.setAttribute('aria-label',title)
+  canvas.classList.toggle('scene',detail)
+  el('#quote').textContent=line
+  el('#how').textContent=hint
+  four.hidden=!choose
+  go.hidden=detail&&n===1&&t===0&&u!==1
+  go.textContent=button;again.textContent=other
+  next.textContent=n===4?'First cow':'Next cow'
+  tabs.forEach((b,j)=>pressed(b,n===j))
+  choices.forEach((b,j)=>{
+   pressed(b,u===j)
+   b.setAttribute('aria-label',(n===1?'Coat ':'Nell ')+(j+1))
+  })
+ }
+ function stop(){
+  cancelAnimationFrame(frame)
+  finish=null;drag=null
+  audio.stop()
+ }
+ function tween(ms,move){
+  const start=performance.now()
+  finish=()=>{finish=null;move(1);labels();render()}
+  function animate(now){
+   let r=clamp((now-start)/ms)
+   if(r===1||reduce.matches){finish();return}
+   move(r);render(false)
+   frame=requestAnimationFrame(animate)
+  }
+  frame=requestAnimationFrame(animate)
+ }
+ function settle(){
+  if(!finish)return
+  cancelAnimationFrame(frame);finish()
+ }
+ function choose(j,inside=false){
+  stop()
+  n=j;up=true;detail=inside;t=0;u=-1
+  ;[az,tilt]=poses[n]
+  labels()
+  if(inside&&n===4)answer(-1)
+  else render()
+ }
+ function turn(){
+  settle()
+  if(detail){choose(n);return}
+  let [a,b]=up?[0,-PI/2]:poses[n]
+  let x=az,y=tilt
+  a=x+Math.atan2(sin(a-x),cos(a-x))
+  up=!up
+  tween(685,v=>{az=mix(x,a,ease(v));tilt=mix(y,b,ease(v))})
+ }
+ function answer(j){
+  stop();u=j;t=0;labels()
+  if(n===1){
+   hear(j===3?3:5,0,.72)
+   render();return
+  }
+  if(u<0)[0,.44,.185,.81].forEach((delay,i)=>hear(i,delay,.68))
+  else hear(u)
+  tween(670,v=>{t=v})
+ }
+ function act(){
+  settle()
+  if(!detail){choose(n,true);return}
+  if(n===0){
+   if(t===1){choose(n,true);return}
+   let a=t,b=t===0?.57:1
+   let ms=a===0?1350:1060
+   hear(0,reduce.matches?0:ms/1000-.06)
+   tween(ms,v=>{t=mix(a,b,v)})
+  }else if(n===1){
+   if(t>0){choose(n,true);return}
+   if(u!==1)return
+   hear(4,reduce.matches?0:.76,.55);hear(4,reduce.matches?.36:1.42)
+   tween(1990,v=>{t=v})
+  }else if(n===2){
+   let a=t;hear(7,reduce.matches?0:.44)
+   tween(1540,v=>{t=mix(a,1-a,ease(v))})
+  }else if(n===3){
+   if(t>0){
+    if(u===0){choose(4,true);hear(5);return}
+    hear(5);u=0;tween(410,v=>{t=1+.084*sin(PI*v)});return
+   }
+   hear(6);tween(1990,v=>{t=v})
+  }else answer(-1)
+ }
+ tabs.forEach((b,j)=>b.onclick=()=>choose(j))
+ choices.forEach((b,j)=>b.onclick=()=>answer(j))
+ again.onclick=turn;go.onclick=act;next.onclick=()=>choose((n+1)%5)
+ canvas.addEventListener('pointerdown',e=>{
+  if(detail||e.button!==0||!e.isPrimary)return
+  settle()
+  canvas.setPointerCapture(e.pointerId)
+  drag=[e.clientX,e.clientY,az,tilt,e.pointerId]
+ })
+ canvas.addEventListener('pointermove',e=>{
+  if(!drag||drag[4]!==e.pointerId)return
+  let [x,y,a,b]=drag,k=5/canvas.clientWidth
+  az=a+(x-e.clientX)*k;tilt=min(PI/2,max(-PI/2,b+(e.clientY-y)*k))
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(()=>render(false))
+ })
+ function release(e){
+  if(!drag||drag[4]!==e.pointerId)return
+  drag=null;up=tilt>-.91;cancelAnimationFrame(frame);labels();render()
+ }
+ canvas.addEventListener('lostpointercapture',release)
+ canvas.addEventListener('click',e=>{
+  if(!detail)return
+  if(n===4||n===1&&t===0){
+   const x=(e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth
+   answer(min(3,max(0,Math.round((x-.184)*4.63))))
+  }else act()
+ })
+ canvas.addEventListener('keydown',e=>{
+  if(detail){
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}
+   return
+  }
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();turn();return}
+  if(!e.key.startsWith('Arrow'))return
+  e.preventDefault();settle()
+  az+=((e.key==='ArrowLeft')-(e.key==='ArrowRight'))*PI/8
+  tilt=min(PI/2,max(-PI/2,tilt+((e.key==='ArrowDown')-(e.key==='ArrowUp'))*PI/8))
+  up=tilt>-.91;labels();render()
+ })
+ choose(0)
+})()
+</script>
+</body>
+</html>

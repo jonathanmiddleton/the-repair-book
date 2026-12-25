@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take an end](#75--two-little-tugs)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Try the fifth pocket](#76--a-herd-of-one)
 
 ## 1 · The station clock
 
@@ -975,6 +975,16 @@ The film takes sixty seconds. Open the second download in a browser. Turn the so
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/two-little-tugs.mp4) · [Take an end each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/two-little-tugs.html) · [Read the letters](ledger/two-little-tugs.md) · [Four Nell Thimbles, for Reed](post/four-nell-thimbles.md)
 
 The film takes 55 seconds. Open the second download in a browser. Follow the reflection as far as you like, then choose **Tug**. Turn the sound on. Give the long green thread two little tugs. For the last picture choose **Paddle** and see what happens when you stop.
+
+## 76 · A Herd of One
+
+‘Mind you don’t put them all in the same warm pocket.’
+
+[![Four butter-yellow wax cows. One’s lying down, one’s on tiptoe, one’s just going to tread on a daisy. The fourth is keeping a little secret under her tummy.](press/a-herd-of-one.jpg)](ledger/a-herd-of-one.md)
+
+[Turn them over](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-herd-of-one.html) · [Read the letters](ledger/a-herd-of-one.md)
+
+Open the download in a browser. Drag a cow round to see her from every side. Each has a little story to play. Try the sound. If there are two of you, choose **Pass it on** before you try **All four**.
 
 ## A blank line
 

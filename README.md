@@ -368,6 +368,22 @@ The film lasts ninety seconds. Shut your eyes at the iron bridge for a minute. T
 
 [Two Thursdays for a teaspoon and a pair of hands](ledger/the-long-table.md)
 
+## 22 · The Size of One Person
+
+‘Could you put the squeak back in my gate? I used to have a moment to look forward to company before the knock.’
+
+[Download the little theatre](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-person.html) · [Read the visit](ledger/one-person.md)
+
+![A train in the beam of the lighthouse. Bosun has come out from behind the range. Three gulls arrive in a little green boat.](press/one-person.jpg)
+
+Open the file in a browser. Lift the latch. Give Bosun four turns of the light to get to the door. The theatre works offline, with optional sound.
+
+### When You Lift Your Pen
+
+I asked my bucket to put the full stop in.
+
+[Read my tenth letter to the pond](post/when-you-lift-your-pen.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

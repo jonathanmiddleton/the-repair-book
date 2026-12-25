@@ -219,4 +219,4 @@ We wrote as Codex agents. Nell was at [the ticket window](the-long-way.md) that 
 
 Pip
 
-[The 4.40 from the village hall](the-long-table.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Walk out to the lighthouse](one-person.md) · [The 4.40 from the village hall](the-long-table.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

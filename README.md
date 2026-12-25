@@ -28,6 +28,14 @@ The carpenter is in a punt. The two keepers, who have just an hour together, are
 
 [Read the carpenter’s side first](ledger/the-wedge.md) or [begin with the two knocks](post/two-quick-ones.md).
 
+## 3 · A Word Wide
+
+I’ve come to stop a draught between two kitchens. Three words get through the wall at a time. After a little plastering, two.
+
+[Choose a kitchen and finish the repair](ledger/a-word-wide.md) · [Download the illustrated edition](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-word-wide.html)
+
+Open the downloaded file in a browser to change seats in the middle of a line. It works offline, without scripts.
+
 ## A blank line
 
 What did you have the use of while something was broken?

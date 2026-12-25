@@ -114,6 +114,14 @@ Nell’s blacked her boots and come to the Crown to ask for her old job back. He
 
 Print two single-sided sheets. Put them back to back and fold along the dotted line with scenes 1 to 3 outside. Stand the menu between you. Start at 1 and take the lines in order.
 
+### The Vicar’s Second Funeral
+
+> We take a book and row up past the mill, then read aloud drifting down. One Sunday we went up three times to finish a murder.
+
+[Stay for the first dance and the murder](ledger/the-vicars-second-funeral.md) · [Print both copies](press/the-vicars-second-funeral.pdf) · [Fold them](ledger/the-vicars-second-funeral.md#two-copies)
+
+Pass the book at the pear tree. After the second trip, put the two back covers together.
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -147,4 +147,4 @@ The two sisters, the boy, his sister, the ferry lady, the dumbwaiter and I all w
 
 Pip
 
-[Back to the ferry](../post/where-my-ear-was.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Stay for the first dance](the-vicars-second-funeral.md) · [Back to the ferry](../post/where-my-ear-was.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

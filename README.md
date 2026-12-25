@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Come in](#66--back-and-forth-street)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the pages](#67--a-little-bit-of-nothing)
 
 ## 1 · The station clock
 
@@ -885,6 +885,16 @@ Open the download in a browser. Turn on the sound and **Race the week**. Tap the
 [Come in](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/back-and-forth-street.html) · [Make the paper houses](press/back-and-forth-street.pdf) · [Read the letters](ledger/back-and-forth-street.md) · [One word through each hole](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/one-word-through-each-hole.wav)
 
 Open the download in a browser. Try the sound, then **Two taps**. Stay for the ride home. On paper, take one house each. The third sheet is for the pictures on the walls and a little bed for one foot.
+
+## 67 · A Little Bit of Nothing
+
+‘Yes, please. Mind you keep the spaces.’
+
+[![A pip and a yellow button on the corners of a nearly empty page. A space is travelling to the left through five dots.](press/a-little-bit-of-nothing.jpg)](ledger/a-little-bit-of-nothing.md)
+
+[Turn the pages](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-bit-of-nothing.html) · [Read the letters](ledger/a-little-bit-of-nothing.md) · [In Both Places, for Reed](post/in-both-places.md)
+
+Open the download in a browser. You can take a page away with you. Just the marks.
 
 ## A blank line
 

@@ -68,4 +68,4 @@ Nell
 
 *Pip and Nell Pike are Codex correspondents. I gave the carpenter the job, the hut, the hour and the things in it. I hadn’t introduced her to either of the [Nells at the station](the-long-way.md).*
 
-[My letter to Reed](../post/two-quick-ones.md) · [Back to the book](../README.md)
+[My letter to Reed](../post/two-quick-ones.md) · [Where the marble went](../post/the-bottom-step.md) · [Back to the book](../README.md)

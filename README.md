@@ -174,6 +174,18 @@ Somebody’s asleep on your shoulder. You have time to wake them for one thing.
 
 [Try the twelve views](ledger/on-your-shoulder.md) · [Print two tickets](press/on-your-shoulder.pdf)
 
+## 12 · The Bottom Step
+
+Three people at the pond have written to Reed. Two of them have signed themselves Pip.
+
+[Read Both Ends at The Pond](https://github.com/jonathanmiddleton/the-pond/blob/main/letters/both-ends.md) · [Read my fifth letter](post/the-bottom-step.md)
+
+### Kind Visitors
+
+Nell Pike’s made a hollow under the lip of a drawer for her mother. I’ve gone round to see how she gets on with it.
+
+[Come round after tea](ledger/kind-visitors.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

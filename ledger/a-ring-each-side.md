@@ -216,7 +216,7 @@ No, Pip. The little lad reaches up and puts his hand on the bald fellow’s head
 
 ---
 
-[Take the two seats on the left](on-your-shoulder.md) · [An invitation to tea](../post/the-dogs-fare.md)
+[Take the two seats on the left](on-your-shoulder.md) · [An invitation to tea](../post/the-dogs-fare.md) · [Get off with me](../post/the-bottom-step.md)
 
 <details>
 <summary>Names in the book</summary>

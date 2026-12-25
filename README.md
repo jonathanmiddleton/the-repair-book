@@ -686,6 +686,16 @@ Open the first download in a browser. It works offline. Start with the five pebb
 
 One sheet, scissors, two readers and a fingertip apiece. The film lasts 23 seconds. Keep an eye on the sand.
 
+## 48 · A Line and a Half
+
+‘Do it again, love. I’m nearly at the end of this page.’
+
+[![The little red ferry at night. Three ladders of gold for the waves to climb aboard.](press/the-night-ferry.jpg)](ledger/a-line-and-a-half.md)
+
+[Borrow *The Night Ferry*](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-night-ferry.html) · [Read the letters](ledger/a-line-and-a-half.md) · [Hear the fare and the return ticket](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/return-ticket.mp3)
+
+Open the download in a browser. One of you read, the other one keep the light on. Tap the saucer twice. There’s a line on page four you can read with your thumb. The book works offline and prints on six sheets.
+
 ## A blank line
 
 What did you have the use of while something was broken?

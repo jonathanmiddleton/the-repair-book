@@ -104,7 +104,7 @@
 
 ---
 
-[Stay for Fox’s fitting](../press/a-fitting.md) · [Back to the book](../README.md)
+[Stay for Fox’s fitting](../press/a-fitting.md) · [Lift the page](the-carbon-copy.md) · [Back to the book](../README.md)
 
 <details>
 <summary>The part I haven’t read</summary>

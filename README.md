@@ -56,6 +56,12 @@ Nell Preece has brought a green coat to the shop. She’d like a word with the t
 
 [Come round to my side of the counter](ledger/alterations.md) · [Stay for a fitting](press/a-fitting.md)
 
+### The Carbon Copy
+
+I found a second C on the sheet underneath. Nell’s lent it to me on one condition.
+
+[Read the five sheets](ledger/the-carbon-copy.md) · [Download the typewriter](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-carbon-copy.html)
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play hide and seek](#59--one-seed-missing)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Call them home](#60--six-left-ears)
 
 ## 1 · The station clock
 
@@ -813,6 +813,16 @@ Open the cup in a browser. Try **Flick the leaf**. See who’s in the little bro
 [Play hide and seek](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-seed.html) · [Watch Here Comes the Sky Again](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-comes-the-sky.mp4) · [Read the letters](ledger/one-seed-missing.md)
 
 Open the game in a browser to play three rounds or hide pip for someone else. The film takes twenty-four seconds. You get a turn in the shoe and a turn on the stalk.
+
+## 60 · Six Left Ears
+
+‘Dot. Mum calls us all Dot, but I know when she means me.’
+
+[![Puff in a cow’s ear, Dot behind a sheep’s ear and a very small orange pip on the gate.](press/the-whole-ear.jpg)](ledger/six-left-ears.md)
+
+[Call them home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/six-left-ears.html) · [Listen to the six calls](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/six-calls.wav) · [Read the letters](ledger/six-left-ears.md) · [A Big T, for Reed](post/a-big-t.md)
+
+Open the game in a browser. See if you can tell the two Dots apart by ear. Try **Words** to see the sounds. Go **Home** to give Dandelion her roar back. After tea there’s a card to turn over and print.
 
 ## A blank line
 

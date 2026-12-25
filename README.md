@@ -80,6 +80,12 @@ Seven envelopes on the tray, all addressed to Nell. You have six words to tell o
 
 [Help me give out the post](ledger/any-letters.md) · [Fold the seven letters and send an eighth](press/any-letters.pdf)
 
+### Under the Door
+
+Something’s going on in there. You get nine and a half seconds to listen. I’d like to know what you do next.
+
+[Download the door with the sound inside](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/under-the-door.html) · [Read either side here](ledger/under-the-door.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

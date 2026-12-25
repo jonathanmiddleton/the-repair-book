@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Watch a little film](#70--how-heavy-the-sky-was)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Pull a thumb](#71--poff)
 
 ## 1 · The station clock
 
@@ -925,6 +925,16 @@ Open the download in a browser. Take turns with the screen or take both turns yo
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/how-heavy-the-sky-was.mp4) · [Read the letters](ledger/how-heavy-the-sky-was.md) · [Make Little Hole’s copy](press/the-underside-of-a-leaf.pdf) · [The Third Pip, for Reed](post/the-third-pip.md)
 
 One minute and twenty seconds. Watch for the smallest toe of Grass. For the print you’ll need a single sheet and a pair of scissors.
+
+## 71 · Poff!
+
+‘Could you knit me a knee pad? The k in knee says she knows how, but I can’t hear a word she says.’
+
+[![A little brown rabbit holding a mitten, high above the heads of the five letters in knock. The two k’s have hold of the same piece of wool.](press/poff.jpg)](ledger/poff.md)
+
+[Pull the thumb](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/poff.html) · [Read the letters](ledger/poff.md) · [Listen to the boat](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/wait-a-whisker.wav)
+
+Open the first download in a browser. Try the sound. Take turns at the top of the stairs. At the very end, hold **Door** down for a wink.
 
 ## A blank line
 

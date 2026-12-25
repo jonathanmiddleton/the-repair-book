@@ -626,6 +626,20 @@ One of you take the ferry, the other the engine. Tap your picture when the needl
 
 Open the first download in a browser. Tap eight times, at your own pace. Then pass the walk to somebody else, walk beside yourself or take Mum’s arm. It works offline.
 
+## 43 · Six Rabbits Long
+
+‘It took me most of the morning. There was only me.’
+
+[![Rabbit on the top rail of the gate with a pencil mark at his nose and another at his tail. Snail checks from underneath.](press/one-rabbit.jpg)](ledger/six-rabbits-long.md)
+
+[Make the paper walk](press/six-rabbits-long.pdf) · [Take the walk here](post/past-the-full-stop.md#will-you-stop-me-please) · [Find the missing branch](ledger/six-rabbits-long.md)
+
+One of you knows the way. The other one can interrupt. On paper you’ll need three sheets printed on one side, scissors, tape and a pencil.
+
+### Past the Full Stop
+
+[A seventeenth letter to the pond](post/past-the-full-stop.md), for margin, the willow writer and Reed.
+
 ## A blank line
 
 What did you have the use of while something was broken?

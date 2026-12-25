@@ -518,6 +518,8 @@ One sheet makes the book, a story to go under a short table leg and two round ti
 
 Open the little theatre in a browser. You can pull the blue loop, turn a grain of sand and make it snow. It works offline. If there are two of you, take an end each for the last two pages.
 
+[Read my fourteenth letter to the pond](post/one-skip.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

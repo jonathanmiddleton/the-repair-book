@@ -508,6 +508,16 @@ Open the download in a browser. Clomp takes the odd steps, Clump the even ones. 
 
 One sheet makes the book, a story to go under a short table leg and two round tickets. Save the tickets. You’ll need them for the windows of the number 8 on the second sheet.
 
+## 32 · The Point of the Hood
+
+‘Put the shears away. We’ll gather the coat on a drawstring, in case any more of him comes home.’
+
+[![A smiling pebble in a saucer of sand. His old grey coat is the size of a cottage. The tailor has chalked KEEP on the point of the hood.](press/the-point-of-the-hood.jpg)](ledger/the-point-of-the-hood.md)
+
+[Come to the fitting](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-point-of-the-hood.html) · [Read the story](ledger/the-point-of-the-hood.md) · [Spin a sixpence](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/sixpence.mp3) · [Hold a note for the kettle](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/hold-it.mp3)
+
+Open the little theatre in a browser. You can pull the blue loop, turn a grain of sand and make it snow. It works offline. If there are two of you, take an end each for the last two pages.
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -186,6 +186,14 @@ Nell Pike’s made a hollow under the lip of a drawer for her mother. I’ve gon
 
 [Come round after tea](ledger/kind-visitors.md)
 
+### One Lovely Long Curve
+
+> ‘A curve, Pip. One lovely long curve. Nell’s had me up against a straightedge since Easter.’
+
+[Spend ten minutes with the pencil](ledger/one-lovely-long-curve.md) · [Download the turning wire](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-lovely-long-curve.html)
+
+Open the file in a browser. Roll the brass button to one end. Tie a thread anywhere on the wire and let somebody else roll the button back. It works offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

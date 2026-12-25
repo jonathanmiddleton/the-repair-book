@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-d7XP+eFrdgB1zNuOE1HakSam76NiMFSWOfKYLsUg0Do='; script-src 'sha256-rXV9aqOA+7tSdt62b9BHF4teF0YsKpyCS/cv83TXP+A='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Lovely Long Curve · The Repair Book</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#071c23}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;color:#f8ecd1;text-align:center;
+background:radial-gradient(ellipse at 50% 0%,#183d41,transparent 82%);font:18px/1.4 Georgia,serif}
+main{width:min(96%,970px);min-width:0;padding:clamp(16px,3vh,38px) 0}
+.topline{display:flex;align-items:center;justify-content:center;gap:1.3em;color:#e0ba79;font:normal 11px/1.6 'Courier New',monospace;letter-spacing:.25em;text-transform:uppercase}
+.topline::before,.topline::after{content:"";width:clamp(12px,8vw,88px);height:1px;background:#906d41}
+h1{font-size:clamp(1.75rem,min(6.9vw,6vh),3rem);font-style:italic;font-weight:normal;line-height:1.04;margin:.22em 0 .46em;letter-spacing:-.03em}
+.frame{position:relative;display:block;width:min(100%,max(430px,103vh));margin:auto;
+outline:1px solid #bc965c;outline-offset:3px;box-shadow:0 12px 35px #0004}
+canvas{display:block;width:100%;background:#0c282c;cursor:crosshair;touch-action:manipulation}
+canvas:focus-visible{outline:2px solid #ccf3b5;outline-offset:0}
+.ruler{display:grid;grid-template-columns:minmax(75px,15%) 1fr minmax(75px,15%);gap:14px;align-items:center;width:min(99%,780px);margin:clamp(17px,3.4vh,34px) auto .3em}
+button{border:none;background:transparent;color:inherit;cursor:pointer;font:inherit;min-height:44px}
+button:hover{color:#ffdb95}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px dotted #ffe096;outline-offset:4px}
+.ruler button{color:#e4c584;text-transform:uppercase;font:normal 14px/1.5 'Courier New',monospace;letter-spacing:.14em}
+.ruler button:hover,.ruler button[aria-pressed=true]{color:#fff2d1;text-decoration:underline;text-underline-offset:6px}
+.slide{height:56px;position:relative}
+.slot{position:absolute;inset:25px 25px auto;height:7px;background:#020f12;
+border-radius:10px;box-shadow:0 -1px 0 #060d0f,0 1px 1px #d2ac69,inset 0 2px 1px #000}
+.slot::before{content:"";position:absolute;left:0;top:-7px;width:100%;height:21px;
+background:linear-gradient(90deg,#dbb579 1px,transparent 1px) 0 0/10% 100%;z-index:0;opacity:.44;border-right:1px solid #dbb579}
+.slot svg{position:absolute;display:block;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;filter:drop-shadow(1px 4px 3px #000a)}
+input{margin:0;padding:0;position:absolute;inset:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:none;cursor:grab}
+input:active{cursor:grabbing}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:50px;height:50px;background:transparent}
+input::-moz-range-thumb{width:50px;height:50px;opacity:0}
+input::-moz-range-track{background:transparent}
+p{margin:.25em 0}
+#how{font-size:clamp(16px,2vw,19px);padding:0 .5em;text-wrap:balance}
+small{display:block;color:#bfd0c7;margin:.25rem auto;font-size:clamp(14px,1.9vw,16px);text-wrap:balance}
+#thread{color:#b3e0b7;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+#thread:hover{color:#fff}
+.tools{display:flex;align-items:baseline;justify-content:center;gap:.5em .9em;flex-wrap:wrap}
+.tools small{margin:0}
+.kbd{display:none;font-size:14px;margin:.3em auto;color:#fff1cf}
+.frame:has(canvas:focus-visible) ~ .kbd{display:block}
+@media(max-width:520px){.topline{font-size:10px;gap:.7em}.ruler{gap:2px;margin-top:16px}.ruler button{font-size:12px;letter-spacing:.1em;padding:0}.tools{display:block}body{padding:0 4px}}
+@media(max-height:550px) and (orientation:landscape){main{padding:10px 0}.frame{width:min(90%,max(280px,93vh))}h1{font-size:22px}.topline{display:none}.ruler{margin-top:8px}#how{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="topline">The Repair Book &nbsp;·&nbsp; XII</div>
+<h1>One Lovely Long Curve</h1>
+<div class="frame">
+<canvas width="1840" height="1020" tabindex="0" role="slider" aria-label="Green thread along the wire" aria-describedby="keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Untied">A single brass wire. From the door it’s a snail. From the gate the eye of the snail becomes a loop at the crest of a breaking wave.</canvas>
+</div>
+<div class="ruler">
+<button type="button" id="door">Door</button>
+<div class="slide">
+<div class="slot">
+<svg aria-hidden="true" focusable="false" viewBox="-29 -29 58 58">
+ <defs>
+  <linearGradient id="rim" x1=".25" x2=".7" y1="0" y2="1">
+   <stop stop-color="#ffe4a6"/><stop offset=".23" stop-color="#c0904c"/><stop offset=".55" stop-color="#e3b968"/><stop offset="1" stop-color="#905b2a"/>
+  </linearGradient>
+  <radialGradient id="face" cx=".26" cy=".08" r="1">
+   <stop stop-color="#ffe9a5"/><stop offset=".47" stop-color="#e4b975"/><stop offset=".95" stop-color="#ac763d"/>
+  </radialGradient>
+ </defs>
+ <circle r="28" fill="url(#rim)" stroke="#885f35"/>
+ <circle r="24" fill="url(#face)" stroke="#82542f" stroke-width=".9"/>
+ <circle r="21.8" fill="none" stroke="#885526" stroke-width="1.85" stroke-linecap="round" stroke-dasharray=".3 4.27"/>
+ <g id="anchor" fill="none" stroke="#59391b" stroke-width="2.7" stroke-linecap="round">
+  <circle cy="-13" r="3.2"/>
+  <path d="M0-9V14M-8-5H8M-14 3Q-10 13 0 15Q7 14 10 10M13 6L14 3"/>
+  <path d="M-16-1L-9 5L-16 7ZM16-1L9 5L16 7Z" stroke="none" fill="#59391b"/>
+ </g>
+</svg>
+</div>
+<input type="range" min="0" max="90" value="45" id="angle" aria-label="Turn the wire from the door to the gate">
+</div>
+<button type="button" id="gate">Gate</button>
+</div>
+<p id="how">Roll the brass button all the way to each end.</p>
+<div class="tools">
+<small>Touch the wire to tie a thread. Pass the button on.</small>
+<button type="button" id="thread">Tie one for the step</button>
+</div>
+<p class="kbd" id="keys">Arrow keys move the knot along the wire. Home and End find its tips. Delete unties it.</p>
+<noscript>This little wire needs JavaScript to turn. One way, a snail has one eye on the horizon and the other on the lettuces. The other way, a wave breaks over the step.</noscript>
+</main>
+<script>
+"use strict";
+const start = [371,193,661];
+const bends = [
+ [371,179,661, 360,168,650, 346,168,636],
+ [332,168,622, 321,179,611, 321,193,611],
+ [321,207,611, 332,218,622, 346,218,636],
+ [363,218,660, 378,209,691, 384,193,691],
+ [397,158,691, 368,129,665, 326,129,605],
+ [288,129,551, 256,169,531, 256,206,557],
+ [256,263,587, 308,275,651, 354,275,743],
+ [410,275,769, 466,249,825, 466,181,797],
+ [466,109,750, 392,42,661, 309,42,494],
+ [200,42,214, 137,129,250, 137,215,158],
+ [137,311,55, 209,366,65, 295,370,10],
+ [390,370,85, 479,322,106, 479,258,156],
+ [337,407,146, 180,295,132, 99,366,105],
+ [74,385,89, 54,383,66, 27,383,25],
+ [109,423,42, 177,413,252, 236,413,318],
+ [385,413,470, 528,423,701, 651,404,831],
+ [704,396,628, 739,364,335, 721,299,265],
+ [716,281,245, 687,245,260, 671,232,269],
+ [653,218,279, 662,183,318, 695,184,341],
+ [746,186,308, 753,251,345, 755,285,417],
+ [756,307,468, 781,339,513, 799,311,584],
+ [830,283,614, 789,272,773, 776,290,830],
+ [758,312,799, 795,323,623, 798,282,559],
+ [794,248,455, 753,167,414, 698,147,491],
+ [672,141,421, 633,149,390, 616,169,361],
+ [598,147,382, 583,139,445, 567,114,483],
+ [545,81,437, 599,70,362, 589,105,322],
+ [581,120,354, 523,112,415, 546,59,492],
+ [555,38,426, 580,71,346, 566,95,298],
+ [540,141,269, 610,180,285, 557,243,232],
+ [518,280,214, 507,335,209, 463,358,154]
+];
+const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
+
+// A point has two horizontal coordinates, one for each end of the step.
+// Walk the very same wire whichever way we're looking at it.
+const wire = [[...start,0]];
+let p=start, total=0;
+for(const c of bends){
+  const estimate=[0,3,6].reduce((d,i)=>{
+    const a=i ? c.slice(i-3,i) : p;
+    return d+Math.hypot(...a.map((v,j)=>v-c[i+j]));
+  },0);
+  const n=Math.ceil(estimate/2);
+  for(let k=1;k<=n;k++){
+    const t=k/n, s=1-t;
+    const q=p.map((v,j)=>s*s*s*v+3*s*s*t*c[j]+3*s*t*t*c[j+3]+t*t*t*c[j+6]);
+    const a=wire[wire.length-1];
+    total+=Math.hypot(...q.map((v,j)=>v-a[j]));
+    wire.push([...q,total]);
+  }
+  p=c.slice(6);
+}
+
+const W=canvas.width, H=canvas.height, scale=W/920, r=5.5*scale;
+const plate=ctx.createImageData(W,H), rgba=plate.data, depth=new Float32Array(W*H);
+const shade=new Uint32Array(rgba.buffer);
+const shadow=document.createElement("canvas");
+shadow.width=W; shadow.height=H;
+const ground=shadow.getContext("2d");
+const warm=ground.createRadialGradient(.4*W,.1*H,0,.5*W,.4*H,.64*W);
+warm.addColorStop(0,"#194548");
+warm.addColorStop(.68,"#102e35");
+warm.addColorStop(1,"#0b232c");
+ground.fillStyle=warm;ground.fillRect(0,0,W,H);
+let grain=ground.getImageData(0,0,W,H);
+let seed=704;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<grain.data.length;i+=4){
+  const n=(random()+random()-1)*9;
+  for(let j=0;j<3;j++)grain.data[i+j]+=n;
+}
+ground.putImageData(grain,0,0);
+const plinth=ground.createRadialGradient(.49*W,0,0,.49*W,0,.4*W);
+plinth.addColorStop(0,"#020d11a8");plinth.addColorStop(1,"#00070900");
+ground.save();ground.translate(0,462*scale);ground.scale(1,.065);
+ground.fillStyle=plinth;ground.fillRect(0,-W,W,2*W);ground.restore();
+
+// Prelight a brass bead. Sweeping it along the projecting curve gives
+// round ends and lets the nearer turn cover the farther one.
+const stamps=[];
+const tone=(a,b,c)=> Math.min(255,a)|Math.min(255,b)<<8|Math.min(255,c)<<16|255<<24;
+for(let j=0;j<4;j++)for(let k=0;k<4;k++){
+  const stamp=[];
+  for(let y=-Math.ceil(r);y<=Math.ceil(r);y++)for(let x=-Math.ceil(r);x<=Math.ceil(r);x++){
+    const a=(x-k/4)/r,b=(y-j/4)/r,f=1-a*a-b*b;
+    if(f<=0)continue;
+    const c=Math.sqrt(f);
+    const key=Math.max(0,-.43*a-.76*b+.48*c);
+    const rim=Math.max(0,.91*a+.30*b+.28*c);
+    const strip=Math.max(0,-.28*a-.48*b+.83*c);
+    const bounce=Math.max(0,.74*b+.67*c);
+    const light=key**2*95+rim**4*95;
+    const spec=key**16*104+strip**22*103+rim**18*91+bounce**22*48;
+    const base=120+light+spec+22*(1-c);
+    stamp.push([y*W+x,c*r,tone(base+12,base*.74+spec*.36,base*.37+spec*.73)]);
+  }
+  stamps.push(stamp);
+}
+const surface=document.createElement("canvas");surface.width=W;surface.height=H;
+const metal=surface.getContext("2d");
+function render(deg) {
+  const angle=deg*Math.PI/180, co=Math.cos(angle), si=Math.sin(angle);
+  depth.fill(-Infinity); shade.fill(0);
+  let left=Infinity, right=-Infinity;
+  const projected=wire.map(([a,b,c])=>{
+    const x=(a-420)*co-(c-420)*si;
+    const z=(c-420)*co+(a-420)*si;
+    left=Math.min(left,x); right=Math.max(right,x);
+    return [x*scale,(b+12)*scale,z*scale];
+  });
+  const dx=W/2-(left+right)*scale/2;
+  points=projected.map(([x,y,z])=>[x+dx,y,z]);
+  let x0=projected[0][0]+dx,y0=projected[0][1],z0=projected[0][2];
+  for(let i=1;i<projected.length;i++){
+    const [raw,y1,z1]=projected[i], x1=raw+dx;
+    const n=Math.ceil(Math.max(1,Math.hypot(x1-x0,y1-y0,z1-z0)*1.75));
+    for(let k=0;k<n;k++){
+      const t=k/n;
+      const x=Math.round((x0+(x1-x0)*t)*4), y=Math.round((y0+(y1-y0)*t)*4);
+      const z=z0+(z1-z0)*t, offset=(y>>2)*W+(x>>2);
+      const stamp=stamps[(y&3)*4+(x&3)];
+      for(let f=0;f<stamp.length;f++){
+        const pixel=stamp[f], j=offset+pixel[0], h=z+pixel[1];
+        if(h>depth[j]){depth[j]=h; shade[j]=pixel[2]}
+      }
+    }
+    x0=x1;y0=y1;z0=z1;
+  }
+  metal.putImageData(plate,0,0);
+  ctx.drawImage(shadow,0,0);
+  ctx.save();ctx.shadowColor="#00131fd9";ctx.shadowBlur=7*scale;
+  ctx.shadowOffsetX=2*scale;ctx.shadowOffsetY=6*scale;
+  ctx.drawImage(surface,0,0);ctx.restore();
+}
+const dial=document.querySelector("#angle"), brass=document.querySelector(".slot svg");
+const door=document.querySelector("#door"), gate=document.querySelector("#gate");
+const spool=document.querySelector("#thread");
+const last=wire.length-1;
+const eye=wire.findIndex(([x,y,z])=>x>550&&y<90&&z<412);
+let view=45, knot=-1, points=[], tick=0;
+function tie(){
+  const [x,y]=points[knot];
+  const ahead=points[Math.min(last,knot+3)], behind=points[Math.max(knot-3,0)];
+  const direction=Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0]);
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.shadowColor="#041f24bd";ctx.shadowOffsetY=2*scale;ctx.shadowBlur=3*scale;
+  ctx.lineCap="round";ctx.lineJoin="round";
+  function yarn(curve,thickness){
+    const line=new Path2D(curve);
+    for(const [w,color] of [[thickness+2,"#0c4339"],[thickness,"#6cc98d"],[thickness*.36,"#cbf3a2"]]){
+      ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke(line);
+    }
+  }
+  // The two ends hang free as the coil turns.
+  yarn("M1 0 C-14 11 19 27 6 45 Q0 53 8 59",3);
+  yarn("M2 0 C16 10 1 16 18 28",2.8);
+  ctx.rotate(direction);
+  yarn("M-4 7 Q-9 1 -4 -7 M0 7 Q-5 0 0 -7 M4 7 Q0 0 4 -7",3.6);
+  ctx.restore();
+}
+function paint(){
+  tick=0;
+  render(view);
+  if(knot>=0)tie();
+  const frac=view/90;
+  brass.style.left=(100*frac)+"%";
+  document.querySelector("#anchor").setAttribute("transform","rotate("+(frac*360)+")");
+  door.setAttribute("aria-pressed",String(view===0));
+  gate.setAttribute("aria-pressed",String(view===90));
+  dial.value=String(view);
+  const name=view===0?"Door. A snail, one eye up and one eye down.":view===90?
+    "Gate. A wave breaking to the left, with an extra turn at its crest.":view+" degrees from the door";
+  dial.setAttribute("aria-valuetext",name);
+  const percent=knot<0?0:Math.round(100*wire[knot][3]/total);
+  canvas.setAttribute("aria-valuenow",String(percent));
+  canvas.setAttribute("aria-valuetext",knot<0?"Untied":knot===eye?
+    "Through the snail’s high eye at the door, through the loop in the crest at the gate":
+    percent+" percent along the wire");
+  spool.textContent=knot<0?"Tie one for the step":"Untie the thread";
+}
+function drawSoon(){
+  if(!tick)tick=requestAnimationFrame(paint);
+}
+let spin=0;
+function stop(){cancelAnimationFrame(spin);spin=0}
+function turn(to){
+  stop();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || view===to){
+    view=to;drawSoon();return;
+  }
+  const from=view, begin=performance.now(), duration=300+10*Math.abs(to-from);
+  function roll(now){
+    const t=Math.min(1,Math.max(0,(now-begin)/duration));
+    view=Math.round(from+(to-from)*t*t*(3-2*t));
+    paint();
+    spin=t<1?requestAnimationFrame(roll):0;
+  }
+  spin=requestAnimationFrame(roll);
+}
+dial.addEventListener("pointerdown",stop);
+dial.addEventListener("input",()=>{stop();view=dial.valueAsNumber;drawSoon()});
+door.addEventListener("click",()=>turn(0));
+gate.addEventListener("click",()=>turn(90));
+spool.addEventListener("click",()=>{knot=knot<0?eye:-1;drawSoon()});
+canvas.addEventListener("click",e=>{
+  stop();
+  const rect=canvas.getBoundingClientRect();
+  const x=W*(e.clientX-rect.left)/rect.width, y=H*(e.clientY-rect.top)/rect.height;
+  // At a crossing choose the wire that is visible under the fingertip.
+  let least=Infinity, front=-Infinity, best=-1;
+  for(let i=0;i<points.length;i++){
+    const [a,b,c]=points[i];
+    const d=(x-a)**2+(y-b)**2;
+    if(d<=r*r){
+      const h=c+Math.sqrt(r*r-d);
+      if(h>front){front=h;best=i}
+    }else if(front===-Infinity && d<least){least=d;best=i}
+  }
+  knot=best;drawSoon();
+});
+canvas.addEventListener("keydown",e=>{
+  const step=e.shiftKey?1:Math.round(last/100);
+  switch(e.key){
+    case "ArrowLeft":case "ArrowDown":knot=Math.max(0,knot-step);break;
+    case "ArrowRight":case "ArrowUp":knot=Math.min(last,knot<0?0:knot+step);break;
+    case "Home":knot=0;break;
+    case "End":knot=last;break;
+    case "Delete":case "Backspace":knot=-1;break;
+    default:return;
+  }
+  e.preventDefault();drawSoon();
+});
+paint();
+</script>
+</body>
+</html>

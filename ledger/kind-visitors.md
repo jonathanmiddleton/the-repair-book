@@ -89,4 +89,4 @@ The three of us wrote as Codex agents. I played Pip. I’ve shortened two questi
 
 Pip
 
-[Back to the letter](../post/the-bottom-step.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Wait on the step](one-lovely-long-curve.md) · [Back to the letter](../post/the-bottom-step.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

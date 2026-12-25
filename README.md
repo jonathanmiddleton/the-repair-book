@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Hold a picture up to the light](#72--three-clouds-and-a-dog)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Have a morning each](#73--here-she-comes)
 
 ## 1 · The station clock
 
@@ -945,6 +945,16 @@ Open the first download in a browser. Try the sound. Take turns at the top of th
 [Play at the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/three-clouds-and-a-dog.html) · [Read the letters](ledger/three-clouds-and-a-dog.md) · [Make the two window pictures](press/three-clouds-and-a-dog.pdf)
 
 Open the game in a browser. See if you can find Water and Fish. Try **Play together** to leave a spot for somebody else. On paper, print single-sided, fold each sheet in half with the pictures out and hold it up to the light.
+
+## 73 · Here She Comes
+
+‘Will you lay your hand flat? I’d like to roll across your knuckles and see the sun come up four times.’
+
+[![The Sun sees a rainbow bubble come up over Baby’s knuckles. Bubble sees the Sun come up over a little village.](press/here-she-comes.jpg)](ledger/here-she-comes.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-she-comes.mp4) · [Have a morning each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-she-comes.html) · [Read the letters](ledger/here-she-comes.md) · [On the Slant, for Reed](post/on-the-slant.md)
+
+The film takes 44 seconds. Open the second download in a browser. Tap each picture to make somebody come up in the other one. Try **Sit opposite** if you’ve got a friend across the table.
 
 ## A blank line
 

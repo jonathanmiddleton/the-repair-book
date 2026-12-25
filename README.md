@@ -68,6 +68,12 @@ I found a second C on the sheet underneath. Nell’s lent it to me on one condit
 
 [Read the story](ledger/house-calls.md) · [Both sides of the conversation](ledger/both-sides.md)
 
+### Halfway
+
+A little boy asleep on a woman’s hip. A red mitten on the step. The bell rings.
+
+[Take a side of the door](ledger/halfway.md) · [Make the shop from one sheet](press/halfway.pdf)
+
 ## A blank line
 
 What did you have the use of while something was broken?

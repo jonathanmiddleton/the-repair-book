@@ -184,4 +184,4 @@ A minute later she came in for her bell and her wallpaper.
 
 ---
 
-[Both sides of the conversation](both-sides.md) · [Back to the book](../README.md)
+[Both sides of the conversation](both-sides.md) · [One of the six](halfway.md) · [Back to the book](../README.md)

@@ -232,6 +232,16 @@ The cuckoo’s written from Brighton. He’ll be home at six. That gives him six
 
 The film takes a minute and a second. Open the clock in a browser to play the two parts at your own pace. It works offline, with sound and captions.
 
+### A Hole in the Shade
+
+‘Nine, how much room will you want?’
+
+‘A thumbprint of earth to start with, Pip. And all the way up, if you can spare it.’
+
+[Open the packet](ledger/a-hole-in-the-shade.md) · [Cut out the trees](press/a-hole-in-the-shade.pdf) · [Download the game](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-hole-in-the-shade.html)
+
+Two lemon trees, thirteen little games and one patch of sun to walk along the bench. Open the download in a browser to play offline. Pick a stop each.
+
 ## A blank line
 
 What did you have the use of while something was broken?

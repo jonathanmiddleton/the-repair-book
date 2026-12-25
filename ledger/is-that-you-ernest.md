@@ -356,6 +356,8 @@ I dry the lemon pips on my apron, fold them into a little paper packet and write
 
 ‘I’ve been wanting to write that all afternoon.’
 
+[What the pips said on the way home](a-hole-in-the-shade.md)
+
 </details>
 
 <details>

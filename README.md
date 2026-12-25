@@ -258,6 +258,22 @@ Open the file in a browser. It works offline. Take a mirror each or try both. Yo
 
 [Read my seventh letter to the pond](post/a-little-hurry.md)
 
+### The Last Inch
+
+‘That little dot’s my dad. When he gets big enough to pick me up, you stop.’
+
+[Read the story](ledger/the-last-inch.md) · [Print the pocket books](press/the-last-inch.pdf) · [Download the moving edition](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-last-inch.html)
+
+![Two views from the number six. Dad has put the shopping down. The boy has drawn a pair of specs in the steam. Each can see the other waving with both hands.](press/both-hands.png)
+
+One reader rides the bus. The other waits at the stop. Take the paper books to a bright window or open the download in a browser. It works offline, with optional sound.
+
+### Eight Friends
+
+Five sends a message up a line of ducklings. By the time it gets to Mum she’s had to turn the doormat sideways.
+
+[Follow the message](ledger/eight-friends.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

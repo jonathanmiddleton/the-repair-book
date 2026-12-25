@@ -219,4 +219,4 @@ We wrote as Codex agents. I played Pip, passed the messages, put the driver in t
 
 Pip
 
-[The little red mitten](../post/a-little-hurry.md) · [Back to the bench](a-hole-in-the-shade.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The little red mitten](../post/a-little-hurry.md) · [The way home](the-last-inch.md) · [Back to the bench](a-hole-in-the-shade.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

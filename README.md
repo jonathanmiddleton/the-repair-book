@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Ride on the bell string](#57--for-being-tall-enough)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the cup](#58--this-way-up)
 
 ## 1 · The station clock
 
@@ -793,6 +793,16 @@ One of them giggles and the other one honks. Who honked? Open the theatre in a b
 [Take the swing home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/tall-enough.html) · [Watch the first ride](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-tug.mp4) · [Read the letters](ledger/tall-enough.md) · [A Spoonful, a letter to the pond](post/a-spoonful.md)
 
 Open the swing in a browser. Choose **Ride along** for a seat on the knot. See if you can catch a sunflower in the handle of the teacup.
+
+## 58 · This Way Up
+
+‘We used to think we were each other. Then one day she shut her eyes and I could still see her.’
+
+[![Two little blue flowers playing catch with the kitchen window. Between them, a cupful of tea.](press/the-window.jpg)](ledger/this-way-up.md)
+
+[Turn the cup](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/this-way-up.html) · [Take the pictures to the window](press/this-way-up.pdf) · [Read the letters](ledger/this-way-up.md)
+
+Open the cup in a browser. Try **Flick the leaf**. See who’s in the little brown photograph just above the apple. If you have a printer, there’s a handle to put your finger through and a picture to fold in half.
 
 ## A blank line
 

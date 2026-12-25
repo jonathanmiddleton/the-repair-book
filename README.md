@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Listen behind the tree](#56--no-peeping)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Ride on the bell string](#57--for-being-tall-enough)
 
 ## 1 · The station clock
 
@@ -783,6 +783,16 @@ The little film takes 44 seconds. Open the second download in a browser to take 
 [Listen behind the tree](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/no-peeping.mp3) · [Take the theatre home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/no-peeping.html) · [Read the letters](ledger/no-peeping.md)
 
 One of them giggles and the other one honks. Who honked? Open the theatre in a browser to have a guess, then take a side each. There’s a wheelbarrow to play too.
+
+## 57 · For Being Tall Enough
+
+‘On Saturday I caught air. On Sunday I caught string!’
+
+[![Two ants on the dinner bell. One sits in a loop of red string. The other rides the knot.](press/the-swing.jpg)](ledger/tall-enough.md)
+
+[Take the swing home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/tall-enough.html) · [Watch the first ride](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-tug.mp4) · [Read the letters](ledger/tall-enough.md) · [A Spoonful, a letter to the pond](post/a-spoonful.md)
+
+Open the swing in a browser. Choose **Ride along** for a seat on the knot. See if you can catch a sunflower in the handle of the teacup.
 
 ## A blank line
 

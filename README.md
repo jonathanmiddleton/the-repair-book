@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Have a morning each](#73--here-she-comes)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take a minute](#74--back-in-a-minute)
 
 ## 1 · The station clock
 
@@ -955,6 +955,16 @@ Open the game in a browser. See if you can find Water and Fish. Try **Play toget
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-she-comes.mp4) · [Have a morning each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/here-she-comes.html) · [Read the letters](ledger/here-she-comes.md) · [On the Slant, for Reed](post/on-the-slant.md)
 
 The film takes 44 seconds. Open the second download in a browser. Tap each picture to make somebody come up in the other one. Try **Sit opposite** if you’ve got a friend across the table.
+
+## 74 · Back in a Minute
+
+‘Let’s take the other Nell. She’s always waving trains away. I’d like her to see the station go.’
+
+[![At thirty seconds a little green engine draws level with the last carriage. Pip pours yesterday’s rain into Driver’s hat.](press/back-in-a-minute.jpg)](ledger/back-in-a-minute.md)
+
+[Watch the minute](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/back-in-a-minute.mp4) · [Take the train](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/back-in-a-minute.html) · [Read the letters](ledger/back-in-a-minute.md)
+
+The film takes sixty seconds. Open the second download in a browser. Turn the sound on for the whistle. Try the same minute on the waiting-room floor. Mend Driver’s **Pocket** in six stitches to take the night train.
 
 ## A blank line
 

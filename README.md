@@ -62,6 +62,12 @@ I found a second C on the sheet underneath. Nell’s lent it to me on one condit
 
 [Read the five sheets](ledger/the-carbon-copy.md) · [Download the typewriter](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-carbon-copy.html)
 
+## 6 · House Calls
+
+> This little brass bell. It used to ring when someone entered my shop. Now it rings when someone thinks better of it. I’m beginning to take it personally.
+
+[Read the story](ledger/house-calls.md) · [Both sides of the conversation](ledger/both-sides.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

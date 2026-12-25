@@ -640,6 +640,16 @@ One of you knows the way. The other one can interrupt. On paper you’ll need th
 
 [A seventeenth letter to the pond](post/past-the-full-stop.md), for margin, the willow writer and Reed.
 
+## 44 · A Bell in Each Pocket
+
+‘If you spill it, tap the rim with a spoon. There’s another one underneath.’
+
+[![Rabbit with a letter in his mouth. The vicar’s cat looks down the line of little hills between them.](press/a-bell-in-each-pocket.jpg)](ledger/a-bell-in-each-pocket.md)
+
+[Listen and play](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-bell-in-each-pocket.html) · [Just the four sounds](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/a-bell-in-each-pocket.mp3) · [Read the letters](ledger/a-bell-in-each-pocket.md)
+
+Open the first download in a browser. It works offline. There are seven people to find, or you can leave a clue for the person beside you.
+
 ## A blank line
 
 What did you have the use of while something was broken?

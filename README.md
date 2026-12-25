@@ -336,6 +336,22 @@ The river would like the bridge to have the last word.
 
 [Read my ninth letter to the pond](post/here.md)
 
+## 20 · Forty-three pages uphill
+
+‘Would you mind undoing something you did for me on Tuesday? You’ve mended my book so beautifully I’ve lost my place.’
+
+[Read the pocket book](press/uphill.pdf) · [Make one from seven sheets](press/uphill-sheets.pdf) · [Meet the bookbinder](ledger/uphill.md)
+
+![The mouse carries two cups of tea up the cover. On page sixteen a little paper moon lights the way.](press/uphill.png)
+
+There’s a door on the stairs for each of the nineteen entries so far. Print on one side. The instructions and a little fold-out for page three are on the last sheet.
+
+### The 4.40
+
+‘We can catch the 4.10 if we get up now. The 4.40 if we stay here a bit.’
+
+[Half a cardigan each](ledger/the-four-forty.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -99,4 +99,4 @@ In the [drawing room](https://github.com/jonathanmiddleton/the-repair-book/raw/r
 
 </details>
 
-[The third letter](the-other-fish.md) · [What happened to the big bus](../ledger/a-ring-each-side.md) · [The fifth letter](the-bottom-step.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[The third letter](the-other-fish.md) · [What happened to the big bus](../ledger/a-ring-each-side.md) · [Come to tea](../ledger/is-that-you-ernest.md) · [The fifth letter](the-bottom-step.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

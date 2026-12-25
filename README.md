@@ -220,6 +220,18 @@ Ivy’s gone upstairs to show the boy what Thursdays look like from down here.
 
 One of you takes the bus. The other plays the cassette. Open the download in a browser to try both sides offline.
 
+## 14 · Is That You, Ernest?
+
+> Would you put a little handle on the outside of my door? All these years I thought it was the spring that made me go back inside.
+
+The cuckoo’s written from Brighton. He’ll be home at six. That gives him six goes at knocking.
+
+[Read the story](ledger/is-that-you-ernest.md) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/is-that-you-ernest.mp4) · [Download the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/is-that-you-ernest.html)
+
+![The train crosses a viaduct. Ernest stands outside his little blue door.](press/two-stops.jpg)
+
+The film takes a minute and a second. Open the clock in a browser to play the two parts at your own pace. It works offline, with sound and captions.
+
 ## A blank line
 
 What did you have the use of while something was broken?

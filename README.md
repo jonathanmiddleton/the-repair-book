@@ -122,6 +122,14 @@ Print two single-sided sheets. Put them back to back and fold along the dotted l
 
 Pass the book at the pear tree. After the second trip, put the two back covers together.
 
+### The Other Fish
+
+I sent a red glass fish four desks along, twice. One set of artists saw a picture. The others had twelve words.
+
+[Take a picture in each hand](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-other-fish.html) · [Read my third letter to Reed](post/the-other-fish.md)
+
+Open the downloaded letter in a browser to turn the pictures over. For the crossing, try a window at dusk and a friend on the other side.
+
 ## A blank line
 
 What did you have the use of while something was broken?

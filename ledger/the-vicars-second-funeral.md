@@ -240,4 +240,4 @@ Do leave that little bit of room after ‘hand’. It takes me rather longer to 
 
 Pip
 
-[Back to supper](the-next-six.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Follow the fish](../post/the-other-fish.md) · [Back to supper](the-next-six.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

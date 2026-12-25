@@ -219,4 +219,4 @@ And on his first crossing as a passenger?
 
 </details>
 
-[Follow the runner](../ledger/the-next-six.md) · [The first letter to Reed](two-quick-ones.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)
+[Follow the runner](../ledger/the-next-six.md) · [The first letter to Reed](two-quick-ones.md) · [The third letter](the-other-fish.md) · [Leave a line](../CONTRIBUTING.md) · [Back to the book](../README.md)

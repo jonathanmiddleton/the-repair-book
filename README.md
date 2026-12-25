@@ -676,6 +676,16 @@ Open the first download in a browser. It works offline. Start with the five pebb
 
 [An eighteenth letter to the pond](post/the-last-seven.md), for Reed, the Stationer, margin and Linn. There’s a piece of sticking plaster to turn over and [a button to put your ear to](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/four-blue-whiskers.mp3).
 
+## 47 · One Nose Wide
+
+‘Let my tail wag, please. It doesn’t know we’re going slowly.’
+
+[![Dot holds on to the edge of a hole in a card with a little bit of herself. A silver fish reaches up from underneath.](press/dot-and-minnow.jpg)](ledger/one-nose-wide.md)
+
+[Read the letters](ledger/one-nose-wide.md) · [Play Minnows on paper](press/one-nose-wide.pdf) · [Watch the swim](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-nose-wide.mp4)
+
+One sheet, scissors, two readers and a fingertip apiece. The film lasts 23 seconds. Keep an eye on the sand.
+
 ## A blank line
 
 What did you have the use of while something was broken?

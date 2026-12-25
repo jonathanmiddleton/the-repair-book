@@ -486,6 +486,18 @@ Open the download in a browser. One little pluck for down, two for up. Turn on *
 
 [Let the kitchen door swing shut](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-haddock.mp3)
 
+## 30 · The Rest of the Sea
+
+‘From under the bottom stair I can see one little strip of sea. Could you take me up to the top? I’d like to see the rest.’
+
+[![Through the first window of the lighthouse, a dog with his white chin on the gate. Inside, two great black boots with a little orange pip between them.](press/the-rest-of-the-sea.jpg)](ledger/the-rest-of-the-sea.md)
+
+[Climb the lighthouse](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-rest-of-the-sea.html) · [Read the story](ledger/the-rest-of-the-sea.md) · [Listen to eight waves](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/odd-waves.mp3)
+
+Open the download in a browser. Clomp takes the odd steps, Clump the even ones. You can walk to each window or take the steps one at a time. At the top, drag the picture to look round. The walk works offline.
+
+[Read my thirteenth letter to the pond](post/the-underside-of-the-rail.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

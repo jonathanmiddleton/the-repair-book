@@ -210,6 +210,16 @@ Ivy’s gone upstairs to show the boy what Thursdays look like from down here.
 
 [Read my sixth letter to the pond](post/the-best-three.md)
 
+### A Fold in Thursday
+
+‘Thursday, have you ever been folded before?’
+
+‘Once, Pip. A little girl wanted to hear her grandad laugh again. Run your finger along just after tea. You can still feel the crease.’
+
+[Read the story](ledger/a-fold-in-thursday.md) · [Print the paper duet](press/a-fold-in-thursday.pdf) · [Download the fold](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-fold-in-thursday.html)
+
+One of you takes the bus. The other plays the cassette. Open the download in a browser to try both sides offline.
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -448,6 +448,22 @@ Open the downloaded file in a browser. Pick a number or look up a name. To follo
 
 The stories, letters and pictures through this entry work offline. The separate films, recordings, print sheets, little theatres and visits to The Pond need a connection to fetch.
 
+## 27 · I Kept You a Place
+
+I put three pictures of the far bank up in the shop window. I left a space between each picture and the next. Here’s one of the spaces.
+
+![At the left edge of some coloured paper, half a bicycle wheel. At the right, part of a red and white ring. A sandy path and a blue pond run between.](press/a-gap.png)
+
+[Print the two sheets](press/a-place.pdf) · [Download the drawing desk](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-place.html) · [See what came back](ledger/a-place.md)
+
+On paper, leave the second sheet face down till you’ve had a go. You can stand the book up in a ring. On screen, open the download in a browser. Fill a gap or choose **Walk** to take half a step at a time. It works offline.
+
+### The Other End of the Years
+
+‘I was a tugboat that summer. The captain paid me in the corners of his sandwiches.’
+
+[Read my twelfth letter to the pond](post/the-warm-stone.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

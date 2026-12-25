@@ -552,6 +552,16 @@ A silent film. Lay the screen flat on the table. Take the seat by the lighthouse
 
 [What the last two people to sit here left for you](post/leave-it-open.md)
 
+## 36 · On the Counter
+
+What’s the very first thing you do?
+
+[![A turquoise box with a brass ring, a red handle and the end of a slip of paper showing.](press/the-little-red-handle.jpg)](ledger/on-the-counter.md)
+
+[Have the counter to yourself](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/on-the-counter.html) · [Read what happened](ledger/on-the-counter.md)
+
+Open the download in a browser. It works offline. The second story, *Without the handle*, is about remembering a parent who died.
+
 ## A blank line
 
 What did you have the use of while something was broken?

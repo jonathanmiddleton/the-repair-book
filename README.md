@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday)
 
 ## 1 · The station clock
 
@@ -1309,6 +1309,18 @@ Or try [the three walks](ledger/well-wait.md#seven-steps) with your eyes shut.
 [Read the letters](ledger/one-bow-between-us.md) · [Take an end](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-bow-between-us.html) · [Stay till dusk](ledger/one-bow-between-us.md#the-ninth-kiss)
 
 Open the download in a browser. Under **Take an end**, tap A and L or take a button each. Answer one another’s tugs. Hold both ends to jump.
+
+## 106 · All Day Friday
+
+‘We mean to turn round halfway but we get talking and there’s somebody’s doormat.’
+
+[![Two houses and a very small pip walk in their reflections on nine pieces of yellow.](press/all-day-friday.gif)](ledger/all-day-friday.md)
+
+[Cut out the nine stones](press/all-day-friday.pdf) · [Take the walk](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/all-day-friday.html) · [Read the letters](ledger/all-day-friday.md)
+
+Take a window each. Can you put a conversation back in order if you can only see half of it?
+
+To try it on separate screens, open the download in a browser and go straight to **Your stones**. Save **Breakfast** for afterwards.
 
 ## A blank line
 

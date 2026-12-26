@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Switch on the wireless](#79--the-quiet-half)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Go through the bead curtain](#80--along-the-string)
 
 ## 1 · The station clock
 
@@ -1015,6 +1015,16 @@ Open the first download in a browser. Try the sound. Take the play a stitch at a
 [Listen to the play](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-quiet-half.mp3) · [Switch on Little Fen Wireless](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/little-fen-wireless.html) · [Read the letters](ledger/the-quiet-half.md) · [The marmalade sleeve, for Reed](post/marmalade-sleeve.md)
 
 The play takes a minute and forty-three seconds. Open the wireless in a browser for pictures and captions. There’s a second programme called **In the Dark**. Close your eyes for the first ten seconds of noises. On the repeat, turn the dial. Try **Both**.
+
+## 80 · Along the String
+
+‘The little blue elephant says “Yes.” I don’t know if you remember the question.’
+
+[![Two reflections in the landing window. A streetlamp shines through Dad’s jumper.](press/along-the-string.jpg)](ledger/along-the-string.md)
+
+[Play the picture book](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/along-the-string.html) · [Read the letters](ledger/along-the-string.md) · [Ten seconds inside an orange](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/inside-an-orange.mp3)
+
+Open the first download in a browser. Try the pictures. Open Kit’s gate in the fourth chapter. Visit the orange in the sixth. On the landing you can stop as long as you like.
 
 ## A blank line
 

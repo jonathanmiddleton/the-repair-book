@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth)
 
 ## 1 · The station clock
 
@@ -1383,6 +1383,18 @@ Which of the three sounds would bring you up the road? Download the little theat
 [Read the letters](ledger/the-ducks-bill.md) · [Pull her along](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-ducks-bill.html) · [Make a flipbook](press/the-ducks-bill.pdf) · [The Sunny Half](post/the-sunny-half.md)
 
 Download the little theatre and open it in a browser. Turn the wheel, draw on opposite sides of the same sheet of paper or come and say hullo through the toe of a sock.
+
+## 113 · Now You Be the Moth
+
+‘Up on tiptoe, down at the knees, two little steps sideways, and then quite still.
+
+‘That’s the tricky bit. You have to wait and see where the moth goes next.’
+
+[![A little white moth leads Grandad in a dance. He has a red bow tie. So does the upside-down fellow in the teaspoon.](press/now-you-be-the-moth.gif)](ledger/now-you-be-the-moth.md)
+
+[Read the letters](ledger/now-you-be-the-moth.md) · [Lead the dance](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/now-you-be-the-moth.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/now-you-be-the-moth.mp4) · [Make a window](press/at-the-arch.pdf)
+
+Download the theatre and open it in a browser. Move the moth about, try a somersault in a spoon or play all six scenes. There’s a little pear on Grandad’s left shoe. Tap it twice.
 
 ## A blank line
 

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop) · [Lend a hop](#121--the-long-way-up) · [Shut your eyes](#122--two-letters-from-rosie) · [Turn the ticket](#123--one-tadpole-return) · [Put your ear to the door](#124--as-still-as-a-comma)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop) · [Lend a hop](#121--the-long-way-up) · [Shut your eyes](#122--two-letters-from-rosie) · [Turn the ticket](#123--one-tadpole-return) · [Put your ear to the door](#124--as-still-as-a-comma) · [Go downstairs](#125--a-tide-to-play-with)
 
 ## 1 · The station clock
 
@@ -1507,6 +1507,16 @@ Download the ticket and open it in a browser. There’s a story through each win
 [Read the letters](ledger/as-still-as-a-comma.md) · [Watch the whole dance with sound](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-end-of-the-pier.mp4) · [The Little Silver One](post/the-little-silver-one.md)
 
 Download the theatre and open it in a browser. Try the three sounds before you open the door. In **Rehearse**, take a step at a time. Turn the tide and try again.
+
+## 125 · A Tide to Play With
+
+‘The people upstairs call the house Number Four. I call it My Hat.’
+
+[![Whale hops clear of the water in a red-roofed house. Someone waves from the bathroom window.](press/a-tide-to-play-with.gif)](ledger/a-tide-to-play-with.md)
+
+[Read the letters](ledger/a-tide-to-play-with.md) · [Play Low Tide](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/low-tide.html) · [Fold the staircase](press/low-tide.pdf) · [Before the Boots](post/before-the-boots.md)
+
+Open the theatre download in a browser. Eleven riddles for one, a guessing game for two and a little hop for a whale. For the paper game, print the first sheet on one side. Fold it, play a round and hold it to the light.
 
 ## A blank line
 

@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ibXn3GuHSjn8KU7Ru88v43BVoi+To4Vialbbbo/oEcU='; style-src 'sha256-9Ro3GkAV0UiRDbTZlfVwdwlYZnA0pDnz+7aMbrlYFwM='; base-uri 'none'; form-action 'none'">
+<title>One Bow Between Us · The Repair Book</title>
+<style>*{box-sizing:border-box}
+html{background:#f7e8c5;color:#112d42;font:17px/1.35 Georgia,serif}body{margin:0}main{width:min(94%,max(560px,98vh),950px);margin:0 auto;text-align:center}
+header{padding:.65rem 0 .78rem}h1{font:bold italic clamp(1.7rem,4vw,2.15rem)/1.1 Georgia;margin:.02em 0 0}small{font:800 .7rem/1.4 system-ui;letter-spacing:.19em;color:#9a2721}
+.row,nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.38rem}
+.row{margin-top:.65rem}
+nav{gap:3px}
+button{font:720 .86rem/1.14 system-ui;color:inherit;border:1px solid #b69b70;background:#fffbea;cursor:pointer;min-height:45px;border-radius:7px;padding:.4rem .15rem;touch-action:manipulation}
+button[aria-pressed="true"]{color:white;background:#09675f;border-color:#09675f}
+nav button{border-radius:10px 10px 0 0}nav button[aria-pressed="true"],#stage{background:#112d42;color:#fffae1;border-color:#112d42}
+button.red{background:#ad3022;color:white;border-color:#962919}
+button:active{filter:brightness(.87)}
+button:hover:enabled{border-color:#122c40}
+button:focus-visible{outline:3px solid #e88418;outline-offset:1px}
+button:disabled{opacity:.58;cursor:default}
+#stage{border-radius:0 0 9px 9px;overflow:hidden;box-shadow:0 4px 8px #523b2722}
+canvas{display:block;width:100%;border:3px solid #112d42;border-bottom:2px solid #f9bf56;touch-action:pan-y}
+#line{font:bold italic 1.06rem/1.22 Georgia;display:flex;align-items:center;justify-content:center;padding:.5rem;min-height:3.55em}
+input{accent-color:#aa3125;height:32px;width:49%;min-width:50px}
+p{margin:1rem auto;max-width:565px}
+footer{margin:1rem auto;padding:.7rem 0;font:italic .9rem Georgia;color:#872b20;border-top:1px solid #c09964}
+@media(max-width:490px){html{font-size:15px}nav button{font-size:clamp(.73rem,3.16vw,.87rem)}.row button{font-size:.85rem}#line{min-height:4.55em}}
+
+.ruler{margin: .65rem auto;display:flex;align-items:center;gap:1rem;justify-content:center;color:#076359;font:750 .86rem system-ui}
+.ruler input{width:70%}
+#ends button{min-height:72px;font-size:1.1rem;background:#9b381e;color:#fff7e1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#ends button[aria-pressed="true"]{background:#ffc152;color:#112d42;border-color:#8c4019;box-shadow:inset 0 -6px 0 #e89328}
+#quiet button{margin:.1rem auto .1rem;font-size:.8rem;min-height:40px;width:127px;border-radius:21px}
+p{margin:.7rem auto;max-width:630px}
+@media(max-width:530px){#stage{border-radius:0 0 6px 6px}.ruler{gap:.4rem}h1{font-size:1.68rem}#line{min-height:3.65em}.row button{font-size:.81rem}main{width:96%}}
+</style>
+<main>
+<header><small>THE REPAIR BOOK　•　105</small><h1>One Bow Between Us</h1></header>
+<nav aria-label="Choose a page"><button>The jump</button><button>Take an end</button><button>The walk</button></nav>
+<div id="stage">
+<canvas id="view" width="1800" height="900" role="img" aria-label="Two little brown boots stand toe to toe on the edge of a puddle. There’s a bow between them."></canvas>
+<div id="line" role="status"></div>
+</div>
+<section>
+<div class="row"><button id="play" class="red">Play</button><button id="start">Beginning</button><button id="turn">The turn</button><button id="splash">Splash</button></div>
+<div class="ruler"><label for="time">Heel</label><input type="range" id="time" min="0" max="1200" step="1" value="0"><label for="time">Hat</label></div>
+<p>Button has held a kitchen door open for twelve winters. In the library there’s a book with a picture of him jumping with his brother. He’s come in to see how they do it.</p>
+<p>Slide slowly through the turn. Which goes up first, the boots or the bow?</p>
+</section>
+<section hidden>
+<div class="row" id="ends"><button id="button">A · Button</button><button id="boot">L · Boot</button></div>
+<div class="row"><button id="pin">Keep hold for me</button><button id="back">Back on the bank</button></div>
+<p id="help"></p>
+<p>For one finger, choose <b>Keep hold for me</b>. You can take as long as you like.</p>
+</section>
+<section hidden>
+<div class="row" id="paths"><button>Ash</button><button>Alder</button><button>Puddle</button></div>
+<div class="ruler"><label for="steps">Start</label><input type="range" id="steps" min="0" max="1240" step="1" value="1240"><label for="steps">Home</label></div>
+<p>We walked beside the water, a duck, a boot and me. Ash and Alder each got one drawing. Put a finger on the last stair and switch between them. What would you guess about us?</p>
+<p>For the way the duck remembers it, choose <b>Puddle</b>.</p>
+</section>
+<div id="quiet"><button id="voice" aria-pressed="false">Sound off</button></div>
+<footer>Willow Lending Library　·　pip</footer>
+</main>
+<script>'use strict'
+const seed=22
+const {min,max,abs,sin,cos,floor,round,PI,sqrt,exp,ceil,hypot}=Math,TAU=2*PI
+const rand=seed=>()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)
+const clamp=t=>min(1,max(0,t))
+const ease=t=>{let u=clamp(t);return u*u*(3-2*u)}
+function place(c,x,y,a=0,k=1,l=k){c.save();c.translate(x,y);c.rotate(a);c.scale(k,l)}
+const rect=(c,q,x,y,w,h)=>{c.fillStyle=q;c.fillRect(x,y,w,h)}
+function line(c,q,w,...p){c.beginPath();c.moveTo(p[0],p[1]);for(let j=2;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.strokeStyle=q;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.stroke()}
+function dot(c,q,x,y,w,h=w,a=0){c.fillStyle=q;c.beginPath();c.ellipse(x,y,w,h,a,0,TAU);c.fill()}
+const paper='#fff3cd',deep='#122d42',teal='#00695e',brick='#c73424',honey='#f7b943'
+
+function board(w,h){
+ if(typeof document==='undefined')return createCanvas(w,h)
+ let z=document.createElement('canvas')
+ z.width=w;z.height=h;return z
+}
+
+function book(c){
+ const black='#11273d',ink='#102d40',indigo='#2f415b',blue='#295378',sky='#92c6c8',lake='#156273',slate='#3b8491',aqua='#76b9ac',ivory='#fffbe7',yellow='#ffce59',gold='#ec982e',red='#dd3524',clay='#b12c1e',wine='#791d23',pine='#135950',leaf='#468557',fern='#aad166',brown='#754630',amber='#c57945',pink='#f58a6f'
+ const begin=(...a)=>place(c,...a),end=()=>c.restore()
+ const R=(...a)=>rect(c,...a),D=(...a)=>dot(c,...a),L=(...a)=>line(c,...a)
+ function block(q,x,y,w,h,r=3){c.fillStyle=q;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ function zone(x,y,w,h){c.beginPath();c.rect(x,y,w,h);c.clip()}
+ function poly(q,...p){c.fillStyle=q;c.beginPath();c.moveTo(p[0],p[1]);for(let j=2;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fill()}
+ function arc(q,w,x,y,u,v,a,b){c.beginPath();c.ellipse(x,y,u,v,0,a,b);c.strokeStyle=q;c.lineWidth=w;c.stroke()}
+ function label(q,x,y,s,size=21,f='Georgia'){c.font='bold '+size+'px '+f;c.textAlign='center';c.fillStyle=q;c.fillText(s,x,y)}
+ function grad(y,z,...colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((q,i)=>g.addColorStop(i/(colors.length-1),q));return g}
+ function star(x,y,r,q=yellow){poly(q,x,y-r,x+r*.2,y-r*.18,x+r,y,x+r*.2,y+r*.18,x,y+r,x-r*.2,y+r*.18,x-r,y,x-r*.2,y-r*.18)}
+ function duck(x,y,k,t=0,q=yellow,sing=false){
+  begin(x,y,.04*sin(t*4),k)
+  D(q,-4,5,32,24)
+  D(q,13,-18,22,24)
+  poly(q,-29,14,-45,-13,-22,-4)
+  D(ink,22,-23,3.73,4);D(ivory,23,-24,1.35)
+  D(q===yellow?gold:'#f2d790',-8,4,20,10,.2)
+  D(pink,12,-13,5.2,3.1)
+  D('#ed7e2a',41,-11+(sing?6:0),14,4,sing?.31:0)
+  D('#ffad25',42,-14,16,5);D(brown,39,-16,1.6)
+  end()
+ }
+ function path(q,p,w=0){
+  let d=new Path2D(p)
+  if(w){c.lineCap=c.lineJoin='round';c.strokeStyle=q;c.lineWidth=w;c.stroke(d)}
+  else{c.fillStyle=q;c.fill(d)}
+ }
+ function leafAt(x,y,a,k,q){
+  begin(x,y,a,k)
+  path(q,'M0 0 Q-15 20 0 44 Q13 11 0 0')
+  end()
+ }
+ function willow(x,y,k,a,t){
+  begin(x,y,a,k)
+  for(let j=-2;j<=2;j++){
+   let len=140+42*cos(j*4+y),v=j*14
+   for(let i=0;i<12;i++){
+    let w=v+i*(5*sin(i*.3+j+.2*t)+j*3),z=len*i/12
+    if(i)L(pine,1.9,w0,z0,w,z)
+    var w0=w,z0=z
+    leafAt(w,z,-.23+(-1)**i*.62+.24*sin(t+i*.6),.58+.22*cos(i*.77),[pine,leaf,'#7d9f3b',teal,'#abb437'][(i+2*j+10)%5])
+   }
+  }
+  end()
+ }
+ function water(t){
+  R(grad(336,520,slate,lake,ink),0,327,1200,193)
+  let r=rand(55)
+  for(let i=0;i<196;i++){
+   let x=r()*1250-20+9*sin(.9*t+i),y=338+r()*177
+   D([aqua,slate,'#96dac3','#2b8493',ink][i%5],x,y,3+r()*28,.6+1.8*r())
+  }
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++){
+   let x=495+i*38+12*sin(t+j),y=371+j*38+8*sin(i+j+t)
+   D(j%2?'#173955':lake,x,y,16+r()*10,4)
+  }
+  for(let i=0;i<14;i++)star(86*i+21,434+69*sin(i*17),3+abs(5*sin(t+i)),paper)
+ }
+ function snail(x,y,k=1,t=0){
+  begin(x,y,0,k)
+  D('#d99f68',0,12,33,6)
+  D(pine,2,8,36,8);D(pine,-21,0,10,12)
+  for(let s of [-1,1]){
+   let x=-23+s*11+3*sin(t*2+s)
+   L(pine,3,-21+s*4,-6,x,-20);D(pine,x,-20,4.9);D(ivory,x,-20,3);D(ink,x-1,-21,1.84)
+  }
+  D(brown,7,-4,19);D(red,7,-5,17)
+  let v=[]
+  for(let i=0;i<58;i++){let u=i*.18,d=.25*i;v.push(7+d*cos(u),-5+d*sin(u))}
+  L(yellow,2.6,...v)
+  end()
+ }
+ function bank(t=0){
+  let r=rand(768)
+  water(t)
+  let edge='M-5 -5 H1210 V395 C1030 375 930 415 790 388 S589 339 428 380 S128 392 -5 375Z'
+  for(let [y,q] of [[18,'#79bdb1'],[12,ivory],[9,'#e6a968'],[0,grad(80,400,'#e8af73','#ffe1a7','#ffedba','#ffd992')]]){
+   begin(0,y);path(q,edge);end()
+  }
+  for(let i=0;i<1100;i++){
+   let x=r()*1200,y=79+r()*285
+   D(['#e9b971','#f1c984',paper,ivory][i%4],x,y,1+r()*3,.6+1*r(),r()*.72)
+  }
+  for(let i=0;i<120;i++){
+   let x=r()*1200,y=359+27*cos(.0076*(x-136))-r()*14
+   if(x>393&&x<790)continue
+   D('#ebae6f',x,y,4+r()*7,2+r()*2)
+   D(i%2?'#c38552':'#fabf66',x-2,y-2,4+r()*6,2+r()*3)
+  }
+  R('#dc9c63',0,0,1200,82)
+  R('#81463b',0,0,1200,68)
+  for(let i=0;i<3;i++)for(let j=-1;j<16;j++){
+   let x=j*87+41*(i%2),y=i*28-17
+   block(['#ad5140','#b05e41','#9b4938','#c05a3b'][floor(r()*4)],x,y,84,25,5)
+   block('#d68252',x+3,y,72,3)
+  }
+  for(let i=0;i<10;i++){
+   let x=i*127-33
+   block('#6e4643',x,-25,125,59)
+   block('#d58a55',x,-27,125,51)
+   block('#f6c67f',x+5,16,112,4)
+  }
+  for(let j=0;j<73;j++){
+   let x=r()*1200,y=60+r()*26
+   if(x>475&&x<704)continue
+   for(let i=-2;i<=2;i++)leafAt(x,y,PI+.6*i,.32+r()*.35,i%2?leaf:pine)
+   if(j%3==0){D(paper,x,y-16,7);D(gold,x,y-16,3.6)}
+  }
+  block('#dca064',481,-24,209,309,8)
+  R(indigo,485,0,186,272)
+  for(let j=0;j<7;j++){
+   let y=j*39
+   block(['#59868c','#457083','#639393'][j%3],484,y-1,188,27)
+   block('#849f9c',485,y+13,185,14)
+   L('#cdd1ae',3,489,y+26,670,y+26)
+   for(let i=0;i<22;i++)D('#395a714d',488+r()*177,y+r()*22,2+r()*6,1+r()*1.5)
+  }
+  for(let x of [473,679]){
+   block('#5d3940',x,-21,27,292,5)
+   for(let j=0;j<4;j++){
+    let y=j*72-24
+    block('#a7553c',x-1,y,28,70)
+    block('#df9058',x-1,y,22,64)
+    L('#ffc27d',3.4,x+3,y+3,x+3,y+60)
+   }
+   block(brown,x-6,228,38,50,6)
+   block('#e2a566',x-6,227,36,41,6)
+   D('#ffc878',x+10,246,12)
+   D('#b46d39',x+10,246,6)
+  }
+  for(let i=0;i<5;i++)willow(i*343-56,-102-i%2*17,.89,(-.36+i*.12),t)
+  for(let i=0;i<2;i++){
+   begin(i?1089:80,i?491:458,.1*sin(t+i))
+   for(let j=0;j<4;j++){
+    begin(j*34-69,-12+26*sin(j*4),j)
+    D(pine,0,0,38,23)
+    D(j%2?leaf:'#89a84c',0,-2,36,21)
+    poly(lake,-38,-6,0,0,-36,5)
+    end()
+   }
+   for(let j=-2;j<3;j++)D(j%2?pink:paper,12+j*8,-30,8,20,j*.42)
+   D(yellow,11,-20,11,6)
+   end()
+  }
+  snail(240,221,1,t)
+ }
+ function mark(x,y,a,id,s,delay){
+  begin(x,y,a,1-.3*ease((x-308)/132)*(1-ease((x-719-251*delay)/98)))
+  let q=['#85412c','#026665','#b93b19'][id]
+  if(id===0){
+   block(q,-28,-9,14,18,4)
+   path(q,'M-10 -8 Q20 -21 26 -5 Q33 15 11 14 Q0 8 -10 9 Z')
+   for(let i=0;i<3;i++)L('#f9cf88',2,1+i*8,-6,-3+i*8,0,1+i*8,6)
+   D(yellow,7,0,2.6)
+  }else if(id===1){
+   path(q,'M-13 0 Q-11 -6 19 -19 Q11 -9 23 0 Q11 8 19 19 Q-11 6 -13 0')
+   D(q,-17,0,3.4)
+   L('#f9cf88',1.9,-4,0,13,0)
+  }else{
+   for(let a=0;a<2;a++){
+    D(q,-10+20*a,s*7*(1-a*2),8.6,5.6)
+    D(q,-1+20*a,s*7*(1-a*2),2.8,4.6)
+   }
+  }
+  end()
+ }
+ function where(x,id,late){
+  let lane=[297,131,215][id],v=(x-232)/74
+  let y=lane+[37,-15,-63][id]*exp(-v*v)
+  let p=ease((x-[308,289,315][id])/[102,157,130][id])
+  y+=(318+[20,-20,0][id]-y)*p
+  let u=ease((x-[744,693,725][id]-251*late)/[100,117,108][id])
+  return y+(lane-y)*u
+ }
+ function walk(late,n){
+  for(let i of [0,1,2]){
+   let d=[68,68,34][i],off=[0,38,52][i]
+   for(let j=-1;j<39;j++){
+    let x=38+j*d-off
+    if(x>n||x>1240)break
+    let y=where(x,i,late),a=Math.atan((where(x+12,i,late)-where(x-12,i,late))/24)
+    let s=j%2?-1:1
+    mark(x,y+(i===1?s*7*(1-.93*ease((x-252)/156)*(1-ease((x-736-251*late)/137))):0),a+s*.082,i,s,late)
+   }
+  }
+ }
+ function puddle(n=1270){
+  for(let j=-4;j<12;j++){
+   let start=381+j*121
+   for(let id of [2,1,0]){
+    let x=start+[0,48,86][id]
+    let route=x=>{
+     let a=ease((x-[285,278,341][id])/[133,171,135][id]),b=ease((x-697)/153)
+     let y=[297,215,131][id],g=exp(-(((x-237)/67)**2))
+     return y+(317-y)*a*(1-b)+[31,-54,-28][id]*g+[0,j%2?6:-6,0][id]
+    }
+
+    function take(x){
+     if(n<x)return
+     mark(x,route(x),Math.atan((route(x+14)-route(x-14))/28),id,1,-4)
+    }
+    take(x)
+    for(let i=1;i<=(id===2?3:1);i++){
+     let z=x-i*(id===2?30:61)
+     if(z>-10&&(z<[356,400,441][id]||z>[760,783,776][id]))take(z)
+    }
+   }
+  }
+ }
+ function shoe(X,Y,a,bend,button,k=1){
+  let u=cos(a),v=sin(a),p=(x,y,z=0)=>[x*u-z*v,y+.22*(x*v+z*u)]
+  let lace=p(48,-128)
+  begin(X,Y,bend,k)
+  let chest='#b24c27',cuff='#ee8d3d',heel='#823028',tan='#cd602c',copper='#db6a2f'
+  function band(q,lo,hi,y,h,wide){
+   let rx=(hi-lo)/2,mid=(lo+hi)/2,half=hypot(rx*u,wide*v)
+   let dy=.22*hypot(wide*u,rx*v)
+   let x=u*mid,z=y+.22*v*mid
+   D(q,x,z,half,dy)
+   R(q,x-half,z-h,2*half,h)
+   D(q,x,z-h,half,dy)
+  }
+  function lid(q,x,y,rx,rz){
+   let [m,n]=p(x,y)
+   D(q,m,n,hypot(rx*u,rz*v),.22*hypot(rx*v,rz*u))
+  }
+  function seam(q,w,...s){L(q,w,...s.flat())}
+  function loop(q,x,y,size,angle,w=5){
+   begin(x,y,angle,size)
+   path(q,'M0 0 C-52 -3 -39 -47 -16 -20 Q-6 -10 0 0',w)
+   end()
+  }
+  let sole='#17233d'
+  band(sole,-64,15,-2,19,57)
+  band('#532b39',-66,183,-9,17,64)
+  band(sole,-67,185,-12,16,65)
+  for(let j=0;j<17;j++){
+   let w=PI*j/16-a
+   let xy=p(59+123*cos(w),-20,63*sin(w))
+   L('#98422b',3,xy[0],xy[1],xy[0]-3.8,xy[1]-5)
+  }
+  band(yellow,-65,183,-26,7,65)
+  band(chest,-63,181,-30,26,63)
+  band(tan,-60,177,-44,15,60)
+  lid(copper,84,-59,88,60)
+  let side=u<0?-1:1
+  band(chest,-61,84,-47,27,56)
+  band(copper,-60,73,-56,24,54)
+  band(chest,-60,65,-70,92,54)
+  band(tan,-57,65,-73,89,53)
+  let heelS=p(-48,-154,26*side),heelE=p(-45,-49,22*side)
+  seam(heel,9,heelS,heelE,p(-24,-42,40*side))
+  for(let i=0;i<11;i++){
+   seam(paper,1.8,p(-42,-149+i*9,36*side),p(-42,-145+i*9,36*side))
+  }
+  if(u>-.4)for(let i=0;i<9;i++){
+   let t=i*.22
+   seam(yellow,2.2,p(112+12*sin(t),-68+i*5,53),p(113+12*sin(t+.13),-65+i*5,53))
+  }
+  let tab=p(-51,-151,0)
+
+  band(cuff,-65,73,-151,15,61)
+  lid('#ffb15c',4,-167,69,60)
+  lid(sole,4,-169,65,54)
+  loop(brown,tab[0],tab[1]-12+6*u*u,1,.925-.415*u,7)
+  for(let i=0;i<5;i++){
+   let h=-138+i*15,x=52+i*i*.6
+   let l=p(x-15,h,-41),r=p(x-15,h,41),m=p(x+12,h,0)
+   let vs=[r,m,l]
+   if(u>.2)vs.pop()
+   if(u<-.2)vs.shift()
+   for(let q of vs){
+    D(sole,...q,6.7)
+    D('#efa854',...q,4.2)
+   }
+   seam(brown,8.4,...vs)
+   seam('#ff5324',5.3,...vs)
+  }
+  let ln=p(62,-137)
+  L('#fc4a21',5,...ln,...lace)
+  if(button){
+   let [x,y]=p(127,-49,57)
+   D(sole,x,y,26)
+   D(sky,x,y,23.4)
+   D(teal,x,y,18.2)
+   D(aqua,x,y,15.3)
+   D(sole,x-6,y+2,3.2);D(sole,x+6,y-2,3.2)
+   L(ivory,3.2,x-6,y+2,x+6,y-2)
+  }else{
+   let [x,y]=p(141,-52,54*u)
+   begin(x,y,-.23*u,1)
+   path('#853225','M-34 8 Q-34 -3 -19 -19 L-12 -34 Q0 -45 12 -34 L20 -17 C49 12 32 25 3 25 Q-33 25 -34 8')
+   path(honey,'M-31 6 Q-31 -5 -17 -17 L-11 -33 Q0 -43 10 -33 L19 -16 C45 11 31 23 2 23 Q-30 23 -31 6')
+   path('#ffd35a','M-23 3 L-8 -30 Q1 -37 9 -31 L21 -7 Q39 19 3 20 Q-27 20 -23 3')
+   L(brown,5,1,-32,5,-48)
+   leafAt(4,-39,2.25,.52,leaf)
+   for(let j=0;j<2;j++)D(brown,9-j*18,5,2.4,6,-.4+j*.8)
+   for(let j=0;j<19;j++){
+    let s=j*TAU/19
+    D(ivory,28*cos(s)*(1+.36*sin(s)),-7+27*sin(s),2)
+   }
+   end()
+  }
+  end()
+  return [X+k*(lace[0]*cos(bend)-lace[1]*sin(bend)),Y+k*(lace[1]*cos(bend)+lace[0]*sin(bend))]
+ }
+ function knot(x,y,t=0,k=1){
+  begin(x,y,t,k)
+  for(let i of [-1,1]){
+   begin(0,0,0,i,1)
+   path('#ff501f','M0 0 C41 -65 79 -12 0 0 Q23 11 35 37',6)
+   path('#ffbc63','M0 -3 C37 -64 81 -13 3 -2',1.7)
+   L(heelColour,5,33,34,37,41)
+   end()
+  }
+  D('#ac2a21',0,0,9.6,8.8);D('#f13f22',0,-3,8,6)
+  end()
+ }
+ const heelColour='#932720'
+ const pond='M196 622 Q411 536 468 459 Q512 362 903 382 Q1133 380 1210 429 V624Z'
+ function skySide(t){
+  R(grad(0,388,'#ffdc91',paper,'#fff6cf','#f6ac65'),0,0,1200,600)
+  let r=rand(94)
+  for(let i=0;i<74;i++){
+   let x=r()*1300-50+17*sin(i+.48*t),y=r()*309
+   D(i%4===0?'#ffd086':'#fffae5',x,y,5+r()*72,.72+r()*2)
+  }
+  for(let i=0;i<6;i++){
+   let x=688+i*79-17*t+79*cos(i*3),y=94+sin(i*4)*45+4*sin(t)
+   let h=-7-6*sin(t*4+i*1.6)
+   begin(x,y,0,.68+i*.08)
+   path(i<3?amber:ink,'M-13 '+h+' Q-6 -5 0 0 Q5 -8 14 '+h,2.7)
+   end()
+  }
+  path('#f1b77a','M-3 197 Q86 139 281 282 Q474 151 694 306 Q1030 183 1206 241 V368 H-3Z')
+  path('#89b7a9','M-4 219 Q113 172 415 297 Q527 259 725 325 Q898 249 1205 252 V372 H-4Z')
+  path(slate,'M799 345 Q940 309 995 269 Q1096 188 1200 241 L1203 380Z')
+  begin(1079,234,.032)
+  poly(ivory,-30,0,-19,-142,19,-142,30,0)
+  poly(red,-26,-45,-23,-76,24,-76,27,-45)
+  poly(red,-21,-106,-19,-133,19,-133,22,-106)
+  block(ink,-27,-143,54,10)
+  R(ink,-18,-174,36,31)
+  for(let i=-1;i<=1;i++)R(yellow,11*i-4,-171,8,22)
+  poly(ink,-26,-173,0,-194,26,-173)
+  L(ink,4,0,-186,0,-205)
+  for(let i=0;i<3;i++)block(ink,-3.5,-121+30*i,7,12)
+  block(ink,-9,-25,18,27,6)
+  end()
+  for(let i=0;i<23;i++){
+   let x=848+r()*356,y=344-(x-817)*.28+r()*41
+   if(x>1030&&x<1118)continue
+   R(i%2?ivory:'#ffc674',x,y-21,34,30)
+   poly(i%3===0?clay:indigo,x-5,y-20,x+17,y-37,x+39,y-20)
+   R(ink,x+8,y-14,5,9)
+   R(ink,x+20,y-14,8,22)
+  }
+  path(lake,'M776 364 Q904 341 994 296 Q1080 291 1200 282 V409 H778Z')
+  R(grad(342,601,'#72c6b1','#158e8c','#0e5065',ink),0,343,1200,258)
+  for(let i=0;i<196;i++){
+   let x=390+r()*840+11*sin(t+i),y=347+r()*254
+   D(i%6==1?ivory:i%2?'#83cec1':'#2ea299',x,y,1+r()*43,.6+r()*1.8)
+  }
+  path('#ffe2a0','M-10 318 Q291 338 594 356 L1210 350 V621 H-10Z')
+  for(let i=0;i<80;i++){
+   let x=r()*627+580,y=360+r()*22
+   D(i%2?ivory:'#f2ba6d',x,y,1+r()*18,1+r())
+  }
+  let pool=pond
+  for(let [y,q] of [[-11,'#d79b54'],[-6,paper],[0,grad(375,600,'#62c9b9','#118787',ink)]]){
+   begin(0,y);path(q,pool);end()
+  }
+  begin(0,0);c.clip(new Path2D(pool))
+  for(let i=0;i<105;i++){
+   let x=390+r()*840+11*sin(t+i),y=376+r()*230
+   D(i%6==1?ivory:i%2?'#83cec1':'#2ea299',x,y,1+r()*43,.6+r()*1.8)
+  }
+  end()
+  let dirt='M-5 308 Q248 282 520 340 C615 360 709 384 601 426 C516 454 429 429 254 510 Q55 605 -5 597Z'
+  for(let [y,q] of [[35,slate],[27,'#a9e7cf'],[18,paper],[14,'#cf7642'],[0,grad(298,590,'#ffc974','#f3a74d','#dd723a')]]){
+   begin(0,y);path(q,dirt);end()
+  }
+  for(let i=0;i<114;i++){
+   let x=r()*513,y=356+r()*72
+   D([ivory,amber,yellow][i%3],x,y,1+r()*5,1+r())
+  }
+  for(let i=0;i<3;i++)willow(-18+119*i,-53-i*15,.89-i*.17,-.22+.04*sin(.9*t+i),t)
+  for(let i=0;i<3;i++)willow(1237-i*43,-47-i*35,1-i*.12,.02+.07*sin(.9*t+i),t)
+  for(let j=0;j<10;j++){
+   let x=r()*219,y=521+76*r()-.3*x
+   for(let i=-2;i<=2;i++)leafAt(x,y,PI+i*.4,.82+r(),i%2?leaf:pine)
+   D(ivory,x,y-39,11);D(yellow,x,y-39,6)
+  }
+ }
+ function moon(x,y,k,s,t){
+  begin(x,y+4*sin(2*t)+9*s,0,k,1-.12*s)
+  D('#ffdb6566',0,1,82,71)
+  D('#ffe68b',0,0,68,60)
+  D('#fff9d7',0,-2,60,54)
+  for(let i of [-1,1]){
+   D(yellow,i*39,3,8,6)
+   if(s>.55)arc(ink,5,i*26,-7,8,7,0,PI)
+   else{D(ink,i*26,-12,6,8);D(ivory,i*26+1,-15,2.6)}
+  }
+  for(let i=0;i<3;i++)D('#ffeca2',-18+i*12,-28-9*sin(i*1.6),5.6-i)
+  arc(ink,4,0,2,14,13,0,PI)
+  for(let i=0;i<6;i++){
+   let v=i*7+26
+   D(i%2?ivory:lake,19*sin(i+t*3),v,36+31*cos(i*2.7+t),2.6)
+  }
+  end()
+ }
+ function pip(x,y,t){
+  begin(x,y,.07*sin(t*2.9))
+  L(ink,5,-9,-17,-25,1);L(ink,5,10,-17,29,0)
+  L(brown,7,-31,0,-22,0);L(brown,7,25,0,34,0)
+  path('#e47127','M-36 -32 Q-31 -56 1 -89 Q41 -40 34 -25 C22 10 -37 -1 -36 -32')
+  path(yellow,'M-34 -36 Q-24 -57 2 -85 Q22 -36 7 -14 Q-23 2 -34 -36')
+  D(ink,-7,-34,4.6,6.4);D(ink,16,-38,4.4,6.3)
+  D(pink,-19,-23,6,4)
+  arc(ink,2.9,5,-29,7,7,0,PI)
+  begin(-3,-69,-.32)
+  D(clay,-3,0,30,15);D(red,-3,-5,26,15)
+  D(heelColour,15,5,25,5);D(red,15,3,26,5);D(honey,-5,-22,5)
+  end();end()
+ }
+ function spray(x,y,u,z,k){
+  if(u<=0||u>=1)return
+  let h=sin(PI*u),v=sin(PI*sqrt(u))
+  begin(x,y,0,k)
+  for(let i of [-1,1]){
+   begin(0,0,0,i,1)
+   let d=55+u*155
+   for(let j=0;j<7;j++){
+    let x=(.33+j*.14)*d+17*sin(6*j),y=-v*(40+97*abs(cos(j+z)))+7*j
+    D(j%3===1?ivory:aqua,x,y,5*h,(6+12*abs(sin(j*3.51)))*h,.63+u)
+   }
+   begin(12+54*u,0,0,(.42+.64*u),v)
+   path('#64d5b5','M-34 2 Q80 -8 110 -130 Q116 -73 82 -44 Q120 -82 200 -43 Q141 -49 87 -7 Q67 16 -34 2')
+   path('#fffde4','M1 9 Q67 -8 87 -62 Q83 14 1 9')
+   end()
+   end()
+  }
+  end()
+ }
+ function pulse(t){return t<0||t>=2.1?0:sin(PI*((t/.35)%1))**4}
+ function jump(t,held=null){
+  const reach=ease((t-4.86)/1.91),h=clamp((t-7.5)/1.34),f=h*(1-h)*4
+  const a=held?held[0]:pulse(t-.37),b=held?held[1]:pulse(t-2.62)
+  const pa=held?held[2]:pulse(t-.5),pb=held?held[3]:pulse(t-2.75)
+  let dq=clamp((t-8.84)/1.24),breath=sin(t*2.6)*.009
+  let splash=sin(PI*dq),x=152+486*h,y=397+42*h-181*f
+  let x2=527+379*h,y2=385+62*h-181*f
+  let angle=PI*(1-reach),bend1=-.05+.22*f-.072*a+.036*pb+breath+.08*splash,bend2=.06-.061*reach+.08*b-.035*pa-.205*f-breath+.14*splash
+  let pull=ease((t-7.21)/.29)*(1-ease((t-7.5)/.19)),hop=sin(PI*clamp((t-6.88)/.73))
+  y+=pull*11-a*5;y2+=pull*10-b*5
+  skySide(t)
+  moon(794+56*ease(dq*1.5),499,1.18,splash,t)
+  for(let j=0;j<5;j++){
+   let s=(j/5+(.45*t)%1)%1
+   begin(0,0);c.clip(new Path2D(pond));c.translate(864,451)
+   c.globalAlpha=.72*(1-s)
+   arc('#d3ffc7',3,0,0,146+s*241,28+s*74,0,TAU)
+   end()
+  }
+  D('#71363450',x+64,401+51*h,125-65*f,21-9*f)
+  D('#71363450',x2+46*cos(angle),391+63*h,117-65*f,21-9*f)
+  D('#88463744',57,411,44,10)
+  pip(51,407,t)
+  let follow=clamp((t-7.42)/.44)
+  for(let i of [-1,1]){
+   let w=i===1?87:91,s=80+i*3
+   let q=389-i*4
+   L(ink,5,s,385,w-3,395-i*4,w+(19+12*i)*follow,q-(32-10*i)*follow)
+   D(paper,w+(19+12*i)*follow,q-(32-10*i)*follow,9)
+  }
+  let [l,m]=shoe(x,y,0,bend1,true)
+  let [r,n]=shoe(x2,y2,angle,bend2,false)
+  let middle=(l+r)/2+23*(b-a)+14*sin(PI*reach),up=(m+n)/2-22-67*hop-12*pa-12*pb+29*f
+  let left='M'+l+' '+m+' C'+(l+30)+' '+(m-56)+' '+(middle-50)+' '+(up+103-82*a-46*hop)+' '+middle+' '+up
+  let right='M'+r+' '+n+' C'+(r-35*cos(PI*reach))+' '+(n-47+62*reach)+' '+(middle+70)+' '+(up+82-68*b-33*hop)+' '+middle+' '+up
+  for(let d of [left,right]){path('#ae3824',d,7);path('#ff5725',d,5)}
+  knot(middle,up,.15*sin(t*4)+.35*(a-b)-.27*reach,.92+.08*hop)
+  for(let sign of [-1,1]){
+   let q=sign===-1?a:b
+   if(q>.02)for(let i=-1;i<=1;i++){
+    let x0=sign===-1?l:r,y0=sign===-1?m:n
+    L(heelColour,q*4,x0+i*23,y0-69+6*i*i,x0+i*(28+7*q),y0-71-20*q+7*i*i)
+   }
+  }
+  if(h>.946){
+   let k=ease((h-.946)/.054)
+   for(let i=0;i<32;i++){
+    let x=618+15*i,y=436+5*sin(i*1.3+t*4)+5*i/32
+    D(lake,x,y,23,8*k);D(aqua,x,y+3,20,4.5*k)
+    if(i%5===0)D(paper,x,y-7,17,2.65*k)
+   }
+  }
+  spray(718,444,dq,.3,1.54);spray(995,453,dq,.95,1.38)
+  if(t>8.85){
+   let z=clamp((t-8.85)/1.83),x=711-665*z,y=446-z*131-1130*z*(1-z)
+   let angle=Math.atan2(131+1130*(1-2*z),665)
+   if(z<1){
+    begin(x,y,angle)
+    for(let i=2;i>=0;i--){
+     D('#117f8b',i*30,0,19-i*6,16-i*5)
+     D('#86efda',i*30,0,16-i*6,13-i*5)
+     if(i===0)D(ivory,-7,-4,6,3,-.35)
+    }
+    end()
+   }else{
+    let d=clamp((t-10.68)/.59)
+    if(d<1){
+     for(let j=-2;j<3;j++){
+      let v=46+49*d*j,w=313-78*4*d*(1-d)*(1-.12*abs(j))+22*d
+      D('#117f8b',v,w,6*(1-d),12*(1-d),j*.4)
+      D('#82f7dc',v,w,4.5*(1-d),9.4*(1-d),j*.4)
+     }
+    }
+    D('#6c252b',46,318,17,5)
+    D('#54c6c9',46,316,16,5)
+    D(ivory,41,315,5,1.8)
+    D(aqua,59,319+13*d,3.5,7)
+   }
+  }
+  if(dq>0)for(let i=0;i<6;i++){
+   let u=clamp((t-8.86-i*.21)/1.75)
+   if(u>0&&u<1){begin(862,452);c.globalAlpha=1-u;arc(ivory,4,0,0,227+u*245,36+u*68,.01,3.22);end()}
+  }
+ }
+ return {bank,walk,puddle,jump}
+}
+
+// Button squeaks. His brother has had his heel sewn back on.
+let ac,noise,voices=new Set(),audible=false
+function hush(){
+ for(let node of voices)node.stop()
+ voices.clear()
+}
+function effect(name){
+ if(!ac||!audible)return
+ let data=noise[name],node=ac.createBufferSource()
+ node.buffer=data;node.connect(ac.destination);node.onended=()=>voices.delete(node)
+ voices.add(node);node.start()
+}
+function sounds(){
+ ac=new AudioContext()
+ let r=rand(952),rate=ac.sampleRate
+ function create(len,make){
+  let q=ac.createBuffer(1,ceil(rate*len),rate),v=q.getChannelData(0)
+  for(let j=0;j<v.length;j++)v[j]=make(j/rate,j)*(ease(j/75)*ease((v.length-j)/400))
+  return q
+ }
+ function rub(freq){
+  let phase=0,a=0
+  return create(.19,t=>{
+   let p=t/.19
+   a=.76*a+.24*(r()*2-1)
+   phase+=TAU*freq*(.8+.57*sin(p*PI*1.16)+.15*a)/rate
+   return (.115*sin(phase)+.033*sin(2.05*phase)+a*.17)*sin(p*PI)**2
+  })
+ }
+ let low=0,deep=0,g=0
+ return [
+  rub(704),rub(264),
+  create(.67,t=>{
+   let d=r()*2-1;low+=.048*(d-low)
+   return low*sin(t*PI/.67)**2*.58
+  }),
+  create(1.37,t=>{
+   let d=r()*2-1;low+=.145*(d-low);deep+=.023*(d-deep)
+   let k=.88+.45*sin(25*t)*sin(12*t)
+   return (.07*d+.66*low+deep*1.5)*k*exp(-t*2.75)*ease(t/.058)
+  }),
+  create(.15,t=>{g+=TAU*(483+4130*t)/rate;return .35*sin(g)*exp(-t*26)})
+ ]
+}
+const cues=Array.from({length:12},(_,i)=>[i<6?.38+i*.35:2.63+(i-6)*.35,i<6?0:1])
+cues.push([7.49,2],[8.83,3],[10.68,4])
+function cross(v,w){
+ for(let [s,i] of cues)if(v<s&&s<=w)effect(i)
+}
+
+const find=id=>document.getElementById(id),view=find('view'),cx=view.getContext('2d'),story=book(cx)
+cx.scale(1.5,1.5)
+const buttons=[...document.querySelectorAll('nav button')],sections=[...document.querySelectorAll('section')],roads=[...document.querySelectorAll('#paths button')]
+const ends=[find('button'),find('boot')],play=find('play'),time=find('time'),steps=find('steps'),pin=find('pin')
+const say=s=>{if(find('line').textContent!==s)find('line').textContent=s}
+const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v))
+let page=0,way=0,t=0,playing=false,prev=0,frame=0,latched=false,leaping=false
+let grips=[new Set(),new Set()],last=[-1,-1],counts=[0,0]
+const historyText=[
+ [0,'Button stands up without a door.'],
+ [.37,'‘I meant to give him one little tug.’'],
+ [2.62,'‘He gave me six back.’'],
+ [4.86,'‘Leave a little slack for the turn.’'],
+ [6.84,'Look at the bow.'],
+ [7.51,'Twelve winters of draughts. This one went right underneath.'],
+ [8.84,'The moon blinks.'],
+ [10.67,'One drop comes all the way back.']
+]
+const now=()=>performance.now()/1000
+function reset(){
+ for(let s of grips)s.clear()
+ counts=[0,0];last=[-1,-1];leaping=false;t=0
+}
+function holding(i){return grips[i].size>0}
+function labelHelp(){
+ pressed(pin,latched)
+ find('help').textContent=latched?'Tap one end to take hold. Tap it again to let go. When you have both ends, up you go.':'Take a boot each. Tap the buttons or use the A and L keys to tug the lace. Try answering each other. Hold both ends together to jump.'
+}
+function draw(){
+ let stamp=now()
+ cancelAnimationFrame(frame);frame=0
+ if(page===2){
+  cx.save();cx.translate(0,39)
+  story.bank(0)
+  if(way===2)story.puddle(+steps.value)
+  else story.walk(way,+steps.value)
+  cx.restore()
+  rect(cx,deep,0,0,1200,39);rect(cx,deep,0,550,1200,50)
+  say(['Ash’s drawing. Which way did we go round the snail?','Alder’s drawing. What did we do after the steps?','‘I can see just where I tucked my wings in and where I opened them again.’'][way])
+  view.setAttribute('aria-label',['Three sets of prints squeeze together at the steps and spread out again straight away.','Three sets of prints stay close for four extra bootsteps after the steps.','The webbed feet are in the middle. The three go single file at the steps.'][way])
+  return
+ }
+ let held=null
+ if(playing){
+  let w=min(12,t+min(.1,stamp-prev))
+  cross(t,w);t=w;prev=stamp
+  if(t>=12)playing=false
+ }
+ let breathing=false
+ if(page===0||leaping){
+  let message=historyText[0][1]
+  for(let [s,v] of historyText)if(t>=s)message=v
+  say(message)
+  time.value=String(round(t*100))
+  time.setAttribute('aria-valuetext',t.toFixed(2)+' seconds. '+message)
+  play.textContent=playing?'Pause':t===12?'Again':'Play'
+  view.setAttribute('aria-label',t<4.86?'Two boots face each other and tug on a single bow.':t<7.5?'One boot turns on his heel. His pear swings round. The bow goes up.':t<8.84?'Both soles are clear of the ground. Pip raises both hands.':'Two boots stand in the puddle. The moon and the bow are whole.')
+ }else{
+  let wave=(i,d)=>{let x=(stamp-last[i]-d)/.31;return x<0||x>1?0:sin(x*PI)**2}
+  held=[max(holding(0)?.62:0,wave(0,0)),max(holding(1)?.62:0,wave(1,0)),wave(0,.09),wave(1,.09)]
+  breathing=stamp-max(...last)<.45
+  say(holding(0)?'Button is holding on.':holding(1)?'Boot is holding on.':counts[0]+counts[1]?'Button  '+counts[0]+'　·　Boot  '+counts[1]:'‘Give my lace a little tug when you’re ready.’')
+  view.setAttribute('aria-label','The boots are tied together. Button has a blue button on his toe. His brother has a pear.')
+ }
+ for(let i of [0,1]){
+  pressed(ends[i],holding(i))
+  ends[i].disabled=leaping
+ }
+ story.jump(t,held)
+ if(playing||breathing)frame=requestAnimationFrame(draw)
+}
+function show(j){
+ hush();playing=false;reset();page=j
+ buttons.forEach((btn,i)=>{pressed(btn,i===j);sections[i].hidden=i!==j})
+ find('quiet').hidden=j===2
+ draw()
+}
+function fly(){
+ playing=true;prev=now();draw()
+}
+function seek(at){
+ hush();playing=false;t=at;draw()
+}
+for(let [id,at] of [['start',0],['turn',4.86],['splash',8.76]])find(id).onclick=()=>seek(at)
+play.onclick=()=>{
+ if(playing){seek(t);return}
+ if(t>=12)t=0
+ fly()
+}
+time.oninput=()=>seek(+time.value/100)
+function take(i,key){
+ if(leaping||page!==1)return
+ if(latched&&holding(i)){grips[i].clear();draw();return}
+ if(!holding(i)){counts[i]++;last[i]=now();effect(i)}
+ grips[i].add(key)
+ if(holding(0)&&holding(1)){
+  leaping=true;t=4.8;grips.forEach(s=>s.clear());fly()
+ }else draw()
+}
+function release(key){
+ if(latched||page!==1||leaping)return
+ for(let s of grips)s.delete(key)
+ draw()
+}
+ends.forEach((btn,i)=>{
+ btn.onpointerdown=e=>{
+  if(e.button!==0)return
+  e.preventDefault()
+  btn.setPointerCapture(e.pointerId)
+  take(i,e.pointerId)
+ }
+ btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=e=>release(e.pointerId)
+ btn.oncontextmenu=e=>e.preventDefault()
+ btn.onclick=e=>{
+  if(e.detail!==0)return
+  take(i,'click');release('click')
+ }
+})
+window.addEventListener('keydown',e=>{
+ if(page!==1||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+ let i=['a','l'].indexOf(e.key.toLowerCase())
+ if(i!==-1){e.preventDefault();take(i,e.code)}
+})
+window.addEventListener('keyup',e=>release(e.code))
+window.addEventListener('blur',()=>{
+ if(page===1&&!latched){grips.forEach(s=>s.clear());draw()}
+})
+pin.onclick=()=>{
+ latched=!latched
+ grips.forEach(s=>s.clear());labelHelp();draw()
+}
+find('back').onclick=()=>show(1)
+find('voice').onclick=async()=>{
+ let btn=find('voice')
+ try{
+  if(!ac)noise=sounds()
+  if(ac.state==='suspended')await ac.resume()
+  audible=!audible;pressed(btn,audible);btn.textContent=audible?'Sound on':'Sound off'
+  if(!audible)hush()
+ }catch{btn.textContent='No audio here';btn.disabled=true}
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+roads.forEach((b,i)=>b.onclick=()=>{way=i;roads.forEach((v,j)=>pressed(v,j===way));draw()})
+steps.oninput=draw
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&playing){
+  if(page===0)seek(t)
+  else hush()
+ }
+})
+pressed(roads[0],true)
+labelHelp();show(0)
+</script>
+</html>

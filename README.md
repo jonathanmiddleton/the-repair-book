@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Guess what Dot is](#81--please-get-it-wrong)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take a corner](#82--the-other-corner)
 
 ## 1 · The station clock
 
@@ -1035,6 +1035,16 @@ Open the first download in a browser. Try the pictures. Open Kit’s gate in the
 [Play at the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/please-get-it-wrong.html) · [Two empty shadows and twelve picture cards](press/please-get-it-wrong.pdf) · [Read the letters](ledger/please-get-it-wrong.md)
 
 What animal is Dot? Get it wrong a few times. Open the first download in a browser to draw inside her shadow. There’s a second copy for a friend. In the paper book, try the first sheet before you look at the others.
+
+## 82 · The Other Corner
+
+‘Once, when I’d been crying, she gave me a very small smile. I’m nearly sure it was her idea.’
+
+[![A tear goes round the bump in Ada’s cheek. Her reflection is lifting one corner of her mouth.](press/the-other-corner.jpg)](ledger/the-other-corner.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-other-corner.mp4) · [Take a corner each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-other-corner.html) · [Read the letters](ledger/the-other-corner.md) · [A letter in the steam, for Reed](post/a-letter-in-the-steam.md)
+
+The silent film takes sixty-two seconds. Open the second download in a browser. Use the two buttons, or A and L on the keys. **Watch us** gives you back the time you took over it.
 
 ## A blank line
 

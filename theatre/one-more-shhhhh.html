@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-6S6TuJp9kwwbW2EAfSx0XvEPle+rGJhxm00sVJqQ8Rs='; style-src 'sha256-ZVy7SC9QX2IJQ1H0hPPXJ8HQeLIQhK7U97f11KVZb0w='">
+<title>One More Shhhhh · The Repair Book</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#111833;color:#fff6d9;font:18px/1.26 Georgia,serif}
+body,h1,p{margin:0}
+main{margin:auto;text-align:center;width:min(100%,clamp(409px,100svh - 283px,832px));padding:10px 9px 20px}
+header,.row{display:flex;align-items:center;justify-content:center;gap:6px}
+header{margin-bottom:8px}
+h1{margin-right:auto;color:#ffd369;font:bold italic clamp(20px,5.75vw,32px)/1.06 Georgia,serif}
+button,summary{font:600 .84rem/1.12 system-ui,sans-serif;background:none;border-radius:26px;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:1px solid #dfbb8e;padding:7px 12px;min-height:43px}
+button:hover{background:#2b355b}
+button:focus-visible,summary:focus-visible{outline:3px solid #83ffdc;outline-offset:2px}
+#go,#tie,#free[aria-pressed=true]{background:#ffcd55;color:#16132a;border-color:#ffcd55}
+#sound[aria-pressed=true]{background:#13433f;color:#a5f6cf;border-color:#a5f6cf}
+button:disabled{opacity:.45;cursor:default;background:none}
+#window{position:relative}
+canvas{display:block;border-radius:14px;width:100%;height:auto;cursor:pointer}
+#window button{position:absolute;width:15%;height:15%;padding:0;min-height:0;border-radius:50%;transform:translate(-50%,-50%);background:none;border:2px dashed #fff4b6}
+#window button:hover{background:#ffdc592c}
+#window button:nth-of-type(odd){left:39.937%}
+#window button:nth-of-type(even){left:60.063%}
+#window button:nth-of-type(-n+2){top:39.937%}
+#window button:nth-of-type(n+3){top:60.063%}
+#voice{color:#ffd76d;font-weight:600;font-style:italic;font-size:.94em;padding-bottom:3px}
+#dialogue{display:grid;align-content:center;min-height:5.42em;font-size:clamp(17px,4.47vw,20px);margin:6px 4px}
+.row{flex-wrap:wrap;margin:8px 0}
+#go{flex-grow:1}
+#hint{font:italic 16px/1.22 Georgia,serif;color:#d5dffa}
+#position{font:600 13px system-ui,sans-serif;color:#fcd679;min-width:4.7em}
+details{margin:15px auto;max-width:29em}
+summary{color:#ffdd85}
+details p{margin:10px 0;font-size:17px;text-align:left}
+[hidden]{display:none!important}
+@media(max-width:537px){
+ main{padding:7px}
+ button{font-size:14px;padding:5px 10px}
+ #dialogue{min-height:5.9em}
+}
+@media(max-width:363px){
+ button{font-size:13px;padding-inline:7px}
+ h1{font-size:18px}
+ .row,header{gap:4px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>One More Shhhhh</h1>
+<button id="sound" aria-pressed="false">Sound off</button>
+<button id="free" aria-pressed="false">Sew</button>
+</header>
+<div id="window">
+<canvas width="1080" height="1080" role="img" aria-label="A paper moon" aria-describedby="dialogue"></canvas>
+<button hidden aria-label="Top left"></button><button hidden aria-label="Top right"></button>
+<button hidden aria-label="Bottom left"></button><button hidden aria-label="Bottom right"></button>
+</div>
+<div id="dialogue" role="status" aria-live="polite"><p id="voice"></p><p id="line"></p></div>
+<div class="row" id="reading">
+<button id="back">Back</button>
+<button id="go">Look inside</button>
+<button id="other">Turn over</button>
+</div>
+<div class="row" id="sewing" hidden>
+<button id="tug">Tug</button>
+<button id="swap">Change places</button>
+<button id="tie" hidden>Tie bow</button>
+<button id="again">Unpick</button>
+</div>
+<div class="row" id="nav">
+<button id="start">Start over</button>
+<span id="position"></span>
+<button id="hall">Front row</button>
+</div>
+<p id="hint" hidden></p>
+<details><summary>How to play</summary>
+<p>Follow the gold button through the play or tap the picture. Take your time over the silences. Between stitches, <b>Turn over</b> shows the other side. Try the sound for the part of the moon.</p>
+<p>For a performance of your own, choose <b>Sew</b>. Give the green door to one of you and the yellow door to the other. Think of something you’d like the other person to know. Keep it to yourself for now.</p>
+<p>Tap an empty hole to pass the wool. Hand the picture over when the door turns. The holes change sides. If the thread came through by the hinges, it stays by the hinges. You can give it a <b>Tug</b> at any time.</p>
+<p>Try <b>Change places</b> to give the person who’s been outside a turn inside the moon. When all four holes are full, tie the bow. Turn the door over once more. Tell each other what you thought the other person meant.</p>
+<p>You can sew both sides on your own. Nothing leaves the page.</p>
+</details>
+</main>
+<script>
+"use strict";
+const {sin,cos,floor,PI,hypot,abs,atan2,sqrt,min,max,exp}=Math,T=2*PI
+const ink='#182445',plum='#482038',hair='#361b32',rust='#9d3d32',wood='#964224',leather='#612a32',punch='#f95234',tomato='#da3430',wine='#a52037',blush='#ff8568',skin='#d77a48',cake='#ffbf78',milk='#fffde1',ivory='#ffeebe',lamp='#fff283',sky='#95ebe2',mint='#4ed4b6',dusk='#0c3857',royal='#164a90',lagoon='#1c75aa',azure='#279bd0',sea='#26bbc4',green='#038672',pine='#035662',teal='#047385',gold='#ffbf35',flame='#f68323',pea='#bbd651',fern='#489135',purple='#492b68',dark='#0d1b35'
+const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+function set(x=0,y=0,a=0,k=1,b=k){g.save();g.translate(x,y);g.rotate(a);g.scale(k,b)}
+function end(){g.restore()}
+function fade(f){g.save();g.globalAlpha*=unit(f)}
+function grad(y,h,...list){let q=g.createLinearGradient(0,y,0,h);list.forEach((z,i)=>q.addColorStop(i/(list.length-1),z));return q}
+function radial(x,y,r,...list){let q=g.createRadialGradient(x,y,0,x,y,r);list.forEach((z,i)=>q.addColorStop(i/(list.length-1),z));return q}
+function path(d){return typeof d==='string'?new Path2D(d):d}
+function draw(d,q,w=0){let p=path(d);if(w){g.lineWidth=w;g.strokeStyle=q;g.stroke(p)}else{g.fillStyle=q;g.fill(p)}}
+function dot(x,y,r,q,h=r,a=0){g.beginPath();g.ellipse(x,y,r,h,a,0,T);g.fillStyle=q;g.fill()}
+function ring(x,y,r,q,w=1,b=0,e=T){g.beginPath();g.arc(x,y,r,b,e);g.lineWidth=w;g.strokeStyle=q;g.stroke()}
+function box(x,y,w,h,q,r=0){if(!r){g.fillStyle=q;g.fillRect(x,y,w,h);return}g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=q;g.fill()}
+function line(x,y,x2,y2,q,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.lineWidth=w;g.strokeStyle=q;g.stroke()}
+function star(x,y,r,q){set(x,y,0,r);draw("M-1 0 Q-.14 -.1 0 -1.22 Q.14 -.11 1 0 Q.17 .1 0 1.22 Q-.17 .13 -1 0",q);end()}
+function flower(x,y,r,q=milk,k=gold,n=9){
+ set(x,y,0,r);for(let i=0;i<n;i++){g.rotate(T/n);dot(0,-.61,n<8?.36:.21,q,.51)}
+ dot(0,0,.37,k);end()
+}
+function clip(d){g.save();g.clip(path(d))}
+function circle(r){g.save();g.beginPath();g.arc(0,0,r,0,T);g.clip()}
+function edge(d,q,p,r=3){draw(d,p,2*r);draw(d,q)}
+const unit=x=>max(0,min(1,x)),mix=(a,b,t)=>a+(b-a)*t,ease=x=>unit(x)**2*(3-2*unit(x)),step=(t,a,b)=>ease((t-a)/(b-a)),bump=(t,a,d)=>exp(-(((t-a)/d)**2)),pulse=(t,a,b,d)=>step(t,a,a+d)*step(t,b,b-d)
+function dash(d,q,w,k=7,u=5){
+ g.setLineDash([k,u]);draw(d,q,w);g.setLineDash([])
+}
+function cloth(d,col,weft,thread,w,h){
+ clip(d)
+ box(-w,-h,w*2,h*2,col)
+ for(let i=-w;i<=w;i+=8)line(i,-h,i,h,weft,2.6)
+ for(let i=-h;i<=h;i+=8)line(-w,i,w,i,thread,2)
+ end()
+}
+function glow(x,y,r,q,h=r){
+ set(x,y,0,1,h/r)
+ dot(0,0,r,radial(0,0,r,q,q.slice(0,7)+'00'));end()
+}
+function speck(seed,x,y,w,h,n,q,r=2){
+ let z=rnd(seed)
+ for(let j=0;j<n;j++)dot(x+z()*w,y+z()*h,.25+z()*r,q)
+}
+function glyph(s,x,y,size,q,style='bold'){
+ g.textAlign='center';g.textBaseline='middle'
+ g.font=style+' '+size+'px Georgia,serif';g.fillStyle=q;g.fillText(s,x,y)
+}
+function gleam(x,y,r,c=milk){
+ star(x,y,r,c);dot(x+r*.72,y-r*.96,.126*r,c)
+}
+
+// A leaf of the school programme, measured from its upper left corner.
+const W=1080,H=1620,X=588,Y=956,R=137,U=52
+const boardBlue='#152450',deepBlue='#161934',wineInk='#b6172a',redInk='#d83025',lip='#f45226',nightBlue='#12243c'
+const page='#ffedbb',paper='#fff3cc',tea='#d8912c',amber='#ffbf33',sun='#ffd64a',hedge='#05584b',spruce='#043a3b',twig='#117853'
+const slots=[[X-U,Y-U],[X+U,Y-U],[X-U,Y+U],[X+U,Y+U]]
+const wall=[324,590,438,624]
+function flowerPress(x,y,k,c){
+ set(x,y,0,k)
+ for(let j=0;j<8;j++){g.rotate(T/8);dot(0,-.64,.187,c,.451)}
+ dot(0,0,.28,paper)
+ end()
+}
+function chain(y,q,count=12){
+ let w=910/count
+ for(let j=0;j<=count;j++){
+  let x=85+w*j
+  if(j%2)flowerPress(x,y,18,q)
+  else{dot(x,y,5,q);line(x-13,y,x+13,y,q,3)}
+ }
+}
+function leaves(x,y,k,a,q,n=5){
+ set(x,y,a,k)
+ draw('M0 0Q85 -41 121 -178',q,5)
+ for(let j=0;j<n;j++){
+  let u=(j+1)/(n+.55)
+  let x=170*u-49*u*u,y=-82*u-96*u*u
+  set(x,y,-.38-u*.55)
+  for(let s of [-1,1]){
+   let r=1-u*.28
+   set(0,0,.8*s,r)
+   draw('M0 0Q-26 -29 0 -57 Q24 -30 0 0',q)
+   line(0,-9,0,-36,paper,2.4)
+   end()
+  }
+  end()
+ }
+ end()
+}
+function robin(x,y,a,k){
+ set(x,y,a,k)
+ const bird='M-82 40C-76 -64 -36 -146 68 -151Q153 -153 160 -56Q237 111 31 149Q-54 154 -114 87L-308 125L-289 75L-313 50Z'
+ for(let i of [0,51]){
+  line(i-26,118,i+14,185,ink,8)
+  line(i+13,178,i-16,189,ink,7)
+  line(i+13,178,i+46,200,ink,7)
+ }
+ draw(bird,ink)
+ draw('M-268 66L-88 51L-228 74ZM-273 104L-128 74L-252 109Z',page)
+ draw('M163 -72L231 -139L146 -99ZM161 -71L235 -62L162 -42Z',ink)
+ draw('M113 -121Q151 -116 155 -60Q224 114 11 138C109 68 25 7 57 -49Q98 -59 113 -121Z',redInk)
+ dot(80,-91,21,paper);dot(85,-91,14,ink);dot(89,-98,4,paper)
+ draw('M-38 -49 Q-86 -26 -168 75 Q-40 107 23 28 Q58 -29 -38 -49Z',hedge)
+ for(let j=0;j<6;j++){
+  let x=-129+j*15,y=61+2*j
+  draw('M'+x+' '+y+'q65 -12 84 -65',paper,3)
+ }
+ for(let j=0;j<6;j++)line(89+j*9,-19,81+j*9,16,paper,4)
+ for(let j=0;j<3;j++)line(12+j*15,-99,22+j*15,-125,paper,4)
+ for(let j=0;j<3;j++){
+  let x=231+j*31,y=-169+47*j
+  line(x,y,x+38+j*9,y-38+j*15,redInk,7)
+ }
+ end()
+}
+function flap(side){
+ let [x,y,w,h]=wall
+ if(side===0){
+  box(x,y,w,h,'#ffefa6')
+  box(x+18,y+18,w-36,h-36,tea)
+  box(x+25,y+25,w-50,h-50,'#ffe29a')
+  box(x+34,y+34,w-68,h-68,paper)
+  draw('M390 785V728A153 107 0 0 1 696 728V785Z',boardBlue)
+  for(let i=0;i<5;i++)star(426+58*i,728-48*sin(PI*i/4),i===2?24:13,paper)
+  for(let j=0;j<2;j++){
+   let y=743+367*j
+   box(x+7,y-23,98,46,tea,8);box(x+6,y-20,92,40,wood,8)
+   dot(x+68,y,10,amber)
+  }
+  flowerPress(540,1141,22,tea)
+  for(let s of [-1,1])line(540+43*s,1141,540+88*s,1141,tea,4)
+ }else{
+  box(x,y,w,h,hedge)
+  let p='M357 1182V628H729V1182Z'
+  draw(p,page,7)
+  for(let i=0;i<6;i++)line(374+68*i,643,374+68*i,1169,twig,7)
+  box(391,676,307,101,spruce)
+  box(397,682,295,89,hedge)
+  for(let j=0;j<5;j++)star(436+54*j,725,j===2?24:11,page)
+  for(let j=0;j<2;j++){
+   let y=743+367*j
+   box(x+9,y-18,83,36,spruce,8)
+   dot(x+60,y,10,page)
+  }
+  for(let s of [-1,1])dot(542+s*22,1137,9,page)
+ }
+}
+function sewButton(through=0){
+ dot(X+6,Y+14,R+3,plum)
+ dot(X,Y,R,redInk)
+ ring(X,Y,R-8,'#f66c32',9)
+ ring(X,Y,R-28,wineInk,12)
+ dot(X,Y-3,R-33,'#d72c29')
+ ring(X,Y,R-15,'#ffac50',6,3.49,4.51)
+ ring(X,Y,R-34,'#ef6b35',6,.13,1.44)
+ for(let j=0;j<4;j++){
+  let [x,y]=slots[j]
+  dot(x,y,29,wineInk);dot(x,y+3,24,lip)
+  dot(x,y,23,ink)
+  if(through>0){
+   glow(x,y,59,'#ffeca14f')
+   dot(x,y,20,paper)
+  }
+ }
+}
+function flapLines(){
+ let p='M324 590H762V1214H324',h='M324 590V1214'
+ draw(p,milk,9);draw(p,ink,4)
+ draw(h,milk,8);dash(h,boardBlue,4,17,14)
+ for(let [x,y] of slots){ring(x,y,14,paper,3)}
+}
+function jumpText(s,x,y,size,q,style='bold',wide=970){
+ set(x,y)
+ g.font=style+' '+size+'px Georgia,serif'
+ let w=g.measureText(s).width
+ g.scale(min(1,wide/w),1)
+ glyph(s,0,0,size,q,style)
+ end()
+}
+function nameRow(){
+ let a='Solo',b='Edie Moss'
+ jumpText(a,310,520,60,redInk,'italic')
+ dot(409,521,7,redInk)
+ jumpText(b,601,518,62,redInk)
+}
+function winter(){
+ box(0,0,W,H,paper)
+ // A double rule and a sprig in each corner
+ for(let x of [34,49]){
+  let p='M'+x+' '+x+'H'+(W-x)+'V'+(H-x)+'H'+x+'Z'
+  draw(p,x===49?redInk:hedge,x===49?4:10)
+ }
+ for(let j=0;j<4;j++){
+  set(j%2?W:0,j>=2?H:0,0,j%2?-1:1,j>=2?-1:1)
+  box(74,74,54,54,redInk)
+  flowerPress(101,101,18,page)
+  end()
+ }
+ jumpText('L I T T L E   F E N',540,118,45,hedge,'bold')
+ jumpText('Winter Concert',540,266,135,ink,'bold',909)
+ for(let j=0;j<2;j++)line(109,356+j*11,971,356+j*11,j?redInk:ink,4)
+ jumpText('Friday at six in the school hall',540,429,49,ink,'italic')
+ nameRow()
+ for(let i=0;i<2;i++){
+  set(i===0?0:1080,0,0,i===0?1:-1,1)
+  leaves(109,954,1.15,-.21,hedge)
+  leaves(124,1108,.89,.13,hedge,4)
+  leaves(108,765,.87,0,hedge,4)
+  for(let j=0;j<5;j++){
+   let x=156+(j%2)*65,y=620+j*137
+   dot(x,y,14,redInk);dot(x+21,y-21,12,redInk)
+  }
+  end()
+ }
+ chain(1243,hedge)
+ jumpText('Whistling',380,1325,81,ink)
+ // Tilda has used both her capital Ws.
+ let base=1433
+ jumpText('The',209,base,69,redInk)
+ jumpText('V',321,base,68,redInk)
+ jumpText('V',380,base,68,redInk)
+ jumpText('hole School',606,base,65,redInk)
+ line(342,1413,359,1413,tea,7);dot(342,1413,4.6,gold);dot(359,1413,4.6,gold);robin(909,1336,0,.337)
+ jumpText('Come in by the little green door',540,1531,39,hedge,'italic',740)
+ speck(492,7,10,1061,1601,2441,'#b67b2e27',1.92)
+}
+
+// The face of the paper moon, from the school hall
+function playhouse(lit=1){
+ box(0,0,W,H,grad(0,H,deepBlue,boardBlue,purple))
+ const r=rnd(713)
+ for(let j=0;j<206;j++){
+  let x=17+1046*r(),y=15+1590*r()
+  let s=r()
+  if(s>.86)star(x,y,r()*13+9,j%2?paper:amber)
+  else dot(x,y,s*5,paper)
+ }
+ glow(538,815,722,'#e87b2457')
+ for(let j=0;j<2;j++){
+  set(j?W:0,0,0,j?-1:1,1)
+  let d='M0 0H563Q570 134 422 187Q270 264 160 252Q176 335 64 501Q0 701 89 1283L0 1373Z'
+  draw(d,wineInk);clip(d)
+  for(let k=0;k<11;k++){
+   let x=k*48
+   draw('M'+x+' 0Q'+(x-61)+' 311 27 610Q6 924 81 1291','#86132a',23)
+  }
+  dash('M540 24Q476 210 144 229Q138 347 41 499',amber,7,9,11)
+  end()
+  for(let i=0;i<7;i++){
+   let x=160+i*54,y=249-i*i*2.36
+   dot(x,y,14,flame);dot(x-3,y-4,9,sun)
+  }
+  end()
+ }
+ set(540,809)
+ dot(0,0,462,radial(-99,-192,686,milk,'#ffed9e','#ffc450'))
+ circle(462)
+ const z=rnd(2167)
+ for(let i=0;i<44;i++){
+  let x=z()*1002-512,y=z()*987-483
+  if(y< -203&&abs(x)<310)continue
+  set(x,y,2*z()-1)
+  box(-111,-73,210,123,i%3?'#fffdec48':'#ffa53044')
+  for(let j=0;j<5;j++)line(-85,j*18-54,34+42*z(),j*18-54,'#b359161c',6)
+  end()
+ }
+ speck(14,-463,-463,940,940,2782,'#7d350d21',2.4)
+ end()
+ ring(0,0,462,tea,6)
+ ring(0,0,449,'#fffad488',3)
+ end()
+ if(lit){
+  fade(.24*lit);set(W,0,0,-1,1)
+  nameRow();end();end()
+ }
+ jumpText('One More Shhhhh',540,1380,91,paper,'bold italic',922)
+ jumpText('A  PLAY  FOR  TWO  HANDS  AND  TWO  MORE',540,1477,32,amber)
+ chain(1552,amber,14)
+}
+function printPlate(side,lit=0,guides=true){
+ if(side)winter()
+ else playhouse(lit)
+ set(side?W:0,0,0,side?-1:1,1)
+ flap(side)
+ sewButton(lit*(1-side))
+ if(guides)flapLines()
+ end()
+}
+function printDust(){
+ speck(2124,5,0,1070,1610,4556,'#fff7e128',2.3)
+ speck(3312,5,0,1070,1610,4365,'#22103912',2.7)
+}
+
+// Two first appearances, from the back of the hall
+function crackle(x,y,s,a){
+ set(x,y,a,s)
+ let p='M-55 -20L-109 -59L-103 -22L-115 18L-110 41L-52 19M53 -19L116 -51L103 -20L117 14L98 43L48 20'
+ edge(p,gold,wood,4)
+ for(let side of [-1,1])for(let j=-1;j<=1;j++)line(57*side,0,92*side,20*j,flame,5)
+ dot(0,0,58,wood,46)
+ dot(0,0,54,flame,42)
+ let r='M-47 -21Q-21 -54 29 -32Q-18 -10 -12 41Q-44 32 -47 -21'
+ draw(r,paper)
+ draw('M10 39Q12 4 48 -15Q66 21 10 39',redInk)
+ end()
+}
+function fan(x,y,s0,gran,action=0,eyes=0){
+ set(x,y,0,s0)
+ let color=gran?redInk:hedge,face=gran?'#ae562e':'#dd824e'
+ let a=gran?1:-1
+ dot(0,226,158,color,167)
+ for(let s of [-1,1]){
+  set(s*104,136,s*.2)
+  dot(0,73,49,color,107)
+  if(!gran)for(let i=0;i<4;i++)box(-48,16+i*32,95,8,twig)
+  end()
+ }
+ set(0,0,a*(.083-action*.072))
+ if(gran){
+  dot(4,-118,145,ink,97)
+  dot(36,-192,64,ink)
+  ring(38,-190,48,paper,5,2.91,5.77)
+  ring(42,-195,29,paper,5,3.26,5.39)
+ }else dot(0,-51,148,ink,119)
+ for(let s of [-1,1])dot(133*s,0,31,face,42)
+ dot(0,-10,137,face,136)
+ for(let s of [-1,1]){
+  let h=52*s+14*a
+  dot(h,0,12,ink,17*(1-.79*eyes));dot(h+3*a,-6,4,paper)
+  dot(87*s+14*a,41,25,'#da3821',14)
+  draw('M'+(h-17)+' -37q18 -12 33 0',ink,6)
+  if(gran){
+   ring(h,7,42,paper,9)
+   line(h+s*40,-1,144*s,-18,paper,6)
+   dot(s*146,36,11,gold)
+  }
+ }
+ if(gran){
+  draw('M3 5 Q15 -5 25 5',paper,6)
+  draw('M97 -162Q118 -80 -49 -76Q-123 -67 -116 -8Q-189 -157 27 -172',ink)
+  for(let j=0;j<3;j++)draw('M'+(-114+j*19)+' -99q124 -9 144 -72',paper,5)
+  draw('M48 -133Q61 -70 146 -44L116 -114',ink)
+ }else{
+  for(let j=-4;j<=4;j++){
+   let x=j*27,y=-120+abs(j)*10+9*sin(j*4)
+   dot(x,y,36,ink)
+   ring(x,y,24,'#75443b',6,3.8,5.2)
+  }
+ }
+ draw('M'+(a*20)+' 18l'+(a*10)+' 15h'+(-a*14),wood,6)
+ set(a*15,65,-.047)
+ if(action>.62&&!gran)dot(0,3,13,ink,17)
+ else draw('M-34 -3 Q-2 32 35 -6',ink,7)
+ end();end()
+ if(gran){
+  for(let j=-4;j<=4;j++)flowerPress(j*23,164-j*j*2.7,16,paper)
+  set(89,248-57*action,-.16*action)
+  crackle(0,0,.89,.12)
+  for(let i of [-1,1]){
+   dot(73*i,30,29,face,33)
+   dot(52*i,18,15,face,13)
+   if(action>.22)for(let j=0;j<3;j++)line(111*i,-19+j*18,137*i,-29+j*21,paper,6)
+  }
+  end()
+ }else{
+  for(let j=0;j<3;j++)dot(0,154+j*38,9,gold)
+  set(51+126*action,244-144*action)
+  dot(1,0,39,face,37)
+  line(14,-8,39+action*27,-25,face,23)
+  for(let i=0;i<3;i++)line(-13,-7+12*i,15,-14+13*i,wood,3)
+  end()
+ }
+ end()
+}
+function frontRow(y=0,t=.37){
+ set(0,y)
+ box(0,0,1080,678,grad(0,560,'#243363','#26727c'))
+ for(let j=0;j<36;j++){
+  let r=9+7*cos(4*j)
+  star(j*701%1109,(j*1043%317)+33,r,j%2?paper:gold)
+ }
+ dot(568,96,51,gold);ring(568,96,59,amber,3)
+ for(let s of [-1,1]){
+  set(s>0?1080:0,0,0,s,1)
+  end()
+ }
+ fan(316,277,.99,true,t)
+ fan(758,366,.88,false,t)
+ box(0,595,1080,98,wineInk)
+ box(0,588,1080,19,gold)
+ for(let j=0;j<13;j++)flowerPress(54+j*81,645,17,paper)
+ end()
+}
+
+// Hole numbers always belong to the audience side of the paper.
+function strand(p,w=12,q=sun){
+ set(3,5);draw(p,'#65203196',w+5);end()
+ draw(p,'#752518',w+5)
+ draw(p,q,w+1)
+ dash(p,'#fff6ae',w*.45,3,w*.71)
+}
+function loop(x,y){
+ set(x,y)
+ strand('M1 0C-115 -132 -131 -8 1 0C119 6 123 -117 1 0Q-43 39 -62 81M1 0Q26 43 48 96',11)
+ dot(0,4,17,wood);dot(0,0,16,gold)
+ line(-4,-9,6,8,paper,4)
+ end()
+}
+function stretch(a,b,f=1,slack=0){
+ let [x,y]=slots[a],[m,n]=slots[b]
+ let p=new Path2D()
+ p.moveTo(x,y)
+ for(let i=1;i<=32;i++){
+  let r=f*i/32
+  p.lineTo(mix(x,m,r)+slack*(n-y)*sin(r*PI)/104,mix(y,n,r)+slack*(x-m)*sin(r*PI)/104)
+ }
+ strand(p)
+}
+function thread(side,state){
+ let {holes=[],bow=0,tip=0,tug=0,wink=0,from=1,eye=false}=state
+ let n=holes.length
+ if(!side)for(let j of holes){
+  const [x,y]=slots[j]
+  dot(x,y,21,ink)
+ }
+ if(eye&&!side){
+  let [x,y]=slots[2]
+  dot(x,y,20,paper)
+  dot(x-3+2*wink,y,15,ink);dot(x-6,y-7,5,milk)
+ }
+ for(let j=side;j+1<n;j+=2){
+  stretch(holes[j],holes[j+1],j+2===n?from:1,(1-from)*27+1.5*tug)
+ }
+ if(n&&side){
+  let [x,y]=slots[holes[0]]
+  if(bow){
+   stretch(holes[n-1],holes[0],1,0)
+   let [x2,y2]=slots[holes[n-1]]
+   set((x+x2)/2,(y+y2)/2,0,bow)
+   loop(0,0);end()
+  }else{
+   let p=new Path2D()
+   const a=x>X?1:-1,b=y>Y?1:-1
+   p.moveTo(x,y);p.bezierCurveTo(x+23*a,y+83*b,x+91*a+tug*9,y+48*b,x+94*a,y+125*b)
+   strand(p,10)
+   dot(x+94*a,y+125*b,7,page)
+  }
+ }
+ if(n&&tip&&side===(n+1)%2&&!bow){
+  const [x,y]=slots[holes[n-1]],s=(holes[n-1]%2?.98:-.98)
+  const k=tip*(state.open ? .62 : .96),d=y>Y?-1:1
+  set(x,y,s*d*(.35+wink*.24),s*k,k*d)
+  draw('M0 0 C18 -24 57 7 66 -44 S97 -104 131 -87',wood,17)
+  strand('M0 0 C18 -24 57 7 66 -44 S97 -104 131 -87',12)
+  line(123,-91,158,-76,wood,19);line(123,-91,158,-76,paper,14)
+  for(let i=0;i<3;i++)line(124+5*i,-96+2*i,119+5*i,-86+2*i,tea,2)
+  end()
+ }
+ if(tug!==0){
+  fade(abs(tug))
+  for(let s of [-1,1])for(let j=-1;j<=1;j++)line(X+s*151,Y+29*j,X+s*181,Y+42*j,side?milk:wood,7)
+  end()
+ }
+}
+function portrait(n,t,x,y){
+ set(x,y,.035*sin(t*4),.85)
+ const nell=n===1,face=nell?'#f3aa65':'#cb693b',dress=nell?wineInk:teal
+ dot(0,-52,166,ink,187)
+ if(!nell){dot(114,-187,81,ink);flowerPress(119,-192,37,gold)}
+ else{
+  for(let i of [-1,1])dot(i*148,20,58,ink,149)
+  for(let j=0;j<6;j++)dot((j-2.5)*49,-177+17*cos(4*j),57,ink)
+  for(let x of [-92,92])flowerPress(x,-192,29,punch)
+ }
+ dot(2,302,189,dress,242);dot(0,124,94,paper,73)
+ dot(0,101,71,face,61)
+ dot(0,-21,154,face,159)
+ for(let s of [-1,1]){
+  dot(148*s,8,32,face,42)
+  dot(67*s,3,15,hair,21);dot(67*s-3,-4,6,paper)
+  draw('M'+(67*s-21)+' -38q22 -20 41 2',hair,7)
+  dot(106*s,41,28,punch,17)
+  if(nell)ring(67*s,5,46,leather,7)
+ }
+ if(nell){
+  line(-20,-4,20,-4,leather,8)
+  for(let i=-3;i<=3;i++)dot(38*i,-113+6*i*i,38,hair,46)
+ }else{
+  draw('M-155 -59Q-6 -36 83 -149Q-94 -243 -155 -59Z',hair)
+  draw('M57 -188Q76 -91 156 -70Q152 -177 57 -188Z',hair)
+ }
+ draw('M-33 63Q0 91 32 59',plum,7)
+ dot(0,32,15,'#b04a26',10)
+ for(let j=0;j<3;j++)dot(0,234+j*54,12,gold)
+ end()
+}
+function lampGlow(x,y,t){
+ glow(x,y,257,'#ffce4169')
+ set(x,y)
+ ring(0,-52,27,paper,9,PI,T)
+ box(-48,-56,96,120,gold,20)
+ box(-36,-43,72,94,milk,13)
+ dot(0,18,14,gold,25+.7*sin(t*12))
+ glow(0,0,162,'#fff7bc97')
+ end()
+}
+function fingermark(x,y,t,k=1){
+ set(x,y,-.11,k)
+ const d='M-95 293L-89 -6C-89 -137 97 -128 97 -8L116 296Z'
+ edge(d,grad(-112,211,'#ffb86f','#df6a45','#aa3833'),leather,4)
+ for(let i=0;i<9;i++){
+  set(-2+i*.18,2-i*.29,.07*i,.94-.095*i)
+  draw('M-73 42C-118 -61 -1 -121 53 -57C113 1 53 96 -48 65','#953427',4/(.94-.095*i))
+  end()
+ }
+ end()
+}
+function pinkies(f){
+ for(let j of [-1,1]){
+  let q=j===1?'#ffaf65':'#d66a36'
+  set(548+j*(1-f)*113,942,0,j,j)
+  let palm='M323 318L198 212Q169 190 129 165Q79 143 84 86Q61 37 27 6Q-4 -21 -23 8Q-28 26 -12 56Q-65 121 -86 28Q-91 -19 -30 -59C16 -82 105 -29 197 46Q271 97 289 163L380 253'
+  draw(palm,leather,9);draw(palm,q)
+  draw('M142 118Q151 63 183 84Q202 90 220 121M177 57Q193 17 223 79M107 74Q112 30 135 46Q160 53 159 68',leather,7)
+  draw('M-47 32Q-23 55 -53 56',paper,14)
+  set(317,259,-.84)
+  box(-123,-75,237,239,j===1?wineInk:teal,17)
+  for(let i=0;i<12;i++)line(-103+i*18,-74,-103+i*18,-11,'#ffdc9f70',7)
+  end()
+  end()
+ }
+ set(548,942)
+ draw('M-24 3Q3 -37 59 30','#d66a36',36)
+ for(let i=0;i<5;i++)star((i-2)*51,-197+9*(i-2)**2,13,milk)
+ end()
+}
+function flat(side,state){
+ if(side)winter()
+ else playhouse(state.lit??1)
+}
+function hinge(side,state,t){
+ let {open=0,tug=0,person=0}=state
+ const [x,y,w,h]=wall
+ const turn=open*PI*.728,ca=cos(turn),which=ca>=0?side:1-side
+ set(side?W:0,0,0,side?-1:1,1)
+ if(open>0){
+  set();box(x,y,w,h,ink)
+  g.beginPath();g.rect(x,y,w,h);g.clip()
+  for(let j=0;j<19;j++)star(x+43+344*sin(13*j)**2,y+53+396*sin(7*j+1)**2,7+4*cos(j+t),gold)
+  if(state.link)glow(540,900,365,'#a36060ca')
+  else{
+   portrait(person,t,553,924)
+   lampGlow(397,1058,t)
+  }
+  end()
+ }
+ // Project the card in vertical strips about the fixed hinge.
+ const scale=side?-.083:.083
+ if(open===0){
+  set(0,tug*4);flap(side);sewButton(!side)
+  thread(side,state);end()
+ }else{
+  let pane=paperCanvas.getContext('2d'),before=g
+  g=pane;g.setTransform(1,0,0,1,0,0)
+  g.clearRect(0,0,1080,1620);g.lineCap=g.lineJoin='round'
+  flap(which);sewButton(!which);thread(which,state);g=before
+  let span=sin(turn)*scale
+  let norm=1-span,dest=x+w*ca/norm
+  const fold=new Path2D()
+  fold.moveTo(x,y);fold.lineTo(dest,y+h*.5-h*.5/norm)
+  fold.lineTo(dest,y+h*.5+h*.5/norm);fold.lineTo(x,y+h)
+  fold.closePath()
+  draw(fold,wood,6)
+  if(abs(ca)>.002){
+   clip(fold)
+   let len=36
+   for(let j=0;j<len;j++){
+    let offset=j/len,n=1-span*offset
+    let start=x+w*offset*ca/n,next=x+w*(offset+1/len)*ca/(n-span/len)
+    set(start,y+h*.5,0,(next-start)/(w/len),1/n)
+    g.drawImage(paperCanvas,x+offset*w,y,w/len+1,h,0,-h*.5,w/len+1,h)
+    end()
+   }
+   end()
+  }
+ }
+ if(state.link)pinkies(state.link)
+ end()
+}
+function world(side,state,t=0){
+ flat(side,state);hinge(side,state,t)
+}
+function showMoon(side,state,t=0,d=0){
+ let {zoom=1,focusX=X,focusY=Y}=state
+ box(0,0,1080,1080,deepBlue)
+ set(540,540,0,zoom)
+ g.translate(-(side?W-focusX:focusX),-focusY)
+ world(side,state,t)
+ end()
+ if(state.whorl){
+  set(540,540,0,state.whorl)
+  dot(0,0,521,plum);dot(0,0,475,redInk)
+  circle(401);box(-432,-441,890,910,ink)
+  fingermark(8,4,t,4.65)
+  end();end()
+ }
+}
+
+// One cue per hand. Keep the reverse of each stitch available between cues.
+const places=[0,1,2,3]
+const closeUp={zoom:2.09},wide={focusX:540,focusY:805,zoom:1.036}
+const meet={zoom:1.08,focusX:514,focusY:926}
+const closed=(n,more={})=>({...closeUp,holes:places.slice(0,n),...more})
+const script=[
+ ['The school hall','There’s a red button on each side of the paper moon’s door. Four holes go right through.','Look inside','light',0,{...wide}],
+ ['Last winter','The moon was a concert poster. Edie Moss is inside. Nell Wren is out in the hall.','Shade the button','paper',1,{poster:true}],
+ ['Nell','I’ll hold the button by its rim and shade it with my other hand. I want to see which of the four little lights goes out first.','Poke the end through','',0,closed(0)],
+ ['Edie','I poke the stiff end out through the upstairs hole by the hinges about as far as my little finger.','Draw it through','poke',0,closed(1,{tip:1})],
+ ['Nell','I draw it slowly towards me until I can just feel her holding on.','Keep still','paper',0,closed(1,{tip:1.03,stretch:true})],
+ ['Edie','I keep very still to see if the shhhhh goes on without us.','Tug','',1,closed(1,{tip:1})],
+ ['Nell','I give the wool one little tug and keep it just taut enough to feel an answer.','Tug back','tug',0,closed(1,{tip:1})],
+ ['Edie','One little tug back. I take my thumb off the other upstairs hole.','Pass it back','tug',0,closed(1,{tip:1})],
+ ['Nell','I feed the stiff end through the other upstairs hole, a little finger’s length for Edie to take.','Open the door','poke',1,closed(2,{tip:1})],
+ ['Edie','I come out sideways. I hold the door for Nell and offer her both ends on my flat hand.','Change places','door',0,closed(2,{...meet,tip:1,open:.91})],
+ ['Nell','I take both ends, slip inside and put my eye to the downstairs hole nearest the hinges.','Look closer','door',0,closed(2,{...meet,tip:1,open:.91,person:1,change:true})],
+ ['Edie','I wave with just the end of my little finger.','Through the hole','',0,closed(2,{eye:true,tip:1})],
+ ['Nell','I can see the little whorl on Edie’s fingertip. For a moment it fills the whole theatre.','Wave back','',0,closed(2,{whorl:1})],
+ ['Nell','I put the gold tip through the hole where my eye was. I wave it back at her.','Pull slowly','poke',0,closed(3,{tip:1,wave:true})],
+ ['Edie','I pull it through ever so slowly to make the longest shhhhh I can.','One little tug','long',0,closed(3,{tip:1.06,stretch:true})],
+ ['Edie','Then one little tug and I wait for hers.','Tug back','tug',0,closed(3,{tip:1})],
+ ['Nell','I give her one little tug back and cup my hand under the last hole.','Last hole','tug',1,closed(3,{tip:1})],
+ ['Edie','I poke the stiff end through the last downstairs hole and waggle it about till she catches it.','Tie a bow','poke',1,closed(4,{tip:1,wave:true})],
+ ['Nell','I draw the wool snug and tie the ends in a bow.','Just a crack','paper',1,closed(4,{bow:1})],
+ ['Nell','Then I open the door just far enough to put my little finger out for hers.','Hook fingers','door',0,closed(4,{...meet,bow:1,open:.37,person:1})],
+ ['Edie','I hook my little finger round hers. I think she’s saying There you are. That’s what I was going to say too.','Front row','',0,closed(4,{zoom:1.51,focusY:942,focusX:545,open:.51,link:1})],
+ ['Nell','There’s a woman in the front row with a boiled sweet half unwrapped. I think she was counting on one more shhhhh.','Press the button','',0,{row:true}],
+ ['Mabel','Each time the little boy presses the red button I give the wrapper a crackle.','Ring again','wrapper',0,{row:true,gran:1}],
+ ['Ned','That’s my gran doing the sound of space. I’m only meant to ring once but it’s her first play too.','Roll the programme','ringer',0,{row:true,ned:1}],
+ ['The Paper Moon','Say “Who is it?” as though you know perfectly well who it is and you’re very glad he’s come.','Who is it?','paper',0,closed(4,wide)],
+ ['Ned','It’s the man from the moon. We’ve had a complaint about the noise.','Two little taps','',0,{row:true,ned:1}],
+ ['Ned','We’ve practised that one.','Tap twice back','twice',0,{row:true,ned:1}],
+ ['Mabel','I tap twice back with my ring. It’s what we do through the wall when he stays over. It means I’m still awake too.','Lights out','ring',0,{row:true,gran:1}],
+ ['The Paper Moon','When it’s quite dark, will you turn a page of your programme? I’d like to hear you do my part.','Turn a page','switch',0,closed(4,{dark:true,...wide})],
+ ['Edie','And a little bit of there you are came travelling down the thread.','Curtain call','page',0,{last:true}]
+]
+function inHall(t,state){
+ box(0,0,1080,1080,deepBlue)
+ set(0,159)
+ box(0,-181,1080,1150,grad(-200,970,boardBlue,ink))
+ box(0,0,1080,678,grad(0,560,'#243363','#26727c'))
+ for(let j=0;j<36;j++)star(j*701%1109,(j*1043%317)+33,8+6*cos(4*j),j%2?paper:gold)
+ dot(569,93,48,gold)
+ fan(310,280,1,true,state.gran||0,state.laugh||0)
+ fan(739,362,.88,false,state.ned||0,state.laugh||0)
+ box(0,590,1080,366,wineInk);box(0,585,1080,25,gold)
+ for(let j=0;j<10;j++)flowerPress(57+j*105,675,23,page)
+ for(let i=0;i<4;i++)line(0,726+i*58,1080,726+i*58,plum,7)
+ set(949,432,0,.42-(state.ned||0)*.045)
+ box(-111,-422,310,913,wood,19);box(-100,-412,296,892,tea,12)
+ set(6,0);g.translate(-X,-Y);sewButton(0);thread(0,{holes:places});end()
+ end()
+ for(let s of [-1,1]){set(s<0?0:W,-174,0,s<0?1:-1,1)
+ draw('M0 0H576Q407 118 113 126L0 235Z',wineInk)
+ draw('M479 52Q306 118 121 117Q87 149 -11 222',gold,10)
+ end()}
+ end()
+}
+function scene(side,state,t=0){
+ if(state.row){inHall(t,state);return}
+ if(state.poster){
+  box(0,0,1080,1080,boardBlue)
+  set(186,9,0,.655)
+  printPlate(side,1,false)
+  end()
+ }else if(state.last){
+  box(0,0,1080,1080,deepBlue)
+  for(let i=0;i<100;i++)star(47+i*107%993,23+i*193%1025,4+3*cos(t+i),page)
+  glow(540,520,474,'#deb94859')
+  set(540,487,0,2)
+  g.translate(-X,-Y);sewButton()
+  thread(1,{holes:places,bow:1})
+  end()
+  jumpText('There you are',540,916,91,paper,'italic')
+ }else{
+  showMoon(side,state,t)
+  if(state.dark){
+   fade(state.level??.98)
+   box(0,0,1080,1080,'#080d21')
+   end()
+   for(let i=0;i<37;i++)star(31+i*733%1001,70+i*413%956,7+5*sin(t+i),paper)
+  }
+ }
+}
+
+function noises(){
+ const cached=new Map(),live=new Set(),rate=22050
+ let bus,on=false
+ function clip(name){
+  const lengths={paper:1.35,long:3.82,door:.91,poke:.51,tug:.47,knock:.21,tap:.26,wrapper:.78,switch:.24,page:1.88,light:.53}
+  let len=lengths[name],seed=rnd(38917),p=0,a=0,b=0,h=0,v=0,level=0
+  const buf=bus.createBuffer(1,floor(len*rate),rate),arr=buf.getChannelData(0)
+  for(let j=0;j<arr.length;j++){
+   let t=j/rate,r=t/len,x=2*seed()-1,z=0
+   h+=.46*(x-h);a+=.15*(h-a);b+=.056*(a-b);p+=.012*(b-p)
+   let low=11*(b-p),med=6*(a-b),hi=3*(h-a)
+   if(name==='long'||name==='paper'||name==='page'){
+    let s=sin(r*PI)**1.27*(.86+.09*sin(36*t)+.05*sin(227*r))
+    z=s*(.048*hi+.043*med+.024*low)
+    if(name==='page'){
+     z+=.058*bump(t,.54,.24)*(low+med)+.2*bump(t,1.12,.022)*low+.14*bump(t,1.29,.041)*low
+    }
+   }
+   if(name==='door'){
+    v+=T/rate*(197+178*sin(PI*r)+6*sin(87*t)+5*low)
+    z=(.038*sin(v)+.019*sin(v*1.99)+.047*med+.025*low)*sin(PI*r)**2
+   }
+   if(name==='tug'||name==='poke'||name==='light'){
+    v+=T/rate*((name==='poke'?487:name==='light'?311:186)+118*exp(-24*t)-96*t)
+    z=(.164*sin(v)+.13*low+.08*med)*exp(-13*t)
+   }
+   if(name==='knock'||name==='tap'||name==='switch'){
+    let k=name==='knock'?1:name==='tap'?2.16:1.49
+    z=(.167*med+.211*low+.239*sin(T*t*278*k)+.1*sin(T*t*543*k))*exp(-t*(k+1)*16)
+    if(name==='tap')z+=.084*sin(T*t*1862)*exp(-t*14)
+   }
+   if(name==='wrapper'){
+    level*=.937
+    if(seed()<.004)level=seed()
+    z=sin(PI*r)*(.024*hi+.026*med+level*(.274*hi+.169*x+.109*low))
+   }
+   arr[j]=.8*Math.tanh(1.35*z)*step(t,0,.001)*step(t,len,len-.026)
+  }
+  cached.set(name,buf);return buf
+ }
+ function stop(){for(let s of live)s.stop();live.clear()}
+ function play(name,delay=0){
+  if(!on||!name)return
+  if(name==='twice'||name==='ring'){
+   const k=name==='twice'?'knock':'tap'
+   play(k);play(k,.276);return
+  }
+  if(name==='ringer'){play('knock');play('wrapper',.18);return}
+  const s=bus.createBufferSource()
+  s.buffer=cached.get(name)||clip(name)
+  s.connect(bus.destination)
+  s.onended=()=>live.delete(s);live.add(s)
+  s.start(bus.currentTime+delay)
+ }
+ async function toggle(){
+  if(on){stop();on=false;return false}
+  if(!bus)bus=new AudioContext()
+  await bus.resume();on=true;play('poke')
+  return true
+ }
+ return {toggle,play,stop}
+}
+
+const el=s=>document.querySelector(s),canvas=el('canvas')
+let g=canvas.getContext('2d')
+const paperCanvas=document.createElement('canvas')
+paperCanvas.width=W;paperCanvas.height=H
+const holes=[...document.querySelectorAll('#window button')]
+const back=el('#back'),go=el('#go'),other=el('#other'),start=el('#start')
+const sew=el('#free'),tie=el('#tie'),tug=el('#tug'),swap=el('#swap')
+const sound=el('#sound'),audio=noises(),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let index=0,flip=false,free=false,stitches=[],knotted=false,swapped=false,turned=false
+let frame=0,done=null
+function drawNow(side,state,t){
+ g.setTransform(1,0,0,1,0,0);g.lineJoin=g.lineCap='round'
+ scene(side,state,t)
+}
+function flipCard(s1,b1,s2,b2,t){
+ const f=cos(PI*t)
+ g.setTransform(1,0,0,1,0,0);box(0,0,W,W,deepBlue)
+ set(540,540,0,max(.002,abs(f)),1)
+ g.translate(-540,-540)
+ if(f>0)scene(s1,b1,t)
+ else scene(s2,b2,t)
+ end()
+}
+function finish(){
+ if(!done)return
+ cancelAnimationFrame(frame)
+ const endMove=done;done=null;endMove()
+}
+function run(seconds,paint,action){
+ finish()
+ const start=performance.now()
+ done=action
+ function tick(n){
+  let u=unit((n-start)/1000/seconds)
+  if(u>=1||reduce.matches){finish();return}
+  paint(u)
+  frame=requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+function put(title,line,alt){
+ el('#voice').textContent=title;el('#line').textContent=line
+ canvas.setAttribute('aria-label',alt)
+}
+function describe(s,b){
+ if(b.poster)return s?'The old concert poster and the little green door':'The moon under the curtains'
+ if(b.row)return 'Ned and Mabel with a butterball in the front row'
+ if(b.last)return 'A gold bow on a red button among the stars'
+ if(b.dark)return 'The light goes out'
+ if(b.whorl)return 'A whorl fills the hole'
+ if(b.link)return 'Edie and Nell hook their little fingers'
+ if(b.open)return b.person?'Nell inside the moon':'Edie coming out of the moon'
+ return (s?'Green door, hinges on the right':'Yellow door, hinges on the left')+'. '+(b.holes||[]).length+' of four holes threaded.'
+}
+function headers(){
+ el('#reading').hidden=el('#nav').hidden=free
+ el('#sewing').hidden=el('#hint').hidden=!free
+ sew.textContent=free?'Play':'Sew'
+ sew.setAttribute('aria-pressed',String(free))
+ for(let b of holes)b.hidden=true
+}
+function read(j,animate=true){
+ finish();audio.stop()
+ free=false;headers()
+ index=j;flip=false
+ let [voice,line,next,sfx,side,b]=script[j]
+ other.hidden=j>20||j===12||j===20
+ other.textContent='Turn over'
+ back.disabled=j===0;go.textContent=next
+ el('#position').textContent=(index+1)+' / '+script.length
+ put(voice,line,describe(side,b))
+ const final=()=>drawNow(side,b,1)
+ if(!animate){final();return}
+ audio.play(sfx)
+ let duration=sfx==='long'?3.82:sfx==='page'?1.82:b.open||b.dark?1.15:b.wave?1.6:.85
+ run(duration,t=>{
+  const u=ease(t)
+  let state={...b}
+  if(sfx==='tug'||sfx==='poke')state.tug=sin(PI*t)*sin(t*T*3)
+  if(b.tip&&!b.stretch&&sfx==='poke')state.tip=.06+u*.94
+  if(b.wave)state.wink=sin(t*PI)*sin(t*T*3)
+  if(b.stretch)state.tip=.78+.25*u
+  if(b.whorl)state.whorl=u
+  if(b.change){
+   state.open=b.open*(1-sin(PI*t)**4);state.person=+(t>.5)
+  }else if(b.open&&!b.link)state.open=b.open*u
+  if(b.bow)state.bow=u
+  if(b.link)state.link=u
+  if(b.dark)state.level=.98*u
+  if(b.row){
+   let r=sfx==='twice'||sfx==='ring'?abs(sin(PI*t*2)):.25+.75*u
+   if(b.ned)state.ned=r
+   if(b.gran)state.gran=r
+  }
+  if(b.last){
+   flipCard(0,script[j-1][5],0,b,u);return
+  }
+  drawNow(side,state,t)
+ },final)
+}
+function next(){
+ if(free)return
+ read((index+1)%script.length)
+}
+other.onclick=()=>{
+ finish()
+ const original=script[index][4],side=flip?original:1-original
+ let b=script[index][5]
+ let a=flip?{...b,whorl:0}:b
+ flip=!flip
+ let v=flip?{...b,whorl:0}:b
+ other.textContent=flip?'Turn back':'Turn over'
+ canvas.setAttribute('aria-label',describe(side,v))
+ audio.stop();audio.play('page')
+ run(.61,t=>flipCard(1-side,a,side,v,t),()=>drawNow(side,v,1))
+}
+go.onclick=next;canvas.onclick=next
+back.onclick=()=>read(max(0,index-1),false)
+start.onclick=()=>read(0,false)
+el('#hall').onclick=()=>read(21)
+sound.onclick=async()=>{
+ try{
+  let on=await audio.toggle()
+  sound.textContent=on?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(on))
+ }catch{
+  sound.disabled=true;sound.textContent='Quiet here'
+ }
+}
+function current(){
+ const n=stitches.length,side=knotted&&turned?0:(n+1)%2
+ return [side,{...closeUp,holes:stitches.slice(),tip:+(n>0&&!knotted),bow:+knotted}]
+}
+function where(s){return s?'Inside':'Outside'}
+function person(s){return s!==+swapped?'Edie':'Nell'}
+function ready(){
+ const [s,b]=current(),n=stitches.length
+ const role=person(s)
+ let msg=knotted?(s?'The ends meet on this side.':'These stitches are holding the other handle.'):(n===4?'Both ends are in your hand.':
+  n===0?'Keep the soft end. Choose any hole for the first stitch.':'Here’s the wool. Send it back through an empty hole.')
+ put(role+' · '+where(s),msg,describe(s,b))
+ tie.hidden=n!==4||knotted
+ tug.disabled=n===0;swap.textContent=knotted?'Turn over':'Change places'
+ el('#hint').textContent=knotted?'What did the other person mean?':(s?'Green door. Hinges on your right.':'Yellow door. Hinges on your left.')+'  '+n+' of 4'
+ for(let j=0;j<4;j++){
+  let physical=j^s
+  holes[j].hidden=knotted||stitches.includes(physical)
+ }
+ drawNow(s,b,1)
+}
+function hideHoles(){for(let h of holes)h.hidden=true}
+function send(j){
+ if(!free||done||knotted)return
+ let [s,b]=current(),k=j^s
+ if(stitches.includes(k))return
+ stitches.push(k)
+ const [next,v]=current()
+ hideHoles()
+ audio.stop();audio.play('paper')
+ put(person(s),'Passing the wool…',describe(s,b))
+ run(1.07,t=>{
+  if(t<.32)drawNow(s,{...b,tip:b.tip*step(t,.32,0),holes:v.holes,from:step(t,0,.32)},t)
+  else if(t<.78)flipCard(s,{...v,tip:0},next,{...v,tip:0},step(t,.32,.78))
+  else drawNow(next,{...v,tip:step(t,.78,1)},t)
+ },ready)
+}
+holes.forEach((h,j)=>h.onclick=()=>send(j))
+function clear(){
+ finish();audio.stop()
+ stitches=[];swapped=false;knotted=false;turned=false
+ ready()
+}
+sew.onclick=()=>{
+ finish();audio.stop()
+ if(free){read(index,false);return}
+ free=true;headers();clear()
+}
+el('#again').onclick=clear
+tug.onclick=()=>{
+ finish();audio.stop();audio.play('tug')
+ const [s,b]=current()
+ hideHoles();put(person(s),'One little tug.',describe(s,b))
+ run(.69,t=>drawNow(s,{...b,tug:sin(5*PI*t)*sin(PI*t)},t),ready)
+}
+swap.onclick=()=>{
+ finish();hideHoles();audio.stop()
+ const [s,b]=current()
+ if(knotted){
+  turned=!turned;audio.play('paper')
+  run(.62,t=>flipCard(s,b,1-s,b,t),ready)
+  return
+ }
+ swapped=!swapped;audio.play('door')
+ put('At the door','Trade places. Keep the wool on this side.',describe(s,b))
+ run(1.78,t=>{
+  let u=pulse(t,0,1,.39)
+  let v={...b,open:u,zoom:mix(b.zoom,1.06,u),focusX:mix(X,509,u),focusY:mix(Y,935,u),person:+swapped}
+  drawNow(s,v,t)
+ },ready)
+}
+tie.onclick=()=>{
+ finish()
+ if(stitches.length!==4)return
+ knotted=true;audio.stop();audio.play('paper')
+ const [s,b]=current()
+ run(.89,t=>drawNow(s,{...b,bow:ease(t)},t),ready)
+}
+read(0,false)
+</script>
+</body>
+</html>

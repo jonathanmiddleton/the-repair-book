@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Choose a side of the glass](#77--all-ten-toes)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Open the moon](#78--one-more-shhhhh)
 
 ## 1 · The station clock
 
@@ -995,6 +995,16 @@ Open the download in a browser. Drag a cow round to see her from every side. Eac
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/all-ten-toes.mp4) · [Choose a side of the glass](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/all-ten-toes.html) · [Read the letters](ledger/all-ten-toes.md) · [Take the alley, for Reed](post/take-the-alley.md)
 
 The film takes 70 seconds. Open the second download in a browser. Try the sound. Turn the drum by hand or choose **Play**. Tap **For two** to pass a bubble between a nose and an ear. If you both hold on, you can see the sea.
+
+## 78 · One More Shhhhh
+
+‘I want to see which of the four little lights goes out first.’
+
+[![Edie opens the moon. Then Nell opens the moon. They’ve changed places with the wool still in the door.](press/one-more-shhhhh.jpg)](ledger/one-more-shhhhh.md)
+
+[Open the door](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-more-shhhhh.html) · [Make the paper theatre](press/one-more-shhhhh.pdf) · [Read the letters](ledger/one-more-shhhhh.md)
+
+Open the first download in a browser. Try the sound. Take the play a stitch at a time. Choose **Sew** to try it yourselves. On paper you’ll want a piece of wool or a thin shoelace, a sweet in a noisy wrapper and somebody to do the sound of space.
 
 ## A blank line
 

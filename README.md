@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea)
 
 ## 1 · The station clock
 
@@ -1131,6 +1131,18 @@ The film takes 39 seconds. Open the second download in a browser. Try **Draw a p
 Take a sheet to the window. Fold the right half behind the left. On the third sheet, put a finger on the yellow duckling’s head and your thumb just behind it. Turn it over.
 
 Open the first download in a browser to play indoors. Move the little light with your finger or the arrow keys. On sheet five, draw a visitor and fold the house shut before you hand it over.
+
+## 91 · The Same Sea
+
+‘Whenever I stop to listen, so does he!’
+
+[![Five peas and a brass doorknob. A little round room with everybody in it. Below the doorstep, a worm reading a book in the heel of a sock.](press/one-pea-short.png)](ledger/the-same-sea.md)
+
+[Answer the door](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-same-sea.html) · [Fold two little books](press/the-same-sea.pdf) · [Read the letters](ledger/the-same-sea.md)
+
+Take a copy each of *The Pea Who Went Back for His Coat*. Read aloud together. Stop on page five. You’ll have to put in a shout of your own.
+
+Open the first download in a browser and try **Pip**, **Peep**, **Did you?** Ring the bell and hand the door to somebody else. There’s a copy of the book on each side.
 
 ## A blank line
 

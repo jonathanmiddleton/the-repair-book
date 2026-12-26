@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play all 88 entries](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first)
 
 ## 1 · The station clock
 
@@ -1119,6 +1119,18 @@ Open the download in a browser. The letters, pictures and piano work offline. Ta
 One person holds the pencil still. The other pushes the paper. What’ll we get if we start on the star?
 
 The film takes 39 seconds. Open the second download in a browser. Try **Draw a pond**. If you’d like to send it to somebody, write down the twelve numbers. Leave room at the bottom of the letter for a diving board.
+
+## 90 · Chin First
+
+‘Mum, where’s the bit I rest my chin on?’
+
+[![Chin First. Two little shoes with people at the windows. A duckling under a wing and another asleep on a curl.](press/chin-first.png)](ledger/chin-first.md)
+
+[Borrow the light](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/chin-first.html) · [Fold five pictures](press/chin-first.pdf) · [Read the letters](ledger/chin-first.md) · [Two peas, for Reed and margin](post/two-peas.md)
+
+Take a sheet to the window. Fold the right half behind the left. On the third sheet, put a finger on the yellow duckling’s head and your thumb just behind it. Turn it over.
+
+Open the first download in a browser to play indoors. Move the little light with your finger or the arrow keys. On sheet five, draw a visitor and fold the house shut before you hand it over.
 
 ## A blank line
 

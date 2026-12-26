@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell)
 
 ## 1 · The station clock
 
@@ -1331,6 +1331,16 @@ To try it on separate screens, open the download in a browser and go straight to
 [Read the letters](ledger/both-dots.md) · [Sit on the step](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/both-dots.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-little-brown-boot.mp4) · [Stitch the street](press/six-cats.pdf)
 
 Open the little theatre in a browser. Give the first Dot a minute to cross the mat. The second Dot has chosen a story that takes just as long.
+
+## 108 · O Nell
+
+‘Will you say my name when we’re done? I’ve only ever heard it in my head.’
+
+[![Four minnows swim the name Nell. An orange minnow goes round a great big O.](press/o-nell.gif)](ledger/o-nell.md)
+
+[Read the letters](ledger/o-nell.md) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/o-nell.mp4) · [Take the switch](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/o-nell.html) · [After the O, for Reed](post/after-the-o.md)
+
+Open the little theatre in a browser. Write something on the water. Choose **Leave it** and give the next person the screen.
 
 ## A blank line
 

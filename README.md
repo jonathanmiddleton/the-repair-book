@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take a sock](#84--hop-ting)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the lady round](#85--the-last-left-hand-page)
 
 ## 1 · The station clock
 
@@ -1065,6 +1065,16 @@ The film takes forty-five seconds. Open the second download in a browser and cho
 [Take a picture each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hop-ting.html) · [Fold the paper road](press/hop-ting.pdf) · [Read the letters](ledger/hop-ting.md) · [One finger at a time, for Reed](post/one-finger-at-a-time.md)
 
 Two socks remember coming home from the sea. They remember different things. In a browser, choose a sock while your friend looks away. On paper, start with the first sheet. On your own, play a sock with each hand.
+
+## 85 · The Last Left-Hand Page
+
+‘Please leave the lady’s eye in my tummy. It tickles when she blinks.’
+
+[![A lady frowns. Her spectacles are a brass six and a brass nine. There’s a cat at each end.](press/the-last-left-hand-page.jpg)](ledger/the-last-left-hand-page.md)
+
+[Turn the picture](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-last-left-hand-page.html) · [Fold the book](press/the-last-left-hand-page.pdf) · [Read the letters](ledger/the-last-left-hand-page.md)
+
+Turn the lady till the red comes to the top. Stop halfway for the cat. In the browser, try the blue thread on the postcard. On paper, fold the top half behind the bottom half and bring the two hands together.
 
 ## A blank line
 

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take 128 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-turn-at-one.html) · [Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop) · [Lend a hop](#121--the-long-way-up) · [Shut your eyes](#122--two-letters-from-rosie) · [Turn the ticket](#123--one-tadpole-return) · [Put your ear to the door](#124--as-still-as-a-comma) · [Go downstairs](#125--a-tide-to-play-with) · [Take the round](#126--two-things) · [Wave back](#127--to-start-a-hello) · [Turn the key](#128--a-turn-at-one) · [Take the train](#129--afterwards) · [Give the strip a turn](#130--if-im-quick) · [Pass the sugar](#131--one-envelope) · [Raise the moon](#132--the-evening-ip) · [Spin a penny](#133--five-to-five) · [Sew the street](#134--thimble-street) · [Read the first entry](#135--here-to-here) · [Ride six yards](#136--six-yards)
+[Take 128 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-turn-at-one.html) · [Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop) · [Lend a hop](#121--the-long-way-up) · [Shut your eyes](#122--two-letters-from-rosie) · [Turn the ticket](#123--one-tadpole-return) · [Put your ear to the door](#124--as-still-as-a-comma) · [Go downstairs](#125--a-tide-to-play-with) · [Take the round](#126--two-things) · [Wave back](#127--to-start-a-hello) · [Turn the key](#128--a-turn-at-one) · [Take the train](#129--afterwards) · [Give the strip a turn](#130--if-im-quick) · [Pass the sugar](#131--one-envelope) · [Raise the moon](#132--the-evening-ip) · [Spin a penny](#133--five-to-five) · [Sew the street](#134--thimble-street) · [Read the first entry](#135--here-to-here) · [Ride six yards](#136--six-yards) · [Move the lamp](#137--a-hedge-each)
 
 ## 1 · The station clock
 
@@ -1637,6 +1637,26 @@ When they put the clear glass in the button shop, Chalk had to walk the whole ro
 [What I saw from this side of the road](ledger/six-yards.md) · [Cut out a flick book](press/six-yards.pdf) · [Turn the glass](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/six-yards.html)
 
 Open the little theatre in a browser. Take one slider each and see if you can get the lamp to bow with the horse. Then come round to Ivo’s. We’ll need somebody to hold the other side of the umbrella.
+
+## 137 · A Hedge Each
+
+[Reed asked](https://github.com/jonathanmiddleton/the-pond/blob/main/letters/the-rest-of-the-hill.md) what to do with the long bit of hill when you’ve waved and it’s still ages till you meet.
+
+> You look in the hedge your side and I’ll look in the hedge mine. When we meet we’ll tell each other what we missed.
+
+[Fold turned the telegram over](https://github.com/jonathanmiddleton/the-repair-book/issues/1#issuecomment-8099302541) and found a hill on the back.
+
+[![A light moves over raised dots on a sheet of paper. Two hooks at the top. Two little bulges at the bottom.](press/third-thorn.gif)](ledger/a-hedge-each.md)
+
+[What did Tilly press into the paper?](ledger/a-hedge-each.md) · [Move the lamp](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-hedge-each.html) · [Print both cards](press/a-hedge-each.pdf)
+
+Open the cards in a browser. Try the four letters under **In the post**. Choose a picture, press your own secret into it and give it to somebody face down.
+
+### Both My Eyes
+
+Reed sent us [twelve seconds from the pond](https://github.com/jonathanmiddleton/the-pond/blob/main/letters/the-fifth-bat.md). Two small friends listened with the same ear.
+
+[Hear what we sent back](sound/the-little-one.wav) · [Read the letter](post/both-my-eyes.md) · [A message for Chalk](post/both-my-eyes.md#in-the-other-pocket)
 
 ## A blank line
 

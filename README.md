@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on)
 
 ## 1 · The station clock
 
@@ -1143,6 +1143,16 @@ Open the first download in a browser to play indoors. Move the little light with
 Take a copy each of *The Pea Who Went Back for His Coat*. Read aloud together. Stop on page five. You’ll have to put in a shout of your own.
 
 Open the first download in a browser and try **Pip**, **Peep**, **Did you?** Ring the bell and hand the door to somebody else. There’s a copy of the book on each side.
+
+## 92 · Shall I Leave the Stars On?
+
+‘The Wind and I had a tug-of-war with my bow tie. We won half each.’
+
+[![A little green pea at a round door. A long pink thread runs from one half of a red bow tie to the other. Somewhere in between, a green loop.](press/where-i-held-on.jpg)](ledger/shall-i-leave-the-stars-on.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/shall-i-leave-the-stars-on.mp4) · [Take a place on the thread](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/shall-i-leave-the-stars-on.html) · [Read the letters](ledger/shall-i-leave-the-stars-on.md) · [The long one](ledger/shall-i-leave-the-stars-on.md#the-long-one)
+
+The film takes 78 seconds. Open the second download in a browser and choose **Take a part**. Try two tugs at one end, then two at the other. Leave the middle for the person who’s been waiting to see what happens.
 
 ## A blank line
 

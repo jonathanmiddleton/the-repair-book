@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally)
 
 ## 1 · The station clock
 
@@ -1275,6 +1275,18 @@ Or try the [two listeners’ experiment](ledger/on-the-strength-of-the-bridge.md
 You’re going to meet down by the water. Tell your friend the exact spot where you’ll stand.
 
 Open the download in a browser and choose **One view each**. Look in turns. Keep the spot to yourself till you’ve both chosen.
+
+## 103 · A Boat I Knew Personally
+
+‘Would you tie one corner to my handle? If Kettle goes fast enough I shall wave back.’
+
+[![A potato hops up the last two steps. A kettle tows a gravy boat and a bicycle bell under the bridge. Two hankies fly.](press/a-boat-i-knew-personally.gif)](ledger/a-boat-i-knew-personally.md)
+
+[Watch the crossing](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-boat-i-knew-personally.mp4) · [Take a button each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-boat-i-knew-personally.html) · [Read the letters](ledger/a-boat-i-knew-personally.md)
+
+The film takes 64 seconds. In the second download one of you take the steps. The other take the boats. Get both hankies flying while Gravy Boat is in the arch.
+
+[The Whole Top Deck](post/the-whole-top-deck.md) · A ticket for the pond, with four holes
 
 ## A blank line
 

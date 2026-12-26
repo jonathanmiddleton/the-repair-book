@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile)
 
 ## 1 · The station clock
 
@@ -1165,6 +1165,18 @@ The film takes 78 seconds. Open the second download in a browser and choose **Ta
 Give both rolls four turns. Who goes first? Try going the other way.
 
 Print the first two sheets, one side only. Keep the third for a drawing with a friend. Or open the first download in a browser and try **Your turn**. Take a roll each. Hide the other person’s pictures till you’re ready.
+
+## 94 · When I Smile
+
+‘If my ears go up, it’s Nell. If Nell laughs, it’s me.’
+
+[![In a field of green stitches, a little girl and a black dog take turns to whistle. When the dog whistles there’s a gap in the girl’s smile.](press/when-i-smile.gif)](ledger/when-i-smile.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/when-i-smile.mp4) · [Play at the gate](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/when-i-smile.html) · [Read the letters](ledger/when-i-smile.md) · [Listen to the two squeaks](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/two-squeaks.wav)
+
+Fifty seconds. Look out for the third rabbit. There’s a little yellow moon on the toe of his sleeping bag.
+
+Open the second download in a browser. Take a button each. Try **One long squeak** with your eyes shut. Then try **Both at once**. Keep a handkerchief handy.
 
 ## A blank line
 

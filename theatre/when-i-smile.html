@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-58WoohCNUM/zWU5kXp3qMa8dEE7jCLx76b1XAr7lvzo='; style-src 'sha256-JxYeD7cwpkG+JLYNXI37LtRDWapYv7mxH+inNFXf6Qo='; base-uri 'none'; form-action 'none'">
+<title>When I Smile · The Repair Book</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff3dd;color:#17253b;font:1rem/1.4 Georgia,serif}
+main{width:min(94%,58rem,max(34rem,110vh));margin:auto;padding:clamp(.45rem,2vh,1.4rem) 0 1rem}
+p,h1{margin:0}
+header,.row,nav,#pages{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+header{margin:0 .12rem .8rem}
+h1{font-size:clamp(1.65rem,6.2vmin,2.6rem);letter-spacing:-.04em;line-height:1.05;font-weight:normal}
+.label,button,output{font:600 1rem/1.2 system-ui,sans-serif}
+.label{text-transform:uppercase;color:#994338;font-size:.67rem;margin-bottom:.18rem;letter-spacing:.14em}
+button{border:1.5px solid #cbb699;background:#fff9ea;color:inherit;cursor:pointer;border-radius:1.65em;padding:.56rem .96rem;min-height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #be2a22;outline-offset:2px}
+button:not(:disabled):active{transform:translateY(1px)}
+button[aria-pressed=true],.action,#right{background:#162840;color:#fff6df;border-color:#162840}
+#sound{font-size:.87rem;padding:.5rem .8rem}
+nav{justify-content:flex-start;gap:.3rem;margin-bottom:.56rem}
+nav button{border:0;font-size:clamp(.79rem,2.9vw,1rem);background:none;line-height:1.18;padding:.3rem clamp(.38rem,2vw,.92rem)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1.875;box-shadow:0 2px 3px #57221938;border-radius:4px}
+#caption{min-height:3.4em;display:grid;place-items:center;text-align:center;line-height:1.19;font-size:clamp(1.05rem,3.2vw,1.46rem);padding:.24em 0;text-wrap:balance}
+#pages{gap:.32rem;margin:.5rem 0}
+#pages button{flex:1;padding:.48rem .23rem;font-size:.94rem}
+#pages [aria-current=true]{box-shadow:inset 0 0 0 2px #166667;color:#125453}
+#watch{width:5.6rem;padding:.53rem .34rem}
+input{flex:1;min-width:1rem;height:44px;margin:0 .2rem;accent-color:#b43c31;cursor:pointer}
+output{font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;width:4.3rem}
+#left{background:#ffcf43;border-color:#e7ae22}
+.pad{flex:1;border-radius:.6rem;min-height:3.4rem;font-size:1.15rem;touch-action:none}
+.pad.lit{box-shadow:inset 0 0 0 4px #ed5439}
+#rules{text-align:center;text-wrap:balance;margin:.72rem auto .8rem;max-width:38em;font-size:1.09rem}
+#notice{color:#923c2b}
+@media(max-width:400px){button{padding:.47rem .55rem}nav{gap:0}nav button{padding:.25rem .42rem}#pages button{font-size:.84rem}#rules{font-size:.97rem}.pad{font-size:1rem}#sound{padding:.34rem .56rem;font-size:.8rem}}
+@media(max-height:540px) and (min-aspect-ratio:6/5){main{width:min(94%,125vh);padding:.22rem 0}header{margin:0;float:right}header div{display:none}nav{margin-bottom:.17rem}#caption{font-size:1rem;min-height:2.3em}.pad{min-height:2.8rem}#rules{margin:.28rem auto}}
+@media(prefers-reduced-motion:reduce){button:not(:disabled):active{transform:none}}
+</style>
+<main>
+<header><div><p class="label">The Repair Book &nbsp; · &nbsp; 94</p><h1>When I Smile</h1></div>
+<button type="button" aria-pressed="true" id="sound">Sound on</button></header>
+<nav aria-label="Choose a part">
+<button aria-pressed="true">Film</button>
+<button aria-pressed="false">One long squeak</button>
+<button aria-pressed="false">Both at once</button>
+</nav>
+<canvas width="1920" height="1024" aria-label="A girl in yellow and a little black dog at a white gate. A film in knitted stitches." role="img"></canvas>
+<p id="caption">“I can’t whistle when I smile.”</p>
+<section id="film" aria-label="Watch the film">
+<div class="row"><button class="action" id="watch">Watch</button>
+<input id="time" type="range" min="0" max="50" value="0" step=".05" aria-label="Go to second">
+<output id="second" for="time">0 / 50</output></div>
+<div id="pages" aria-label="Choose a scene"><button>Hop</button><button>Sea</button><button>Gate</button><button>Paw</button><button>Kiss</button></div>
+</section>
+<section id="duet" aria-label="Play together" hidden>
+<div class="row">
+<button id="left" class="pad">Gate</button>
+<button id="right" class="pad">Whistle</button>
+</div>
+<p id="rules"></p>
+<div class="row"><button id="hide" aria-pressed="false">No peeping</button><button id="again" disabled>Play it back</button></div>
+</section>
+<p id="notice" role="status"></p>
+<noscript>Please enable JavaScript to play. The whole theatre works offline.</noscript>
+</main>
+<script>'use strict'
+const W=192,H=128,X=10,Y=8,U=W*X,V=H*Y,{PI,sin,cos,sqrt,min,max,abs,floor,round,exp}=Math,T=PI*2
+const clamp=x=>max(0,min(1,x)),e=x=>clamp(x)**2*(3-2*clamp(x)),step=(t,a,b)=>e((t-a)/(b-a)),win=(t,a,b,c,d)=>step(t,a,b)*step(t,d,c),bell=(x,r=1)=>exp(-((x/r)**2)),mix=(a,b,p)=>a+(b-a)*p
+function knit(frame,motif){
+ const dst=frame.getContext('2d',{alpha:false}),src=motif.getContext('2d',{willReadFrequently:true})
+ const out=dst.createImageData(U,V),cloth=out.data
+ const addr=new Int32Array(U*V),tone=new Uint8Array(U*V)
+ let state=1833
+ const tint=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296-.5)
+ function cast(){
+  let pelts=Array.from({length:W+4},(_,i)=>.99+.072*tint()+.023*sin(i*.2))
+  for(let j=0,k=0;j<V;j++){
+   let v=j/Y,lean=.071*sin(v*.21)+.024*sin(v*.86)
+   for(let i=0;i<U;i++,k++){
+    let u=i/X,x=u+lean+.018*cos(.82*u+.57*v)+.047*tint()
+    let y=v+.032*sin(u*1.711-v*.71)+.078*sin(u*.177+cos(v*.5))+.037*sin(u*.67+v*.213)+.084*tint()
+    let r=x-floor(x)-.5,side=r<0?-1:1,h=abs(r)
+    let f=y-.24+.54*h,row=floor(f),p=f-row
+    let w=h-(.385-.292*p+.025*sin(T*p))
+    let roundness=2*sqrt(max(0,h*(1-2*h)))
+    let d=Math.min(1,abs(w)/.315)
+    let light=1.158-.43*d*d-.082*side*w/.315+.094*(roundness-.49)-.107*(1-p)**5
+    let twine=sin(20*p+(side*1.98+.58)*w*10+.2*sin(u+v))
+    light+=.06*twine+.163*tint()+.028*sin(.7*row)+.039*sin(u*.14+sin(v*.09))+.023*sin(v*.19)
+    if(tint()>.491) light+=.14
+    let col=max(0,min(W-1,floor(x)))
+    addr[k]=4*(max(0,min(H-1,row))*W+col)
+    tone[k]=min(255,round(light*pelts[col]*200))
+   }
+  }
+ }
+ let ready=false
+ function draw(){
+  if(!ready){cast();ready=true}
+  const p=src.getImageData(0,0,W,H).data
+  for(let k=0,i=0;k<addr.length;k++,i+=4){
+   const a=addr[k],l=tone[k]
+   cloth[i]=(p[a]*l/204)+5
+   cloth[i+1]=(p[a+1]*l/204)+3
+   cloth[i+2]=(p[a+2]*l/204)+5
+   cloth[i+3]=255
+  }
+  dst.putImageData(out,0,0)
+ }
+ return draw
+}
+
+function pictures(c){
+ const oat='#fce7bb',milk='#fff7d7',blue='#25547e',indigo='#212647',night='#101937',black='#101526',denim='#29354a',teal='#00636b',sea='#178999',aqua='#69c9c2',mint='#99d6bc',lime='#bbd563',leaf='#6cae54',green='#287953',dark='#10504b',moss='#418b49',pink='#ed7165',red='#db3028',berry='#922141',plum='#621f3b',orange='#f47e1d',honey='#ffba1b',butter='#ffde54',brown='#733229',conker='#973f22',skin='#df8454',toast='#b95335',sugar='#fad9a5',coffee='#402133',sky='#7ad5d7'
+ const save=(x=0,y=0,a=0,s=1,t=s)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t)},back=()=>c.restore()
+ function box(q,x,y,w,h){c.fillStyle=q;c.fillRect(x,y,w,h)}
+ function path(q,pts,w=0){
+  c.beginPath();c.moveTo(pts[0],pts[1]);for(let j=2;j<pts.length;j+=2)c.lineTo(pts[j],pts[j+1])
+  if(w){c.strokeStyle=q;c.lineJoin='round';c.lineCap='round';c.lineWidth=w;c.stroke()}
+  else{c.fillStyle=q;c.fill()}
+ }
+ function line(q,w,...p){path(q,p,w)}
+ function shape(q,...p){path(q,p)}
+ function dot(q,x,y,a,b=a,angle=0){
+  c.fillStyle=q;c.beginPath();c.ellipse(x,y,max(.01,a),max(.01,b),angle,0,T);c.fill()
+ }
+ function arc(q,w,x,y,a,b,from,to,tilt=0){
+  c.beginPath();c.ellipse(x,y,a,b,tilt,from,to);c.lineWidth=w;c.lineCap='round';c.strokeStyle=q;c.stroke()
+ }
+ function star(q,x,y,r){
+  shape(q,x,y-r,x+r*.27,y-r*.27,x+r,y,x+r*.27,y+r*.27,x,y+r,x-r*.27,y+r*.27,x-r,y,x-r*.27,y-r*.27)
+ }
+ function trim(k){
+  for(let i=0;i<2;i++){
+   save(0,i?102.4:0,0,1,i?-1:1)
+   box(k,0,0,W,5.6);box(milk,0,4.8,W,.8)
+   for(let x=4;x<W;x+=8){
+    line(milk,1.15,x-4,2.95,x-2.6,1.45,x,3.4,x+2.6,1.45,x+4,2.95);box(butter,x-.58,.25,1.16,1.5)
+   }
+   back()
+  }
+ }
+ function blossom(x,y,s=1,q=milk){
+  save(x,y,.25,s)
+  for(let i=0;i<5;i++){
+   dot(q,0,-1.5,1.25,1.75);c.rotate(T/5)
+  }
+  dot(honey,0,0,1.16);back()
+ }
+ function boot(x,y,k=1,t=0){
+  save(x,y,t,k,1)
+  box(berry,-5,-14,10,14);box(red,-5,-14,8,13)
+  dot(red,2,-2.7,7.5,3.6)
+  line(plum,2,-4,0,8,0);line(milk,1.5,-4.5,-11,4.4,-11)
+  back()
+ }
+ function nell(x,y,smile,whistle,arm,t,lean=0){
+  save(x,y,-.07*lean)
+  box(oat,-10,-22,8,19);box(oat,3,-22,8,19)
+  boot(-6,1,-1);boot(7,0)
+  for(let i of [-1,1]){
+   const h=i===1?arm:0
+   save(i*8,-36,h*-1.46*i-.29*i)
+   line(honey,9,0,0,3*i,17)
+   dot(skin,i*3,20,3.75,4.4);dot(skin,i*.4,19,1.9)
+   line(butter,2,0,15,i*6,15)
+   back()
+  }
+  shape(orange,-8,-41,7,-41,17.4,-16,11,-15,-17,-15)
+  shape(butter,-8,-41,8,-41,15.1,-17,1,-16,-17,-17)
+  line(honey,1.6,4,-37,6,-18)
+  for(let i=0;i<3;i++)dot(conker,8,-34+6.5*i,1.25)
+  shape(honey,-12,-27,-4,-26,-5,-20,-12,-21)
+  dot(red,-8,-24,2)
+  save(0,-50,-.06+sin(t*3)*.02+smile*.08)
+  dot(honey,-1,0,21,18)
+  dot(coffee,0,-2,18.4,17.8)
+  dot(coffee,-16,-8,9,8)
+  dot(coffee,-21,-14,6);dot(coffee,-15,-18,7)
+  dot(red,-14,-11,3.7);dot(berry,-14,-12,1.5)
+  dot(toast,-13,2,4.3)
+  dot(skin,3.1,1,16.3,15.6)
+  dot(skin,18,2.4,3,2.1)
+  dot(pink,-5,5,4.4,3)
+  dot(coffee,-6,-10,9.5,6.3,-.68);dot(coffee,5,-14,9,4,.17)
+  dot(coffee,-12,-4,3,6,.44)
+  for(let i of [2,14]){
+   if(smile>.73)arc(coffee,1.45,i,.7,2.2,1.9,PI,T)
+   else{dot(coffee,i,0,1.8,2.55);dot(milk,i+.4,-.6,.67)}
+  }
+  if(whistle>.1){
+   dot(brown,10,8,2.1+whistle,1.9+whistle);dot(skin,10,8,.8)
+   for(let i of [-1,0,1])line(berry,1.6,23,7+i*4,23+7*whistle,7+i*(4+4*whistle))
+  }else if(smile>.1){
+   save(7,7,0,1,.44+smile*.56)
+   dot(coffee,0,.1,7.2,5.55)
+   box(skin,-8,-6,16,3.2)
+   box(milk,-6,-2.8,5.9,2.8);box(milk,2.4,-2.8,3.8,2.8)
+   dot(pink,.2,3.2,3.4,1.84)
+   back()
+  }else arc(coffee,1.6,8,5,4,3,.2,2.86)
+  back()
+  line(red,4,-10,-38,3,-35,11,-37)
+  back()
+ }
+ function twig(x,y,a,d=1){
+  save(x,y,a,.7*d,.7)
+  line(brown,2.7,-16,0,-6,-1,12,1,15,-1);line(brown,2,7,0,11,-6)
+  dot(lime,12,-6.5,3.45,1.95,-.54)
+  back()
+ }
+ function pup(x,y,t,lift,call,running,fwd,wood=0,slow=false,dip=0){
+  let ph=t*15,leg=sin(ph)*running
+  save(x,y,0,fwd,1)
+  dot(dark,0,-.7,25,2)
+  save(0,-19-running*3*abs(cos(ph))+dip*2,-.05*leg-.17*dip)
+  let wag=(slow?0:sin(t*(9+lift*11)))*.36
+  save(15,-1,.18+wag)
+  line(black,6.1,0,0,10,-7,14,-17);dot(black,13,-14,4,8,.35);back()
+  for(let i of [1,-1])for(let j of [1,-1]){
+   let front=i<0,near=j<0,d=front&&near?milk:(near?black:denim)
+   save(i*14+j*2,4,runLeg(i,j)+j*.19)
+   function runLeg(i,j){return .73*i*running*sin(ph+j*.74)+.08*dip}
+   line(near?black:denim,6.9,0,-3,0,12)
+   if(front&&near)line(milk,6.9,0,9,0,12)
+   dot(d,-1.5,12,5.4,3.2)
+   back()
+  }
+  dot(black,0,-1,24,13);dot(black,-14,-6,11.8,17,.23)
+  save(-19,-17+sin(t*4)*.68+dip*12,call*.2+lift*.086-dip*1.19)
+  save(-8,-11,-1.93+.98*lift-.14*leg)
+  dot(denim,0,7,5.8,11);back()
+  dot(black,-1,-2,15.7,14.7)
+  dot(black,-11,3.7,12,7)
+  if(!call&&!wood&&dip<.45)dot(pink,-17,10,2.6,4,.18)
+  if(call)for(let i of [-1,0,1])line(berry,1.7,-29,i*4+3,-29-call*6,i*(4+call*4)+3)
+  dot(black,-22,1.5,4.5,3.77);dot(blue,-23,.5,1.47,1)
+  dot(oat,-8,-4,3.8,4.4);dot(black,-9.5,-4,2.6,3);dot(milk,-10,-5.2,.9)
+  save(7,-9,-.44-1.93*lift+.18*leg)
+  dot(denim,0,9,7,13.6);dot(black,-1,7,5.4,12);back()
+  if(wood)twig(-20,8,.12+dip*1.19,fwd)
+  line(red,3,-7,12,6,7)
+  dot(honey,-5,15,3.3);dot(butter,-5.9,14.3,1.2)
+  back();back();back()
+ }
+ function field(t,op,smile,whistle,arm,ear,call,x,run,face,stick,still,dip=0){
+  box(sky,0,0,W,103)
+  dot(butter,154,25,13)
+  for(let i of [14,83,181]){
+   for(let k=-1;k<2;k++)dot(milk,i+k*6,18+(i%9),8,4+(k===0?5:0))
+  }
+  dot(mint,10,64,95,31);dot(moss,160,72,91,31);dot(leaf,60,86,120,36)
+  box(leaf,0,67,192,32)
+  for(let i=0;i<15;i++){
+   let a=i*14+4
+   if(a<24||a>78){
+    line(dark,2.25,a-11,51,a+10,51)
+    line(teal,2.25,a-11,60,a+10,60)
+    box(dark,a-2,45,5,20)
+   }
+  }
+  dot(lime,66,78,40,13,-.15);dot(lime,23,89,48,12)
+  for(let i=0;i<48;i++){
+   let a=(i*137)%190,y=67+(i*19%30)
+   if(a>65&&a<167&&y>81&&y<90)continue
+   line(moss,1.46,a-1,y-1.1,a,y,a+2,y-2)
+   if(i%5<2)blossom(a,y-2.1,.6+i%4*.102,i%3?milk:honey)
+  }
+  box(coffee,68,45,6,31);dot(berry,71,46,3)
+  dot(moss,39+11*op,90,24,3)
+  if(op<.64)nell(39-6*op,88,smile,whistle,arm,t)
+  save(70,50,0,1-1.85*op,.7)
+  for(let a=0;a<4;a++)box(oat,-10-13*a,0,6,33)
+  line(sugar,4,-52,2,-4,29)
+  for(let y of [3,29])line(milk,5,-54,y,-4,y)
+  back()
+  if(op>=.64)nell(35+15*(op-.64)/.36,88,smile,whistle,arm,t)
+  if(!stick)twig(154,90,-.04)
+  if(face===0)turn(x,t,stick)
+  else pup(x,87,t,ear,call,run,face,stick,still,dip)
+  trim(teal)
+ }
+
+ function berryPatch(x,y,s){
+  save(x,y,-.14,s)
+  dot(berry,0,1,11,9)
+  shape(berry,-11,1,11,1,0,14)
+  dot(red,0,0,10.3,8)
+  shape(red,-10,1,10,1,0,13)
+  for(let j=0;j<3;j++)for(let i=0;i<4-j;i++)dot(butter,(2*i-3+j)*2.13,-1.4+j*4,.9,1.34)
+  for(let i of [-1,0,1])dot(green,i*4.3,-7.8,2.3,5.4,i*1.18)
+  back()
+ }
+ function pip(x,y,s,a=0){
+  save(x,y,a,s)
+  shape(orange,-5,0,0,-10,5,0);dot(orange,0,1,5.3,5.94)
+  dot(honey,-2,-2,1.3,2);dot(black,2,-1,1.25)
+  line(brown,1.1,2,3,4.5,2);back()
+ }
+ function wig(x,y,s,kind=0){
+  save(x,y,.03,s)
+  dot(conker,0,0,8,7.5)
+  for(let d of [-1,1]){
+   line(toast,1.6,d*4,-4,d*7,-12,d*12,-14)
+   dot(toast,d*12,-14,1.6)
+   dot(milk,d*3,-1,2.2,2.6)
+   dot(black,d*3+1,-.6,1.26,1.8)
+   line(black,1.78,d*1,-2.4,d*6,-5)
+  }
+  line(black,2,-4,5,-2,3,1.5,3,4,5-kind*2.9)
+  back()
+ }
+ function sock(x,y,j,n){
+  save(x,y,j,.95+n,.95-.69*n)
+  box(honey,-28,-25,37,35)
+  dot(orange,-11,3,19,16)
+  dot(honey,10,1,31,17)
+  dot(butter,10,-1,30,16)
+  box(butter,-27,-27,35,28)
+  for(let j=0;j<6;j++)line(honey,1.45,-25+j*6,-26,-25+j*6,-19)
+  box(oat,-30,-29,40,7);box(red,-30,-27,40,2.2)
+  line(honey,2,21,-13,19,12)
+  berryPatch(3,0,.87)
+  dot(brown,32,-3,8.9,8)
+  wig(33,-6,1)
+  pip(-12,-29.5,1.48,-.28)
+  line(milk,1.96,-24,-27,-1,-23);dot(berry,-1,-23,2.78);dot(milk,-1,-23,.98)
+  back()
+ }
+ function web(x,y,t){
+  save(x,y)
+  for(let i=0;i<8;i++){
+   c.rotate(PI/4)
+   line(milk,1,0,0,0,-25)
+   for(let r=6;r<22;r+=6)line(milk,.9,0,-r,.707*r,-.707*r)
+  }
+  let z=3+4*sin(3*t)
+  line(milk,.96,0,0,0,z)
+  save(0,z)
+  for(let i=0;i<4;i++)for(let j of [-1,1])line(black,1.14,0,0,6*j,3*i-5,9*j,4*i-6+sin(8*t+i))
+  dot(berry,0,0,5);dot(red,-1,-1,3.5);dot(black,0,4,3)
+  for(let j of [-1,1])dot(milk,1.5*j,4,1)
+  back();back()
+ }
+ function snail(x,y,s,t,wait=false,wink=0){
+  save(x,y,.06,s)
+  dot(toast,-5,-11,13);dot(honey,-5,-11,11)
+  let p=[]
+  for(let a=0;a<11;a+=.3)p.push(-5+.86*a*cos(a),-11+.86*a*sin(a))
+  path(conker,p,2)
+  dot(mint,-3,0,19,4.1);dot(mint,10,-4,7,6)
+  for(let i of [-1,1]){line(green,1.8,11,-6,12+4*i,-12+sin(t));if(i>0||wait||wink>.55)arc(wait?dark:milk,1.65,12+4*i,-12+sin(t),2,1.55,0,PI);else{dot(oat,8,-12+sin(t),2.68);dot(black,8,-12+sin(t),1.33)}}
+  back()
+ }
+ function ride(t){
+  box(mint,0,0,W,104)
+  dot(leaf,0,78,240,39);dot(green,150,93,160,41);box(moss,0,85,W,16)
+  const ph=t%2.2
+  let flight=win(ph,.43,1.04,1.04,1.78)
+  let n=-.187*win(ph,.01,.34,.34,.58)+.101*flight-.115*win(ph,1.55,1.78,1.78,2.18)
+  let jump=sin(PI*clamp((ph-.43)/1.35)),d=t<6.6?floor(t/2.2)+step(ph,.3,1.86):3
+  if(t>=6.6){n=0;jump=0}
+  let x=44+d*21,scroll=-d*56
+  save(scroll,0)
+  dot(dark,0,43,49,62)
+  for(let i=0;i<7;i++)dot(leaf,14*i-31,26-12*cos(i),18)
+  box(brown,35,0,8,71)
+  line(oat,1.4,0,26,41,24,128,13,200,21)
+  web(104,16,t)
+  for(let i=0;i<4;i++)dot(milk,76-i*7,15+i*1.4,1.8)
+  for(let i=0;i<4;i++){line(berry,3,142,65,131+i*10,43+i%2*4);dot(i%2?dark:teal,131+i*10,43+i%2*4,9,12,i*.4)}
+  for(let i of [-1,1]){
+   line(brown,5,236+31*i,-1,236+39*i,63)
+   line(oat,1.5,236+12*i,2,236+12*i+12*sin(t*2),44)
+  }
+  line(pink,5,220+12*sin(t*2),44,252+12*sin(t*2),44)
+  for(let i=0;i<35;i++){
+   let a=i*11,b=67+(i*19%29)
+   blossom(a,b,.59+i%4*.157,i%5?milk:butter)
+  }
+  line(dark,2,356,84,353,38,339,38)
+  dot(green,355,61,4,9,.8);blossom(338,37,4,butter)
+  snail(338,82,1.04,t,true);back()
+  dot(dark,x,90,32-jump*15,2.9-jump*1.7)
+  sock(x,71-18*jump,.29*sin(t*2.857)*jump,n)
+  trim(berry)
+ }
+ function sprat(x,y,s,a,col){
+  save(x,y,a,s)
+  dot(col,0,0,6.8,4.3)
+  shape(col,-3,0,-11,-4,-11,4);dot(milk,3,0,1.95);dot(night,3.4,0,1.25)
+  line(milk,1.3,-1,-1.8,-1,1.8);back()
+ }
+ function tide(t,sewn){
+  box(night,0,0,192,104)
+  const reach=sewn*185-7
+  const y=x=>50+step(reach-x,-8,28)*(3.7*sin(.13*x-t*2)+1.46*sin(.19*x+t))+2*sin(.045*x+t)
+  const gap=x=>step(x-reach,-2,27)*7*(.75+.25*sin(t+.17*x))
+  for(let x=0;x<192;x++){
+   const a=gap(x),b=y(x)
+   if(a>0)box(sugar,x,b-a,1,2*a+.3)
+   box(sea,x,b+a,1,66);box(aqua,x,b+a,1,1.78)
+   box(teal,x,b+16,1,44);box(blue,x,b+28,1,33)
+  }
+  for(let i=0;i<23;i++){
+   let x=i*31%191
+   star(i%3?milk:butter,x,10+((i*47)%33),1.5+(i%3)*.9+.5*sin(t*3+i))
+   line(aqua,1.3,x,y(x)+10+i%4*9,x+4,y(x)+10+i%4*9)
+  }
+  dot(butter,25,24,13);dot(night,30,19,11)
+  for(let i=0;i<3;i++){
+   let p=clamp((t-1.8*i-.31)/3.6),x=61+44*i+27*p
+   sprat(x,80-57*p+3*sin(2.3*t+i),.92,-.1-1.36*sin(PI*p),[honey,pink,mint][i])
+  }
+  for(let i=0;i<193;i+=12){
+   if(reach<i)break
+   const j=min(reach,i+7)
+   line(butter,1.6,i,y(i)-3,j,y(j)-3+6*(j-i)/7)
+  }
+  if(reach<194){
+   let h=reach%12/12
+   save(reach,y(reach)-3*cos(h*T),.65*sin(T*h))
+   line(milk,1.88,-3,0,13,0);dot(oat,-3,0,2.48);dot(blue,-3,0,1);back()
+  }
+  for(let j=0;j<8;j++)dot(aqua,123+5*sin(j+t),85-j*3,1+j%2*.64)
+
+  save(104,y(104),.06*sin(t))
+  for(let i=0;i<5;i++){
+   save(0,0,i*T/5+PI/2)
+   line(pink,6,0,0,0,-11,i===0?5*sin(6*t):0,-16);back()
+  }
+  dot(pink,0,0,10);dot(milk,-3.4,-1,2.47);dot(milk,3.4,-1,2.47)
+  for(let i of [-1,1])dot(coffee,-1+i*3.4,-1,1.45)
+  arc(plum,1.6,0,2,4,3,0,PI);back()
+  let glide=step(t,6.37,8.29)
+  save(46+200*glide,y(49)+.7-19*glide,(-.08+.14*sin(2*t))-.34*glide)
+  line(oat,5,-49,-3-29*glide,-24,1,-9,4)
+  dot(blue,5,6,25.3,10)
+  dot(aqua,5,4,26.3,10)
+  dot(indigo,5,2,25.5,8)
+  pip(-2,-4,1.26,-.1)
+  line(orange,2,-4,-2,-12,6)
+  dot(conker,15,-1,6,8)
+  line(toast,2.1,18,-3,29,-9,29,-15)
+  for(let i of [-1,1])line(milk,1.94,29,-14,29+3*i,-17,29+i,-20)
+  wig(14,-10,1.15,sewn>.34?1:0)
+  arc(milk,2.7,5,1,25.6,9,0,PI)
+  back()
+  let wink=win(t,6.5,6.74,7.15,7.58)
+  if(sewn>.9)line(oat,1.52,reach,y(reach),181+8*wink,66-7*wink,170,77)
+  snail(161,89,1.06,t,false,wink)
+  trim(blue)
+ }
+ function bunny(x,y,z,s,a,bedded=false,doze=0){
+  save(x,y,a,s)
+  if(!bedded){
+   dot(z,2,-4,8,6)
+   dot(milk,10,-6,3.2)
+   dot(z,-4,0,6,1.7)
+  }
+  save(-5,-9)
+  for(let i of [-1,1]){
+   save(i*2,-3,.14+i*.34-doze*.18)
+   dot(z,0,-4,2.5,6.6);dot(pink,0,-4,1,4);back()
+  }
+  dot(z,0,0,7.5,6.5)
+  dot(pink,-7,1,1.48)
+  if(doze>.4)arc(coffee,1.38,-3,-.5,1.83,1.52,0,PI)
+  else dot(black,-3,-.6,1.37,1.75)
+  dot(pink,1,1.6,1.68);back();back()
+ }
+ function bed(x,y,s,a,goods,doze=0){
+  save(x,y,a,s)
+  dot(blue,7,0,19,7)
+  dot(indigo,9,-.7,17.5,6)
+  dot(blue,-4,-4,9,10)
+  box(blue,-12,-13,15,13)
+  if(goods)bunny(-1,-5,milk,.99,-.06,true,doze)
+  box(indigo,-14,-10,19,7);box(pink,-14,-9,19,3)
+  dot(butter,17,.2,5.5);dot(indigo,15,-1.4,4.32)
+  back()
+ }
+ function dresser(){
+  box(pink,0,0,W,100)
+  for(let i=0;i<W;i+=9)box(red,i,0,4.5,80)
+  box(plum,0,58,192,30)
+  box(toast,0,72,192,28)
+  for(let i of [77,90])line(conker,1.3,0,i,W,i)
+ }
+ function home(t){
+  dresser()
+  let into=step(t,5.26,6.67),out=step(t,6.9,9.45)
+  const kick=max(...[0,2.15,4.75].map(u=>win(t-u,.08,.34,.48,.96)))
+  const angle=sin(T*clamp((t-7)/1.13))*.1
+  box(oat,0,0,46,74)
+  box(sugar,0,0,38,72)
+  box(conker,0,37,35,36)
+  box(dark,0,40,32,32);dot(moss,6,78,36,21)
+  star(butter,10,52,3)
+  box(sugar,53,0,9,76)
+  box(brown,60,0,3,76)
+  box(oat,56,5,136,14)
+  for(let i=0;i<19;i++)dot(milk,55+i*8,18,4,4.1)
+  for(let i=0;i<18;i++)dot(berry,55+i*8,17,1.58)
+  dot(berry,121,83,68,11)
+  let h=sin(t*2.8)
+  dot(black,147,67-h*1.14,29,16+h*1.08)
+  line(black,9,161,75,176,71,183,60+6*sin(6*t))
+  dot(denim,143,78,14,7)
+  dot(black,141,78,14,7)
+  line(red,4,120,72,129,54)
+  dot(black,112,65,18,14)
+  dot(black,98,72,15,7)
+  dot(denim,85,69,4,3.6)
+  arc(oat,1.63,102,62,4,3,0,PI)
+  dot(denim,120,68,10,11,.56)
+  dot(black,119,67,10,11,.44)
+  save(117,59,-.29-kick*1.25)
+  dot(black,0,-6,7,12)
+  dot(plum,0,-6,4,8)
+  back()
+  for(let i=0;i<2;i++){
+   let w=(t-.23-i*2.15)/3.18
+   if(w<=0||w>=1)continue
+   let x=111-128*w
+   let y=mix(55,79,step(w,0,.38))-mix(12,23,step(w,.38,.52))*abs(sin(w*T))-.6+2*i
+   bunny(x,y,i?sugar:milk,.96*step(w,0,.15),.36*cos(w*T))
+  }
+  const x=83-28*into-out*85
+  const y=85-2*into-abs(sin(out*T))*14
+  if(t>4.92&&t<6.16){
+   let v=clamp((t-4.92)/1.24)
+   bunny(mix(109,56,v),52+25*v-23*sin(v*PI),milk,step(v,0,.26),.44*cos(v*PI))
+  }
+  bed(x,y,.96,angle,t>=6.16)
+  save(116,81,.53*win(t,4.75,5.49,6.12,7.15))
+  line(black,7,0,-5,-19,1);dot(milk,-21,1,8,4);back()
+  box(conker,0,34,37,4)
+  box(milk,0,33,35,2)
+  trim(berry)
+ }
+ function kisses(t){
+  box(night,0,0,W,103)
+  for(let i=1;i<27;i++)
+   star(i%5?milk:honey,(i*53)%188,10+(i*31)%67,1.4+i%3+.44*cos(3*t+i))
+  dot(butter,156,29,16);dot(night,150,25,13)
+  box(blue,0,85,192,20);box(aqua,0,85,192,3)
+  line(oat,1.7,0,75,78,86,109,85,191,81)
+  let z=step(t,0,3.88)
+  const lift=abs(sin(z*T))
+  const x=215-z*142
+  bed(x,72-23*lift,1.93,-.12*lift,t>=0,step(t,1,2))
+  let left=win(t,4.1,4.64,4.9,5.29),right=win(t,5.92,6.66,6.99,7.5)
+  const high=step(t,7.42,9.48),q=52+68*step(t,5.1,6.54)+50*high
+  web(q,mix(15,22,step(t,5,6))+left*4+right*28-6*high,t)
+  if(high>.8)star(pink,166,25,4*win(t,9,9.53,9.8,10.48))
+  if(left||right){
+   let xx=left?46:113,yy=left?39:54
+   star(pink,xx,yy,5*max(left,right))
+  }
+  trim(blue)
+ }
+
+ function turn(x,t,fetched){
+  save(x,87)
+  dot(dark,0,-.7,25,2)
+  dot(black,0,-20,17,15)
+  for(let i of [-1,1]){
+   box(black,i*9-4,-17,8,14)
+   dot(i>0?milk:black,i*9,-4,5.5,4)
+   dot(denim,i*16,-28,6,13,.18*i)
+  }
+  line(red,4,-11,-21,11,-21)
+  dot(honey,0,-18,3.21)
+  dot(black,0,-36,17,16)
+  for(let i of [-1,1]){
+   dot(oat,i*8,-39,3.5,4)
+   dot(black,i*8,-39,2.2,2.75)
+  }
+  dot(denim,0,-31,9,7)
+  dot(black,0,-34,5,3.5)
+  if(fetched)twig(0,-28,.14)
+  else dot(pink,0,-24,3,5)
+  back()
+ }
+ function meeting(t){
+  let op=step(t,.36,1.62),x=143-27*step(t,4.22,5.39)+20*step(t,6.08,6.97)-9*step(t,9.46,10.58)
+  let foot=max(win(t,4.16,4.34,5.1,5.47),win(t,6,6.2,6.88,7.1),win(t,9.38,9.6,10.46,10.78))
+  let face=t<5.68||t>9.45?1:(t>=5.93&&t<9.17?-1:0)
+  let tooth=win(t,2.16,2.29,2.76,2.9),bark=win(t,3.37,3.54,3.91,4.09)
+  let ear=win(t,2.24,2.54,2.99,3.47)
+  let arm=.14*op+.71*win(t,4.21,4.78,5.69,6.44)+.65*step(t,9.51,10.48)
+  let smile=win(t,3.38,3.68,5.6,6.09)+step(t,9.22,9.8)
+  field(t,op,smile,tooth,arm,ear,bark,x,foot,face,t>=7.77,false,win(t,7.01,7.69,7.85,8.67))
+ }
+ function playhead(s){
+  if(s<8)ride(s)
+  else if(s<17)tide(s-8,step(s,8.44,14.48))
+  else if(s<29)meeting(s-17)
+  else if(s<39)home(s-29)
+  else kisses(s-39)
+ }
+ c.scale(1,1.25)
+ function achoo(time,quiet){
+  if(time<0||time>=2.88)return
+  const t=quiet ? .69 : time
+  const h=win(t,.02,.5,2.33,2.86)
+  let y=122-33*h+4*win(t,.29,.5,.57,.7)-11*win(t,.58,.72,.77,.99)
+  let pop=win(t,.52,.65,.83,1.18)
+  dot(dark,96,92,10*h,1.6*h)
+  save(96,y,.065+.22*pop,-1.38,1.38)
+  bunny(5,1,milk,1,0,false,pop)
+  back()
+  if(t>.63&&t<1.31)for(let i of [-1,0,1]){
+   let p=step(t,.63,1.29)
+   star(milk,109+19*p,y-12+i*(6+9*p),3.7*(1-p))
+   dot(aqua,107+11*p,y-14+i*9,1.83*(1-p))
+  }
+ }
+ function together(mode,t,a,b,r,quiet){
+  // The two age values refer to presses, in seconds. Before the first press the gate is shut.
+  const pose=(d,length)=>quiet?(d>=0&&d<length?1:0):win(d,-.01,.098,length-.12,length+.08)
+  if(mode===1){
+   let op=a<0?0:quiet?1:step(a,0,1.23),wh=pose(b,.7)
+   field(t,op,0,wh,0,pose(b-.08,.84),0,143,0,1,false,quiet)
+   for(let i=0;i<14;i++)dot(i<=13*clamp(a/1.05)&&a>=0?berry:oat,41+8.4*i,94,1.57)
+   if(wh)star(red,154,94,4.1)
+  }else{
+   let wh=pose(a,.67),bark=pose(b,.7)
+   field(t,1,pose(b-.16,1.16),wh,.12,pose(a,.81),bark,143,0,1,false,quiet)
+   achoo(r,quiet)
+   trim(teal)
+  }
+ }
+ return {field,playhead,together}
+}
+
+const rate=24000
+function theGate(){
+ const a=new Float32Array(rate*1.24),sr=rate,TAU=T,ease=step
+ function ramp(t,a,b,c,d){return ease(t,a,b)*ease(t,d,c)}
+ function R(i,k=0){let h=(Math.imul(i,1538993)+Math.imul(k,213611)+90371)|0;h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);return ((h^(h>>>16))>>>0)/4294967296}
+  let p=0,q=0,n=0;
+  for(let i=0;i<a.length;i++){
+   let t=i/sr;
+   n+=.016*(R(i,183)-.5-n);
+   let slow=ease(t,.24,1.14);
+   let hz=178+367*slow+48*sin(t*4)+14*sin(35*t)+102*n;
+   q+=(19+38*slow)/sr;
+   p+=TAU*hz/sr;
+   const grin=ease(t,.54,1.02);
+   let squeak=(.20-.063*grin)*sin(p)+(.127-.087*grin)*sin(p*2+.18)+(.085-.052*grin)*sin(p*3+.92)+.032*sin(p*6)
+       +grin*(.12*sin(p*4)+.088*sin(p*5+.41)+.04*sin(p*7));
+   let grip=.44+.51*slow+.27*sin(q*TAU)+n;
+   a[i]=ramp(t,0,.16,1.02,1.23)*(squeak*grip+.24*n+.017*(R(i,73)-.5));
+  }
+ return a
+}
+function aWhistle(){
+ const a=new Float32Array(rate*.62)
+ let seed=23,p=0,f=0,d=0
+ for(let j=0;j<a.length;j++){
+  const t=j/rate
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  const x=seed/2147483648-1
+  f+=.028*(x-f);d+=.4*(x-d)
+  p+=T/rate*(574+473*sin(4.4*t)+27*sin(77*t)+41*f)
+  const z=(.108*sin(p)+.052*sin(2*p)+.049*d)*step(t,0,.042)*step(t,.59,.29)
+  a[j]=.84*Math.tanh(1.39*z)*step(t,.62,.595)
+ }
+ return a
+}
+function noises(){
+ let seed=4
+ const snd=new Float32Array(rate*50),whistle=aWhistle(),latch=theGate()
+ function air(u,len,amp,f){
+  let p=0,l=0,h=0,v=0
+  for(let i=0;i<len*rate;i++){
+   let j=round(u*rate)+i,t=i/rate
+   seed=(Math.imul(1664525,seed)+1013904223)>>>0
+   let x=seed/2147483648-1
+   l+=.025*(x-l);h+=.32*(x-h);v+=.0044*(x-v)
+   let [hz,a,b]=f(t,x,h,l,v)
+   p+=T*hz/rate
+   snd[j]+=amp*(a*(sin(p)+.19*sin(2.051*p)) + b)*win(t,0,.003,len-.025,len)
+  }
+ }
+ const add=(a,u,s)=>{let j=round(rate*u);for(let i=0;i<a.length;i++)snd[i+j]+=s*a[i]}
+ const puff=(u,s,len)=>air(u,len,s,(t,x,h,l,v)=>[0,0,.56*(l+.155*h+1.15*v)*sin(PI*t/len)**2])
+ const tap=(u,s,hz)=>air(u,.36,s,(t,x,h,l)=>[hz+hz*1.24*exp(-56*t),.69*exp(-24*t),(.3*h+1.12*l)*exp(-38*t)])
+ const pop=(u,s,b)=>air(u,.23,s,(t,x,h)=>[b*(1+7*t),.76*exp(-27*t),.095*h*exp(-16*t)])
+ const kiss=u=>{
+  air(u,.34,.42,(t,x,h,l,v)=>[320+207*step(t,0,.13)-75*step(t,.142,.172),.28*win(t,.012,.117,.134,.164),(.34*h+.18*x-.23*l)*bell(t-.135,.049)])
+  air(u+.156,.101,.47,(t,x,h,l)=>[1330+480*sin(t*112),.5*exp(-61*t),(h+.38*x-.3*l)*exp(-39*t)])
+  pop(u+.164,.27,618);puff(u+.18,.09,.42)
+ }
+ for(let u of [0,2.2,4.4]){
+  puff(u,.38,.43)
+  air(u+.4,.54,.23,(t,x,h,l,v)=>[156+524*(1-exp(-4*t))+47*sin(49*t),.81*win(t,0,.05,.07,.47),(h-.7*l)*exp(-6*t)])
+  puff(u+.59,.22,1.13)
+  tap(u+1.76,.5,102);puff(u+1.61,.47,.52)
+ }
+ puff(6.7,.35,1.75)
+ air(7.7,9.28,.47,(t,x,h,l,v)=>[0,0,(v+.41*l+.06*h)*(.62+.31*sin(3*t)+.1*sin(15*t))*win(t,0,.8,8.28,9.26)])
+ for(let u of [10.08,11.93,13.65]){
+  pop(u,.33,474+61*sin(u*18));pop(u+.16,.21,807);puff(u-.17,.21,.48)
+ }
+ for(let i=0;i<14;i++)puff(8.75+.39*i,.17,.2)
+ for(let u of [14.75,16.08,16.69])tap(u,.28,413)
+ puff(14.61,.38,1.96)
+ tap(17.2,.32,301);add(latch,17.35,1.25);tap(18.63,.29,192)
+ add(whistle,19.2,1.8);add(whistle,20.42,1.8)
+ for(let u of [21.24,23.07,26.45]){
+  for(let k of [0,.11,.31,.45,.62,.81])tap(u+k,.25+.05*cos(k*15),108+36*sin(53*k))
+  puff(u-.13,.26,1.23)
+ }
+ tap(24.72,.33,484);tap(24.78,.18,729)
+ puff(27.38,.39,.39);puff(27.76,.45,.45)
+ for(let u of [29.01,31.16,33.76]){
+  air(u+.23,.212,.18,(t,x,h,l)=>[371+418*sin(13*t),.72*exp(-9*t),h*exp(-10*t)])
+  puff(u+.09,.35,.31)
+  if(u<33){
+   tap(u+1.82,.3,172);puff(u+1.68,.21,.28)
+  }
+ }
+ for(let u of [29.14,32.05,35.26,38.1]){
+  air(u,1.35,.25,(t,x,h,l,v)=>[83+18*sin(3*t)+16*l,(.2+.14*sin(131*t))*sin(2.32*t),(l+v+.11*h)*sin(2.32*t)])
+ }
+ puff(34.1,.28,1.8);tap(35.18,.29,120)
+ for(let u of [37.19,38.41,40.94,42.88]){
+  puff(u-.31,.24,.65);tap(u,.34,126)
+ }
+ for(let u of [43.58,45.5,48.33])kiss(u)
+ return {snd,whistle,latch}
+}
+
+function sneeze(){
+ let a=new Float32Array(rate*1.37),seed=111,h=0,l=0,p=0
+ for(let i=0;i<a.length;i++){
+  let t=i/rate
+  const x=((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1)
+  h+=.36*(x-h);l+=.033*(x-l)
+  p+=T*(348+213*step(t,.05,.43)+195*bell(t-.76,.09)-281*step(t,.83,1.14))/rate
+  let breath=win(t,.01,.37,.4,.51),burst=win(t,.62,.646,.674,.94),off=win(t,.705,.788,.82,1.23)
+  a[i]=.25*(sin(p)+.48*sin(2*p)+.21*sin(3*p))*(.43*breath+.86*off)+.47*(h+.36*x-.8*l)*(breath*.53+burst+.19*off)
+ }
+ return a
+}
+
+const cue=[[0.0, "Buttercup tucks her heel under her tummy."], [2.2, "Hop! A cross earwig steers from the toe."], [4.4, "“I’ve been listening for a hop.”"], [6.3, "“If we’re quick we can get into his dream.”"], [8.0, "“The sky has come unstitched from the sea.”"], [10.1, "One little bite of sky, one little bite of sea."], [12.6, "“We must leave them room to come home.”"], [14.5, "Tug. Snail winks."], [15.88, "Two taps back."], [17.0, "A long squeak. Nell opens the gate."], [19.15, "Nell whistles."], [20.4, "Dog whistles."], [21.53, "He runs straight to her."], [22.85, "Then back for his stick."], [25.7, "Then straight to her again."], [29.0, "Flick! One rabbit out of his ear."], [31.15, "Flick! Two."], [33.75, "Flick! His white paw comes up."], [35.15, "“The little one can keep my bed sock.”"], [37.5, "“I’ll hold the flap up till the moon’s gone through.”"], [39.7, "“I’ll kiss both ends of the sock goodnight.”"], [43.4, "“The top was warm and tickled.”"], [45.46, "“The toe was cool and tasted of moonlight.”"], [47.5, "“I’m just going up to kiss the other moon.”"], [49.0, "“It saw.”"]]
+
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const stage=$('canvas'),cloth=document.createElement('canvas')
+cloth.width=W;cloth.height=H
+const pic=pictures(cloth.getContext('2d',{willReadFrequently:true}))
+const swatch=document.createElement('canvas')
+swatch.width=U;swatch.height=V
+const stitch=knit(swatch,cloth)
+function fit(){
+ // Filter the fine stitches before fitting them to a narrow screen.
+ const px=stage.clientWidth*devicePixelRatio,w=px<490?640:px<971?960:U
+ if(stage.width!==w){stage.width=w;stage.height=round(w*V/U)}
+ const d=stage.getContext('2d',{alpha:false})
+ d.imageSmoothingQuality='medium'
+ d.drawImage(swatch,0,0,w,stage.height)
+}
+function paint(){stitch();fit()}
+window.addEventListener('resize',fit)
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+const pads=all('.pad'),tabs=all('nav button'),chapters=all('#pages button'),cuts=[0,8,17,29,39]
+const start=$('#watch'),toggle=$('#sound'),hide=$('#hide'),replay=$('#again')
+let atlas=null,ac=null,sound=true,mode=0,film=0,rolling=false,poster=true,blind=false
+let zero=0,request=0,last=-Infinity,busy=0,stamps=[null,null],answer='',repeat=false
+const now=()=>performance.now()/1000
+const playing=new Set()
+function clearSound(){
+ for(let n of playing)n.stop()
+ playing.clear()
+}
+function prepare(){
+ if(!sound)return
+ try{
+  if(!ac){
+   ac=new AudioContext()
+   const waves=noises()
+   waves.choo=sneeze()
+   atlas={}
+   for(let [name,samples] of Object.entries(waves)){
+    const b=ac.createBuffer(1,samples.length,rate)
+    b.getChannelData(0).set(samples)
+    atlas[name]=b
+   }
+  }
+  if(ac.state!=='running')ac.resume().catch(mute)
+ }catch{mute()}
+}
+function mute(){
+ clearSound();sound=false
+ toggle.textContent='Sound off';toggle.setAttribute('aria-pressed','false')
+ $('#notice').textContent='Sound is unavailable here. You can play by sight.'
+}
+function play(key,when=0,offset=0){
+ if(!sound||!atlas)return
+ const s=ac.createBufferSource(),g=ac.createGain()
+ s.buffer=atlas[key];g.gain.value=({snd:1.35,latch:1.22,whistle:1.72,choo:.84})[key]
+ s.connect(g);g.connect(ac.destination)
+ playing.add(s);s.onended=()=>playing.delete(s)
+ s.start(ac.currentTime+when,offset)
+}
+function say(text){
+ let p=$('#caption')
+ if(p.textContent!==text){p.textContent=text;stage.setAttribute('aria-label',text)}
+}
+function showFilm(){
+ let s=film
+ pic.playhead(s);paint()
+ $('#time').value=s
+ $('#second').textContent=floor(s)+' / 50'
+ start.textContent=rolling?'Pause':s===50?'Again':s===0?'Watch':'Play'
+ say(cue.filter(([t])=>t<=s).pop()[1])
+ chapters.forEach((btn,i)=>btn.setAttribute('aria-current',String(s>=cuts[i]&&(i===4||s<cuts[i+1]))))
+}
+function stop(){
+ cancelAnimationFrame(request);request=0;rolling=false;repeat=false
+ clearSound()
+}
+function roll(){
+ if(rolling){film=min(50,now()-zero);stop();showFilm();return}
+ if(film>=50)film=0
+ prepare();poster=false;rolling=true;zero=now()-film
+ play('snd',0,film);tick()
+}
+function seek(t){
+ let carry=rolling
+ stop();poster=false;film=t;showFilm()
+ if(carry&&film<50)roll()
+}
+function tick(){
+ film=min(50,now()-zero)
+ if(film>=50){stop();showFilm();return}
+ if(now()-last>=.041){showFilm();last=now()}
+ request=requestAnimationFrame(tick)
+}
+const initial=['“I can’t whistle when I smile.”','“The very instant the gate stops.”','“If we both press at once, could the rabbit sneeze?”']
+function choose(n){
+ stop();mode=n
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ $('#film').hidden=n!==0;$('#duet').hidden=n===0
+ $('#caption').setAttribute('role',n?'status':'presentation')
+ if(!n){
+  if(poster){pic.playhead(20.67);paint();say(initial[0])}
+  else showFilm()
+  return
+ }
+ pads[0].textContent=n===1?'A · Gate':'A · Nell'
+ pads[1].textContent=n===1?'L · Whistle':'L · Dog'
+ $('#rules').textContent=n===1?'Open the gate. Whistle as the last dot turns red. Can you make one long squeak together? Swap places and try it by ear.':'One button each. Nell whistles and Dog puts up an ear. Dog squeaks and Nell smiles. Now try it together.'
+ stamps=[null,null];busy=0;answer=initial[n];replay.disabled=true
+ peep(false)
+}
+function peep(on){
+ blind=on;hide.setAttribute('aria-pressed',String(on))
+ hide.textContent=on?'Look again':'No peeping'
+ if(on){
+  const d=cloth.getContext('2d')
+  d.fillStyle='#162a4a';d.fillRect(0,0,W,H/1.25+1)
+  for(let i=0;i<192;i+=12){
+   d.fillStyle='#fbde75'
+   for(let j=3;j<=100;j+=12){
+    const x=i+3+(j%24<12?0:6)
+    d.fillRect(x-2,j,5,1);d.fillRect(x,j-1.6,1,4)
+   }
+  }
+  paint()
+ }
+ scene()
+}
+const both=()=>stamps.every(t=>t!==null)
+function joined(){
+ return mode===2&&both()&&abs(stamps[0]-stamps[1])<=.16
+}
+function scene(){
+ const t=now()
+ let [a,b]=stamps.map(u=>u===null?-5:t-u),r=joined()?min(a,b)-.52:-5
+ if(blind){
+  say('No peeping!')
+ }else{
+  const fixed=quiet.matches
+  pic.together(mode,fixed?0:clamp(1-(busy-t)/4)*4,a,b,r,fixed)
+  paint()
+  say(repeat&&min(a,b)<0?'Listen …':answer)
+ }
+ pads.forEach((pad,i)=>pad.classList.toggle('lit',!blind&&stamps[i]!==null&&t>=stamps[i]&&t<stamps[i]+(mode===1&&!i?1.23:.62)))
+ if(t>=busy)repeat=false
+}
+function animate(){
+ cancelAnimationFrame(request)
+ scene();last=now()
+ if(last<busy)request=requestAnimationFrame(pulse)
+}
+function pulse(){
+ if(now()-last>=.04||now()>=busy){scene();last=now()}
+ if(last<busy)request=requestAnimationFrame(pulse)
+}
+function report(){
+ if(mode===2){
+  if(joined())return 'Aaaaa … TISHOO!'
+  return stamps[0]>stamps[1]?'Up goes his ear!':'Nell’s smiling. It must be Dog.'
+ }
+ if(stamps[1]===null)return 'Rrrrrreee …'
+ if(stamps[0]===null)return 'Wheeee! Now try the gate first.'
+ // The last dot leads the join by a fraction so the second player has time to move.
+ let delta=stamps[1]-stamps[0]-1.17
+ if(abs(delta)<=.115)return 'One long squeak!'
+ return delta>0?'A little breath in between.':'Two squeaks at once.'
+}
+function voice(i){return mode===1&&!i?'latch':'whistle'}
+function tap(i){
+ if(!mode)return
+ prepare()
+ const t=now()
+ if(repeat||both()||(mode===1&&i===0)||stamps[i]!==null||stamps[1-i]!==null&&t-stamps[1-i]>4){
+  clearSound();stamps=[null,null];repeat=false
+ }
+ stamps[i]=t;play(voice(i))
+ if(joined())play('choo',.52)
+ answer=report()
+ busy=t+(joined()?3.48:1.65)
+ replay.disabled=!both()
+ animate()
+}
+function again(){
+ if(!mode||!both())return
+ prepare();clearSound()
+ const begin=min(...stamps),base=now()+.09
+ stamps=stamps.map(t=>base+t-begin)
+ repeat=true
+ stamps.forEach((t,i)=>play(voice(i),t-base+.09))
+ if(joined())play('choo',max(...stamps)-base+.61)
+ busy=max(...stamps)+(joined()?3.48:1.65)
+ if(blind)peep(false)
+ animate()
+}
+hide.onclick=()=>peep(!blind)
+replay.onclick=again
+tabs.forEach((b,i)=>b.onclick=()=>choose(i))
+chapters.forEach((b,i)=>b.onclick=()=>seek(cuts[i]))
+$('#time').oninput=event=>seek(Number(event.target.value))
+start.onclick=roll
+toggle.onclick=()=>{
+ sound=!sound;toggle.textContent=sound?'Sound on':'Sound off'
+ toggle.setAttribute('aria-pressed',String(sound));$('#notice').textContent=''
+ if(sound){
+  prepare()
+  if(rolling)play('snd',0,min(50,now()-zero))
+ }else clearSound()
+}
+pads.forEach((b,i)=>{
+ b.onpointerdown=ev=>{if(!ev.button){ev.preventDefault();tap(i)}}
+ b.onclick=ev=>{if(ev.detail===0)tap(i)}
+})
+document.addEventListener('keydown',ev=>{
+ if(!mode||ev.metaKey||ev.altKey||ev.ctrlKey||ev.repeat)return
+ const i=['a','l'].indexOf(ev.key.toLowerCase())
+ if(i>=0){ev.preventDefault();tap(i)}
+})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  if(rolling)roll()
+  else if(mode)choose(mode)
+ }
+})
+choose(0)
+</script>
+</html>

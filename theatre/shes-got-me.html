@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fyQ0oqt4UhfAbRi0dUbMMr8Xt/c1oCmmBb8a2AEs108='; style-src 'sha256-LX7yZ9Ae6uRhwXlF5qJAiYlX2NM4bAg36zlWOZGpkNo='; base-uri 'none'; form-action 'none'">
+<title>She’s Got Me · The Repair Book</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#183643;--cherry:#992935;--cream:#fff6db;--tide:#10616a}
+body{margin:0;padding:0 9px;color:var(--ink);background:#efe1c3;font:18px/1.38 Georgia,serif}
+main{max-width:800px;margin:auto;text-align:center}
+header,nav,.rail,.acts,#pair,button{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;padding:8px 0}
+h1{font:italic bold clamp(1.44rem,5.7vw,2rem) Georgia,serif;margin:0}
+small,button,select,.hint{font:600 15px/1.3 system-ui,sans-serif}
+small{font-size:13px;letter-spacing:.03em;color:var(--cherry)}
+nav,.acts,.rail{gap:7px}
+nav button{flex:1}
+nav{margin-bottom:8px}
+button,select{background:var(--cream);color:var(--ink);min-height:41px;padding:5px 12px;cursor:pointer;border:1px solid #a79372;border-radius:7px}
+button:disabled{opacity:.52;cursor:default}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #be663b}
+:focus-visible{outline:3px solid #bf3e10;outline-offset:2px}
+button[aria-pressed=true]{color:var(--cream);background:var(--tide);border-color:transparent}
+#stock{background:var(--cream);padding:6px;box-shadow:0 4px 7px #52290733;margin:0 auto}
+#stock.short{max-width:620px}
+#stock.sun{max-width:529px}
+canvas{display:block;width:100%;height:auto}
+#print{cursor:pointer;touch-action:pan-y}
+.rail{margin-top:8px}
+.rail button{min-width:48px;font-size:21px}
+input{accent-color:var(--cherry);flex:1;min-width:0;height:34px;cursor:pointer}
+p{margin:9px auto;max-width:36em;text-wrap:pretty}
+#pair{align-items:stretch;gap:9px}
+article{flex:1;min-width:0;text-align:left;background:#fff9e9;padding:11px 14px;border-radius:7px;border-top:4px solid #b6a890}
+article:has(.chair[aria-pressed=true]){border-top-color:var(--cherry)}
+.chair{width:100%;justify-content:flex-start;gap:10px}
+.chair canvas{width:52px}
+.chair[aria-pressed=true]{background:var(--cherry)}
+select{width:100%;margin-top:6px}
+blockquote{margin:9px 1px 5px;font:1.05em/1.3 Georgia,serif}
+.acts{margin:11px 0;flex-wrap:wrap}
+.hint{font-weight:400;max-width:42em}
+footer{border-top:1px solid #a58e70;margin-top:18px;padding:14px 0 25px;font-size:.94em;font-style:italic;color:#755240}
+@media(max-width:560px){
+body{font-size:16px}small{font-size:11px}button,select{font-size:13px;padding:4px}
+nav,.acts,#pair{gap:4px}article{padding:7px}.chair{gap:5px}.chair canvas{width:40px}
+.hint{font-size:13px}#stock{padding:4px}.acts button{flex:1;min-width:80px}
+}
+@media(max-width:360px){header small{max-width:96px}.chair canvas{width:33px}}
+</style>
+<main>
+<header><h1>She’s Got Me</h1><small>THE REPAIR BOOK · 100</small></header>
+<nav aria-label="In Dad’s pocketbook"><button>School</button><button>The fold</button><button>Brooch</button><button>Sunday</button></nav>
+<div id="stock"><canvas id="print" width="1368" height="720" tabindex="0" role="img" aria-label="A long school photograph"></canvas></div>
+<section id="school">
+ <div class="rail"><button id="west" aria-label="Move left">←</button><input id="travel" type="range" min="0" max="2040" value="2040" aria-label="Along the photograph"><button id="east" aria-label="Move right">→</button></div>
+ <p>Pick two children. Take a line each. Try it the other way round.</p>
+ <div id="pair">
+ <article><button class="chair"><canvas width="210" height="210" aria-hidden="true"></canvas><span>First voice</span></button><select aria-label="First voice"></select><blockquote aria-live="polite"></blockquote><small></small></article>
+ <article><button class="chair"><canvas width="210" height="210" aria-hidden="true"></canvas><span>Second voice</span></button><select aria-label="Second voice"></select><blockquote aria-live="polite"></blockquote><small></small></article>
+ </div>
+ <div class="acts"><button id="again">Two by chance</button><button id="swap">Change places</button><button id="dye">Add colour</button></div>
+ <p class="hint">Choose a voice, then a face, a number or Nell’s hand. On the picture, use the arrow keys and Enter. Try Miss Pike’s brooch.</p>
+</section>
+<section hidden>
+ <div class="acts"><button id="fold">Open</button><button id="turn">Turn over</button><button id="hold">Lend a thumb</button><button id="shake">A little shake</button></div>
+ <p id="letter" aria-live="polite"></p>
+</section>
+<section hidden>
+ <div class="acts"><button id="glass">Hang it low</button></div>
+ <p id="bell" aria-live="polite"></p>
+</section>
+<section hidden>
+ <div class="acts"><button id="hand">Give me a hand</button></div>
+ <p id="penny" aria-live="polite"></p>
+</section>
+<footer>Arthur Bell &amp; Son　·　Enlargements a speciality</footer>
+</main>
+<script>'use strict'
+const roll=[
+ [
+  "The station clock",
+  "half an orange",
+  "I slide half the orange into the tray."
+ ],
+ [
+  "The floor of the hut",
+  "glass marble",
+  "I found a glass marble in the drawer."
+ ],
+ [
+  "A Word Wide",
+  "apricot jam jar",
+  "My little boy is holding the jam jar tight against his chest."
+ ],
+ [
+  "For Seven",
+  "camera",
+  "Could you get the photographer into the picture?"
+ ],
+ [
+  "Alterations",
+  "toy fox",
+  "The toy fox on the counter turns towards the clink of my fork."
+ ],
+ [
+  "House Calls",
+  "red mitten",
+  "I point through the gap at the red mitten."
+ ],
+ [
+  "Any Letters for Me?",
+  "paper moon",
+  "It’s the bit punched out of a railway ticket."
+ ],
+ [
+  "A Local Wishing to Cross",
+  "polished boot",
+  "I wave back with a boot."
+ ],
+ [
+  "The Next Six",
+  "red glass fish",
+  "There’s a little red glass fish in Nell’s hair."
+ ],
+ [
+  "Four Loaves and a Chair",
+  "silver slug",
+  "The grown-up eased back an outer leaf and a little silver slug peeped out."
+ ],
+ [
+  "A Ring Each Side",
+  "cog",
+  "You’ve got a cog stuck in the heel of your left boot."
+ ],
+ [
+  "The Bottom Step",
+  "brass anchor button",
+  "A brass button with a little anchor."
+ ],
+ [
+  "A Yard’s Start",
+  "bicycle bell",
+  "I’m the new bell for Mrs Pike’s bicycle."
+ ],
+ [
+  "Is That You, Ernest?",
+  "lemon",
+  "I’m in here keeping the lemon still."
+ ],
+ [
+  "A Whisker of Daylight",
+  "yellow crayon",
+  "I took out a yellow crayon."
+ ],
+ [
+  "Clockwise from Gladys",
+  "scalloped biscuit",
+  "Gladys took a round biscuit with eight scallops and a currant in the middle."
+ ],
+ [
+  "The Same Way",
+  "beetle",
+  "A beetle went in under the doorstep."
+ ],
+ [
+  "Two Inches of Gravel",
+  "back pocket",
+  "I put a pocket over the tear in your skirt, love."
+ ],
+ [
+  "Brimful",
+  "little frog",
+  "A little frog is riding between Nell’s plaits."
+ ],
+ [
+  "Forty-three pages uphill",
+  "pocket book",
+  "You’ve mended my book so beautifully I’ve lost my place."
+ ],
+ [
+  "A Minute to Five",
+  "teaspoon",
+  "Put the spoon on your saucer and keep an ear out."
+ ],
+ [
+  "The Size of One Person",
+  "little green boat",
+  "Three gulls row in through the kitchen door in a little green boat."
+ ],
+ [
+  "Inside a Blink",
+  "bucket",
+  "I’ve got the bucket between my knees."
+ ],
+ [
+  "Stay On",
+  "ball of wool",
+  "My ball just rolled a little way towards the telephone."
+ ],
+ [
+  "I’ve Brought the Distance",
+  "shared spectacles",
+  "One pair of spectacles, to be worn by two."
+ ],
+ [
+  "The Short Way",
+  "school shoes",
+  "I slip off my school shoes and put a hand in each."
+ ],
+ [
+  "I Kept You a Place",
+  "paper boat",
+  "I saw a little paper boat getting a piggyback from a swan."
+ ],
+ [
+  "One Hippopotamus",
+  "bicycle bell",
+  "Could you mend my bicycle bell? The snails need plenty of warning."
+ ],
+ [
+  "One Ticket for Two Readers",
+  "sou’wester and pencil",
+  "There’s a pencil tucked in the brim of my sou’wester."
+ ],
+ [
+  "The Rest of the Sea",
+  "oversized sock",
+  "The little starfish was hanging up a very large sock to dry."
+ ],
+ [
+  "Leave the O Open",
+  "bus ticket",
+  "Then whenever you wonder if anybody’s there, you can turn the ticket over."
+ ],
+ [
+  "The Point of the Hood",
+  "pointed hood",
+  "Tell the pebble I’ve chalked KEEP on the point of his hood."
+ ],
+ [
+  "A Little Wobble for Sundays",
+  "daisy",
+  "Will you tuck this daisy behind her ear?"
+ ],
+ [
+  "All Down the River",
+  "window envelope",
+  "I found an envelope with a little window in it."
+ ],
+ [
+  "The Other Half of the Minute",
+  "green marble",
+  "A boy let go of a green marble at the bottom of the river."
+ ],
+ [
+  "On the Counter",
+  "star freckles",
+  "A handful of your stars freckle my wrist."
+ ],
+ [
+  "Half a Hello",
+  "blue thread",
+  "You have the end of a fine blue thread lying across your palm."
+ ],
+ [
+  "The Seat on the Aisle",
+  "warm bun",
+  "I slide the next warm bun across to you."
+ ],
+ [
+  "Take It Across, Please",
+  "snowball",
+  "Dad always threw the first snowball of winter at my bedroom window."
+ ],
+ [
+  "Come On, Yellow!",
+  "glasses",
+  "I waved so hard my glasses went down the back of my coat."
+ ],
+ [
+  "Without an Engine",
+  "embroidered tea towel",
+  "There’s a little blue anchor stitched into the hem of your towel."
+ ],
+ [
+  "Nobody’s Told My Feet",
+  "buttercup",
+  "Where our feet touched down together I put a buttercup."
+ ],
+ [
+  "Six Rabbits Long",
+  "upside-down snail",
+  "Underneath you’ll see a snail carrying his house upside down."
+ ],
+ [
+  "A Bell in Each Pocket",
+  "pocket bells",
+  "Yes, that’s my giggle. Only it’s come home with a little bell in each pocket."
+ ],
+ [
+  "Good Morning Twice",
+  "pea-sized crab",
+  "I brought in a crab the size of a pea."
+ ],
+ [
+  "Half Past Three by the Sea",
+  "apricot jar",
+  "On the kitchen sill, in the apricot jar, there’s a little bit of the sea."
+ ],
+ [
+  "One Nose Wide",
+  "Mum’s cuff",
+  "Nell, love, hold my cuff. I know this sea."
+ ],
+ [
+  "A Line and a Half",
+  "mouse’s suitcase",
+  "At the edge of the light stood a mouse with a suitcase."
+ ],
+ [
+  "The Whole of Tuesday",
+  "gold hoop earring",
+  "At the foot of the stairs only Tuesday’s nose fits in Mum’s gold hoop."
+ ],
+ [
+  "Before He Crows",
+  "six ducklings",
+  "Six ducklings have their toes over the edge of the jetty."
+ ],
+ [
+  "One Roof at a Time",
+  "silver hat",
+  "there’s a little silver hat with a yellow flower on its blue ribbon."
+ ],
+ [
+  "The Long Way Home",
+  "orange peel",
+  "Look out for the long curl of orange peel dangling from my little finger."
+ ],
+ [
+  "Good Morning, Horse",
+  "cap button",
+  "Oh, look! There’s the button on my cap."
+ ],
+ [
+  "Number One, Right-Hand Hem",
+  "pink shell",
+  "Tap the little pink shell with a penny."
+ ],
+ [
+  "Further",
+  "butter-yellow jumper",
+  "I had on a butter-yellow jumper with a green stripe round the cuff."
+ ],
+ [
+  "No Peeping!",
+  "yellow sock",
+  "The apple tree says its sock fits too."
+ ],
+ [
+  "For Being Tall Enough",
+  "brass bell clapper",
+  "Like a little brass raindrop with a hole at the thin end."
+ ],
+ [
+  "This Way Up",
+  "blue flower",
+  "Look out for one little foot waving beside the blue flower."
+ ],
+ [
+  "One Seed Missing",
+  "strawberry patch",
+  "A plump red strawberry with one seed missing, please."
+ ],
+ [
+  "Six Left Ears",
+  "red shoe",
+  "It’s on the toe of Nell’s red shoe."
+ ],
+ [
+  "Just Before the Thumb",
+  "curl of wool",
+  "Can you spare a single curl of wool?"
+ ],
+ [
+  "A Walk for Two Thumbs",
+  "pear with door",
+  "Then up to the pear with a little door in it."
+ ],
+ [
+  "I’m Bringing the Hug",
+  "daisy slippers",
+  "That’s me, right down to the daisies on my slippers."
+ ],
+ [
+  "Don’t Wait for Oh",
+  "spotted ribbon",
+  "Red with little white spots."
+ ],
+ [
+  "4, Tuesday",
+  "green stockings",
+  "One hour — green stockings right up to my chin."
+ ],
+ [
+  "Back and Forth Street",
+  "butter-yellow button",
+  "Butter yellow, with four holes in a little square."
+ ],
+ [
+  "A Little Bit of Nothing",
+  "folded paper",
+  "My first little red toe is almost touching the fold."
+ ],
+ [
+  "In Case",
+  "grain of sand",
+  "A grain of sand had come away with her."
+ ],
+ [
+  "There!",
+  "empty matchbox",
+  "Slip the drawer out of the matchbox. Look through the little tunnel with one eye."
+ ],
+ [
+  "How Heavy the Sky Was",
+  "sprouting crumb",
+  "Not yet. Something green is poking up through my crumb."
+ ],
+ [
+  "Poff!",
+  "red mitten",
+  "My thump looks like a little red mitten. Pull its thumb and let go."
+ ],
+ [
+  "Three Clouds and a Dog",
+  "fingertip sun",
+  "Your fingertip, please, with a little yellow sun on it."
+ ],
+ [
+  "Here She Comes",
+  "dewdrop",
+  "Has the dew caught a shooting star?"
+ ],
+ [
+  "Back in a Minute",
+  "thimbleful of rain",
+  "Please bring a thimbleful of rain. The engine’s thirsty."
+ ],
+ [
+  "Two Little Tugs",
+  "poppy seeds",
+  "Oh, look. Two poppy seeds on a crumb."
+ ],
+ [
+  "A Herd of One",
+  "matchbox",
+  "I’ve caught the gate’s squeak in a matchbox for you."
+ ],
+ [
+  "All Ten Toes",
+  "stuffed rabbit",
+  "I’m tea-coloured with pink inside my ears and a green darn on my tummy."
+ ],
+ [
+  "One More Shhhhh",
+  "robin woodcut",
+  "A woodcut of a robin, beak wide open."
+ ],
+ [
+  "The Quiet Half",
+  "saucer",
+  "I’m waiting for Space. I’ve brought a saucer."
+ ],
+ [
+  "Along the String",
+  "blue elephant",
+  "The little blue elephant says ‘Yes.’ I don’t know if you remember the question."
+ ],
+ [
+  "Please Get It Wrong",
+  "chalk",
+  "Shall we bring some chalk to draw round the shadow in case it goes?"
+ ],
+ [
+  "The Other Corner",
+  "butter-yellow jumper",
+  "A butter-yellow jumper with one wet cuff."
+ ],
+ [
+  "Under the 4.40",
+  "two pencils",
+  "I took a pencil from behind each ear and tapped them together as we crossed the bridge."
+ ],
+ [
+  "Hop, Ting",
+  "tiny crab",
+  "At the gate he tipped his boot upside down. Out fell a very small crab."
+ ],
+ [
+  "The Last Left-Hand Page",
+  "brass spectacles",
+  "Her spectacles are a brass six and nine."
+ ],
+ [
+  "A Door’s Worth",
+  "doughnut",
+  "Shall we sit here and share the last doughnut off my door?"
+ ],
+ [
+  "Half Past a Kiss",
+  "star on shoe",
+  "A tiny yellow star on the sole of my left shoe, please."
+ ],
+ [
+  "The Night Piano",
+  "paper moons",
+  "I save the little paper moons in a mustard tin."
+ ],
+ [
+  "One Tick of Winter",
+  "blue roller skate",
+  "I wear one long blue roller skate with eight little wheels."
+ ],
+ [
+  "Chin First",
+  "duck feather",
+  "I rubbed out a feather this morning and I can still feel the fluffy end."
+ ],
+ [
+  "The Same Sea",
+  "yellow daisy",
+  "Look for the little yellow daisy behind my ear."
+ ],
+ [
+  "Shall I Leave the Stars On?",
+  "torn bow tie",
+  "The wind and I had a tug-of-war with my bow tie. We won half each."
+ ],
+ [
+  "One More Little Turn",
+  "moonlit dewdrop",
+  "There’s a drop of dew on the tip of me with the whole moon in it."
+ ],
+ [
+  "When I Smile",
+  "gap-toothed smile",
+  "Please leave a gap where my front tooth was. That’s where the whistle comes out."
+ ],
+ [
+  "You Blink First",
+  "mint leaf",
+  "The spoon fits me exactly, and the mint leaf tickles my chin."
+ ],
+ [
+  "One Stretch",
+  "square button",
+  "Dot’s got four holes, Moon’s got two, and I’m square."
+ ],
+ [
+  "One Handle Each",
+  "hanky",
+  "Tie one corner of the hanky to my ear and one to yours."
+ ],
+ [
+  "The Room Goes Round",
+  "glass marble",
+  "One little glass marble with a curl of blue inside."
+ ],
+ [
+  "The Fourth Time",
+  "red lunch tin",
+  "It’s a red tin with round corners and a silver catch."
+ ],
+ [
+  "She’s Got Me",
+  "brass key",
+  "I’ll hold your thumb so anybody who’s seen the first one will know it’s us."
+ ]
+]
+
+const {PI,sin,cos,min,max,abs,sqrt,floor,round,ceil,pow}=Math,T=PI*2
+const ink='#101839',night='#0d2145',lapis='#193469',blue='#204e87',denim='#3266a1',sky='#73b6d1',mint='#85cfc4',sea='#007a7a',fir='#124550',grass='#65ad74',apple='#acc965'
+const wine='#691d37',red='#d43132',poppy='#eb4930',pink='#f58e91',peach='#ffb39d',apricot='#f68b2e',yolk='#ffb61d',lemon='#ffdc49',gold='#ffe983',cream='#fff3cd',pale='#fffce8',brick='#b55032',cocoa='#6e3129',tea='#9f4b28',toast='#d47748',wood='#efab6e',mouse='#a66358'
+const starPath=(p,q,w=4,d=.35)=>Array.from({length:2*w},(_,i)=>[(i%2?d:1)*p*sin(PI*i/w),-(i%2?d:1)*q*cos(PI*i/w)]).flat()
+const rndGen=code=>()=>((code=(Math.imul(code,1664525)+1013904223)>>>0)/4294967296)
+function picture(c,code=789){
+ const rand=rndGen(code)
+ const point=(x,y,a=0,k=1,h=k)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(k,h)}
+ const up=()=>c.restore()
+ const fill=q=>{c.fillStyle=q;c.fill()}
+ const edge=(q,w)=>{c.strokeStyle=q;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
+ const poly=(q,...pts)=>{c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);c.closePath();fill(q)}
+ const ln=(q,w,...pts)=>{c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);edge(q,w)}
+ const rect=(q,x,y,w,h)=>{c.fillStyle=q;c.fillRect(x,y,w,h)}
+ const dot=(q,x,y,r,b=r,a=0)=>{c.beginPath();c.ellipse(x,y,r,b,a,0,T);fill(q)}
+ const oval=(q,w,x,y,r,b=r,a=0)=>{c.beginPath();c.ellipse(x,y,r,b,a,0,T);edge(q,w)}
+ const arc=(q,w,x,y,r,b,a,d,z=0)=>{c.beginPath();c.ellipse(x,y,r,b,z,a,d);edge(q,w)}
+ const grad=(a,b,...colors)=>{let f=c.createLinearGradient(0,a,0,b);colors.forEach((v,i)=>f.addColorStop(i/(colors.length-1),v));return f}
+ const curve=(q,w,x,y,...pts)=>{c.beginPath();c.moveTo(x,y);for(let i=0;i<pts.length;i+=6)c.bezierCurveTo(...pts.slice(i,i+6));if(w)edge(q,w);else fill(q)}
+ const star=(x,y,r,q=gold,n=4,a=0,d=.32)=>{point(x,y,a);poly(q,...starPath(r,r,n,d));up()}
+ const dk='#241f31',iv='#fff5d9',cr='#d43827',br='#ce822c',gr='#26625a',aq='#55b6b4',brass='#f5c343',bl='#315b8a',ch='#572f34'
+ function boxy(q,x,y,w,h,r=2){c.beginPath();c.roundRect(x,y,w,h,r);fill(q)}
+ function flower(x,y,j=iv,k=brass,s=1){
+  for(let i=0;i<8;i++)dot(j,x+5*cos(i*PI/4)*s,y+5*sin(i*PI/4)*s,4*s,1.8*s,i*PI/4)
+  dot(k,x,y,3.2*s)
+ }
+ function thing(n,x=0,y=0,s=1,a=0){
+  point(x,y,a,s)
+  const ball=(q,b=9)=>{dot(q,0,0,b);dot('#ffffffa8',-b*.4,-b*.48,b*.29,b*.17,-.56)}
+  const wheel=(x,y,r)=>{dot(dk,x,y,r);dot(brass,x,y,r*.52)}
+  const eyes=(h,w)=>{for(let m of [-1,1])dot(dk,m*w,h,1.15,1.45)}
+  const sprout=q=>{dot(q,-3,-8,5,2.1,.55);dot(q,4,-9,6,2,-.8)}
+  const anchor=()=>{oval(iv,1.2,0,-4,2);ln(iv,1.55,-4,-1,4,-1,0,-1,0,6);arc(iv,1.4,0,0,6,6,.33,2.81)}
+  const button=(q,m=0)=>{if(m)boxy(q,-8,-8,16,16,2);else ball(q)
+    for(let u of [-2.3,2.3])for(let v of [-2.3,2.3])dot(ch,u,v,1.2)}
+  const drop=q=>{poly(q,0,-12,-6,0,6,0);dot(q,0,2,6,7);dot(iv,-2.5,1,1.4,2.5,.32)}
+  const shoe=q=>{boxy(q,-8,-9,10,15);boxy(q,-8,-1,20,9,4);ln(dk,2,-8,8,11,8);ln(iv,1.8,-8,-7,1,-7)}
+  const pencil=(x,a,q=brass)=>{point(x,0,a);rect(q,-2.5,-9,5,18);rect(cr,-2.5,-11,5,3);poly(iv,-2.5,9,2.5,9,0,14);dot(dk,0,13,.9);up()}
+  const hat=(q,r)=>{boxy(q,-8,-8,16,11,5);rect(r,-8,-2,16,4);boxy(q,-13,2,26,4)}
+  const bell=()=>{dot(brass,0,-1,8,7);rect(ch,-10,3,20,4);rect(iv,-4,-5,3,2);ln(iv,2,5,-5,10,-9)}
+  const jar=()=>{boxy(iv,-8,-9,16,19,4);boxy(n===3?apricot:aq,-7,-4,14,13);rect(cr,-8,-10,16,4);rect(iv,1,-2,4,5)}
+  const glass=q=>{for(let m of [-1,1]){dot('#d4f7f6',6*m,0,5.6);oval(q,1.9,6*m,0,5.6);dot(iv,6*m-2,-2,1.6)}
+    if(n===85)for(let i of [0,PI]){point(0,0,i);arc(q,1.8,-1,2,10.5,13,PI*1.05,PI*1.41);up()}}
+  const drawboat=q=>{poly(q,-13,0,13,0,7,7,-7,7);poly(iv,1,-10,10,0,-7,0);ln(ch,1,1,-10,1,0)}
+  const mitten=()=>{boxy(cr,-6,-10,14,19,6);ln(cr,6,-4,3,-10,-2);rect(iv,-7,6,16,5);star(1,-2,5,iv,6)}
+  const crab=()=>{dot(cr,0,1,8,6);for(let m of [-1,1]){dot(cr,m*10,-4,3);ln(cr,2,m*4,3,m*10,8);dot(iv,m*3,-3,2.4)}eyes(-3,3)}
+  const boot=q=>{boxy(q,-7,-11,11,16);boxy(q,-7,1,17,8,3);rect(iv,-7,-10,11,3);dot(cr,7,5,3)}
+  const match=()=>{boxy(iv,-11,-6,22,13);boxy(cr,-8,-6,18,13);star(1,0,6,gold,5,.2)}
+  const wool=q=>{curve(q,2,-11,7,9,7,4,-14,-4,-4,-14,5,8,13,11,-6)}
+  const rolloff=()=>{dot(cr,0,0,9);dot(iv,0,0,6);dot(wine,0,0,2)}
+  switch(n){
+   case 1:ball(apricot,11);dot(iv,0,0,9);for(let i=0;i<8;i++){point(0,0,PI*i/4);poly(apricot,-2.8,-7,2.8,-7,0,-1);up()}break
+   case 2:case 35:case 98:ball(n===35?grass:aq);curve(n===2?cr:bl,3,-7,4,-4,-5,5,5,7,-5);break
+   case 3:case 46:jar();break
+   case 4:boxy(dk,-11,-7,22,15);rect(ch,-5,-10,10,4);dot(iv,0,1,6);wheel(0,1,5);dot(iv,7,-4,1.3);break
+   case 5:poly(apricot,-10,-11,-3,-6,3,-6,10,-11,9,2,0,10,-9,2);poly(iv,-9,1,0,5,9,1,0,10);eyes(0,4);dot(dk,0,7,2);break
+   case 6:case 71:mitten();break
+   case 7:ball(iv);break
+   case 8:shoe(ch);break
+   case 9:poly(cr,2,0,11,-7,11,7);dot(cr,-2,0,9,6);dot(iv,-6,-1,2);dot(dk,-6,-1,1);break
+   case 10:case 43:
+    if(n===43)c.rotate(PI)
+    dot('#c4ced1',0,5,12,3.4);for(let i of [-9,-4]){ln(iv,1,i,5,i-3,-4);dot(dk,i-3,-4,1.3)}
+    if(n===43){point(4,-2,0,.81);rolloff();up()}break
+   case 11:star(0,0,11,brass,10,.3,.73);dot(ch,0,0,4);break
+   case 12:ball(br);anchor();break
+   case 13:case 28:bell();break
+   case 14:dot(lemon,0,0,10,7,-.56);dot(gr,-6,-8,5,2,.63);break
+   case 15:pencil(0,.59);break
+   case 16:flower(0,0,wood,ch,1.25);ball(wood,8);dot(ch,0,0,2.6);break
+   case 17:dot(dk,0,-5,5);dot(cr,0,1,8,9);eyes(-1,4);eyes(5,3);ln(dk,1,0,-6,0,10);break
+   case 18:poly(bl,-9,-8,9,-8,9,5,0,10,-9,5);ln(iv,1,-8,-4,8,-4);break
+   case 19:dot(grass,0,2,10,7);for(let m of [-1,1]){dot(grass,m*5,-4,5);dot(iv,m*5,-4,3.3)}eyes(-4,5);arc(ch,1,0,1,6,4,.45,2.69);break
+   case 20:boxy(gr,-8,-10,17,21);rect(iv,-7,6,16,4);rect(cr,2,6,3,7);rect(brass,-4,-6,9,3);break
+   case 21:dot(iv,-2,-6,5,6);ln(iv,3,-1,-3,2,11);break
+   case 22:case 27:drawboat(n===22?gr:iv);break
+   case 23:oval(iv,1.4,0,-2,9,9);poly(cr,-10,-3,10,-3,7,9,-7,9);ln(iv,2,-10,-3,10,-3);break
+   case 24:ball(cr);wool(peach);ln(peach,1,-8,2,4,-7);break
+   case 25:case 40:case 85:glass(n===85?brass:dk);break
+   case 26:case 63:for(let m of [-1,1]){point(6*m,0,-m*.28);dot(n===26?ch:aq,0,0,5.2,10);dot(wood,0,4,3.5,4);if(n===63)flower(0,-4,iv,brass,.59);up()}break
+   case 29:hat(brass,ch);pencil(5,1.21);break
+   case 30:case 56:case 65:boot(n===65?grass:n===30?cr:brass);break
+   case 31:rect(brass,-12,-6,24,12);rect(cr,-6,-6,1.5,12);dot(iv,5,0,3);break
+   case 32:poly(cr,0,-12,10,9,-10,9);dot(ch,0,3,5,6);eyes(1,2.5);break
+   case 33:case 42:case 58:case 91:ln(gr,2,-2,10,2,-5);flower(0,-3,n===33?iv:n===58?bl:lemon,n===42?br:apricot);break
+   case 34:rect(iv,-12,-7,24,14);rect(aq,-6,-3,15,5);break
+   case 36:for(let i=0;i<7;i++)star(sin(i*4)*8,cos(i*6)*5,4,brass,5);break
+   case 37:wool(aq);break
+   case 38:dot(br,0,0,12,8);for(let i of [-4,0,4])ln(peach,2,i,-5,i-3,1);break
+   case 39:ball('#ffffff');dot(aq,3,6,3,1,-.6);break
+   case 41:rect(bl,-9,-9,18,18);anchor();break
+   case 44:for(let m of [-1,1]){point(m*6,0,m*.36,.55);bell();dot(br,0,9,2);up()}break
+   case 45:case 84:crab();break
+   case 47:boxy(bl,-8,-12,16,21);rect(iv,-9,1,18,9);dot(br,5,6,2);break
+   case 48:oval(ch,2,0,-5,6,5);boxy(br,-12,-5,24,13);for(let i of [-6,6])rect(ch,i-1,-5,2,13);break
+   case 49:oval(brass,3,0,1,8,9);dot(iv,0,-9,2);break
+   case 50:for(let i=0;i<6;i++){let x=i%3*8-8,y=floor(i/3)*10-4;dot(brass,x,y,3.5,3);dot(lemon,x+1,y-3,2.25);rect(cr,x+3,y-3,2,1)}break
+   case 51:hat('#d0e4ed',bl);flower(5,-2,lemon,br,.53);break
+   case 52:wool(apricot);curve(apricot,2.3,-9,7,-5,12,8,10,9,3);break
+   case 53:hat(gr,bl);dot(brass,0,-8,3);break
+   case 54:for(let i=-3;i<=3;i++){point(0,8,i*.307);dot(i%2?pink:peach,0,-9,4,9);up()}break
+   case 55:case 82:poly(brass,-13,1,-8,-9,8,-9,13,1,9,4,6,0,7,10,-7,10,-6,0,-9,4);ln(gr,2,9,2,12,0);break
+   case 57:drop(brass);dot(ch,0,-5,1.1);break
+   case 59:dot(cr,0,-1,9,8);poly(cr,-8,2,8,2,0,12);sprout(gr);for(let i=0;i<8;i++)dot(iv,i%3*4-4,4*floor(i/3)-3,.7,1);break
+   case 60:case 87:shoe(cr);if(n===87)star(0,2,5,lemon,5);break
+   case 61:wool(iv);break
+   case 62:dot(grass,0,3,9,8);dot(grass,0,-3,6,6);sprout(gr);boxy(ch,-3,1,7,10,3);dot(brass,2,6,1);break
+   case 64:case 92:poly(cr,-10,-8,10,7,10,-8,-10,7);dot(br,0,0,3)
+    if(n===64)for(let i=0;i<6;i++)dot(iv,i%2?7:-7,floor(i/2)*4-4,1)
+    else poly(ch,11,-6,7,-2,11,1,8,5,11,9);break
+   case 66:case 96:button(brass,n===96);break
+   case 67:poly(iv,-9,-9,11,-3,8,10,-10,7);ln(br,1,1,-5,-2,6);break
+   case 68:case 70:case 75:dot(brass,0,3,7,5);if(n===70){ln(gr,2,0,1,0,-8);sprout(grass)}if(n===75)eyes(1,2);break
+   case 69:match();rect(dk,-5,-4,12,9);break
+   case 72:dot(peach,0,2,6,10);star(0,-5,8,brass,11,.3,.63);break
+   case 73:case 93:drop(aq);if(n===73)star(0,2,4,lemon);else dot(iv,0,2,3.6);break
+   case 74:poly('#9bd4df',-6,-9,6,-9,9,9,-9,9);rect(bl,-9,6,18,3);eyes(-4,3);eyes(2,3);break
+   case 76:match();break
+   case 77:for(let m of [-1,1]){dot(wood,m*4,-7,3,8,m*.2);dot(pink,m*4,-7,1,5,m*.2)}dot(wood,0,7,6);dot(grass,0,8,3);dot(wood,0,0,8,6);eyes(0,3);break
+   case 78:rect(iv,-10,-11,20,22);dot(ch,0,0,7,8);dot(cr,2,2,5);poly(brass,6,-2,11,0,6,1);dot(iv,3,-4,1);break
+   case 79:dot(iv,0,1,12,6);oval(bl,1.6,0,0,7,3.4);break
+   case 80:dot(aq,0,1,9,9);dot(bl,-7,1,6,7);curve(aq,5,5,1,9,1,8,12,13,4);dot(ch,3,-1,1);break
+   case 81:ln(iv,5,-5,9,5,-9);break
+   case 83:pencil(-4,-.55,cr);pencil(4,.55);break
+   case 86:oval(br,6,0,0,7,6);arc(iv,2.5,0,-1,7,6,3,5.9);break
+   case 88:boxy(brass,-9,-6,18,15);for(let j=0;j<3;j++)dot(iv,j*6-5,-6+cos(j*3)*2,3.5);break
+   case 89:shoe(bl);for(let i=0;i<8;i++)wheel(-10+i*3,9,1.43);break
+   case 90:dot(iv,1,-2,5,11,.6);ln(br,1.5,-7,10,5,-7);break
+   case 94:dot(wine,0,1,11,7);for(let i=-1;i<=1;i+=2)boxy(iv,5*i-2.5,-4,5,6,1);break
+   case 95:dot(grass,0,0,7,12,.8);ln(gr,1.3,-8,8,7,-7);break
+   case 97:poly(iv,-11,-7,0,-4,11,-7,4,7,0,10,-6,7);dot(bl,0,2,2);break
+   case 99:boxy(cr,-12,-7,24,15,4);rect(wine,-12,-2,24,2);rect(iv,-3,-2,6,5);break
+   case 100:oval(brass,3,0,-6,5,5);ln(brass,3,0,-1,0,11,6,11);rect(brass,1,6,4,2);break
+  }
+  up()
+ }
+ const complexions=['#ecad7f','#b87150','#fcc197','#8a4a39','#cb835c','#f9c69e','#a05937','#f2a975','#e39a77','#884437']
+ const tints=[dk,'#482d32','#d39038','#913c24','#342129','#713527','#39242a','#bb6631','#1a1825']
+ const clothes=[bl,'#9aa3a6',gr,cr,'#3c364c','#532838','#726478',br,aq,'#f1cd8d']
+ const style=n=>{
+  const r=rndGen(n*456654+1359),one=q=>q[floor(q.length*r())]
+  return {skin:one(complexions),hair:one(tints),coat:one(clothes),pattern:floor(r()*6),cut:floor(r()*11),eye:r(),mouth:floor(r()*6),tilt:(r()-.5)*.5,w:.88+r()*.18,height:(r()-.5)*8,dress:r()>.55,look:round(r()*2-1),specs:r()>.85,shoes:one([ch,dk,dk,cr,br]),bow:one([cr,iv,brass,aq])}
+ }
+ function head(n,d,x,y,s=1,tip=d.tilt,shut=false){
+  let {skin,hair,cut,eye,mouth,w,look,specs,bow}=d
+  const high='#ffffff38'
+  point(x,y,tip,s*w,s)
+  if(cut===1||cut===6)boxy(hair,-22,-10,44,35,10)
+  if(cut===5||cut===8)for(let i of [-1,1]){
+   dot(hair,19*i,cut===8?-8:12,10,cut===8?10:16,i*-.4)
+   for(let j=0;j<7;j++)dot(hair,19*i+sin(j)*7,(cut===8?-8:13)+cos(j)*(cut===8?8:12),4)
+   ln(bow,3,16*i,cut===8?-14:5,21*i,cut===8?-9:1)
+  }
+  if(cut===9)dot(hair,6,-19,11,10)
+  dot(hair,0,-4,22,21)
+  for(let i of [-1,1]){dot(skin,19*i,5,4,5.8);arc('#912e254f',1.6,20*i,6,2,3,-2.8,0)}
+  dot(skin,0,1,18.9,19.7)
+  dot('#ffdb7f20',-4,-1,14,18)
+  for(let i of [-1,1]){
+   let u=i*(7.4+eye*2)
+   dot('#db45345c',i*12.7,8.3,4.5,3,.16)
+   if(n%4===2)for(let j=0;j<3;j++)dot('#73332b9c',i*(8+j*2.1),7+j%2*2,.67)
+   arc(hair,1.2,u,-2,3.3,2,3.65,5.83,-i*eye*.6)
+   if(shut||n%23===0)arc(dk,1.7,u,4,3,2.5,3.26,6.18)
+   else {
+    dot('#fffee3ba',u,2,3.2,3.65)
+    dot(dk,u+look*1.23,n===48||n===34?3.45:1.8,2.25,3.1)
+    dot(iv,u+look*1.2-.57,n===48||n===34?2.66:.7,.74)
+   }
+   if(specs){oval(dk,1.65,i*8.38,2,7,6.8);ln(dk,1.45,15*i,0,20*i,-1);ln(dk,1.3,-1,2,1,2)}
+  }
+  arc('#74302ea3',1.3,look,5,2,1.75,-.7,1.93)
+  if(n===101)arc(ch,2.2,1,8,6,5,.32,2.75,-.2)
+  else if(n===94||mouth===3){dot(ch,0,12,5,3.2);for(let i of [-1,1])boxy(iv,i*(n===94?2.38:1.2)-1.15,9.25,2.3,2.4,.45)}
+  else if(mouth===5)dot(ch,0,11,2,2.3)
+  else arc(ch,1.48,look*1.2,9+mouth*.3,3+mouth*.93,2.4+mouth*.47,.42,2.74,(n%3-1)*.23)
+  if(cut===2||cut===8||cut===7||cut===9){
+   for(let i=0;i<=9;i++){let a=i*.342-.04
+    dot(hair,cos(a)*17,-5-sin(a)*13,5+2*sin(i*6.981+n),5.6)
+    dot(high,cos(a)*17-2,-8-sin(a)*13,1.8,1,.4)}
+  }else if(cut===1||cut===5){
+   boxy(hair,-19,-18,38,11,3)
+   for(let i=-3;i<=3;i++)dot(hair,5*i,-11,3.5,6,.13)
+  }else{
+   dot(hair,-7,-13,15,7,-.54);dot(hair,12,-13,11,7,.66)
+   for(let i=0;i<3;i++)arc(high,1,-11,-19+i*3,15,7,.9,2.2,-.5)
+  }
+  if(cut===3||cut===10){
+   point(0,-12,cut===10?.18:-.08)
+   dot(d.coat,0,-6,22,10);dot(dk,5,0,20,3.2);dot(bow,0,-16,2.6);ln(high,1,-4,-14,-12,-7,-13,-3);up()
+  }
+  if(cut===6||n===91)flower(-17,-6,n===91?lemon:bow,brass,.68)
+  up()
+ }
+ function child(n,x,y,peek=false){
+  const d=style(n),{skin,coat,pattern,shoes,dress}=d
+  const front=n>66, h=front?1:.96
+  let t=d.height
+  point(x,y+t,0,h,h)
+  for(let i of [-1,1]){
+   let k=i*13,foot=k+sin(n+i)*8
+   ln(dk,16,k,46,k,64,foot,85)
+   ln(n%4===1?aq:iv,12,k,64,foot,84)
+   ln(coat,2,k,65,k,68)
+   dot(dk,foot+i*3,88,12,5);dot(shoes,foot+i*3,85,12,5,i*.12)
+   ln('#fff4c59a',1.6,foot,83,foot+i*5,82)
+  }
+  if(dress)poly(coat,-17,31,17,31,28,65,-28,65)
+  else boxy(dk,-22,36,44,23,7)
+  boxy(coat,-22,16,44,40,10)
+  if(pattern===2||pattern===3)for(let i=0;i<5;i++)rect(pattern===3?'#2b151e59':'#ffefd45a',-21,25+i*6,42,2.4)
+  if(pattern===1||pattern===4)for(let i=0;i<4;i++)ln('#ffefce64',1.8,-16+10*i,20,-16+10*i,53)
+  ln('#2312173f',2,0,21,0,55)
+  for(let j=0;j<4;j++)dot(iv,1,28+j*7,1)
+  let side=n%2?1:-1
+  for(let i of [-1,1]){
+   let k=i*18
+   if(n===8||n===26){
+    if(i===1||n===26)continue
+    ln(coat,13,-18,26,-23,37,-9,32);dot(skin,-8,31,6);continue
+   }
+   if(n===66&&i===1){
+    ln(coat,14,k,26,26,43,49,28);ln(iv,4,40,31,42,34);continue
+   }
+   let a=front?49:35,b=front?42:32
+   ln('#28122344',16,k,28,i*25,a,i*13,b+4)
+   ln(coat,14,k,26,i*25,a-2,i*12,b)
+   ln(iv,4,i*15,b+4,i*18,b-1)
+   dot(skin,i*10,b-1,7,6,i*.35)
+  }
+  for(let i of [-1,1])poly(iv,i*15,17,0,19,i*7,28)
+  if(pattern%2===1)poly(dk,-7,18,7,26,7,18,-7,26)
+  head(n,d,0,0,1,d.tilt,peek)
+  if(n===8||n===26){
+   for(let m of (n===8?[1]:[-1,1])){
+    point(0,0,0,m,1)
+    ln(coat,12,18,28,29,27,30,8);ln(iv,4,25,11,35,11)
+    dot(skin,30,6,5,6)
+    point(30,0,n===8?.4:-.19,.83)
+    boxy(n===8?ch:dk,-7,-9,14,18)
+    boxy(n===8?ch:dk,-7,-17,21,12,5)
+    ln('#121222',2,-7,-16,13,-16)
+    ln(iv,2,0,-12,8,-12)
+    ln(brass,1.4,-5,-6,5,-6)
+    up();up()
+   }
+   up();return
+  }
+  let a=n===66?-6:side*2,b=front?38:31
+  dot('#38252750',a,b+2,11,9)
+  thing(n,a,b,.85,d.tilt)
+  for(let i of [-1,1])if(n!==66||i!==1)dot(skin,a+8*i,b+4,2.8,3.4,i*.52)
+  up()
+ }
+ function brooch(x,y,r,high=false){
+  point(x,y,0,r/50)
+  for(let j=0;j<30;j++)dot(brass,49*cos(j*T/30),49*sin(j*T/30),3)
+  dot(dk,0,0,50)
+  dot(grad(-50,50,'#3e4052','#f5e8db','#9c825c','#5d4b42'),0,0,47)
+  c.save();c.clip()
+  for(let i of [-1,1]){
+   for(let j=0;j<6;j++){
+    point(i*(17+6*j),j*-2,0,i*.9,1)
+    rect('#745153',0,-23,6,34);rect('#f0d096',1,-20,2.4,5);rect('#2d3741',2,-2,3,12)
+    poly(dk,-2,-23,3,-31,8,-23);up()
+   }
+   ln('#fff7d97a',2,i*18,14,i*48,25)
+  }
+  if(high){
+   for(let j=0;j<9;j++){
+    point((j-4)*10,21+(j%2)*7,0,.216)
+    let d=style(17+j)
+    boxy(d.coat,-20,14,40,60,10);head(17+j,d,0,0);up()
+   }
+   point(0,0,0,.44)
+   ln(ch,3,-16,-1,-17,16,-20,20);ln(ch,3,4,0,8,14,8,19)
+   dot(br,0,-3,22,9);ln(br,6,15,-4,24,-22)
+   dot(br,26,-22,11,5,.38);poly(ch,17,-24,20,-34,24,-25);dot(dk,25,-23,1.45)
+   curve(ch,3,-18,-6,-30,-16,-18,5,-33,9);up()
+  }else{
+   ln(dk,6,-7,6,-11,29,-17,29);ln(dk,6,7,6,12,29,17,29)
+   for(let i of [-1,0,1])ln(ch,2,0,0,i*23,40)
+   boxy(dk,-17,-17,34,30,3);boxy(ch,-15,-15,30,24,2)
+   dot(brass,0,-3,10);dot(dk,0,-3,7);dot(aq,-2,-4,2)
+  }
+  up()
+  arc('#fffbe5ca',4,-2,0,38,40,3.61,4.74)
+  arc('#f5d69693',1.8,0,0,42,42,.15,1.27);up()
+ }
+ function pike(){
+  const x=2422,d={...style(428),cut:9,skin:'#e39f76',hair:'#583433',mouth:3,eye:.2,look:-1,specs:true}
+  point(x,82)
+  for(let i of [-1,1]){
+   ln(ch,13,i*12,176,i*15,236);dot(dk,19*i,238,15,6)
+   ln(bl,22,i*21,54,i*34,106,i*29,115)
+   ln(iv,8,i*22,106,i*36,115);dot(d.skin,i*28,120,8,11)
+  }
+  boxy(bl,-27,35,54,86,17)
+  poly(bl,-23,79,23,79,37,208,-37,208)
+  for(let j=-2;j<=2;j++)poly('#12142b4f',j*9,122,j*14-5,208,j*14+3,208)
+  rect(dk,-24,94,48,8)
+  for(let i of [-1,1])poly(iv,i*18,35,i*15,63,0,53,0,36)
+  ln(d.skin,18,0,21,0,41)
+  head(101,d,0,7,1.38,.12)
+  brooch(0,55,9)
+  for(let j=0;j<4;j++)dot(iv,0,71+j*14,1.6)
+  dot(dk,34,91,1.6,4,.5)
+  for(let i of [-1,1])for(let j=0;j<3;j++)ln(dk,.65,34,91,34+i*(5+j*1.4),82+j*7,34+i*(3+j*2),79+j*10)
+  up()
+ }
+ function len(){
+  point(2389,179)
+  let q=style(66).skin
+  dot(q,-4,3,7,7);ln(q,4,0,2,7,9)
+  for(let i=0;i<3;i++){
+   point(0,-3+i*4,-.53+i*.16)
+   ln(q,4,-3,0,7-i,0);dot(iv,6-i,-.21,1.53,1.19)
+   up()
+  }up()
+ }
+ function branches(){
+  for(let j=0;j<136;j++){
+   let r=rndGen(j*29+761),u=2481+r()*290,v=17+r()*281
+   if(v<70&&u<2560+j%30)continue
+   point(u,v,r()*T,.44+r()*.76)
+   let f=[gr,grass,'#183e37','#164334'][j%4]
+   poly(f,0,22,-5,9,-13,8,-9,0,-12,-9,-5,-8,0,-24,5,-9,13,-10,10,0,14,9,6,9)
+   ln('#ffe38471',1.1,0,25,0,-17)
+   if(j%5===2){dot(cr,0,10,5);dot(wine,-6,15,5);dot(peach,1,8,1.4)}
+   up()
+  }
+ }
+ function thumb(x,y,raw=false){
+  point(x,y,-.027)
+  const q='#c87051'
+  poly(q,-35,240,30,226,82,267,147,336,-41,338);boxy(q,-35,1,70,359,35)
+  if(raw){
+   boxy('#944433',-25,17,50,51,18);boxy('#ffb994',-24,15,48,50,18)
+   ln('#df7354',1.9,-10,17,-10,62)
+   arc(iv,3,7,66,9,8,3.5,5.5)
+   for(let j=0;j<3;j++)arc('#984023',1,-2,128+j*3,27,8,.18,2.85)
+  }else {
+   const pad=grad(0,196,'#ffffea','#fff6e2','#e5d5b9','#f2ede0')
+   boxy(pad,-34,3,68,196,28)
+   for(let j=0;j<8;j++){
+    point(0,48+j*21,.123*cos(j*4))
+    boxy(j%2?'#f6e9cf':'#eadfc9',-36,-11,72,26,4)
+    ln('#b5774b64',1,-34,14,34,14)
+    for(let k=0;k<6;k++)ln('#ffffff8f',.8,-33,-10+k*4,33,-10+k*4)
+    up()
+   }
+   arc('#ac866181',2,0,35,29,34,3.6,5)
+  }
+  up()
+ }
+ function four(x,y,flat=false){
+  point(x,y)
+  let skin='#efa074'
+  boxy(skin,35,6,113,97,26)
+  if(!flat){
+   poly(skin,100,13,214,4,201,149,92,92)
+   ln('#c24b31',4,42,77,56,65,78,61)
+   ln(bl,5,114,12,105,97,87,164)
+   ln('#86d2df',2,114,12,105,97,87,164)
+   oval(bl,2,106,79,10,5,.5);thing(100,84,183,3.4,.24)
+   poly(bl,142,0,241,-8,241,189,129,132);poly(iv,130,-1,153,0,139,137,119,127)
+  }
+  for(let j=3;j>=0;j--){
+   let u=[-15,-24,-19,-5][j]
+   point(u,15+j*23,[-.058,-.02,.036,.105][j])
+   boxy('#67302188',-12,-10,83,25,12);boxy(skin,-12,-12,91,24,12)
+   boxy('#bc644b',-7,-7,17,15,6);boxy('#ffcbab',-7,-7,16,14,6);ln(iv,1.8,-5,-4,-5,3)
+   ln('#be5f42',.9,17,-2,16,4)
+   for(let i=0;i<6;i++)dot('#5f452ecd',11+8*sin(i*5+j),cos(i*4-j)*8,1.1+.57*cos(i))
+   if(j===1){
+    rect('#e07745',21,-12,25,24);rect('#efaa79',25,-12,17,24)
+    for(let k=0;k<4;k++){dot(cocoa,23,-8+5*k,.85);dot(cocoa,44,-8+5*k,.85)}
+   }
+   up()
+  }
+  up()
+ }
+ function scene(left,width,raw=false,picked=0){
+  c.save();c.translate(-left,0);c.beginPath();c.rect(left,0,width,360);c.clip()
+  rect(grad(0,299,'#81adb7','#f1efcc'),left,0,width,360)
+  let g=rndGen(7747)
+  for(let j=0;j<15;j++)for(let i=-1;i<40;i++){
+   let x=(j%2*32+i*64),y=32+j*18
+   let col=['#a9664b','#a95d41','#bf755b','#9f533d','#b4684e','#af5942'][floor(g()*6)]
+   if(x+64<left||x>left+width||x>=2464)continue
+   rect('#cead87',x,y,64,18);boxy(col,x+.75,y+.75,62.5,16.5,1.85)
+   for(let k=0;k<4;k++)rect('#52241a22',x+4+k*10,y+8+sin(x+j*k)*6,12,1.7)
+  }
+  rect('#674933',left,267,width,29)
+  rect(grad(288,360,'#7d6957','#baa283','#f7d498'),left,289,width,71)
+  for(let j=0;j<2200;j++){
+   let x=2724*g(),y=291+69*g()
+   if(x>left&&x<left+width)dot(j%2?'#ddd1b7':'#69554c',x,y,(j%6)*.67+.62,1.32,sin(j)*.29)
+  }
+  if(left+width>2360){
+   dot('#ffffddbf',2452,24,15);dot('#96a48a4c',2458,17,4)
+   branches()
+   pike()
+  }
+  for(let j=0;j<33;j++){
+   let x=j*72+36
+   if(x<left-60||x>left+width+60)continue
+   dot('#26192050',x,322,35,8)
+   rect('#653929',x-36,269,72,29);rect('#bf7543',x-36,276,72,10)
+   if(j%3===1)rect('#59362b',x-6,296,12,25)
+   for(let i=0;i<3;i++)child(1+j+i*33,x,69+i*83,picked===1+j+i*33)
+   if(j===32)len()
+  }
+  if(left+width>2472){
+   thumb(2521,65,raw);four(2522,112)
+   for(let j=0;j<65;j++)ln(j%2?'#fff5ddaa':'#27171a50',2+sin(j),2472+sin(j),j*6,2472+cos(j),j*6+6)
+  }
+  up()
+ }
+ function silver(){
+  let {width:w,height:h}=c.canvas,k=c.getImageData(0,0,w,h),r=rndGen(47121),p=k.data
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+   let B=(p[i]*.34+p[i+1]*.52+p[i+2]*.14)
+   let v=12+min(233,B*1.04)+(r()+r()-1)*27-20*((2*y/h-1)**4)
+   let b=v*(1-v/270)
+   p[i]=v+b*.12;p[i+1]=v+b*.038;p[i+2]=v-b*.13
+  }
+  c.save();c.resetTransform();c.putImageData(k,0,0);c.restore()
+ }
+ function sunday(){
+  const face='#ee9a68',dad='#cc7047'
+  rect(grad(0,360,'#ffdf9b','#ffb673','#d2714e'),0,0,420,360)
+  for(let i=0;i<36;i++)rect('#89463918',i*12,0,1,360)
+  for(let i=0;i<=12;i++)for(let j=0;j<8;j++){
+   let x=i*36+(j%2)*18,y=j*44+24
+   dot('#fff4bd50',x,y,2,6,.6);dot('#fff4bd4a',x-4,y+2,2,4,-1)
+  }
+  rect('#b56147',0,276,420,84);rect('#944d3a',0,270,420,6)
+  for(let i=0;i<6;i++)ln('#9b4430',1,0,288+i*16,420,288+i*16)
+  for(let i=0;i<14;i++)ln('#e18b53',.9,210+(i-7)*41,278,210+(i-7)*87,360)
+  dot('#70222995',205,316,158,16)
+  for(let j=0;j<2;j++){
+   let x=j?274:138
+   for(let i of [-1,1]){
+    let foot=x+i*23-(j?4:0)
+    ln(j?iv:dk,j?18:29,x+i*19,214,foot,301)
+    if(j){ln(bl,3,foot-7,275,foot+7,275);ln(aq,3,foot-7,280,foot+7,280)}
+    else ln('#57435b',2,x+i*19,217,foot,298)
+    dot(dk,foot+i*7,315,22,5);dot(j?cr:ch,foot+i*7,310,22,9);boxy(j?cr:ch,foot-10,297,21,15,5)
+    arc('#fff4bf8c',2,foot+i*9,311,12,6,3.76,4.78)
+   }
+  }
+  point(303,309,.17);boxy(peach,-5,-9,10,18,3);for(let i=-1;i<=1;i++)dot(cocoa,0,i*4,1);up()
+  boxy(dk,98,158,80,80,13);boxy(iv,97,87,80,105,19)
+  ln(dad,27,140,70,140,95)
+  poly(gr,133,103,93,96,96,200,133,200,139,182,158,201,179,200,178,96,154,95,139,140)
+  poly(iv,118,90,135,103,140,100,151,117,160,88)
+  poly(cr,127,96,154,108,153,96,128,108);dot(wine,140,102,4)
+  for(let j=0;j<4;j++)dot(brass,140,136+j*14,2)
+  rect(dk,105,172,18,4);ln(brass,1.2,112,174,126,184,139,177)
+  curve(iv,27,104,108,91,126,74,170,91,194)
+  ln(dad,19,91,194,103,218);dot(dad,105,221,12,16,-.35)
+  ln(iv,32,99,173,83,182);ln('#78533d4c',1,84,162,101,163)
+  ln('#e2b875',1.5,74,179,81,183);ln('#ae422d',1.6,110,215,108,223);ln('#ae422d',1.6,115,218,112,224)
+  ln(iv,27,168,110,181,149,197,161)
+  ln(dad,20,188,152,218,168);ln(iv,30,179,156,191,144)
+  const D={...style(27),skin:dad,hair:'#562f26',mouth:2,eye:.43,cut:0,look:1,specs:true}
+  head(48,D,149,58,1.78,.43)
+  point(149,58,.43,1.78)
+  for(let i of [-1,1])dot(D.hair,3*i,9,4,1.6,i*.44)
+  for(let i=0;i<3;i++)ln(iv,.69,13+i*1.5,-11,18,-7+i*1.2)
+  up()
+  poly(bl,251,159,298,155,321,270,223,270)
+  boxy(bl,245,147,55,60,18)
+  ln(face,20,273,132,273,159)
+  for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+   let x=234+j*14,y=190+i*14
+   if(abs(x-271)<22+i*4)dot(aq,x+(i%2)*5,y,2)
+  }
+  rect(aq,241,194,61,8);rect(iv,225,261,94,4)
+  for(let i of [-1,1])dot(iv,273+i*11,158,14,8,-i*.4)
+  ln(bl,20,298,164,318,203)
+  ln(face,13,318,203,310,225);dot(face,309,227,9,11)
+  ln(iv,22,320,206,322,200)
+  ln(bl,20,248,165,232,171)
+  ln(face,15,236,169,217,165);ln(iv,22,241,172,239,166)
+  let N={...style(99),cut:5,hair:'#62272b',skin:face,eye:.93,look:-1,mouth:2,bow:cr,specs:false}
+  head(34,N,259,119,1.5,-.38)
+  point(217,164,-.21)
+  dot(dad,-5,0,15,13);dot(face,5,5,10,9)
+  ln(ch,8.8,8,8,-8,-12);ln(face,8,8,8,-8,-12);dot('#ffdeab',-8,-12,2)
+  for(let i=0;i<3;i++){ln(cocoa,5.6,-13+i*4,1-i*3,-6+i*4,-4-i*3);ln(dad,5,-13+i*4,1-i*3,-6+i*4,-4-i*3)}
+  ln(ch,9.8,-9,8,10,-8);ln(dad,9,-9,8,10,-8);dot(peach,10,-8,2.6);arc(iv,1,9,-7,2,2,.9,2.55)
+  for(let i=0;i<3;i++)ln(face,4,5+i*3,6-i*3,1+i*3,-1-i*3)
+  up()
+  ln('#55bbc6',2,307,218,317,222,330,263)
+  thing(100,332,272,1.2,-.32)
+  for(let i=0;i<50;i++)dot('#fff4bd67',(i*109)%420,(i*97)%360,i%3*.6)
+ }
+ function stamp(x,y,k=1,a=-.1){
+  point(x,y,a,k)
+  rect(iv,-30,-36,60,72)
+  for(let i of [-1,1])for(let j=0;j<12;j++){
+   dot(iv,i*30,j*6-32,2.4);if(j<10)dot(iv,j*6-27,i*36,2.47)
+  }
+  rect('#8a3352',-27,-33,54,66);oval(peach,1.5,0,-3,22,25)
+  dot(peach,2,-5,11,14);poly(peach,-7,-9,-13,0,-8,1,-7,6,3,7,1,13,-8,16,12,16,7,7,12,-8)
+  dot(peach,11,-2,6,8)
+  poly(brass,-10,-15,-13,-23,-6,-20,-3,-26,2,-21,9,-25,10,-16)
+  dot(wine,-5,-5,1.5);star(-17,25,3,iv);star(17,25,3,iv)
+  ln(iv,2,-6,24,-4,22,-4,28);oval(iv,1.4,2,26,2);ln(iv,1.4,4,27,4,21)
+  up()
+ }
+ function portrait(n,x,y,k){
+  point(x,y,0,k);dot('#ffe8b7',0,0,48);c.clip()
+  if(n<100){child(n,0,-10);if(n!==8&&n!==26)thing(n,0,25,1.24)}else{point(4,0,0,.5);thumb(-25,-54);four(-24,-42);thing(100,24,36,2);up()}
+  up()
+ }
+ function badge(view){
+  rect(grad(0,390,'#336e74','#145360','#102e40'),0,0,600,390)
+  for(let i=0;i<29;i++)for(let j=0;j<12;j++)dot('#fdf8d71c',i*22+j%2*11,j*36+6,2)
+  poly('#fff8e4',114,0,220,0,300,42,380,0,486,0,459,178,347,93,221,120,152,173)
+  brooch(300,196,174,view)
+ }
+ return {portrait,stamp,badge,sunday,scene,silver,four,thumb,brooch,head,child,thing,rect,point,up}
+}
+
+function plate(left,width,scale=2,bw=true){
+ const b=make(round(scale*width),round(scale*360)),c=b.getContext('2d'),art=picture(c)
+ c.scale(scale,scale);art.scene(left,width);if(bw)art.silver()
+ return b
+}
+function us(c,print,opening,grip,tilt=0,back=false){
+ const {rect,point,up,stamp,thumb,four}=picture(c)
+ rect('#145360',0,0,600,390)
+ for(let j=0;j<16;j++)for(let i=0;i<26;i++)rect('#bdd3a625',i*24+j%2*12,j*26,3,3)
+ point(300,195,tilt,back?-.914:.914,.914)
+ point(-246,-180)
+ const paper=(x,w)=>{
+  rect('#1c293859',x+1,-4,w+9,378);rect('#fff3d4',x-8,-8,w+16,376)
+ }
+ let u=cos((1-opening)*PI)
+ let bend=(1-abs(u))*26
+ let s=print.width/492
+ let hinge=384
+ function half(x,w){
+  if(back){
+   rect('#f7deac',x,0,w,360)
+   for(let j=0;j<21;j++)rect('#ffcfa46a',x,j*17,w,2)
+   c.save();c.beginPath();c.rect(x,0,w,360);c.clip()
+   point(384,167,0,-1,1);stamp(-7,3,1.64,.062);up();up()
+  }else c.drawImage(print,x*s,0,w*s,print.height,x,0,w,360)
+ }
+ paper(0,hinge);half(0,hinge)
+ if(u>.001||back&&u<-.001){
+  point(384,0,0,u,1)
+  c.transform(1,-bend/112,0,1,0,0)
+  rect('#fff3d4',0,-8,116,376)
+  c.save();c.beginPath();c.rect(0,0,108,360);c.clip()
+  point(-384,0)
+  if(u>0)half(384,108)
+  else c.drawImage(print,384*s,0,108*s,print.height,384,0,108,360)
+  up();up()
+  rect('rgba(33,19,16,'+(.58*(1-abs(u)))+')',0,0,116,362)
+  up()
+ }
+ if(!back&&grip>0){
+  point(0,(1-grip)*370)
+  thumb(402,151,true);up()
+  c.save();c.beginPath();c.rect(374,0,118,360);c.clip();four(434,112,true);up()
+ }
+ up();up()
+}
+function show(c,print,t){
+ const part=(a,b)=>{let v=min(1,max(0,(t-a)/(b-a)));return v*v*(3-2*v)}
+ let opening=part(.4,1.56)-part(6.55,7.63)
+ let grip=part(3.08,3.93)-part(5.64,6.3)
+ let turn=part(1.88,2.84)-part(6.12,6.92)
+ let shake=sin(16*t)*.065*(part(3.92,4.29)-part(4.85,5.26))
+ let q=cos(PI*turn)
+ c.save()
+ c.fillStyle='#145360';c.fillRect(0,0,600,390)
+ c.translate(300,195);c.scale(max(.002,abs(q)),1);c.translate(-300,-195)
+ us(c,print,opening,grip,shake,q>=0)
+ c.restore()
+}
+
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s))
+const make=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const print=get('print'),c=print.getContext('2d'),paper=picture(c)
+const frame=plate(2088,492),travel=get('travel'),portraits=all('article')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let part=0,voices=[33,91],next=0,colour=false,focus=33,left=2724,wide,drag=null,marked=false
+let open=false,back=true,grip=false,shop=false,step=0,raf=0
+const photos=[plate(0,2724)]
+const loc=n=>n===100?[2530,163]:[(n-1)%33*72+36,floor((n-1)/33)*83+69]
+const pocket=()=>us(c,frame,Number(open),Number(grip),0,back)
+function label(s){print.setAttribute('aria-label',s)}
+function browse(){
+ let p=Number(colour)
+ if(!photos[p])photos[p]=plate(0,2724,2,false)
+ left=max(0,min(2724-wide,round(left)))
+ travel.value=left
+ get('west').disabled=left===0
+ get('east').disabled=left===2724-wide
+ get('dye').textContent=colour?'Silver print':'Add colour'
+ c.drawImage(photos[p],2*left,0,wide*2,720,0,0,wide,360)
+ for(let j=0;j<3;j++){
+  if(j===2&&!marked)continue
+  let n=j<2?voices[j]:focus,[x,y]=loc(n)
+  c.beginPath();c.arc(x-left,y+7,n===100?63:32,0,T)
+  c.strokeStyle='#fff7d3';c.lineWidth=5;c.stroke()
+  c.strokeStyle=['#c02232','#087482','#142437'][j];c.lineWidth=2.6;c.stroke()
+  if(j<2){
+   let u=x-left-20
+   c.fillStyle=c.strokeStyle;c.beginPath();c.arc(u,y-19,11,0,T);c.fill()
+   c.fillStyle='white';c.font='bold 14px Georgia';c.textAlign='center';c.fillText(String(j+1),u,y-14)
+  }
+ }
+ label('A long school photograph. Three rows of 33. On the right, Miss Pike. Past her, four fingers and a key. '+(marked?'Pointing to '+focus+', '+roll[focus-1][1]+'. ':'')+'Arrows move. Enter chooses. End for Nell.')
+}
+function cards(){
+ portraits.forEach((box,j)=>{
+  let n=voices[j], [title,thing,line]=roll[n-1]
+  let pen=box.querySelector('canvas').getContext('2d')
+  pen.clearRect(0,0,210,210)
+  picture(pen).portrait(n,105,105,2.14)
+  box.querySelector('button').setAttribute('aria-pressed',j===next)
+  box.querySelector('span').textContent=(j?'Second':'First')+' voice'+(j===next?' ◂':'')
+  box.querySelector('select').value=n
+  box.querySelector('blockquote').textContent=line
+  box.querySelector('small').textContent=title
+ })
+}
+function find(n){
+ focus=n
+ let x=loc(n)[0]
+ if(x<left+39||x>left+wide-39)left=n===100?2724-wide:x-wide/2
+ browse()
+}
+function choose(n,j=next){
+ if(voices[1-j]===n)voices.reverse()
+ else voices[j]=n
+ next=1-j;marked=false;cards();find(n)
+}
+portraits.forEach((el,j)=>{
+ let sel=el.querySelector('select')
+ roll.forEach((q,i)=>sel.add(new Option((i+1)+' · '+q[1],i+1)))
+ sel.onchange=()=>choose(Number(sel.value),j)
+ el.querySelector('button').onclick=()=>{next=j;marked=false;cards();find(voices[j])}
+})
+get('again').onclick=()=>{
+ const a=1+floor(Math.random()*100),b=1+floor(Math.random()*99)
+ voices=[a,b>=a?b+1:b];next=0;marked=false;cards();find(a)
+}
+get('swap').onclick=()=>{voices.reverse();next=0;marked=false;cards();find(voices[0])}
+get('dye').onclick=()=>{colour=!colour;browse()}
+get('west').onclick=()=>{left-=wide-72;marked=false;browse()}
+get('east').onclick=()=>{left+=wide-72;marked=false;browse()}
+travel.oninput=()=>{left=Number(travel.value);marked=false;browse()}
+function layout(){
+ let w=600,h=390
+ if(part===3){w=420;h=360}
+ if(part===0){
+  let end=!wide||left+wide===2724
+  wide=min(816,max(514,round(get('stock').clientWidth*1.075)))
+  if(end)left=2724-wide
+  travel.max=2724-wide
+  w=wide;h=360
+ }
+ print.width=w*2;print.height=h*2;c.scale(2,2)
+ if(part===0)browse()
+ if(part===1)folded()
+ if(part===2){
+  paper.badge(shop)
+  label(shop?'Nine children in the brooch, and a horse in the distance.':'A little camera with two legs in a round silver brooch.')
+  get('glass').textContent=shop?'Back to school':'Hang it low'
+  get('bell').textContent=shop?'At a quarter to four there were nine children in it and a horse. I went out to see where the horse was. It was quite a long way up the street.':'That’s the camera in the middle of the silver ball and those are my two legs coming out of it.'
+ }
+ if(part===3){
+  paper.sunday()
+  label('Nell in red shoes and Dad in his Sunday best. Each has the other’s thumb. A sticking plaster on Nell’s shoe.')
+  get('penny').textContent=['He took one while we were both looking down trying to work out how we’d each got hold of the other one’s thumb at the same time.','Hold out your empty hand as if I owed you a penny.','I put my thumb where the penny ought to go.','You curl your four fingers round it, leaving your thumb sticking out for me to take hold of.','There we are. Now you can let go of the letter.'][step]
+  get('hand').textContent=step===4?'Once more':step?'Go on':'Give me a hand'
+ }
+}
+function page(n){
+ cancelAnimationFrame(raf);part=n;drag=null
+ get('stock').className=n===0?'':n===3?'sun':'short'
+ all('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===part))
+ all('section').forEach((el,i)=>el.hidden=i!==part)
+ layout()
+}
+function folded(){
+ get('fold').disabled=!back
+ get('fold').textContent=open?'Fold up':'Open'
+ get('turn').disabled=!open||grip
+ get('hold').disabled=back
+ get('hold').textContent=grip?'Let go':'Lend a thumb'
+ get('shake').disabled=!grip
+ get('letter').textContent=back?(open?'Keep a finger on the Queen as you turn it over. She’s only stuck by the back of her head.':'I lay it face down and open it like a book.'):grip?'I say “She’s got me” when there’s nobody to show, too.':'There’s a little white crescent on my thumb now. It goes just under her smallest fingernail.'
+ label(['The right end folded over.','The Queen on a penny stamp holds the two halves together.','Fingers round a white gatepost.','A thumb in colour slipped under the little fingers.'][back?Number(open):2+Number(grip)])
+ pocket()
+}
+
+function move(kind){
+ cancelAnimationFrame(raf)
+ if(kind===0)open=!open
+ if(kind===1)back=!back
+ if(kind===2)grip=!grip
+ folded()
+ if(reduced.matches){
+  if(kind===3)get('letter').textContent='She’s got me.'
+  return
+ }
+ let start=performance.now()
+ function loop(now){
+  if(part!==1)return
+  let t=min(1,max(0,(now-start)/[600,605,440,1190][kind]))
+  let a=t*t*(3-2*t)
+  if(kind===3)us(c,frame,1,1,sin(t*18)*sin(t*PI)*.083)
+  else show(c,frame,[.4+1.16*(open?a:1-a),1.88+.96*(back?1-a:a),3.08+.85*(grip?a:1-a)][kind])
+  if(t<1)raf=requestAnimationFrame(loop)
+  else pocket()
+ }
+ raf=requestAnimationFrame(loop)
+}
+;['fold','turn','hold','shake'].forEach((s,i)=>get(s).onclick=()=>move(i))
+get('glass').onclick=()=>{shop=!shop;layout()}
+get('hand').onclick=()=>{step=(step+1)%5;layout()}
+all('nav button').forEach((b,i)=>b.onclick=()=>page(i))
+function tapPrint(){
+ if(part===1)move(!open?0:back?1:!grip?2:3)
+ if(part===2)get('glass').click()
+ if(part===3)get('hand').click()
+}
+print.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ print.setPointerCapture(e.pointerId)
+ drag=[e.clientX,e.clientY,left,e.pointerId,false]
+}
+print.onpointercancel=()=>{drag=null}
+print.onpointermove=e=>{
+ if(!drag||part||drag[3]!==e.pointerId)return
+ let dx=drag[0]-e.clientX
+ if(!drag[4]&&abs(dx)<6)return
+ drag[4]=true
+ left=drag[2]+dx*wide/print.clientWidth;marked=false;browse()
+}
+print.onpointerup=e=>{
+ if(!drag||drag[3]!==e.pointerId)return
+ let dragged=drag[4];drag=null
+ if(dragged)return
+ if(part){tapPrint();return}
+ let box=print.getBoundingClientRect()
+ let x=(e.clientX-box.left)*wide/box.width+left,y=(e.clientY-box.top)*360/box.height
+ if(x>=2472)choose(100)
+ else if(x>=2376)page(2)
+ else if(x>=0)choose(floor(x/72)+1+33*min(2,max(0,floor((y-36)/83))))
+}
+print.onkeydown=e=>{
+ let k=e.key
+ if(k==='Enter'||k===' '){
+  e.preventDefault()
+  if(part)tapPrint()
+  else choose(marked?focus:voices[next])
+ }else if(!part&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(k)){
+  e.preventDefault()
+  if(!marked)focus=voices[next]
+  marked=true
+  find(max(1,min(100,k==='Home'?1:k==='End'?100:focus+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-33,ArrowDown:33})[k])))
+ }
+}
+window.onresize=layout
+cards();page(0)
+</script>
+</html>

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help)
 
 ## 1 · The station clock
 
@@ -1435,6 +1435,16 @@ Download the theatre and open it in a browser. Move your ear from one side of th
 [Read the story](ledger/the-eleventh-minute.md) · [Listen with the pictures](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-eleventh-minute.html) · [Just the reading](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-eleventh-minute.mp3) · [The Second O](post/the-second-o.md)
 
 Download the theatre and open it in a browser. The reading takes ten minutes and fifty-five seconds. You can leave the story to see how far Snail’s got and come back while the reader carries on. Do try **Noses** when you get there.
+
+## 118 · Both Hands to Help
+
+‘Please leave the squeak. It makes the sheep look up and I like to see their faces.’
+
+[![A folded card opens to show the boy, the snail, the person holding the boy’s ankles and a message on the soles of his shoes. The next turn takes us back to Dot the sheep.](press/the-morning-box.gif)](ledger/both-hands-to-help.md)
+
+[Read the letters](ledger/both-hands-to-help.md) · [Open the box](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-morning-box.html) · [Make the card and Wedge’s album](press/the-morning-box.pdf) · [On the Heel Side](post/on-the-heel-side.md)
+
+Download the box and open it in a browser. Part the doors, then lift the lid. The card will go on opening as long as you like. On paper, Wedge’s album and the card go in the same envelope.
 
 ## A blank line
 

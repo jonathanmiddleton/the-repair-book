@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch)
 
 ## 1 · The station clock
 
@@ -1189,6 +1189,18 @@ Open the second download in a browser. Take a button each. Try **One long squeak
 Open the first download in a browser and try **Stand back**. For two players, choose **Take an end each**. For one, choose **Six pictures**. Keep a line for each picture.
 
 On paper, print sheets 1 to 5 single-sided. Save the last sheet till you’ve had a go.
+
+## 96 · One Stretch
+
+‘That last little one was my tail. It wanted a turn.’
+
+[![Two mice in a field at night, holding a string. A pair of waves go by, then a little one. A pause. Two big ones come back, then one little one.](press/one-stretch.gif)](ledger/one-stretch.md)
+
+[Take an end each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-stretch.html) · [Make the bag and book](press/one-stretch.pdf) · [Read the letters](ledger/one-stretch.md) · [Listen to the teapot](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/mor-ning.wav)
+
+Open the first download in a browser. On the sixth spread, try saying good morning between you. On the last, choose **Hold tails**.
+
+For the paper book, print both sheets single-sided. Turn to face each other and take a little string between your fingers.
 
 ## A blank line
 

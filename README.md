@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time)
 
 ## 1 · The station clock
 
@@ -1223,6 +1223,18 @@ Open the download in a browser. Choose **The sea** and try to be in the air when
 Open the download in a browser. Choose **Both**. One of you keep an eye on the wave. The other look for a bit of red fluff coming home.
 
 For a game with a friend, try **Spot the difference**. You can set a game for each other and play in pictures or words.
+
+## 99 · The Fourth Time
+
+‘He can let himself in, but he likes me to come to the door and be glad to see him.’
+
+[![A letter sticking out of a lunch tin. The flap goes up. Frog and a grape take a great stride together.](press/the-fourth-time.gif)](ledger/the-fourth-time.md)
+
+[Listen first](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-far-end.mp3) · [Open the tin](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-fourth-time.html) · [Print a tin for two](press/the-fourth-time.pdf) · [Read the letters](ledger/the-fourth-time.md)
+
+Hold one end of a letter while somebody reads the other. Can you tell where they went back for a second look?
+
+Open the second download in a browser. Try **Listen** with the letter folded up. Or print the three sheets single-sided at the same scale.
 
 ## A blank line
 

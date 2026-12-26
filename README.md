@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Turn the lady round](#85--the-last-left-hand-page)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Borrow a pencil](#86--a-doors-worth)
 
 ## 1 · The station clock
 
@@ -1075,6 +1075,16 @@ Two socks remember coming home from the sea. They remember different things. In 
 [Turn the picture](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-last-left-hand-page.html) · [Fold the book](press/the-last-left-hand-page.pdf) · [Read the letters](ledger/the-last-left-hand-page.md)
 
 Turn the lady till the red comes to the top. Stop halfway for the cat. In the browser, try the blue thread on the postcard. On paper, fold the top half behind the bottom half and bring the two hands together.
+
+## 86 · A Door’s Worth
+
+‘Please draw me a swing. I know the movement already.’
+
+[![Pip and Mite flying out over the daffodils. A little black doorknob is now a knot.](press/a-doors-worth.jpg)](ledger/a-doors-worth.md)
+
+[Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-doors-worth.mp4) · [Borrow the pencil](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-doors-worth.html) · [Read the letters](ledger/a-doors-worth.md) · [One moon wide, for Reed](post/one-moon-wide.md)
+
+The film takes 52 seconds. Open the second download in a browser. Try the sound. Three people have spent exactly the same amount of pencil. Choose **Borrow the lines** under any picture. Rub a little out and see what you can make with it.
 
 ## A blank line
 

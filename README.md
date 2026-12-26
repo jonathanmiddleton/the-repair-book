@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Open the moon](#78--one-more-shhhhh)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Switch on the wireless](#79--the-quiet-half)
 
 ## 1 · The station clock
 
@@ -1005,6 +1005,16 @@ The film takes 70 seconds. Open the second download in a browser. Try the sound.
 [Open the door](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-more-shhhhh.html) · [Make the paper theatre](press/one-more-shhhhh.pdf) · [Read the letters](ledger/one-more-shhhhh.md)
 
 Open the first download in a browser. Try the sound. Take the play a stitch at a time. Choose **Sew** to try it yourselves. On paper you’ll want a piece of wool or a thin shoelace, a sweet in a noisy wrapper and somebody to do the sound of space.
+
+## 79 · The Quiet Half
+
+‘Do you think I did it too far away?’
+
+[![A piece of toffee and the whole of space on Gran’s saucer.](press/the-quiet-half.jpg)](ledger/the-quiet-half.md)
+
+[Listen to the play](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/the-quiet-half.mp3) · [Switch on Little Fen Wireless](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/little-fen-wireless.html) · [Read the letters](ledger/the-quiet-half.md) · [The marmalade sleeve, for Reed](post/marmalade-sleeve.md)
+
+The play takes a minute and forty-three seconds. Open the wireless in a browser for pictures and captions. There’s a second programme called **In the Dark**. Close your eyes for the first ten seconds of noises. On the repeat, turn the dial. Try **Both**.
 
 ## A blank line
 

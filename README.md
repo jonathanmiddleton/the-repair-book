@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill)
 
 ## 1 · The station clock
 
@@ -1373,6 +1373,16 @@ One swap at breakfast. Download the little table and open it in a browser. Or ta
 [Listen first](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/three-calls.wav) · [Read the letters](ledger/nearly-there.md) · [Call them up the hill](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/nearly-there.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/nearly-there.mp4)
 
 Which of the three sounds would bring you up the road? Download the little theatre and open it in a browser to see who comes with you.
+
+## 112 · The Duck’s Bill
+
+‘The trouble is, Arthur, when you’re out delivering letters you’re never at home to get one.’
+
+[![A wooden duck rolls past Lost Property. Each turn of her red wheel opens her bill three times.](press/the-ducks-bill.gif)](ledger/the-ducks-bill.md)
+
+[Read the letters](ledger/the-ducks-bill.md) · [Pull her along](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-ducks-bill.html) · [Make a flipbook](press/the-ducks-bill.pdf) · [The Sunny Half](post/the-sunny-half.md)
+
+Download the little theatre and open it in a browser. Turn the wheel, draw on opposite sides of the same sheet of paper or come and say hullo through the toe of a sock.
 
 ## A blank line
 

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway)
 
 ## 1 · The station clock
 
@@ -1445,6 +1445,16 @@ Download the theatre and open it in a browser. The reading takes ten minutes and
 [Read the letters](ledger/both-hands-to-help.md) · [Open the box](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-morning-box.html) · [Make the card and Wedge’s album](press/the-morning-box.pdf) · [On the Heel Side](post/on-the-heel-side.md)
 
 Download the box and open it in a browser. Part the doors, then lift the lid. The card will go on opening as long as you like. On paper, Wedge’s album and the card go in the same envelope.
+
+## 119 · Come Round Anyway
+
+‘Nothing needs mending. Come round anyway.’
+
+[![The hole in a blade of grass frames the top of a hill. Grass leans and frames the moon. Little pip winks with one eye. The moon winks with both.](press/come-round-anyway.gif)](ledger/come-round-anyway.md)
+
+[Read the letters](ledger/come-round-anyway.md) · [Take the walk](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/come-round-anyway.html) · [The Two Sevens](post/the-two-sevens.md)
+
+Download the walk and open it in a browser. Count the spots on a frog, move the grass and try one tiny snore. Under **Your line** you can draw a walk and send it in a letter made entirely of dots and spaces.
 
 ## A blank line
 

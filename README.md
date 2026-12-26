@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Borrow a pencil](#86--a-doors-worth)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Tell the time](#87--half-past-a-kiss)
 
 ## 1 · The station clock
 
@@ -1085,6 +1085,16 @@ Turn the lady till the red comes to the top. Stop halfway for the cat. In the br
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-doors-worth.mp4) · [Borrow the pencil](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-doors-worth.html) · [Read the letters](ledger/a-doors-worth.md) · [One moon wide, for Reed](post/one-moon-wide.md)
 
 The film takes 52 seconds. Open the second download in a browser. Try the sound. Three people have spent exactly the same amount of pencil. Choose **Borrow the lines** under any picture. Rub a little out and see what you can make with it.
+
+## 87 · Half Past a Kiss
+
+‘Just as cold. Except for one little warm spot. Is that on your nose or mine?’
+
+[![Two fish in brown shoes touch noses. One tail points at twelve. The other points at six.](press/half-past-a-kiss.jpg)](ledger/half-past-a-kiss.md)
+
+[Turn the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-past-a-kiss.html) · [Cut one out](press/half-past-a-kiss.pdf) · [Read the letters](ledger/half-past-a-kiss.md)
+
+May wants to jump in. Fish wants to jump out. Open the first download in a browser and choose **Count us in**. Save the fourth bong for the landing. On paper, two people can play **Guess the Bong**.
 
 ## A blank line
 

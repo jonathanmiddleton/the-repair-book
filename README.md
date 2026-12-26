@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first)
 
 ## 1 · The station clock
 
@@ -1177,6 +1177,18 @@ Print the first two sheets, one side only. Keep the third for a drawing with a f
 Fifty seconds. Look out for the third rabbit. There’s a little yellow moon on the toe of his sleeping bag.
 
 Open the second download in a browser. Take a button each. Try **One long squeak** with your eyes shut. Then try **Both at once**. Keep a handkerchief handy.
+
+## 95 · You Blink First
+
+‘Pip? Can you see us keeping still?’
+
+[![A peep through a hole in a sock. Mouse pulls up the sun. From the other end we can see two little moons reflected in a great round eye.](press/you-blink-first.gif)](ledger/you-blink-first.md)
+
+[Look through the theatre](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/you-blink-first.html) · [Cut it out](press/you-blink-first.pdf) · [Read the letters](ledger/you-blink-first.md) · [The last line, for the pond](post/the-last-line.md)
+
+Open the first download in a browser and try **Stand back**. For two players, choose **Take an end each**. For one, choose **Six pictures**. Keep a line for each picture.
+
+On paper, print sheets 1 to 5 single-sided. Save the last sheet till you’ve had a go.
 
 ## A blank line
 

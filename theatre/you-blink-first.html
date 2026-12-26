@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f4ot4Dz5UEPvs0QCUoQPB/crN219WRsAai0OusOVftM='; style-src 'sha256-/u39KiRbiDdO1vB7TVdzzjbpu/2gO+hnyU4Qt8CaRIY='; base-uri 'none'; form-action 'none'">
+<title>You Blink First · The Repair Book</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#fff7e2;color:#14234b;font:1rem/1.36 Georgia,serif}
+body{margin:0}
+main{width:min(94vw,49.5rem,max(30rem,88vh));padding:1rem 0 1.6rem;margin:auto}
+h1{font-size:clamp(1.54rem,6vw,2.5rem);line-height:1.1;font-weight:normal;letter-spacing:-.046em}
+p,h1{margin:0}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+header{margin:0 .1rem .68rem}
+header span,b,button{font:600 1rem/1.15 system-ui,sans-serif}
+header span,b{font-size:clamp(.59rem,1.8vw,.73rem);letter-spacing:.09em;text-transform:uppercase;color:#a7342d}
+button{padding:.5rem .6rem;cursor:pointer;color:inherit;border:1px solid #dcc999;background:#fffdf1;min-height:44px;min-width:0;border-radius:.8rem;font-size:clamp(.86rem,2vw,1rem);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:disabled{opacity:.48;cursor:default}
+.dark,nav button[aria-pressed=true]{background:#173460;color:#fff8dc;border-color:#173460}
+button:focus-visible,canvas:focus-visible{outline:3px solid #ce4c2b;outline-offset:2px}
+button[aria-pressed=true]{background:#ffdc62;border-color:#dd9926;color:#121c3c}
+nav{gap:.14rem;justify-content:flex-start;margin-bottom:.55rem}
+nav button{border:0;background:transparent;padding:.49rem .74rem;border-radius:2rem}
+#house{position:relative;isolation:isolate;box-shadow:0 2px 5px #562b1e33;border-radius:.33rem}
+canvas{display:block;width:100%;height:auto;border-radius:inherit;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#caption{text-align:center;font-size:clamp(1.08rem,3.7vw,1.32rem);min-height:2.93em;line-height:1.24;display:grid;place-items:center;text-wrap:balance;padding:.35em 0;color:#14234b}
+#blind{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;text-align:center;color:#fff9dc;background:radial-gradient(#ffdb7d 1px,transparent 1.4px) 0 0/19px 19px,#102448}
+#blind>div{background:#102448;padding:.62rem .81rem;border:1px solid #ffdc62;width:min(22rem,92%);font-size:clamp(1.04rem,3.75vw,1.45rem);border-radius:1rem;text-wrap:balance}
+#blind span{color:#ffdc62}
+#go{margin-top:.78rem;border:0;color:#102448;background:#ffdc62;min-width:8rem}
+.row{margin-bottom:.49rem;align-items:stretch}
+.row button{flex:1}
+.note{margin:.86rem auto .1rem;font-style:italic;font-size:1.03rem;text-align:center;text-wrap:balance;max-width:34rem}
+#script{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.67rem 0;font-size:clamp(1.08rem,3vw,1.35rem);text-align:center;line-height:1.22}
+#script>div+div{border-left:1px solid #dfc599}
+b{display:block;margin:.32rem auto}
+#words{flex:1.6}
+#give{flex:1.5}
+@media(max-width:500px){main{padding-top:.65rem}nav button{padding:.25rem .42rem;font-size:clamp(.76rem,3.26vw,.9rem)}header span{max-width:6rem;text-align:right}.row{gap:.29rem}button{padding:.36rem .26rem;font-size:.86rem}#caption{min-height:3.35em}.note{font-size:.96rem}}
+@media(max-height:510px) and (min-aspect-ratio:5/4){main{padding-top:.28rem;width:min(96vw,51rem);display:grid;grid-template-columns:1.15fr 1fr;gap:.56rem 1rem}header,nav{margin:0}nav button{font-size:.77rem;padding:.3rem}header span{display:none}header h1{font-size:1.6rem}#house{grid-row:2/4;align-self:start}#caption{grid-row:2;grid-column:2;font-size:1.09rem}section{grid-row:3;grid-column:2;align-self:start}.note{font-size:.9rem}button{font-size:.85rem}}
+</style>
+<main>
+<header><h1>You Blink First</h1><span>The Repair Book &nbsp; ✴ &nbsp; 95</span></header>
+<nav aria-label="Choose a part"><button>Look through</button><button>Take an end each</button><button>Six pictures</button></nav>
+<div id="house">
+<canvas width="1404" height="900" tabindex="0" role="img" aria-label="The view through a hole in a little blue sock."></canvas>
+<div id="blind" hidden><div><span aria-hidden="true">✴</span><p id="pass"></p><button id="go"></button></div></div>
+</div>
+<p id="caption" role="status"></p>
+<section id="alone">
+<div class="row"><button id="near">Stand back</button><button id="change" class="dark">Other end</button><button id="quilt">Lower quilt</button></div>
+<div id="trio" class="row"><button>Star</button><button>Stitch</button><button>Sun</button></div>
+<p class="note">Drag the picture or use the arrow keys to lean. Double tap to come back to the middle.</p>
+</section>
+<section id="pair" hidden>
+<div id="pick" class="row"><button></button><button></button><button></button></div>
+<div class="row"><button id="new">From the start</button><button id="give" class="dark">Send this picture</button></div>
+<p id="hint" class="note"></p>
+</section>
+<section id="play" hidden>
+<div class="row"><button id="before">Previous</button><button id="words" class="dark">Read both parts</button><button id="next">Next</button></div>
+<div id="script" hidden aria-live="polite"><div><b>Pip</b><p id="pips"></p></div><div><b>Moth</b><p id="moths"></p></div></div>
+<p id="guess" class="note">What’s being said? Try all six before you read the two plays.</p>
+</section>
+<noscript>This little theatre needs JavaScript. It works offline.</noscript>
+</main>
+<script>'use strict'
+const {PI,sin,cos,min,max,abs,sqrt,floor,round,ceil,pow}=Math,T=PI*2
+const width=156,height=100,gap=85,radius=15.4
+const ink='#101839',night='#0d2145',lapis='#193469',blue='#204e87',denim='#3266a1',sky='#73b6d1',mint='#85cfc4',sea='#007a7a',fir='#124550',grass='#65ad74',apple='#acc965'
+const wine='#691d37',red='#d43132',poppy='#eb4930',pink='#f58e91',peach='#ffb39d',apricot='#f68b2e',yolk='#ffb61d',lemon='#ffdc49',gold='#ffe983',cream='#fff3cd',pale='#fffce8',brick='#b55032',cocoa='#6e3129',tea='#9f4b28',toast='#d47748',wood='#efab6e',mouse='#a66358'
+const starPath=(p,q,w=4,d=.35)=>Array.from({length:2*w},(_,i)=>[(i%2?d:1)*p*sin(PI*i/w),-(i%2?d:1)*q*cos(PI*i/w)]).flat()
+const rndGen=code=>()=>((code=(Math.imul(code,1664525)+1013904223)>>>0)/4294967296)
+function picture(c,code=789){
+ const rand=rndGen(code)
+ const point=(x,y,a=0,k=1,h=k)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(k,h)}
+ const up=()=>c.restore()
+ const fill=q=>{c.fillStyle=q;c.fill()}
+ const edge=(q,w)=>{c.strokeStyle=q;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
+ const poly=(q,...pts)=>{c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);c.closePath();fill(q)}
+ const ln=(q,w,...pts)=>{c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);edge(q,w)}
+ const rect=(q,x,y,w,h)=>{c.fillStyle=q;c.fillRect(x,y,w,h)}
+ const dot=(q,x,y,r,b=r,a=0)=>{c.beginPath();c.ellipse(x,y,r,b,a,0,T);fill(q)}
+ const oval=(q,w,x,y,r,b=r,a=0)=>{c.beginPath();c.ellipse(x,y,r,b,a,0,T);edge(q,w)}
+ const arc=(q,w,x,y,r,b,a,d,z=0)=>{c.beginPath();c.ellipse(x,y,r,b,z,a,d);edge(q,w)}
+ const grad=(a,b,...colors)=>{let f=c.createLinearGradient(0,a,0,b);colors.forEach((v,i)=>f.addColorStop(i/(colors.length-1),v));return f}
+ const curve=(q,w,x,y,...pts)=>{c.beginPath();c.moveTo(x,y);for(let i=0;i<pts.length;i+=6)c.bezierCurveTo(...pts.slice(i,i+6));if(w)edge(q,w);else fill(q)}
+ const star=(x,y,r,q=gold,n=4,a=0,d=.32)=>{point(x,y,a);poly(q,...starPath(r,r,n,d));up()}
+ function dash(q,w,step,job){
+  c.save();c.setLineDash([step,step*.83]);job(q,w);c.restore()
+ }
+ function button(x,y,r,q,thread){
+  dot(wine,x+.35,y+.6,r);dot(q,x,y,r);oval(thread,.3,x,y,r*.79);dot(ink,x-r*.28,y,r*.22);dot(ink,x+r*.28,y,r*.22);ln(cream,.34,x-r*.24,y,x+r*.25,y)
+ }
+ function shine(x,y,r){
+  for(let i=0;i<14;i++){
+   point(x,y,i*T/14);ln(yolk,.42,0,r+1,0,r+1.8+(i%2)*1.3);up()
+  }
+  dot(yolk,x,y,r);dot(gold,x,y,r*.86)
+ }
+ function thread(q,w,x,y,...pts){
+  curve(cocoa+'75',w*1.36,x,y,...pts);curve(q,w,x,y,...pts)
+  dash(cream,w*.34,w*.96,(a,b)=>curve(a,b,x,y,...pts))
+ }
+ function sparkles(n,skip){
+  for(let j=0;j<n;j++){
+   let x=158*rand()-79,y=100*rand()-50
+   if(skip&&skip(x,y))continue
+   if(j%3===1)star(x,y,1+rand()*1.9,j%4===1?gold:cream,4,rand()*.5-.25,.22)
+   else dot(j%2?cream:sky,x,y,rand()*.45+.12)
+  }
+ }
+ function frame(q,d=cream){
+  for(let i of [-1,1]){
+   point(0,0,0,1,i);rect(q,-79,-50,158,4)
+   for(let x=-80;x<80;x+=8){
+    ln(d,.73,x,-49,x+2,-47,x+4,-49,x+6,-47,x+8,-49)
+    dot(gold,x+4,-47.14,.57)
+   }
+   up()
+  }
+ }
+ function moon(x,y,r,k=1,a=0,eye=true){
+  point(x,y,a,r*k,r)
+  curve(lemon,0,-.36,-1,-1.29,-.7,-1.07,.65,-.29,.94,.22,1.14,.84,.85,1,.2,.52,.64,.01,.39,-.23,.13,-.57,-.22,-.61,-.64,-.36,-1)
+  curve(yolk,.05,-.56,-.82,-1.26,-.17,-.67,1.13,.19,.91)
+  if(eye){
+   arc(cocoa,.067,-.47,.19,.14,.12,0,PI)
+   dot(apricot,-.52,.46,.146,.103)
+   arc(cocoa,.043,-.15,.435,.14,.11,.51,2.3)
+  }
+  up()
+ }
+ function arch(){
+  c.beginPath();c.moveTo(-28,18.25);c.lineTo(-28,-4)
+  c.bezierCurveTo(-28,-25,28,-25,28,-4)
+  c.lineTo(28,18.25);c.closePath()
+ }
+ function rug(q,y){
+  rect(q,-80,y,160,51-y)
+  for(let j=y+6;j<=50;j+=7){
+   ln(cocoa,.52,-79,j,79,j)
+   for(let x=-76+rand()*44;x<79;x+=47){
+    ln(cocoa,.55,x,j,x,j-7)
+    dot(brick,x-1.8,j-3.5,.43)
+    for(let i=0;i<6;i++)ln(cocoa+'66',.23,x+3+rand()*10,j-1-i,x+17+rand()*14,j-1-i+rand()*.58)
+   }
+  }
+ }
+ function sprig(x,y,s=1,a=0){
+  point(x,y,a,s)
+  ln(fir,.7,0,1,0,-10)
+  for(let i of [-1,1])dot(i<0?grass:apple,i*1.91,-4+i,1.22,3,i*.86)
+  for(let j=0;j<7;j++){
+   point(0,-10,j*T/7);dot(cream,0,-1.9,.92,2);up()
+  }
+  dot(yolk,0,-10,1.55);up()
+ }
+ function spoon(x,y,s,a=0){
+  point(x,y,a,s)
+  ln(blue,1.5,0,0,0,12);ln(mint,1.25,-.22,0,-.23,11.7)
+  dot(blue,0,0,2.85,4);dot(mint,-.22,-.37,2.58,3.79)
+  arc(cream,.58,0,-.48,1.96,3.05,3.28,4.72)
+  dot(mint,-.13,11.7,1.15,1.64)
+  up()
+ }
+ function rabbit(x,y,s,tilt=0){
+  point(x,y,tilt,s)
+  for(let i of [-1,1]){
+   point(i*6,-10,.28*i)
+   dot(cream,0,-9,5,14.9)
+   dot(pink,0,-10,2.7,11.2);up()
+  }
+  dot(cream,-12,14,10.3,10)
+  dot(pale,0,0,18,14.4);dot(cream,1,1,18.55,13)
+  dot(pink,-7,5,4,2.75);dot(pink,15,5,3,2)
+  for(let xx of [-3,14.4]){
+   dot(ink,xx,-.34,1.61,2.1);dot(pale,xx+.35,-1.32,.5)
+  }
+  dot(tea,7.5,2.61,1.3,1.03)
+  arc(tea,.56,5.7,3.2,1.94,1.8,.1,PI);arc(tea,.56,9.6,3.2,1.94,1.8,.1,PI)
+  for(let i of [-1,1])for(let j of [-1,1])ln(tea,.31,7+7*i,4.5+j,7+17*i,5+j*3)
+  up()
+ }
+ function knit(){
+  rect(night,-80,-51,160,102)
+  sparkles(146)
+  dot(blue,-25,22,100,12,.19)
+  rabbit(-49,-6,.99,.23)
+  curve(denim,0,-85,7,-57,3,-44,19,-22,4,-7,-5,-3,-37,39,-33,78,-32,80,-12,88,24,90,63,32,55,-10,57,-65,56,-81,50,-85,41)
+  curve(lapis,0,-80,14,-52,10,-48,24,-21,9,-6,1,4,-29,34,-28,63,-29,81,-11,90,30,90,67,-30,58,-80,59)
+  for(let j=15;j<49;j+=4)for(let i=-78;i<=76;i+=4){
+   if(i< -54||i> -8)ln(blue,.65,i,j,i+1.25,j+1.65,i+2.5,j)
+  }
+  for(let i=0;i<9;i++){
+   point(-62+i*4,10+2.4*sin(i/4),-.07)
+   rect(red,-2.28,-4,4.52,40);ln(pink,1.1,-.34,-3,-.34,40);up()
+  }
+  for(let i of [-1,1])dot(cream,-47+i*12,11+i,4.21,4.94,.38*i)
+  for(let i=0;i<3;i++)spoon(-54+i*8,22,1.1,(i-1)*.26)
+  curve(lemon,0,8,-24,-12,-29,-28,-13,-25,5,-23,27,9,34,20,11,7,22,-11,13,-14,2,-17,-11,-5,-19,8,-24)
+  arc(yolk,.82,-.14,-.43,23.4,23.75,1.04,4.53)
+  for(let j=0;j<12;j++){let a=2+j*.203;dot(cream,20.4*cos(a),20.7*sin(a),.91,.4,a)}
+  arc(cream,.8,-19,4,2.6,2,0,PI)
+  dot(apricot,-18,9,2.6,1.76)
+  point(44,17,-1.12)
+  spoon(0,0,2.76,0)
+  up()
+  dot(apple,40,14,5.6);dot(gold,38,10.8,1.06,.61,-.33)
+  for(let i of [38,42])arc(fir,.55,i,14,1.36,.98,0,PI)
+  dot(pink,36.5,15,1.04,.82);dot(pink,43,15,1.04,.82)
+  dot(grass,49,19,9.28,5.93,-.32)
+  ln(fir,.68,40,22,59,16)
+  for(let i=0;i<4;i++){ln(fir,.46,44+3*i,20.5-i,44+3*i,17-i);ln(fir,.46,44+3*i,20.5-i,47+3*i,22-i)}
+  star(48,-11,6.3,cream,5,.3,.48);star(66,4,3.88,gold);star(33,5,2.2)
+  point(0,0);dash(cream,.56,1.2,(q,w)=>oval(q,w,0,0,16.5));up()
+  frame(blue)
+ }
+ function leg(x){
+  point(x,0)
+  rect(cocoa,-10,-52,20,83)
+  rect(tea,-9,-52,17,82)
+  for(let i=-7;i<8;i+=3)curve(brick,.68,i,30,i+4,-6,i-3,-2,i,-50)
+  for(let y of [-24,9]){dot(cocoa,0,y+2,12,4.4);dot(wood,0,y,12,4);dot(tea,0,y-1,11.2,3.6)}
+  dot(wood,-1,21,6,6);dot(toast,0,21,4)
+  up()
+ }
+ function ball(x,y,r){
+  point(x,y,-.18,r/20)
+  dot(yolk,0,0,20)
+  c.save();c.clip()
+  for(let i=0;i<3;i++){
+   c.rotate(1.93)
+   for(let j=-16;j<(i===2?-3:16);j+=2.24){
+    let d=j+9+rand()
+    curve(apricot,3.03,-23,j,-7,d,10,d+2,24,j+3)
+    curve(i%2?gold:lemon,2.12,-23,j,-7,d,10,d+2,24,j+3)
+    dash(cream,.33,.76,(q,w)=>curve(q,w,-23,j-.42,-7,d-.42,10,d+1.58,24,j+2.6))
+   }
+  }
+  up()
+  oval(yolk,.73,0,0,19.87)
+  up()
+ }
+ function room(){
+  rect(grad(-50,14,ink,blue,night),-79,-51,158,102)
+  sparkles(36,(x,y)=>abs(x)<37)
+  rug(brick,14)
+  leg(54);leg(-61)
+  for(let i=0;i<3;i++){
+   point(-36+i*31,-33,i*.1)
+   thread(pale,.69,0,-5,7,1,-5,7,-.6,11)
+   star(0,-5,4.62,cream,5,-.14,.47)
+   up()
+  }
+  dot(cocoa,37,20,23,4)
+  ball(38,1,18.81)
+  thread(lemon,1.95,28,10,18,24,-11,14,-11,23,-9,31,12,22,2,19,-14,10,-20,42,-49,29)
+  moon(-34,0,8.16,.85,-.4)
+  oval(denim,2,0,0,17.27)
+  dash(gold,.73,1.55,(q,w)=>oval(q,w,0,0,16.83))
+  frame(wine)
+ }
+ function sisters(){
+  rect(grad(-50,50,ink,lapis,night),-80,-51,160,102)
+  sparkles(150,(x,y)=>abs(x)<18&&abs(y)<18)
+  thread(lemon,1.12,-80,-14,-37,-42,-24,31,-8,25,8,19,-5,14,-4,29,-3,44,38,29,53,-6,58,-20,68,-29,80,-27)
+  moon(-46,-6,21,1,-.31)
+  moon(44,-6,12,-1,.29)
+  for(let i=0;i<2;i++){
+   let x=i===0?44:-48
+   point(x,7,.43,1.1)
+   dot(cream,0,0,3.33,1.88)
+   for(let j=0;j<3;j++)ln(apricot,.37,j-1,-.7,j-.34,.93)
+   up()
+  }
+  for(let i=0;i<24;i++){
+   let a=i*T/24
+   point(0,0,a);ln(i%2?cream:gold,.88,0,-17,0,i%2?-19:-21.5);up()
+  }
+  oval(apricot,1.69,0,0,16)
+  frame(blue)
+ }
+ function postmouse(x,y,face){
+  point(x,y,.08,face,1)
+  curve(pink,.99,-1,3,-6,6,-9,18,-16,13,-24,8,-11,4,-13,11,-14,16,-21,10,-16,7)
+  dot(mouse,0,5,5.5,8)
+  ln(poppy,2.19,-4,2,4,3)
+  dot(toast,0,-3,6.3,5.6)
+  poly(toast,3,-6,10,-2,2,2)
+  dot(toast,-4,-8,4.65)
+  dot(pink,-4,-8,3.05)
+  dot(ink,3,-4,1.13,1.53)
+  dot(cream,3.4,-4.58,.34)
+  dot(ink,9.5,-2,1.39)
+  arc(ink,.37,5,-1,1.3,1.3,.33,1.96)
+  ln(cocoa,.3,7,-2,12,-1);ln(cocoa,.3,7,-2,12,-3)
+  up()
+ }
+ function rail(facing){
+  rect(grad(-42,28,facing?denim:ink,facing?pink:blue),-79,-51,158,102)
+  rug(facing?wood:tea,18.5)
+  if(facing){
+   dot(tea,-52,39,23,2);dot(tea,60,38,10,1.6)
+  }else{
+   dot(cocoa,52,39,23,2);dot(cocoa,-60,38,10,1.6)
+  }
+  point(0,0,0,facing?1:-1,1)
+  leg(-60);leg(60)
+  dot(tea,60,32,8.9,6.24)
+  dot(cocoa,60,33,6.48,4.13)
+  dot(yolk,60,33,2.25)
+  curve(wine,0,-75,14,-69,9,-59,27,-54,18,-42,8,-25,24,-31,34,-39,44,-72,39,-74,34)
+  curve(red,0,-73,14,-68,10,-60,28,-52,19,-46,10,-32,19,-30,30,-29,37,-67,39,-72,32)
+  curve(pink,1.31,-73,29,-62,35,-42,36,-31,32)
+  dot(wine,-43,22,10.6,10.9)
+  dot(ink,-42,22,9,8.9)
+
+  curve(red,0,-59,27,-52,28,-44,32,-34,26,-35,36,-52,37,-59,34)
+  curve(pink,1.03,-57,28,-50,30,-38,31,-33,25)
+  for(let i=0;i<10;i++){
+   let a=2.49+i*.235
+   dot(pale,-43+11.5*cos(a),22+12*sin(a),1.95)
+   dot(pink,-43+11.5*cos(a),22+12*sin(a),.78)
+  }
+  curve(pale,0,-50,11,-41,5,-29,17,-31,25,-36,26,-42,16,-50,11)
+  for(let i=0;i<7;i++)dot(pink,-45+i*1.87,10.9+1.7*i,.6)
+  button(-34,19,1.65,yolk,red)
+  point(-43,20,facing?0:-.77,1.06);postmouse(0,-4,1);up()
+  dot(toast,-39,24,3.5,1.98,-.49)
+  dot(pale,-55,30,1.52);dot(wine,-55,30,.86)
+  for(let x of [46,54,67])sprig(x,39,.54+rand()*.45,x===46?-.26:.28)
+  up()
+  const border=(q,y)=>curve(q,0,-79,-51,-65,-51,64,-51,79,-51,79,-37,79,y+7,78,y+9,52,y-12,44,y+17,31,y+6,26,y-21,-26,y-21,-31,y+6,-58,y+10,-57,y-7,-79,y+9)
+  border(lapis,-6);border(facing?blue:denim,-9)
+  curve(sky,1.23,-78,-4,-57,-20,-58,-1,-31,-6, -26,-32,26,-32,31,-6,44,4,52,-25,78,-3)
+  for(let i=-3;i<=3;i++){
+   let x=21*i,y=i===0?-29:(abs(i)===1?-22:-19)
+   if(!facing){
+    thread(cream,.65,x,y,x-4,y+4,x+5,y+5,x-1,y+11)
+    marker(x-1,y+10.6)
+   }
+   star(x,y,5.9,cream,5,i*.33,.45)
+   if(facing)star(x,y,3.7,sky,5,i*.33,.45)
+   else{
+    point(x,y,i*.33);ln(blue,.56,-3.3,-1.1,3.24,-1,0,2.5,-.3,-3.71,-2,2.64,3,-.96);up()
+   }
+  }
+  for(let i=-3;i<3;i++){
+   star(i*21+10.5,-37,3.17,gold,4,.35)
+   for(let j of [-1,1])dot(cream,i*21+10.5+5*j,-34,.7)
+  }
+  if(facing){thread(pink,1.03,-59,29,-44,39,-22,42,-14,46);thread(lemon,1.64,0,18.46,-7,27,27,20,7,32,0,36,-14,32,-8,27,-4,22,31,40,34,46)}
+  else thread(pink,1.72,63,27,28,27,12,47,2,32,-4,23,17,23,6,33,-8,46,-33,28,-36,19)
+  frame(lapis)
+ }
+ function marker(x,y){dot(cream,x,y,.84)}
+ function snail(x,y){
+  point(x,y,.17)
+  dot(fir,0,0,9,1.92);dot(fir,-6,-2,2.9,3.25)
+  for(let i of [-1,1]){
+   ln(fir,.75,-7,-4,-7+2.3*i,-7);dot(cream,-7+i*2.3,-7,1.39)
+   dot(ink,-7.35+i*2.35,-7,.87)
+  }
+  dot(yolk,1,-5,5.31)
+  let pts=[];for(let j=0;j<11;j+=.25)pts.push(1+.426*j*cos(j),-5+.426*j*sin(j))
+  ln(brick,.69,...pts)
+  up()
+ }
+ function pip(){
+  rect(grad(-49,15,lapis,sky,pink,peach),-79,-51,158,105)
+  star(-31,-30,4.41,cream)
+  dot(denim,54,33,74,46.21);dot(blue,-53,37,59,50)
+  dot(fir,-11,51,135,41,.073)
+  for(let i=0;i<100;i++){
+   let x=rand()*154-77,y=17+rand()*34
+   dot(rand()<.5?sea:grass,x,y,.65,1.68,.59)
+  }
+  for(let i=0;i<6;i++)sprig(25+i*9,32+7*cos(i),.75+.53*rand(),sin(i)*.44)
+  for(let i of [-1,1]){
+   point(i<0?-65:63,0,.19*i,i===1?-.81:.85,.91)
+   rect(wine,-9,-56,21,75);rect(poppy,-7,-52,18,74)
+   dot(wine,7,18,19,9);dot(poppy,7.73,16,18.31,8)
+   ln(wine,4,-10,25,24,25);dot(peach,18,13,4.15,1.21,.2)
+   rect(red,-9,-31,21,8)
+   ln(cream,1.29,-9,-27,12,-27)
+   if(i>0)snail(-6,9)
+   up()
+  }
+  point(0,1,-.15)
+  curve(apricot,0,-5,-45,-6,-36,-32,-22,-30,3,-29,41,24,42,28,9,32,-12,8,-28,-5,-45)
+  dot(apricot,1,0,29,28)
+  curve(yolk,2.2,-5,-37,-7,-31,-20,-23,-23,-15)
+  dot(yolk,-18,7,6,3.3,-.35)
+  arc(cocoa,1.46,3,17,9,5.24,.26,2.85)
+  dot(poppy,16,15,4.57,2.97)
+  arc(cocoa,1.4,-6,-17,9,5.3,3.58,5.43)
+  up()
+  for(let i of [-1,1]){
+   point(i*22,6,0,i,1)
+   for(let j=0;j<3;j++)ln(ink,.84,-6-j,-11-j*2,-3.5-j,-12.81-j*2)
+   up()
+  }
+  oval(cocoa,1.1,0,0,16.2)
+  for(let i of [-1,1]){dot(apricot,20*i,26,3.4,7,.67*i);dot(apricot,23*i,32,3.41)}
+  for(let i=0;i<4;i++)spoon(-15+i*10,31,.98,.15*(i-1.5))
+  frame(sea)
+ }
+ function slider(eye,i){
+  if(eye){
+   rect(i?night:apricot,-20,-19,40,38)
+   if(i===0){
+    arc(cocoa,1.4,0,-5,14,9.5,.15,PI-.15)
+    for(let j=-2;j<=2;j++)ln(cocoa,1.04,j*5,4.75-j*j*1.01,j*6,7.62-j*j*1.28)
+   }else{
+    oval(blue,1.83,0,0,14.25)
+    if(i===2){
+     moon(-4.75,2.21,5,-1,PI)
+     moon(5.32,2.68,3.53,1,PI)
+     thread(lemon,.66,-6,-.76,-2,-3.8,-1,2.5,5,.7)
+    }
+    dot(pale,1,-6.2,1.72)
+    dot(blue,9.75,4.5,.72)
+   }
+  }else{
+   const tones=[[night,blue,sky],[lapis,pink,peach],[pink,peach,gold]][i]
+   rect(grad(-14,6,...tones),-20,-19,40,38)
+   if(i===2)shine(0,-.65,7.25)
+   else star(-2,-8,i===0?2.7:1.16,cream)
+   dot(denim,-10,15,17,13,.37)
+   dot(lapis,11,16,17,14,-.46)
+   if(i)thread(pink,1.21,i===1?-3:-16,4.2,0,1.64,0,5.61,i===1?3:16,2.38)
+   if(i===2)for(let k=-2;k<3;k++)ln(cream,.61,k*5-1.41,4.86,k*5+1.35,3.6)
+  }
+ }
+ function strip(eye){
+  rect(eye?lapis:peach,-129,-19,258,38)
+  for(let i=0;i<3;i++){
+   point((i-1)*40,0);slider(eye,i);up()
+  }
+  for(let k of [-1,1]){
+   for(let j=0;j<3;j++){
+    let x=k*78+(j-1)*40
+    for(let s of [-1,1])ln(eye?pale:wine,.58,x,s*16.41,x,s*19)
+    if(abs(x)>61){
+     ln(eye?pale:wine,.48,x,-18.6,x,18.6)
+     dot(eye?cream:gold,x,0,2.7)
+     dot(eye?lapis:brick,x,0,1.42)
+    }
+   }
+  }
+ }
+ function cover(facing){
+  rect(facing?blue:denim,-31,-50,62,70)
+  if(facing){
+   for(let i=-3;i<=3;i++){
+    if(i%2)rect(lapis+'80',i*9-4.5,-46,8.84,60)
+    else rect(sky+'26',i*9-3,-46,6,60)
+   }
+   for(let i=-1;i<=1;i++){
+    star(i*18,-25,4.6,cream,5,.2*i,.48)
+    star(i*18,-25,2.1,sky,5,.2*i,.43)
+    star(i*18,-6,4.1,cream,5,-.15*i,.43)
+    star(i*18,-6,2,sky,5,-.15*i,.43)
+   }
+   for(let i=0;i<2;i++){
+    star(i*20-10,-36,3.16,gold)
+    star(i*20-10,-15,2.37,gold)
+    star(i*20-10,3,3.11,gold)
+   }
+   star(0,5,4.2,cream,5,0,.46)
+   for(let i=0;i<16;i++){
+    dot(cream,i*4-30,12,2.27);dot(blue,i*4-30,12,.75)
+   }
+   rect(night,-31,14,62,6)
+   dot(yolk,0,20,7.85,3.7)
+   thread(lemon,1.64,0,20,-7,25,27,20,7,32)
+   rect(blue,-31,-50,62,4)
+   for(let i=-31;i<31;i+=8)ln(cream,.72,i,-49,i+2,-47,i+4,-49,i+6,-47,i+8,-49)
+  }else{
+   for(let i=-1;i<=1;i++)for(let j=0;j<2;j++){
+    let x=18*i,y=-25+19*j
+    star(x,y,4.18,cream,5,.2*i,.48)
+    thread(cream,.75,x,y,x+7,y+2,x-6,y+6,x,y+12)
+    ln(blue,.6,x-3,y-1,x+2.4,y,x-1,y+2)
+   }
+   thread(lemon,1.02,-30,12,-12,19,0,9,6,15,17,22,25,11,31,13)
+   rect(lapis,-31,-50,62,4)
+  }
+ }
+ return {knit,room,sisters,pip,bed:()=>rail(true),tails:()=>rail(false),arch,day:()=>strip(false),blink:()=>strip(true),hold:()=>cover(true),still:()=>cover(false)}
+}
+const A=['knit','bed','room'],B=['sisters','tails','pip']
+const faces=A.concat(B,['day','blink','hold','still'])
+function sizeOf(name){
+ if(['day','blink'].includes(name))return [258,38,129,19]
+ if(['hold','still'].includes(name))return [62,70,31,50]
+ return [156,100,78,50]
+}
+function cut(c,name){
+ if(['bed','tails'].includes(name))picture(c).arch()
+ else{c.beginPath();c.arc(0,0,radius,0,T)}
+}
+function card(create,name,scale){
+ const [w,h,x,y]=sizeOf(name),cv=create(w*scale,h*scale)
+ let c=cv.getContext('2d',{willReadFrequently:true})
+ c.save()
+ c.scale(scale,scale);c.translate(x,y)
+ const art=picture(c,384+faces.indexOf(name))
+ art[name]()
+ if(faces.indexOf(name)<6){
+  cut(c,name);c.clip()
+  c.clearRect(-81,-53,162,106)
+ }
+ c.restore()
+ const pix=c.getImageData(0,0,cv.width,cv.height)
+ let v=pix.data,rand=rndGen(8224)
+ for(let j=0,k=0;j<cv.height;j++){
+  let line=rand()*4
+  for(let i=0;i<cv.width;i++,k+=4){
+   let tooth=rand()
+   let n=(tooth+rand()-1)*22+line+(tooth>.971?14:0)+1.6*sin(j*.074+i*.002)+1.5*cos(i*.21+j*.09)
+   v[k]+=n+2;v[k+1]+=n;v[k+2]+=n-1
+  }
+ }
+ c.putImageData(pix,0,0)
+ return cv
+}
+
+function play(c,leaves){
+ const stripe=(name,t,flip)=>{
+  let a=leaves[name]
+  c.save()
+  c.beginPath();c.arc(0,0,radius+.25,0,T);c.clip()
+  if(flip)c.scale(-1,1)
+  c.drawImage(a,-129+(1-t)*40,-19,258,38)
+  c.restore()
+ }
+ function side(name,state,flip,on){
+  let a=leaves[name]
+  if(on)stripe(name==='pip'||name==='knit'?'blink':'day',state,flip)
+  c.drawImage(a,-78,-50,156,100)
+ }
+ function view(back,lean,raise,close,position=2,drop=0,here=null){
+  const deck=back?B:A
+  let eye=49+151*(1-close)**3,mag=.8+2.31*close*close
+  c.save()
+  const s=c.canvas.width/156
+  c.translate(c.canvas.width/2,c.canvas.height/2)
+  c.scale(s,s)
+  let base=c.createLinearGradient(0,-52,0,52)
+  base.addColorStop(0,'#ffdda9');base.addColorStop(.65,'#fff6dd');base.addColorStop(.65,'#cd7751');base.addColorStop(1,'#9d4533')
+  c.fillStyle=base;c.fillRect(-80,-52,160,104)
+  c.scale(mag,mag)
+  for(let i=2;i>=0;i--){
+   let m=eye/(eye+gap*i)
+   c.save()
+   c.translate(lean*(1-m),raise*(1-m))
+   c.scale(m,m)
+   c.save()
+   c.shadowColor='rgba(49,19,36,.52)';c.shadowBlur=s*.95*mag*m;c.shadowOffsetY=1.96*s*m*mag
+   c.drawImage(leaves[deck[i]],-78,-50,156,100)
+   c.restore()
+   if(i===1){
+    // The quilt hangs over the ridge of the bed.
+    if(drop>0){
+     c.save();c.beginPath();c.rect(-31,-50,62,71);c.clip()
+     c.drawImage(leaves[back?'still':'hold'],-31,-50-71*(1-drop),62,70)
+     c.restore()
+    }
+   }else{
+    if(i===2)side(deck[i],position,false,position!==null)
+    if(i===0&&here!==null)side(deck[i],here,true,true)
+   }
+   c.restore()
+  }
+  c.restore()
+ }
+ return view
+}
+
+const $=q=>document.querySelector(q),items=q=>Array.from(document.querySelectorAll(q))
+const create=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const stage=$('canvas'),desk=stage.getContext('2d',{alpha:false})
+const stock=Object.fromEntries(faces.map(n=>[n,card(create,n,8)])),show=play(desk,stock)
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+const tab=items('nav button'),panels=items('section'),picks=items('#pick button'),trio=items('#trio button')
+const lines=[['Are you awake too?','Yes. Catch this!','Got it. Pull gently.','The moon slipped out!','We’ve sewn the morning in.','Now I can sleep.'],['What needs mending?','My moon’s torn in two.','One stitch before dawn.','Look, the tear’s gone.','The sun’s up.','Now I can sleep.']]
+const labels=[['Star','Stitch','Sun'],['Shut','Speck','Moons']]
+const views=[['one last star over two hills','a pink stitch','the sun through the stitches'],['my eye shut','the first white speck','two moons in my eye']]
+const members=['Sunrise','Blink']
+const order=[0,2,1,1,2,0]
+const focus=(btn)=>btn.focus({preventScroll:true})
+const caption=s=>{$('#caption').textContent=s}
+const mark=(list,k)=>list.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)))
+let mode=0,side=0,x=11,y=-4,depth=1,shade=0,sel=1,near=true,down=false,frame=0,drag=null
+let read=false,page=0,historyOfPlay=[],phase='start',pick=0,review=0
+const presets=[1,2]
+const bound=(s,d)=>min(d,max(-d,s))
+function locate(back,close=true){
+ side=Number(back)
+ x=side?-11:11;y=-4;near=close;depth=+close
+ down=false;shade=0
+}
+function tween(end,duration=380){
+ cancelAnimationFrame(frame)
+ const [a,b,d]=[depth,shade,sel],at=performance.now()
+ function draw(stamp){
+  const p=quiet.matches?1:max(0,min(1,(stamp-at)/duration)),k=p*p*(3-2*p)
+  depth=a+(end[0]-a)*k;shade=b+(end[1]-b)*k;sel=d+(end[2]-d)*k
+  paint()
+  if(p<1)frame=requestAnimationFrame(draw)
+ }
+ draw(at)
+}
+function paint(){
+ if(!$('#blind').hidden)return
+ show(side,x,y,depth,sel,shade)
+ const detail=down?'The blue quilt hangs down over a loop of yellow wool.':views[side][round(sel)]
+ stage.setAttribute('aria-label',(side?'From the moons, through the back of the quilt. ':'From Rabbit, past Mouse in a slipper. ')+detail+'.')
+}
+function refresh(){
+ const i=presets[side]
+ $('#near').textContent=near?'Stand back':'Look in'
+ $('#quilt').textContent=down?'Lift quilt':'Lower quilt'
+ trio.forEach((b,j)=>{b.textContent=labels[side][j]});mark(trio,i)
+ if(down)caption(side?'“Every one has a tail.”':'“Can you see us keeping still?”')
+ else if(!near)caption(side?'“We were once the same ball of wool.”':'“I’ve saved you half.”')
+ else caption((side?['“I can still see your smile.”','“It’s the first thing back.”','“There we are in your eye, tip to tip.”']:['“One last star over two blue hills.”','“I can pull a little more pink into the sky.”','“Then a whole morning!”'])[i])
+ tween([+near,+down,i])
+}
+$('#near').onclick=()=>{near=!near;refresh()}
+$('#quilt').onclick=()=>{down=!down;refresh()}
+$('#change').onclick=()=>{
+ const q=down
+ locate(1-side,near);sel=presets[side];down=q;shade=+q;refresh()
+}
+trio.forEach((b,i)=>b.onclick=()=>{presets[side]=i;down=false;near=true;refresh()})
+function center(){x=y=0;paint()}
+let when=0,xy=[0,0]
+stage.onpointerdown=event=>{
+ if(drag||event.button!==0)return
+ event.preventDefault();stage.setPointerCapture(event.pointerId)
+ drag={id:event.pointerId,u:event.clientX,v:event.clientY,x,y}
+ focus(stage)
+}
+stage.onpointermove=event=>{
+ if(!drag||event.pointerId!==drag.id)return
+ const scale=91/stage.clientWidth
+ x=bound(drag.x+(event.clientX-drag.u)*scale,26)
+ y=bound(drag.y+(event.clientY-drag.v)*scale,16)
+ paint()
+}
+stage.onpointerup=ev=>{
+ if(!drag||drag.id!==ev.pointerId)return
+ let stamp=performance.now()
+ if(Math.hypot(ev.clientX-drag.u,ev.clientY-drag.v)<5){
+  if(stamp-when<418&&Math.hypot(ev.clientX-xy[0],ev.clientY-xy[1])<33){center();when=0}
+  else{when=stamp;xy=[ev.clientX,ev.clientY]}
+ }
+ drag=null
+}
+stage.onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId)drag=null}
+stage.onkeydown=ev=>{
+ const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[ev.key]
+ if(ev.key==='Home'){ev.preventDefault();center()}
+ if(!d)return
+ ev.preventDefault();x=bound(x+d[0],26);y=bound(y+d[1],16);paint()
+}
+function cover(on){
+ $('#blind').hidden=!on
+ stage.tabIndex=on?-1:0
+ stage.setAttribute('aria-hidden',String(on))
+ if(on){
+  desk.fillStyle=ink;desk.fillRect(0,0,stage.width,stage.height)
+ }
+}
+function perform(){
+ locate(page%2);sel=order[page]
+ $('#before').disabled=page===0
+ $('#next').textContent=page===5?'First':'Next'
+ $('#words').textContent=read?'Hide the words':'Read both parts'
+ $('#script').hidden=!read;$('#guess').hidden=read
+ $('#pips').textContent=read?lines[0][page]:''
+ $('#moths').textContent=read?lines[1][page]:''
+ caption((page+1)+' / 6   ·   '+(page%2?'Moth sends a picture.':'Pip sends a picture.'))
+ paint()
+}
+$('#before').onclick=()=>{page=max(0,page-1);perform()}
+$('#next').onclick=()=>{page=(page+1)%6;perform()}
+$('#words').onclick=()=>{read=!read;perform()}
+function curtain(text,button){
+ cover(true);$('#pass').textContent=text;$('#go').textContent=button
+}
+function preview(){
+ const n=historyOfPlay.length
+ const actor=n%2
+ $('#pick').hidden=phase!=='choice'
+ $('#give').hidden=['start','pass'].includes(phase)
+ $('#new').disabled=phase==='start'
+ let note=''
+ if(phase==='start'){
+  curtain('Two players. One is Sunrise, one is Blink. Sunrise begins.','Choose a picture')
+  caption('Six turns. Keep the words to yourselves.')
+  note='Play side by side and look away when it’s the other person’s turn. All your choices stay in the page.'
+ }else if(phase==='pass'){
+  curtain('Please pass the theatre to '+members[actor]+'.','Have a look')
+  caption('The quilt is down.')
+  note='Only the next player looks through.'
+ }else{
+  cover(false)
+  if(phase==='choice'){
+   locate(actor);sel=pick
+   picks.forEach((b,i)=>b.textContent=labels[actor][i]);mark(picks,pick)
+   caption(members[actor]+', which picture will you send?')
+   $('#give').textContent='Send this picture'
+   note='Try the three views. Think of a line to go with the one you send. Keep it till the end.'
+  }
+  if(phase==='see'){
+   locate(1-actor);sel=historyOfPlay[n-1]
+   caption('Picture '+n+' of 6 for '+members[actor]+'.')
+   $('#give').textContent=n===6?'Sit together':'Make a reply'
+   note='What did you hear? Keep the line. You can write it down on paper.'
+  }
+  if(phase==='again'){
+   locate(review%2);sel=historyOfPlay[review]
+   caption((review+1)+' / 6   ·   '+members[review%2]+' sent this one.')
+   $('#give').textContent=review===5?'First picture':'Next picture'
+   note='Tell each other the two plays you’ve made. Your pictures will stay here until you start again or close the page.'
+  }
+  paint()
+ }
+ $('#hint').textContent=note
+}
+picks.forEach((b,i)=>b.onclick=()=>{pick=i;preview()})
+$('#new').onclick=()=>{historyOfPlay=[];phase='start';preview();focus($('#go'))}
+$('#give').onclick=()=>{
+ if(phase==='choice'){
+  historyOfPlay.push(pick);phase='pass';preview();focus($('#go'))
+ }else if(phase==='see'){
+  if(historyOfPlay.length===6){phase='again';review=0}
+  else{phase='choice';pick=0}
+  preview()
+ }else if(phase==='again'){review=(review+1)%6;preview()}
+}
+$('#go').onclick=()=>{
+ if(phase==='start'){phase='choice';pick=0}
+ else if(phase==='pass')phase='see'
+ preview();focus(phase==='choice'?picks[0]:$('#give'))
+}
+function choose(i){
+ mode=i;mark(tab,i)
+ cancelAnimationFrame(frame);drag=null;cover(false)
+ panels.forEach((p,k)=>p.hidden=k!==i)
+ if(i===0){locate(0);sel=presets[0];refresh()}
+ if(i===1)preview()
+ if(i===2)perform()
+}
+tab.forEach((b,i)=>b.onclick=()=>choose(i))
+choose(0)
+</script>
+</html>

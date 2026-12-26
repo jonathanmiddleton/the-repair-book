@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather)
 
 ## 1 · The station clock
 
@@ -1341,6 +1341,16 @@ Open the little theatre in a browser. Give the first Dot a minute to cross the m
 [Read the letters](ledger/o-nell.md) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/o-nell.mp4) · [Take the switch](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/o-nell.html) · [After the O, for Reed](post/after-the-o.md)
 
 Open the little theatre in a browser. Write something on the water. Choose **Leave it** and give the next person the screen.
+
+## 109 · Give or Take a Little Weather
+
+‘I’ve only ever heard myself with my head inside a bell.’
+
+[![A little brass magnifier. Through the eye on a green door there’s a pond. In the pond, a snail with two different views of the way home.](press/a-little-weather.gif)](ledger/a-little-weather.md)
+
+[Turn the rim](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-weather.html) · [Read the letters](ledger/a-little-weather.md) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-weather.mp4) · [Borrow Linn’s pencil](ledger/a-little-weather.md#which-eye)
+
+Open the magnifier in a browser and try either of Snail’s eyes. If you’ve got company, give the other eye to a friend. **Both ways** takes you right round.
 
 ## A blank line
 

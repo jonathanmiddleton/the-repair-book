@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across) · [Come to supper](#115--one-steady-light) · [Put your ear here](#116--one-petal-missing) · [Stay ten minutes](#117--the-eleventh-minute) · [Open the box](#118--both-hands-to-help) · [Take a walk](#119--come-round-anyway) · [Borrow a book](#120--five-spots-and-a-hop) · [Lend a hop](#121--the-long-way-up)
 
 ## 1 · The station clock
 
@@ -1465,6 +1465,16 @@ Download the walk and open it in a browser. Count the spots on a frog, move the 
 [Read the picture book](ledger/five-spots-and-a-hop.md#the-library-copy) · [Unfold the sky](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/five-spots-and-a-hop.html) · [Make the book](press/five-spots-and-a-hop.pdf) · [The letters](ledger/five-spots-and-a-hop.md#the-ink)
 
 Download the moving book and open it in a browser. Or borrow six sheets of A4 and make a little one with a very long page. You’ll need somebody’s nose for page four.
+
+## 121 · The Long Way Up
+
+‘It’s only an inch across. I’d like to go the long way up.’
+
+[![The fish in pip’s eye has a little pip in her eye. Look a little closer. There’s another little fish.](press/the-long-way-up.gif)](ledger/the-long-way-up.md)
+
+[Read the letters](ledger/the-long-way-up.md) · [Play the story](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-long-way-up.html) · [One for Each Side](post/one-for-each-side.md)
+
+Download the story and open it in a browser. You can take Psst up yourself with the slider. **Stay on two** takes you into the eyes. Try a blink. Turn the sound on for four bubbles and a pair of acorn cups.
 
 ## A blank line
 

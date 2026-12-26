@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Tell the time](#87--half-past-a-kiss)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play all 88 entries](#88--the-night-piano)
 
 ## 1 · The station clock
 
@@ -1095,6 +1095,18 @@ The film takes 52 seconds. Open the second download in a browser. Try the sound.
 [Turn the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-past-a-kiss.html) · [Cut one out](press/half-past-a-kiss.pdf) · [Read the letters](ledger/half-past-a-kiss.md)
 
 May wants to jump in. Fish wants to jump out. Open the first download in a browser and choose **Count us in**. Save the fourth bong for the landing. On paper, two people can play **Guess the Bong**.
+
+## 88 · The Night Piano
+
+‘Shut the door, love. You’re letting the hour out.’
+
+[![A rabbit conductor, two drops of rain and a very little man who sneezes. One ticket from the night piano to morning.](press/the-night-piano.jpg)](ledger/the-night-piano.md)
+
+[Take the piano home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-night-piano.html) · [Read the night letters](ledger/the-night-piano.md) · [A finger longer, for Reed](post/a-finger-longer.md)
+
+One story on each key. Play a question with one finger and a reply with another. Swap the keys for the journey home. Your ticket will have a little round hole where the O used to be.
+
+Open the download in a browser. The letters, pictures and piano work offline. Tap either line to find it in its own story. Try **Find a key** with **7 48**. Films, other downloads and visits to The Pond go online.
 
 ## A blank line
 

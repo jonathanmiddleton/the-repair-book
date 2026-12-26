@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Call the frogs](#83--under-the-440)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Take a sock](#84--hop-ting)
 
 ## 1 · The station clock
 
@@ -1055,6 +1055,16 @@ The silent film takes sixty-two seconds. Open the second download in a browser. 
 [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/under-the-four-forty.mp4) · [Call the frogs](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/under-the-four-forty.html) · [Listen under the bridge](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/under-the-four-forty.mp3) · [Read the letters](ledger/under-the-four-forty.md)
 
 The film takes forty-five seconds. Open the second download in a browser and choose **The frogs**. There’s a little blue plink coming up from the bottom and a yellow click coming down from the train. See if you can make them meet in the boat.
+
+## 84 · Hop, Ting
+
+‘Oh pip, if you shut your eyes it sounds like one person walking home.’
+
+[![A man on one foot seems to be holding out two flying socks.](press/hop-ting.jpg)](ledger/hop-ting.md)
+
+[Take a picture each](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hop-ting.html) · [Fold the paper road](press/hop-ting.pdf) · [Read the letters](ledger/hop-ting.md) · [One finger at a time, for Reed](post/one-finger-at-a-time.md)
+
+Two socks remember coming home from the sea. They remember different things. In a browser, choose a sock while your friend looks away. On paper, start with the first sheet. On your own, play a sock with each hand.
 
 ## A blank line
 

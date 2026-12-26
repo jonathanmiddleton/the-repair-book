@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each)
 
 ## 1 · The station clock
 
@@ -1201,6 +1201,16 @@ On paper, print sheets 1 to 5 single-sided. Save the last sheet till you’ve ha
 Open the first download in a browser. On the sixth spread, try saying good morning between you. On the last, choose **Hold tails**.
 
 For the paper book, print both sheets single-sided. Turn to face each other and take a little string between your fingers.
+
+## 97 · One Handle Each
+
+‘I’ve been the lighthouse for years. I’d quite like a turn in the boat.’
+
+[![A little red boat on a cup with two handles. The cup turns. A ladder goes up an island to a pear tree.](press/one-handle-each.gif)](ledger/one-handle-each.md)
+
+[Turn the cup](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-handle-each.html) · [Read the letters](ledger/one-handle-each.md) · [Play the sea](ledger/one-handle-each.md#the-shore)
+
+Open the download in a browser. Choose **The sea** and try to be in the air when somebody giggles. In **The moon**, take a face each. Give **The door** three little taps.
 
 ## A blank line
 

@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Play the first 88](#88--the-night-piano) · [Meet Snail](#89--one-tick-of-winter) · [Go next door](#90--chin-first) · [Answer the door](#91--the-same-sea) · [Leave the stars on](#92--shall-i-leave-the-stars-on) · [Turn the pond](#93--one-more-little-turn) · [Give a whistle](#94--when-i-smile) · [Look through](#95--you-blink-first) · [Make a wave](#96--one-stretch) · [Turn the cup](#97--one-handle-each) · [Roll the marble](#98--the-room-goes-round) · [Knock twice](#99--the-fourth-time) · [Find a face](#100--shes-got-me) · [Coast home](#101--on-the-strength-of-the-bridge) · [Look down the lane](#102--a-nose-over-each-cross) · [Wave back](#103--a-boat-i-knew-personally) · [Tap twice](#104--well-wait) · [Take an end](#105--one-bow-between-us) · [Take a window](#106--all-day-friday) · [Sit still](#107--both-dots) · [Take the switch](#108--o-nell) · [Turn the rim](#109--give-or-take-a-little-weather) · [Swap a mitten](#110--the-two-warmest) · [Count them in](#111--nearly-there) · [Pull the string](#112--the-ducks-bill) · [Lead the dance](#113--now-you-be-the-moth) · [Lean a little](#114--one-currant-across)
 
 ## 1 · The station clock
 
@@ -1395,6 +1395,16 @@ Download the little theatre and open it in a browser. Turn the wheel, draw on op
 [Read the letters](ledger/now-you-be-the-moth.md) · [Lead the dance](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/now-you-be-the-moth.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/now-you-be-the-moth.mp4) · [Make a window](press/at-the-arch.pdf)
 
 Download the theatre and open it in a browser. Move the moth about, try a somersault in a spoon or play all six scenes. There’s a little pear on Grandad’s left shoe. Tap it twice.
+
+## 114 · One Currant Across
+
+‘Would you mind standing at the gate and waving while I turn the house round? I want to be able to see Second coming from the kitchen sink.’
+
+[![A folded picture seen from two sides. Second sits in the garden. In the kitchen pip stands on the draining board with one finger under Snail’s foot.](press/two-ways-through.gif)](ledger/one-currant-across.md)
+
+[Read the letters](ledger/one-currant-across.md) · [Come for tea](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-currant-across.html) · [Fold the picture](press/two-ways-through.pdf) · [Quite a Hill](post/quite-a-hill.md)
+
+Download the theatre and open it in a browser. Lean towards one door, then the other. Try looking back from the kitchen. There’s a little hole in the handkerchief. See what you can get through it.
 
 ## A blank line
 

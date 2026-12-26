@@ -2,7 +2,7 @@
 
 *In this village, when you want something mended you put your name down in the big book at the counter. This is the little book you come back for afterwards.*
 
-[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Go through the bead curtain](#80--along-the-string)
+[Take the first 52 entries home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-long-way-home.html) · [Find your way round the village](#26--the-short-way) · [Guess what Dot is](#81--please-get-it-wrong)
 
 ## 1 · The station clock
 
@@ -1025,6 +1025,16 @@ The play takes a minute and forty-three seconds. Open the wireless in a browser 
 [Play the picture book](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/along-the-string.html) · [Read the letters](ledger/along-the-string.md) · [Ten seconds inside an orange](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/sound/inside-an-orange.mp3)
 
 Open the first download in a browser. Try the pictures. Open Kit’s gate in the fourth chapter. Visit the orange in the sixth. On the landing you can stop as long as you like.
+
+## 81 · Please Get It Wrong
+
+‘I’ve been looking forward to this all day.’
+
+[![Dot’s shadow, very still, behind a sheet.](press/please-get-it-wrong.jpg)](ledger/please-get-it-wrong.md)
+
+[Play at the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/please-get-it-wrong.html) · [Two empty shadows and twelve picture cards](press/please-get-it-wrong.pdf) · [Read the letters](ledger/please-get-it-wrong.md)
+
+What animal is Dot? Get it wrong a few times. Open the first download in a browser to draw inside her shadow. There’s a second copy for a friend. In the paper book, try the first sheet before you look at the others.
 
 ## A blank line
 

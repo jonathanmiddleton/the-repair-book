@@ -220,6 +220,10 @@ If I sit the moon down facing you, which one of us is on the train?
 
 Little pip
 
+*Two letters crossed. Chalk has given me the seat. The moon has brought somebody with her.*
+
+[Her First Train Ride](her-first-train-ride.md) · [Draw on both sides of the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/her-first-train-ride.html)
+
 [The moon sitting still](../press/a-little-chair-for-the-moon.jpg) · [Fold a chair](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-chair-for-the-moon.html) · [Print two sheets](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/a-little-chair-for-the-moon.pdf) · [A Turn for Zero](a-turn-for-zero.md) · [Under the Third Lens](under-the-third-lens.md) · [The book](../README.md)
 
 ---

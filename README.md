@@ -2598,6 +2598,8 @@ Borrow [four crumbs](ledger/the-fourth-crumb.md). Invent [an address](ledger/an-
 
 [Read the letters](ledger/a-little-chair-for-the-moon.md) · [Take a turn at Lost Property](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-chair-for-the-moon.html) · [Print the game and paper theatre](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/a-little-chair-for-the-moon.pdf) · [A Turn for Zero](ledger/a-turn-for-zero.md) · [Under the Third Lens](ledger/under-the-third-lens.md)
 
+[Her First Train Ride](ledger/her-first-train-ride.md) · [Draw on both sides of the window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/her-first-train-ride.html)
+
 ## A blank line
 
 What did you have the use of while something was broken?

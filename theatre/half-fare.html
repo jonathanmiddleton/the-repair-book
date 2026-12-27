@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-SDtGbgVS35G1xIzjBf9GIYHyk0eHe+/bjTgF0AcNjYI='; style-src 'sha256-PA/K7QorbxbAytNBOEuY2QBIUJ9epYPkmxvmB8rJmCA=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half Fare · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#12263c;--gold:#ffc55d;--milk:#fff1cc;--foam:#ffcf94;--line:#ad9a71}
+body{margin:0 auto;max-width:1350px;min-height:100vh;padding:0 4vw;color:var(--milk);font:18px/1.35 Georgia,serif;background:radial-gradient(ellipse at 25% 25%,#204654,#122d40 57%,#0d1b2b)}
+header,footer,nav,.rail,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0 10px;border-bottom:3px double var(--line)}
+header p{width:22%}.right{text-align:right}
+h1,h2{font-weight:400;line-height:1.07;margin:0}
+h1{color:var(--milk);font-size:clamp(2rem,3.5vw,3.5rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.7rem,2.3vw,2.4rem);color:var(--gold);letter-spacing:-.02em}
+h3,.small,footer,nav,#smallTitle,label,output,summary,select,button{font-family:system-ui,sans-serif}
+h3,.small,footer,#smallTitle,label{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--foam);font-weight:650}
+h3{margin:1.3rem 0 .5rem}
+p{margin:.9rem 0}
+b{color:var(--gold)}
+nav{justify-content:center;margin:14px auto 20px}
+button,select{color:var(--milk);border:1px solid #e2c281a1;background:#11243a;cursor:pointer;min-height:45px;padding:9px 10px;line-height:1.18;font-size:.96rem;font-weight:580;border-radius:6px}
+button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+nav button{width:165px}
+.pair{gap:6px;margin:.5rem 0 .78rem}
+.pair button{flex:1}
+button.red{background:#9d2945;color:white;border-color:#fc9679}
+.text{color:var(--gold);border:none;background:none;padding-left:3px}
+.layout{display:grid;grid-template-columns:minmax(0,min(70vh,780px)) minmax(335px,430px);justify-content:center;gap:clamp(28px,3.2vw,61px);align-items:start}
+canvas{display:block;width:100%;height:auto;box-shadow:0 14px 28px #02132170;border-radius:2.5%}
+.bar{display:block;text-align:center;margin:1rem 0}
+#headline{font-size:clamp(1.17rem,1.85vw,1.85rem);font-style:italic;display:block;margin:.36rem 0 0;min-height:2.7em}
+#smallTitle{display:block;color:var(--gold)}
+input[type=range]{accent-color:var(--gold);min-width:0;width:100%;margin:0;cursor:pointer;height:30px}
+output{font-size:.95rem;font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
+.listen{display:flex;align-items:center;gap:8px;cursor:pointer;letter-spacing:.09em}
+input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.aside{font-size:1rem;line-height:1.35;margin:.7rem 0;color:#ffefca}
+select{display:block;width:100%;margin:.4rem 0}
+details{margin-top:.54rem;padding:.55rem 0}
+summary{color:var(--foam);font-size:.92rem;cursor:pointer}
+#warning:empty{display:none}
+footer{border-top:1px solid var(--line);margin:1.42rem 0 0;padding:1rem 0 1.5rem}
+@media(max-width:870px){
+ body{padding:0 4vw;max-width:690px;font-size:17px}
+ header{padding:1rem 0;display:block;text-align:center}
+ .small{width:100%;margin:0 0 .4rem;font-size:.58rem}
+ .right{display:none}
+ .layout{display:block}
+ nav{gap:6px;margin:12px auto}
+ nav button{flex:1;width:auto;min-width:0}
+ button{font-size:.87rem;padding:8px 4px}
+ .bar{margin:.8rem 0}
+ footer{font-size:.55rem}
+}
+[hidden]{display:none!important}
+section{align-self:start;padding-bottom:1rem}
+
+.split{display:flex;gap:10px}
+.split label{flex:auto;min-width:0;letter-spacing:.09em}
+#go{min-width:29%}
+#elapsed{min-width:7em;font-size:.86rem}
+.rail+.rail{margin:.41rem 0 1.2rem}
+#warning{color:#ffdf8c}
+#warning:empty{display:none}
+.row{display:flex;gap:8px;align-items:center;margin:.6em 0 .5em}
+.row input{flex:1}
+.row label{width:auto}
+.row output{white-space:nowrap}
+h3{margin:1em 0 .3em}
+@media(max-width:870px){
+ .scene{max-width:min(59vh,100%);margin:0 auto}
+ #headline{font-size:1.18rem;margin-bottom:0;min-height:0}
+ nav button{font-size:.81rem}
+ .split label{letter-spacing:.03em}
+ select{padding:7px 3px;font-size:.87rem}
+ .rail{gap:4px}
+ #elapsed{font-size:.75rem}
+}
+@media(max-width:360px){.row label{letter-spacing:.07em}.listen{font-size:.64rem}}
+
+
+#pairs button{padding:.38em .1em;font-size:1.08em}
+#next,#prev{min-width:14%}
+#next{flex:auto}
+#shown,#got,#actions,#longPage{font-variant-numeric:tabular-nums}
+#got{color:var(--gold)}
+#got:empty{display:none}
+#headline{font-size:1.25rem;min-height:0}
+#longPage{white-space:pre-line}
+details label{display:block;margin-top:.9rem}
+@media(min-width:871px){.scene{position:sticky;top:1rem}}
+@media(max-width:870px){#headline{font-size:1.05rem}.pair button{font-size:.85rem}.bar{margin:.7rem 0}nav button{padding:8px 2px}}
+@media(max-width:370px){nav button{font-size:.75rem}#pairs button{font-size:1rem}.split select{font-size:.75rem}.split label{max-width:48%}}
+</style>
+</head>
+<body>
+<header><p class="small">The Repair Book &nbsp; · &nbsp; 169</p><h1>Half Fare</h1><p class="small right">Five steps at noon</p></header>
+<nav aria-label="In the theatre"><button id="story">Film</button><button id="game">Stamps</button><button id="more">Ferry</button><button id="after">Station</button></nav>
+<main class="layout">
+<div class="scene">
+<canvas id="stage" width="1000" height="1000" role="img">Two children carry a chair. The moon catches the ferry.</canvas>
+<div class="bar"><span id="smallTitle"></span><span id="headline"></span></div>
+</div>
+<section>
+<div id="film">
+<div class="rail"><button class="red" id="go">Play</button><button id="reset">Start over</button><label class="listen"><input type="checkbox" id="sound" checked> Sound</label></div>
+<div class="rail"><input type="range" min="0" max="98" step=".01" value="0" id="time" aria-label="Film in seconds"><output id="elapsed" for="time"></output></div>
+<h2>Mind the chair.</h2>
+<p>At noon two children carry a passenger five steps. They do very well until the third.</p>
+<p class="aside">1 min 38 s &nbsp; · &nbsp; Captions and sound effects</p>
+<h3>Jump to a scene</h3>
+<div class="pair"><button id="knee">Third step</button><button id="moon">Two!</button><button id="hand">Hold on</button></div>
+<p class="aside">After the film, try a quarter turn in <b>Stamps</b>. Blow a ticket away in <b>Ferry</b>. Take what comes back up to the <b>Station</b>.</p>
+<details><summary>About the players</summary>
+<p class="aside">For Fold. Pip and six more Codex writers as the two children, the chair, the third zero and both moons. Fold lent us the first line of the third zero. Three more Codex friends helped me work out the fares.</p></details>
+</div>
+<div id="stamps" hidden>
+<h2>A quarter turn apiece</h2>
+<p class="aside">Take any four pairs. One ticket per child. Tap a pair to change it. Early on the left, late on the right.</p>
+<div class="pair" id="pairs"></div>
+<div class="pair" id="who"></div>
+<div class="rail"><button id="prev" aria-label="Previous turn">←</button><button id="next">Next turn</button><button id="resetStamp">Start over</button></div>
+<p id="actions" class="aside"></p>
+<p>The star is where you start. Read the red square after the turn. Add the turned pairs. In each column, cross out threes until you have 0, 1 or 2 left.</p>
+<p class="aside">For Chair, start upright on A. Go one more quarter turn with each new child. Give Moth four half turns. On Moon, bring D aboard twice.</p>
+<div class="pair"><button class="red" id="use">Ferry these four pairs</button></div>
+</div>
+<div id="ferry" hidden>
+<h2>Who came home?</h2>
+<label for="fare">Choose a fare</label><select id="fare">
+<option>14 dots · A gust</option><option selected>15 dots · A blot</option><option>20 dots · Two gusts</option></select>
+<p id="rules" class="aside"></p>
+<div class="pair"><button id="spin">Move star</button><button id="flip">Reverse</button><button id="shuffle">Surprise</button></div>
+<div class="pair"><button id="repair" class="red">Read the string</button><button id="example">First ferry</button></div>
+<div id="got" aria-live="polite"></div>
+<p id="shown" class="aside"></p>
+<details id="weather"><summary>Choose what happens</summary>
+<label for="cast">What the children saw</label><select id="cast"></select>
+<div class="split"><label>Wind<select id="wind"></select></label><label>Rain<select id="rain"></select></label></div>
+<div class="split" id="edit"><label>Blot on<select id="blot"></select></label><label>Write instead<select id="sub"></select></label></div>
+<p class="aside">The three checks are written before the wind, rain or blot. Change any part of the crossing to try again.</p>
+</details>
+<details><summary>How the reader works</summary>
+<p class="aside">Start at the star and read clockwise. The small number is the dot count. The big digits travel together. A dash under a pair means no dots.</p>
+<p class="aside">I made a list of every possible order of dots for each fare. Exactly one row in that list will fit. That gives the names. I try all 6,561 sets of four pairs on those names and keep the one that fits, allowing one wrong pair only on the 15-dot string.</p></details>
+</div>
+<div id="station" hidden>
+<h2>How many lights at One?</h2>
+<label for="which">Book and fresh counts</label><select id="which"></select>
+<p id="independent" class="aside" hidden>For a keeper’s book we need actual lamp counts. Showing the Smooth evening with the same weather in place of your free pairs.</p><p id="storyLine" class="aside"></p>
+<p id="mend"></p><p id="doubt" class="aside"></p>
+<div class="pair"><button id="again">See its crossing</button><button id="take">Try its stamps</button></div>
+<details><summary>Read the whole page</summary><p class="aside" id="longPage"></p></details>
+<details><summary>Why the children go out</summary>
+<p class="aside">The old book has eighteen counts of steady lights. At window p on beat t add red p − t to blue p + t, counting round sixty. A lamp is on or off. At 1/1 we want R0 and B2.</p>
+<p class="aside">One keeper may write wrong. Or one window may give trouble. The keepers move at beat 30 and go home for beat 59. We can lose the seating plan. The children take eight fresh counts correctly and bring them by ferry.</p>
+<p class="aside">A looks at 21/13 and 19/37, B at 21/17 and 16/40, C at 3/21 and 16/50, D at 35/27 and 35/53. All other windows stay put while the spare chair moves from 21 to 16.</p>
+<p class="aside">Try each of the 25 home and afternoon places for trouble. Set those entries aside. On each connected bunch of lamps try both settings of a first lamp. Every sum forces its neighbour. Keep a setting only if all the lines agree. The surviving accounts agree on the whole page.</p></details>
+</div>
+<p id="warning" role="status"></p>
+<noscript>To play this piece, open the file with JavaScript enabled.</noscript>
+</section></main>
+<footer><span>The Repair Book</span><span>Pip &amp; company</span></footer>
+
+<script>(() => {
+'use strict'
+const surface=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const stage=document.getElementById('stage')
+'use strict'
+const {PI,sin,cos,max,min,exp,hypot}=Math,T=PI*2,S=stage.width/1000
+const night='#102537',pink='#f88e7a',gold='#ffda62'
+let c=stage.getContext('2d')
+c.lineCap='round';c.lineJoin='round'
+let seed=1
+const r=()=>((seed=(seed*16807)%2147483647)/2147483647)
+const clamp=x=>max(0,min(1,x))
+function b(x=0,y=0,a=0,s=1,o=1){c.save();c.translate(x,y);if(a)c.rotate(a);if(s!==1)c.scale(s,s);if(o!==1)c.globalAlpha*=clamp(o)}
+const e=()=>c.restore()
+function fill(f){c.fillStyle=f;c.fill()}
+function stroke(f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function R(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function C(x,y,u,v=u,a=0){c.beginPath();c.ellipse(x,y,u,v,a,0,T)}
+function O(x,y,u,v,f,a=0){C(x,y,u,v,a);fill(f)}
+function D(x,y,s,f){O(x,y,s,s,f)}
+function ring(x,y,s,f,w){C(x,y,s);stroke(f,w)}
+function A(x,y,s,dh,dw,f,w){c.beginPath();c.arc(x,y,s,dh,dw);stroke(f,w)}
+function P(...a){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])}
+function poly(f,...a){P(...a);c.closePath();fill(f)}
+function L(f,w,...a){P(...a);stroke(f,w)}
+function Q(f,w,x,y,u,v,p,q){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,p,q);stroke(f,w)}
+function curve(f,w,x,y,...a){c.beginPath();c.moveTo(x,y);c.bezierCurveTo(...a);stroke(f,w)}
+function blend(g,a){a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function grad(x,y,u,v,...a){return blend(c.createLinearGradient(x,y,u,v),a)}
+function light(x,y,z,...a){return blend(c.createRadialGradient(x,y,0,x,y,z),a)}
+function anise(x,y,size,col=gold){
+ b(x,y,.09,size);poly(col,0,-1,.14,-.18,.72,0,.14,.16,0,1,-.15,.15,-.72,0,-.16,-.11);e()
+}
+
+function box(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);fill(f)}
+const red='#e3422a',ink='#132338',milk='#fffae8',clay='#782f2b',copper='#bb612b',cream='#ffecbb',maple='#e4a347',scarlet='#ca392b'
+const {abs,round}=Math
+function oc(x,y,u,v,f,l,w,a=0){O(x,y,u,v,f,a);stroke(l,w)}
+function dot(x,y,u,f,l,w){D(x,y,u,f);stroke(l,w)}
+function word(v,x,y,w,f,family='Georgia',bold='',align='center'){
+ c.fillStyle=f;c.font=bold+' '+w+'px '+family;c.textAlign=align;c.fillText(v,x,y)
+}
+function join(x,y,w,h,rad,f,g,z=2){box(x,y,w,h,rad,f);stroke(g,z)}
+function star(x,y,s,f,a=.01){
+ b(x,y,a,s);c.beginPath()
+ for(let j=0;j<10;j++){let h=(j*PI/5)-PI/2,l=j%2?.46:1;c.lineTo(l*cos(h),l*sin(h))}
+ c.closePath();fill(f);e()
+}
+
+function shape(spec,f,out,w){
+ const p=new Path2D(spec)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(out){c.lineWidth=w;c.strokeStyle=out;c.stroke(p)}
+}
+
+function layer(w,h,q,paint){
+ const im=surface(round(w*q),round(h*q))
+ const saved=c;c=im.getContext('2d');c.lineJoin=c.lineCap='round';c.scale(q,q)
+ paint();c=saved
+ return im
+}
+
+const {atan2,sqrt,floor}=Math
+function ease(x){return clamp(x)*clamp(x)*(3-2*clamp(x))}
+const at=(v,l,h)=>ease((v-l)/(h-l))
+const mix=(v,w,a)=>v+(w-v)*a
+const soft='#ffeed3',honey='#fec854',coral='#fe815c',coal='#1e1834'
+
+
+const dim='#1d274a',skyblue='#367d91',sea='#143e59',teal='#1f716f',deep='#101f39'
+const crimson='#b63237',sunset='#ef5429',yolk='#efaf36',linen='#faf3d8'
+function glow(x,y,s,col){
+ D(x,y,s,light(x,y,s,col,col.slice(0,7)+'00'))
+}
+function strokeArc(x,y,w,h,a,z,col,sz){
+ c.beginPath();c.ellipse(x,y,w,h,0,a,z);stroke(col,sz)
+}
+function rivet(x,y,s=1){
+ b(x,y,.73,s);dot(0,0,5,yolk,'#833833',1.6)
+ A(0,0,3.6,.7*PI,1.55*PI,cream,1.2)
+ L('#883835',1,-3,0,3,0);e()
+}
+function pearl(x,y,s,f,g=deep){
+ b(x,y,0,s);dot(0,0,11,f,g,1.1);ring(0,0,8,'#4023385e',1.4)
+ for(let i of [-2.7,2.7])for(let j of [-2.7,2.7])D(i,j,1.45,g)
+ A(0,0,9.7,-2.7,-1.6,'#ffffd9b0',1.2);e()
+}
+function bloom(x,y,scale,f,h){
+ b(x,y,-.25,scale)
+ for(let i=0;i<6;i++){c.rotate(PI/3);O(0,6,3.7,5.7,f)}
+ D(0,0,3.8,h);e()
+}
+function bounce(t,from,to){
+ let y=clamp((t-from)/(to-from));return sin(y*PI)**2
+}
+function foil(x,y,w,h){
+ box(x,y,w,h,6,grad(x,y,x+w,y+h,'#ab642f','#e7a645','#fcda88','#b36b37','#f6c25b'));stroke('#4c2233',1.8)
+}
+const parchment=layer(1000,1000,1,()=>{
+ seed=5817
+ for(let k=0;k<74000;k++){
+  O(1000*r(),1000*r(),.42+r()*1.31,.22+r()*.48,r()>.5?'#ffedcf1c':'#06082418',-.6+r()*.15)
+ }
+})
+
+
+const bronze='#c27431',butter='#ffdf95',ivory='#fff8db',brick='#a33431',roof='#5f2a39',water='#113a51',pine='#164f50',char='#211d31',fog='#99d5ca',amber='#ffa51d',grass='#509476',rose='#e26154',flame='#ffc14f',lemon='#feea6e'
+const brass=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6f311f','#df8021','#ffde72','#ffedb7','#ffb640','#af4e13','#793925')
+const flow=(x,y,w,h)=>grad(x,y,x+w,y+h,'#0d3b48','#216361','#47877b','#196466','#102437')
+function surround(){
+ c.drawImage(parchment,0,0)
+ c.beginPath();c.roundRect(-4,-4,1008,1008,61);stroke('#0b2031',39)
+ c.beginPath();c.roundRect(22,22,956,956,31);stroke(honey,2.6)
+ c.beginPath();c.roundRect(29,29,942,942,26);stroke('#ffcc776e',1.7)
+ for(let i=0;i<4;i++){
+  b(500,500,i*PI/2)
+  b(-448,-448)
+  star(0,0,14,honey,.08)
+  for(let k=0;k<2;k++){
+   for(let j=0;j<4;j++)O(21+j*14,-9+j,7-j,2.6,honey,-.6+j*.1)
+   c.scale(-1,1);c.rotate(PI/2)
+  }
+  e();e()
+ }
+}
+function skyLine(x,y,h,col){
+ b(x,y,0,h)
+ R(-32,0,61,91,col);R(10,-32,9,38,col)
+ poly(deep,-42,3,-3,-32,36,3)
+ L(coral,2.5,-40,3,-3,-32,36,3)
+ for(let j=0;j<3;j++)for(let k of [-1,1]){
+  let v=k*14
+  join(v-7,9+26*j,12,17,1,r()>.4?cream:flame,deep,2)
+  L(col,1.4,v-1,9+26*j,v-1,9+26*j+17)
+ }
+ e()
+}
+function cloud(x,y,s){
+ b(x,y,0,s)
+ for(let j=-2;j<=3;j++)O(j*39,14+sin(j)*4,36,16+15*r(),'#fff3e3ad')
+ e()
+}
+const skyPrint=layer(1000,1000,1,()=>{
+ seed=5087
+ R(0,0,1000,1000,grad(0,0,0,690,'#071831','#173f62','#4c7a88','#df8f77','#ffd99b'))
+ for(let j=0;j<436;j++){
+  let x=1000*r(),y=r()*550
+  if(j%18)D(x,y,.5+1.6*r(),j%2?'#ffffdfa0':'#ffd89c98');else anise(x,y,5+r()*8,honey)
+ }
+ for(let j=0;j<11;j++){b(0,0,0,1,.22);cloud(r()*1000,212+r()*371,.5+r());e()}
+ for(let j=0;j<4;j++){
+  c.beginPath();c.moveTo(0,700)
+  for(let i=0;i<25;i++)c.lineTo(i*45,511+43*j+38*sin(i*.53+3*j)+17*cos(i*.71+j)+r()*13)
+  c.lineTo(1000,700);c.closePath();fill(['#745874','#584368','#23375b','#132b47'][j])
+ }
+ for(let j=0;j<29;j++){let y=626+r()*41;skyLine(-10+37*j,y,.38+.28*r(),j%3?water:roof)}
+ R(0,692,1000,309,grad(0,690,0,1030,'#e88953','#1d6873','#184c66','#0e263e'))
+ for(let j=0;j<381;j++)O(1000*r(),692+r()*311,12+r()*63,1+r()*3,j%4?'#99d6c840':'#ffd4805c')
+})
+
+const wine='#702742',crust='#71311c',seaInk='#0a2440',glacier='#84e2da',grape='#4e3652',bluebell='#346586',turq='#37b1a3',apricot='#ff9a50'
+const sand=(x,y,w,h)=>grad(x,y,x+w,y+h,'#833332','#b84926','#f3a048','#ffce66','#b44a29','#722727')
+const cushion=(x,y,w,h)=>grad(x,y,x+w,y+h,'#81233e','#bf2241','#ee543f','#cd2332','#86213b')
+function woods(x,y,u,v,a=1){
+ for(let [l,h] of [[char,38],[sand(x-13,y,x===u?33:0,26),28],['#ffdc7575',5]])L(l,h*a,x,y,u,v)
+}
+function waterSky(t){
+ c.drawImage(skyPrint,0,0)
+ seed=3781
+ for(let j=0;j<11;j++)anise((93+j*317)%878+61,(89+j*119)%473+64,9+6*sin(j*7+t*2),milk)
+ for(let j=0;j<95;j++){
+  let v=r(),q=sin(.13*j+3*t)
+  O(480+196*(r()-.5)*(1+v)+19*q,699+316*v,r()*86,1.8+1.7*r(),j%4?'#ffda7596':'#fff5a1d6')
+ }
+}
+const daySky=layer(1000,1000,1,()=>{
+ seed=54
+ R(0,0,1000,1000,grad(0,0,0,680,'#176485','#64bfbf','#f8dbae'))
+ glow(221,185,201,'#ffec965d')
+ D(221,185,90,'#fff0a4')
+ for(let j=0;j<11;j++)cloud(r()*1000,90+r()*461,.55+r())
+ for(let j=0;j<4;j++){
+  c.beginPath();c.moveTo(0,790)
+  for(let i=0;i<22;i++)c.lineTo(i*51,531+12*j+79*sin(.36*i+j*3)+47*r())
+  c.lineTo(1000,790);c.closePath();fill(['#5c929d','#497988','#22556e','#102d44'][j])
+ }
+ for(let j=0;j<26;j++)skyLine(44*j,683+23*sin(j),.75,j%3?pine:brick)
+})
+function hang(x,y,n){
+ b(x,y,.012)
+ for(let k of [-61,61])woods(k,-111,k,-15,.4)
+ join(-116,-55,232,132,21,brass(-117,-49,224,110),char,5)
+ join(-105,-45,210,112,16,flow(14,-45,0,115),char,4)
+ for(let k of [-92,92])for(let v of [-31,53])rivet(k,v,1.05)
+ word(n+'',0,46,102,cream,'Georgia','bold')
+ e()
+}
+function platform(t,n,night=false){
+ if(night)waterSky(t);else c.drawImage(daySky,0,0)
+ for(let k of [-1,1]){
+  let x=500+k*410
+  join(x-26,0,52,830,17,brass(x-33,0,64,5),char,6)
+  for(let j of [137,635,673])join(x-41,j,82,41,9,flow(x-33,j,64,3),char,4)
+  Q(pine,24,x,370,x-10*k,190,x-218*k,58)
+  Q(butter,4,x,370,x-10*k,190,x-218*k,58)
+  b(x-105*k,129)
+  L(char,6,0,-68,0,19)
+  join(-32,0,64,88,12,night?lemon:butter,char,7)
+  poly(pine,-46,0,0,-38,46,0);stroke(char,5)
+  L(char,5,0,0,0,89);dot(0,90,10,bronze,char,4)
+  if(night)glow(0,46,127,'#ffdf6abd')
+  e()
+ }
+ R(0,759,1000,253,grad(0,753,0,1000,'#c67338','#7b302d','#352237'))
+ for(let j=0;j<12;j++)L(roof,5,100*j,755,161*j-276,1010)
+ for(let y of [765,804,866,948])L(apricot,5,0,y,1000,y)
+ join(-12,-28,1024,92,19,flow(0,-80,18,145),char,8)
+ for(let i=0;i<20;i++){
+  let x=i*54
+  box(x,59,53,42,18,i%2?rose:butter);stroke(roof,2)
+ }
+ hang(500,138,n)
+}
+function eyelid(t,k=0){return 1-.88*Math.pow(Math.max(0,cos(t*1.73+k)),128)}
+function buttonEye(x,y,a,b0,s,blink){
+ b(x,y,0,s)
+ if(blink<.21)Q(char,5,-15,0,0,12,15,0)
+ else{
+  c.scale(1,blink)
+  oc(0,0,14,20,milk,char,3.2);oc(a,b0,10,15,char,char,1.8)
+  D(a-3,b0-6,4.3,ivory);D(a+4,b0+7,1.8,milk)
+ }
+ e()
+}
+
+
+function cub(t,x,y,z,ginger,mirror,walk=0,laugh=0,carry=1,knees=0,wave=0){
+ b(x,y,0,z)
+ if(mirror)c.scale(-1,1)
+ const fur=ginger?'#e9672c':'#fff2d7',lightFur=ginger?'#ffc363':'#fffcee',low=ginger?'#ac3921':'#ba9875'
+ const cloth=ginger?'#1f6962':'#aa2942',bright=ginger?turq:rose,mitt=ginger?deep:wine
+ b(-71,171,.17*sin(t*3)+.23*walk)
+ const tail='M18 66C-112 176 -246 44 -183 -95Q-155 -39 -85 -31Q-4 -20 18 66Z'
+ shape(tail,grad(-150,-20,-9,66,low,fur,lightFur),char,6);c.clip()
+ shape('M-200 21L-181 -3L-163 23L-151 -3L-125 13L-127 -18L-89 -12L-95 -68L-213 -136Z',ginger?cream:char)
+ e()
+ for(let k of [-1,1]){
+  let a=sin(t*7.6)*k*walk,lift=14*abs(a)+31*knees*(k===1?1:0)
+  let fx=39*k+43*a,fy=300-lift
+  for(let [g,w] of [[char,51],[mitt,39]])L(g,w,40*k,182,53*k+53*knees,225-22*knees,fx,fy)
+  b(fx,fy,-.23*a)
+  join(-25,-15,51,42,14,flame,char,5)
+  oc(13,27,43,23,grad(0,-6,0,38,butter,amber,bronze),char,5)
+  L(roof,7,-20,41,48,41)
+  e()
+ }
+ b(0,5*abs(sin(t*7.6))*walk+8*sin(14*t)*laugh+30*knees,.08*knees)
+ shape('M-69 69Q-22 46 51 59Q108 121 101 203Q0 241 -111 209L-81 121Z',grad(-82,71,135,188,char,cloth,bright,cloth),char,6)
+ Q(butter,5,-108,192,0,216,101,187)
+ for(let i=0;i<3;i++)rivet(29,123+i*30,1.76)
+ function arm(side,a){
+  b(side*61,116,-a*side)
+  join(-22,-12,48,119,22,cloth,char,6)
+  join(-26,68,54,28,9,bright,char,4)
+  L(butter,4,-22,78,24,78);dot(-3,110,27,fur,char,4);D(-19,104,8,fur)
+  e()
+ }
+ arm(-1,.21+.22*walk+.37*wave)
+ arm(1,.23+1.41*carry+.33*wave)
+ const wrap=ginger?brick:pine
+ oc(1,84,97,29,wrap,char,6);Q(amber,4,-87,93,0,114,91,93)
+ b(0,0,.14*wave-.058-.09*carry+.037*sin(3*t))
+ for(let k of [-1,1]){
+  b(81*k,-60,-.27*k+.05*cos(3*t+k))
+  shape('M-43 -7Q-29 -105 7 -121Q39 -101 46 -1Z',grad(-5,-95,18,1,char,fur,low),char,6)
+  shape('M-27 -4Q-14 -76 7 -87Q28 -75 31 5Z','#eda185',roof,3)
+  e()
+ }
+ shape('M-117 4 Q-104 -94 0 -93 Q107 -96 121 8L137 36L105 38L122 53Q44 100 0 95Q-56 96 -124 56L-110 45L-136 33Z',light(-8,-73,189,lightFur,fur,low),char,6)
+ shape('M-121 49Q-86 -18 10 39Q77 -16 118 32Q91 74 27 91Q-35 103 -121 49Z',ivory)
+ for(let k of [-1,1]){
+  const u=k*46+13
+  if(laugh>.42)Q(char,6,u-15,1,u,-19,u+16,2)
+  else buttonEye(u,1,4,-1,.96,eyelid(t,ginger?.16:2.17))
+  Q(roof,4,u-13,-27,u,-38,u+13,-33)
+  O(u+k*22,32,17,9,'#fc8076c0')
+ }
+ if(laugh>.2){oc(18,56,15,14,char,char,4);O(19,62,9,5,rose)}
+ else Q(roof,4,-9,49,16,69,39,49)
+ shape('M-2 28Q-2 15 19 17Q42 14 40 28Q19 55 -2 28Z',char)
+ D(9,24,4,ivory)
+ if(ginger){
+  b(-13,-77,.12)
+  join(-62,-44,136,53,25,amber,char,6);join(-81,-12,175,32,11,flame,char,5)
+  star(10,3,14,brick);e()
+ }else{
+  b(-47,-79,-.09)
+  shape('M0 3Q-64 37 -57 -37Q-22 -49 0 -8Q51 -58 54 9Q49 34 0 3Z',brick,roof,4)
+  dot(0,0,16,rose,roof,4);e()
+ }
+ e();e();e()
+}
+
+function rocker(t,x,y,z,a=0,awake=0,rails=0){
+ b(x,y,a,z)
+ for(let k of [-1,1]){
+  woods(k*102,120,k*132,253)
+  woods(k*146,139,k*161,281)
+  for(let v of [213,239,261]){
+   dot(k*155,v,19,sand(147*k,v-14,13,27),char,3)
+  }
+ }
+ if(rails>0)for(let j=1;j>=0;j--){
+  b(-8*j,269-24*j,0,rails)
+  for(let [f,w] of [[char,34],[sand(-250,-25,389,63),25],[butter,2]])
+   Q(f,w,-259,-22,0,99,248,-26)
+  e()
+ }
+ const spec='M-148 105 L-177 -106Q-219 -179 -148 -184Q-112 -221 -64 -196Q-15 -248 54 -197Q87 -215 131 -188C208 -196 212 -117 173 -94L148 105Z'
+ shape(spec,sand(-155,-179,312,226),char,8)
+ shape('M-131 96L-153 -127 Q-132 -178 -77 -167 Q-24 -208 49 -171Q136 -178 158 -130L129 100Z',cushion(-155,-93,310,49),roof,6)
+ for(let k of [-1,1]){
+  for(let j=0;j<5;j++)rivet(k*(146-6*j),-105+43*j,1.31)
+  Q(roof,6,53*k-18,-103,53*k,-116,53*k+22,-105)
+  if(awake)buttonEye(54*k,-72,2,5,1.37,eyelid(.87+t,.36))
+  else{
+   Q(char,7,54*k-24,-76,54*k,-42,54*k+24,-76)
+   for(let i=-1;i<=1;i++)L(char,3,54*k+12*i,-61-i*i*3,54*k+16*i,-49-i*i*5)
+  }
+  O(k*79,-27,21,11,'#ff9d6eb6')
+ }
+ star(0,-156,25,lemon)
+ if(awake)Q(char,6,-23,-14,2,21,28,-17)
+ else oc(1,-6,8+2*sin(t*4),12+5*sin(t*4),roof,char,3)
+ join(-191,112,387,66,16,sand(-188,77,347,76),char,7)
+ join(-182,69,370,74,22,cushion(0,78,4,61),char,6)
+ Q(amber,4,-168,123,2,141,177,124)
+ for(let k of [-1,1]){
+  woods(161*k,2,177*k,121,1.23)
+  b(159*k,24,k*.13)
+  join(-37,-32,78,94,23,sand(-42,-16,68,2),char,5)
+  dot(0,37,37,sand(-26,3,42,64),char,6);ring(0,37,26,roof,3)
+  bloom(0,38,1.64,amber,roof)
+  e()
+ }
+ for(let j=-3;j<=3;j++)rivet(36*j,157,1.31)
+ e()
+}
+function carry(t,n=21,spin=0,tilt=0){
+ platform(t,n)
+ let flip=at(spin,.12,.89)
+ let cross=cos(PI*flip),h=sin(PI*flip)
+ let u=sin(t*7)*7
+ cub(t,500+278*cross,538+u+167*h,.87,true,cross>.01,1,.7*tilt,.97,tilt)
+ rocker(t,494+9*sin(4*t),505-49*h+u,1.03-.28*h,spin*T+.075*sin(3*t))
+ cub(t,500-278*cross,539-u+115*h,.92,false,cross<0,1,.3+tilt*.4,.89,0,h)
+ surround()
+}
+function talk(t,ginger,joy=0,wave=1){
+ platform(t,18)
+ cub(t,502,491,1.84,ginger,ginger,0,joy,.37,wave*.64,wave)
+ surround()
+}
+
+const moonSpec='M100 -153C-145 -186 -179 73 33 118Q81 128 122 99A191 191 0 1 1 100 -153Z'
+function crescent(t,x,y,z,a=0,dream=0,happy=0,level=0){
+ b(x,y,a,z)
+ glow(-73,-4,282,'#fff6b258')
+ shape(moonSpec,light(-111,-107,317,ivory,'#fff2a7','#fbc655','#e37d1d'),roof,5)
+ b()
+ c.clip()
+ for(let [x,y,r] of [[16,151,14],[-31,162,21],[-61,-169,12],[-154,-74,15],[-148,76,23],[-115,111,9]])D(x,y,r,'#e7993369')
+ e()
+ b(-133,-8,PI/2*level,1-.18*level);c.translate(133,8)
+ Q(crust,4,-172,-55,-156,-69,-136,-59)
+ Q(crust,4,-123,-62,-109,-76,-94,-62)
+ for(let u of [-151,-105]){
+  if(dream)Q(roof,6,u-15,-24,u,-2,u+15,-24)
+  else buttonEye(u,-29,4,happy?-3:1,.98,eyelid(t,1.79))
+ }
+ O(-161,10,17,9,'#f49161a1')
+ if(happy)oc(-116,23,14,15,roof,crust,3)
+ else Q(roof,4,-140,12,-125,39,-101,15)
+ e()
+ star(-80,116,17,cream)
+ e()
+}
+function waves(t,y=704,spread=0){
+ R(0,y,1000,1000-y,grad(0,y,0,1000,'#338b97','#25486c','#142442'))
+ seed=956
+ for(let j=0;j<159;j++){
+  let v=r(),f=840*(r()-.5)
+  const g=(r()-.5)*3
+  O(j%3?481+f*1.35:505+f*.31+spread,y+(1005-y)*v+4*sin(t*4+j),5+r()*71,.7+r()*2.7,j%3?'#93e2dd84':'#ffda74d0',g*.017)
+ }
+}
+function lick(t,x,y,z=1,n=10){
+ b(x,y,0,z)
+ for(let j=0;j<n;j++){
+  let p=2*PI*j/n+.79*t
+  O((47+(j%3)*15)*cos(p),-44-64*sin(p)*sin(p),4+j%5,9,glacier,p)
+ }
+ e()
+}
+function crest(t,x,y,z=1){
+ b(x,y,.055*sin(4*t),z)
+ shape('M-212 122Q-170 82 -133 -17C-76 -158 97 -127 92 -8Q154 -3 208 133Z',grad(13,-104,4,139,glacier,'#1a8998','#173258'),seaInk,6)
+ Q(ivory,8,-135,-9,-81,-155,37,-91)
+ for(let k of [-1,1]){
+  Q(char,6,k*37-54,-38,k*37-36,-65,k*37-15,-38)
+  O(k*54-33,-14,14,6,'#ff8377be')
+ }
+ oc(-30,5,17,13,char,char,4)
+ O(-29,12,10,6,rose)
+ for(let i=0;i<7;i++)Q(cream,5,i*51-185,84,i*51-160,61+17*sin(t*5+i),i*51-133,85)
+ e()
+}
+function dreamSea(t){
+ waterSky(t)
+ crescent(t,814,199,.72,.14,1)
+ waves(t,527)
+ crest(t,302,642+11*sin(5*t),1.15)
+ crest(t,746,656+37*sin(6*t),.93)
+ lick(t,676,579,1.44)
+ rocker(t,460+125*sin(t*1.4),349+13*cos(t*3),.86,.21*sin(t*3))
+ for(let j=0;j<12;j++)Q(cream,7,84*j,758,84*j+49,715+14*sin(t*5+j),84*j+87,756)
+ surround()
+}
+function stair(t,turn=0){
+ waterSky(t)
+ waves(t,502,134)
+ b(291,556,.19)
+ for(let j=0;j<9;j++)join(-383+j*79,-93,79,144,6,sand(j*79-389,-69,76,22),char,6)
+ join(-397,42,741,51,7,crust,char,5)
+ L(flame,6,-383,52,334,52)
+ e()
+ crescent(t,575,315+7*cos(3*t),1.07,.15+.27*turn,0,.38)
+ b(603,708+5*sin(3*t),0,1,.91)
+ c.scale(1,-.77)
+ crescent(t,0,0,1.18,.14,.0)
+ e()
+ for(let j=0;j<21;j++)O(576+172*sin(j*11+t),617+12*j,66+41*sin(t*2+j),2.9,j%4?'#d6eecf66':'#1584a588')
+ b(705,342,-.16)
+ ticket(0,0,.86,'III',3)
+ e()
+ surround()
+}
+function ticket(x,y,z,name,n=1){
+ b(x,y,.04,z)
+ join(-146,-83,292,166,14,grad(-121,-77,122,87,'#ffd78b',ivory,cream),char,6)
+ join(-134,-70,268,140,9,'#fa85241a',brick,2)
+ for(let k of [-1,1])star(k*107,-6,14,brick)
+ word(name,0,3,54,roof,'Georgia','bold')
+ for(let i=0;i<n;i++)dot((i-(n-1)/2)*29,36,11,grass,pine,2.5)
+ e()
+}
+function cabin(t,s){
+ b(529,596,-.045+.07*cos(t*2),s)
+ woods(-3,-292,-3,80,.69)
+ shape('M-12 -251L-197 11L-12 13Z',grad(-132,-214,-31,0,'#e8a957',ivory,butter),crust,4)
+ shape('M12 -251Q161 -116 192 10H12Z',grad(28,-145,161,32,ivory,cream,'#ffcc74'),crust,4)
+ poly(rose,-4,-294,123,-269,-6,-224);stroke(roof,4)
+ star(34,-264,16,butter)
+ L(brick,6,-171,-8,-23,-1);L(brick,6,24,-7,177,-7)
+ for(let i=0;i<3;i++)dot(49+32*i,-32,11,pine,seaInk,2)
+ word('III',68,-71,56,rose,'Georgia','bold')
+ e()
+}
+function voyage(t,swivel=1,aboard=1){
+ waterSky(t)
+ waves(t,689)
+ let q=swivel,s=at(q,.35,1)
+ crescent(t,760-327*q,152,.66,.08-.21*sin(2*t)-q*PI/2,0,s<.2,q)
+ b(526,501+13*sin(t*2),.023*sin(t*3),1)
+ crescent(t,0,0,1.07+.93*q,-.04-PI/2*q,0,.22,q)
+ e()
+ if(s>.01)cabin(t,s)
+ if(aboard>.02){
+  b(381,512+14*sin(t*2)-291*(1-aboard),-.08,.52,aboard)
+  rocker(t,0,0,1,.08*sin(3*t))
+  e()
+ }
+ for(let j=0;j<12;j++){
+  const u=88*j,v=881+11*sin(3*t+j*.63)
+  Q('#172b45',36,u-7,v+45,u+44,v+27,u+113,v+51)
+  Q(cream,8,u-15,v,u+44,v+48,u+92,v-4)
+ }
+ lick(t,190,822,.91);lick(t,821,766,.76)
+ surround()
+}
+function endSeat(t,close=0){
+ platform(t,16,true)
+ let z=1.31+.3*close
+ b(500-48*close,450+69*close,.087*sin(2.2*t),z)
+ rocker(t,0,0,1,0,1,1)
+ crescent(t,3,18+2*sin(t*4),.485,-.37,1)
+ e()
+ for(let j=0;j<6;j++){
+  let u=(t*.42+j*.18)%1
+  anise(482-120*u+51*sin(j+u),533-235*u,18*sin(PI*u),ivory)
+ }
+ surround()
+}
+function together(t){
+ waterSky(t)
+ cub(t,312,508,1.23,false,false,.1,.02,.94)
+ cub(t,688,508,1.23,true,true,.1,.01,.94)
+ waves(t,873);surround()
+}
+
+function countZero(t){
+ waterSky(t)
+ waves(t,616)
+ b(505,514+11*sin(3*t),-.09+.075*sin(2*t))
+ ticket(-6,28,2.62,'',3)
+ const z=[-187,-19,159]
+ for(let i=0;i<3;i++){
+  let h=z[i]
+  b(h,-33-(i===2?111+9*sin(t*7):0),i===2?.184:0)
+  for(let [f,w] of [[char,57],[brass(-96,-96,156,81),48],[cream,4]]){
+   C(0,0,58,94);stroke(f,w)
+  }
+  if(i===2){
+   woods(102,-40,112,-189,.66)
+   poly(rose,114,-190,253,-157,110,-99);stroke(roof,5)
+   star(162,-148,22,cream)
+   for(let j of [-1,1]){
+    dot(32*j,-74,28,ivory,char,5)
+    D(j*32+4,-74,16,char);D(j*32+8,-78,5,cream)
+   }
+   curve(brick,7,-31,-110,-76,-156,53,-160,34,-104)
+   Q(brick,5,76,-1,135,17,105,-76)
+   dot(105,-49,23,amber,char,5)
+   for(let k of [-1,1]){
+    Q(char,8,19*k,108,39*k,169,66*k,174)
+    oc(66*k,178,34,18,brick,char,5,-k*.18)
+   }
+  }
+  e()
+ }
+ e();surround()
+}
+function passenger(t,upper=0){
+ waterSky(t)
+ waves(t,upper?746:537)
+ b(512,526+26*sin(2*t),.065*sin(t*3))
+ if(!upper)c.scale(1,-1)
+ crescent(t,88,0,2,.13,0,sin(t*12)>.05)
+ e()
+ if(!upper)for(let j=0;j<16;j++)O(455+205*sin(t*2+j*13),557+21*j,95+39*sin(t*3+j),2.5,'#93e2dd8a')
+ if(upper)ticket(691,552,1.32,'III',3)
+ surround()
+}
+
+const captions=[
+ [0,'A story from the Repair Book','Half Fare'],
+ [3.4,'Window Twenty-one   ·   Noon','Five steps to Sixteen. Mind the chair.'],
+ [6.8,'The chair','I dream the sea has knees,'],
+ [9.2,'The chair','and one of them is ticklish.'],
+ [12.3,'On the left','On the third step,'],
+ [14.4,'On the left','the chair rolls over in its sleep'],
+ [17,'On the left','and I’m on the right.'],
+ [19.3,'The same step   ·   On the right','At Window 18 it turns over in its sleep'],
+ [22.5,'On the right','and my right knee buckles.'],
+ [25.1,'The chair','I brush the right knee,'],
+ [27.7,'The chair','and the sea giggles all the way to shore.'],
+ [31.6,'Once more   ·   On the right','I duck under the seat and come up on the left,'],
+ [35.2,'On the left   ·   now','spitting salt.'],
+ [37.5,'On the right   ·   now','I lend you my left knee till the tide goes out.'],
+ [41.4,'At the ferry   ·   The third zero','One! The moon’s a zero with its light on!'],
+ [45.2,'The third zero','Two! One on the gangplank, one in the water,'],
+ [48.6,'The third zero','and only one ticket between ’em!'],
+ [51.7,'The ferryman','Room for both if you make a quarter turn.'],
+ [55,'The moon','A quarter turn apiece, love,'],
+ [57.5,'The moon','and we’ll go half fare!'],
+ [60.1,'The moon in the water','You keep the ticket, love.'],
+ [62.6,'The moon in the water','I’ll turn on my side and be the boat.'],
+ [66.2,'The moon','I’ll fold it into a sail, love.'],
+ [68.7,'The moon','You catch the tide, I’ll catch the wind!'],
+ [72.4,'The boat','Set her down where I shine, little ones.'],
+ [75.8,'The boat','I’ll rock her the rest of the way.'],
+ [79.2,'Window Seventeen','Here’s your knee back.'],
+ [81.7,'Window Seventeen','Hold my hand while I try mine.'],
+ [85.8,'Window Sixteen','I wake up a rocking chair,'],
+ [89.1,'Window Sixteen','with the moon asleep in my lap.'],
+ [94,'Half Fare','With love from little pip']
+]
+const seconds=98
+function cue(t){
+ let k=captions.length-1
+ while(k>0&&captions[k][0]>t)k--
+ return captions[k]
+}
+function subtitle(t){
+ R(0,1000,1000,140,deep)
+ let [,who,q]=cue(t)
+ word(who,500,1049,28,honey,'Georgia','bold')
+ word(q,500,1104,q.length>49?28:q.length>46?30:q.length>44?32:q.length>38?36:q.length>32?40:45,milk,'Georgia','italic')
+ if(c.measureText(q).width>950)throw Error(q)
+}
+
+
+
+function movie(t){
+ const a=(l,h)=>at(t,l,h)
+ if(t<6.8)carry(.7*t,t<4.3?21:t<5.7?20:19)
+ else if(t<12.3)dreamSea(t)
+ else if(t<19.3)carry(.53*t,t<13.8?19:18,a(14.61,16.96))
+ else if(t<25.1)carry(13.2-.37*(t-19.3),18,a(19.8,22.31),a(22.42,23))
+ else if(t<31.6)dreamSea(t)
+ else if(t<35.2)carry(.45*t,18,a(31.7,34.5),1-a(33.9,35))
+ else if(t<37.5){talk(t,true,.66);lick(t,391,721,1.62)}
+ else if(t<41.4)talk(t,false,.32)
+ else if(t<45.2)countZero(t)
+ else if(t<48.6)stair(t)
+ else if(t<51.7)countZero(t)
+ else if(t<55)stair(t,.53*sin(3*t))
+ else if(t<60.1)passenger(t,1)
+ else if(t<62.6)passenger(t)
+ else if(t<79.2)voyage(t,a(62.84,66.8),a(72.5,75.6))
+ else if(t<85.8)together(t)
+ else endSeat(t,.65*a(89,93))
+}
+
+const rate=24000
+function foley(len,job){
+ let state=812711
+ const noise=()=>((state=state*16807%2147483647)/2147483647)*2-1
+ const data=new Float32Array(round(len*rate))
+ function add(t,len,f){
+  const j=round(t*rate)
+  for(let i=0;i<len*rate&&i+j<data.length;i++)data[i+j]+=f(i/rate)
+ }
+ function sweep(t,len=.6,g=.4,cut=.18){
+  let z=0,x=0
+  add(t,len,u=>{
+   z+=cut*(noise()-z);x+=cut*.25*(z-x)
+   return g*(z-x)*sin(PI*u/len)**2
+  })
+ }
+ function voice(t,len,f,g){
+  let phase=0
+  add(t,len,u=>{
+   const q=u/len
+   phase+=T*f(q)/rate
+   return g*sin(phase)*min(1,q*14)*min(1,(1-q)*10)
+  })
+ }
+ function knock(t,g=.85){
+  sweep(t,.21,.19,.25)
+  add(t,.22,u=>at(u,0,.002)*exp(-28*u)*g*(.28*sin(T*u*(246-228*u))+.14*noise()))
+ }
+ function paperAir(t){
+  for(let j=0;j<15;j++){
+   sweep(t+.23+.21*noise(),.066+.04*noise(),.33,.5+.37*noise())
+  }
+ }
+ job({sweep,knock,paperAir,voice,noise})
+ for(let j=3866;j<data.length;j++)data[j]+=.17*data[j-2474]+.079*data[j-3829]
+ return data
+}
+function surf(){
+ return foley(seconds,({sweep,knock,paperAir,voice,noise})=>{
+  function bubble(t,f){
+   voice(t,.103,x=>f*(.61+.73*x+noise()*.032),.12)
+   sweep(t,.13,.21,.41)
+  }
+  for(let n of [1.1,1.7,2.4,3.1,4.24,5.61,12.85,13.79,17,22.5,23,34.6,79.7,81,84]){
+   knock(n,.76);knock(n+.091,.28)
+  }
+  for(let n of [14.58,19.9,31.8,63]){
+   sweep(n,2.28,.5,.12)
+   voice(n+.32,1.3,x=>143+71*sin(x*5)+31*sin(x*49)+9*noise(),.064)
+   knock(n+2.2)
+  }
+  for(let n of [6.5,9,25,27,29,34.9,45,47,52.4,60,62.6,65.6,69.2,72,75,78,81,83]){
+   sweep(n,2.2,.39,.08);sweep(n+.53,1.53,.074,.63)
+   for(let j=0;j<7;j++)bubble(n+.28+j*.156+.08*noise(),616+222*noise())
+  }
+  for(let n of [9.3,27.4,28.5,30,41.42,45.25]){
+   for(let j=0;j<4;j++){
+    voice(n+j*.2,.17,x=>520+82*sin(x*5)+59*noise()+41*j,.063)
+    sweep(n+j*.2,.21,.12,.49)
+   }
+  }
+  for(let n of [41.43,48.7,55.7,66.3,67,68.8,69.2])paperAir(n)
+  for(let n=85.9;n<97;n+=1.43){
+   sweep(n,.65,.195,.152)
+   voice(n,.46,x=>168+31*sin(x*3)+9*noise()+29*cos(x*49),.039)
+  }
+  return
+ })
+}
+
+const posts=[0,3,14,19,35]
+const beats=[[24,28,34,56],[3,31,59],[10,14,42,48],[15,19,43,47],[3,31,59]]
+const sequence=Array.from({length:60},(_,i)=>i)
+const pair=(p,t)=>[(p-t+60)%60,60+(p+t)%60]
+const slips=posts.flatMap((p,i)=>beats[i].map(t=>({p,t,ends:pair(p,t)})))
+const vertices=[...new Set(slips.flatMap(d=>d.ends))]
+const pick=posts.flatMap((i,u)=>posts.slice(u+1).map(j=>[i,j]))
+const sets=pick.flatMap(m=>pick.map(a=>slips.filter(({p,t})=>!(t<30||t===59?m:a).includes(p)).map(s=>s.ends)))
+const lampName=n=>(n<60?'R':'B')+(n%60)
+function reach(edges,x=0){
+ let open=[x],seen=new Set(open)
+ for(let v of open)for(let [i,j] of edges)if(v===i||v===j){
+  let k=i===v?j:i
+  if(!seen.has(k)){seen.add(k);open.push(k)}
+ }
+ return open
+}
+
+const fresh=[[21,13],[19,37],[21,17],[16,40],[3,21],[16,50],[35,27],[35,53]]
+const extra=fresh.map(v=>pair(...v))
+const allV=Array.from(new Set(extra.flat()))
+const lamps=[...new Set(vertices.concat(allV))]
+const freshCount=b=>extra.map(([u,v])=>b[u]+b[v])
+
+
+// 0..8 stores an early/late pair in reading order.
+const range=n=>Array.from({length:n},(_,i)=>i)
+const names=['A','B','Chair','C','D','Moth','Moon']
+const orders=[[0,2,4,0,2,6],[0,2,4,0,5,1,3],[0,2,4,6,0,3,5]]
+const mod3=n=>((n%3)+3)%3
+const x=q=>Math.floor(q/3),y=q=>q%3
+const xy=(a,b)=>mod3(a)*3+mod3(b)
+const square=q=>''+x(q)+y(q)
+const turn=q=>xy(-y(q),x(q))
+const half=q=>turn(turn(q))
+const back=q=>turn(half(q))
+const sum=(...cards)=>xy(cards.reduce((s,v)=>s+x(v),0),cards.reduce((s,v)=>s+y(v),0))
+function strokes([a,b,c,d]){
+ return [[a,turn(b),half(c),back(d)],[half(a),half(b),half(c),half(d)],[a,half(b),turn(c),d,back(d)]]
+}
+function printSet(data){
+ const [a,b,c,d]=data,[h,m,l]=strokes(data).map(v=>sum(...v))
+ return [a,b,h,c,d,m,l]
+}
+const readers=range(6561).map(m=>printSet([floor(m/729),floor(m/81)%9,floor(m/9)%9,m%9]))
+function gales(game){
+ const n=orders[game].length
+ let rows=[[],...range(n).map(i=>[i])]
+ if(game===0)rows.push(...range(n).map(i=>[i,(i+1)%n]))
+ if(game===2)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)rows.push([i,j])
+ return rows
+}
+function showers(game,missing){
+ let drops=[[]]
+ orders[game].forEach((v,j)=>{
+  if(v&&!missing.includes(j))drops.push(...(game?[ [j] ]:drops.map(q=>q.concat(j))))
+ })
+ return drops
+}
+function sail(game,gone,wet,swipe,swap,start,step,all){
+ let p=orders[game].map((v,i)=>({i,d:v-Number(wet.includes(i)),q:i===swipe?swap:all[i]})).filter(row=>!gone.includes(row.i))
+ const n=p.length
+ return p.map((_,k)=>p[(n+start+step*k)%n])
+}
+function makeIndex(game){
+ const seen=new Map(),n=orders[game].length
+ for(let gone of gales(game))for(let wet of showers(game,gone))for(let start=0;start<n-gone.length;start++)for(let step of [-1,1]){
+  const p=sail(game,gone,wet,-1,0,start,step,[])
+  const key=p.map(v=>v.d).join('')
+  if(seen.has(key))throw Error('These names have two readings')
+  seen.set(key,{ids:p.map(v=>v.i),gone,wet})
+ }
+ return seen
+}
+const indexes=orders.map((v,g)=>makeIndex(g))
+function readDots(game,dots){
+ const result=indexes[game].get(dots.join(''))
+ if(!result)throw Error('No such crossing')
+ return result
+}
+function readPairs(game,ids,arrivals){
+ const possible=readers.filter(row=>{
+  let bad=0
+  for(let i=0;i<ids.length;i++)if(row[ids[i]]!==arrivals[i]&&++bad>Number(game===1))return false
+  return true
+ })
+ if(possible.length!==1)throw Error('The book is undecided')
+ const row=possible[0]
+ return {row,wrong:ids.filter((j,i)=>row[j]!==arrivals[i])}
+}
+
+
+// Reconstruct a possible setting of each component. A fixed old sum is
+// enough. The individual lamps on that edge need not be fixed.
+function lighting(edges){
+ const adj=range(120).map(()=>[])
+ for(const [x,y,n] of edges){
+  adj[x].push([y,n]);adj[y].push([x,n])
+ }
+ const state=new Map()
+ function trial(root,value){
+  const on=new Map([[root,value]])
+  for(let [x,u] of on)for(let [y,total] of adj[x]){
+   const v=total-u
+   if(v<0||v>1||(on.has(y)&&on.get(y)!==v))return null
+   on.set(y,v)
+  }
+  return on
+ }
+ for(let i=0;i<120;i++)if(adj[i].length&&!state.has(i)){
+  const attempt=trial(i,0)||trial(i,1)
+  if(!attempt)return null
+  for(let [x,v] of attempt)state.set(x,v)
+ }
+ return state
+}
+const inked=extra
+const atHome=({t})=>t<30||t===59
+const pairings=posts.flatMap(m=>posts.map(a=>[m,a]))
+function pencilBack(book,extra){
+ const certain=inked.map(([x,y],i)=>[x,y,extra[i]])
+ const checks=[]
+ for(let [m,a] of pairings){
+  const edges=certain.slice()
+  slips.forEach((sl,i)=>{if(sl.p!==(atHome(sl)?m:a))edges.push([...sl.ends,book[i]])})
+  const state=lighting(edges)
+  if(!state)continue
+  const truth=slips.map(({ends:[i,j]})=>state.get(i)+state.get(j))
+  const value=state.get(0)+state.get(62)
+  if(checks.length&&(value!==checks[0].value||truth.some((x,j)=>x!==checks[0].truth[j])))throw Error('Two accounts disagree')
+  checks.push({m,a,truth,value})
+ }
+ if(!checks.length)throw Error('No matching day')
+ return {...checks[0],checks}
+}
+
+function stationDay(k){
+ const bright=i=>k===1?Number(i<60):Number(([ [0,8,26,32,62,84,116],[],[4,62,94],[94],[] ])[k].includes(i))
+ const count=([i,j])=>bright(i)+bright(j)
+ const truth=slips.map(row=>count(row.ends))
+ const book=k<2?slips.map(({p,t})=>((p===19&&t===15)||(p===35&&t===31))?0:1):
+ k===4?truth:[...['001101210010021011','001000000001000001'][k-2]].map(Number)
+ const data=range(4).map(i=>xy(count(extra[2*i]),count(extra[2*i+1])))
+ return {truth,book,data}
+}
+const asEight=row=>[0,1,3,4].flatMap(i=>[x(row[i]),y(row[i])])
+
+
+const checked=['Chair','Moth','Moon']
+const ways=[[0,1,2,3],[2,2,2,2],[0,2,1,0,3]]
+const facing=['Stay','Right','Half','Left']
+const keyOf=q=>[1,2,0][q]
+function dial(data,g,j){
+ waterSky(5)
+ let orig=data[min(3,j)],step=ways[g][j],mark=strokes(data)[g][j]
+ join(125,63,750,104,32,flow(122,71,5,95),honey,4)
+ word(checked[g]+'     ·     '+(j===4?'D again':'ABCD'[j])+'     ·     '+facing[step],500,133,52,cream,'Georgia','bold')
+ b(500,495)
+ dot(0,0,311,brass(-298,-173,576,349),char,7)
+ dot(0,0,292,flow(-273,-261,522,481),cream,4)
+ for(let k=0;k<40;k++)rivet(283*cos(T*k/40),283*sin(T*k/40),1.04)
+ for(let q=0;q<9;q++){
+  let u=(keyOf(x(q))-1)*126,v=(keyOf(y(q))-1)*126
+  join(u-59,v-59,118,118,17,mark===q?brick:q===orig?lemon:ivory,roof,4)
+  if(q===orig)star(u-39,v-37,14,q===mark?lemon:brick)
+  word(square(q),u,v+18,51,q===mark?ivory:seaInk,'Georgia','bold')
+ }
+ for(let k=0;k<4;k++){
+  b(0,0,k*PI/2)
+  const f=k<step?lemon:'#ffd78d55'
+  A(0,0,237,-.624*PI,-.376*PI,f,8)
+  poly(f,112,-202,67,-204,83,-237)
+  e()
+ }
+ e()
+ for(let k of [-1,1])star(162+676*(k===1),494,39,cream,k*.18)
+ join(90,821,820,104,19,grad(19,823,7,945,butter,ivory,amber),char,5)
+ word(strokes(data)[g].map(square).join(' + ')+' = '+square(sum(...strokes(data)[g])),500,892,g===2?44:52,roof,'Georgia','bold')
+ surround()
+}
+function passage(p,fix=null,missing=[]){
+ waterSky(4)
+ const n=p.length,open=Boolean(fix)
+ for(let w of [[char,22],[amber,13],[cream,3]]){C(500,502,348);stroke(...w)}
+ for(let j=0;j<35;j++)dot(500+348*cos(j*T/35),502+348*sin(j*T/35),9,honey,crust,3)
+ if(!open){
+  b(500,470,-.1,.82)
+  rocker(0,0,0,1,.05,0,0)
+  e()
+ }else{
+  join(288,390,424,214,39,flow(410,392,5,228),honey,4)
+  word(missing.length?'Off the string':'All aboard',500,452,40,cream,'Georgia')
+  word(missing.map(j=>names[j]).join(' + ')||'★',500,537,48,honey,'Georgia','bold')
+ }
+ p.forEach(({d,q},i)=>{
+  const u=i*T/n
+  b(500+349*sin(u),503-349*cos(u),.04*sin(4*u))
+  const k=open?fix.ids[i]:null,changed=open&&fix.row[k]!==q
+  join(-120,-100,240,198,22,grad(-97,-97,117,91,butter,ivory,cream),char,6)
+  join(-111,-91,222,180,18,'#fff5a012',changed?brick:copper,changed?6:2)
+  if(i===0)star(-87,-65,19,brick)
+  if(open)word(names[k],0,-45,37,changed?brick:pine,'Georgia','bold')
+  else word(d+'',0,-47,41,pine,'Georgia','bold')
+  word(square(open?fix.row[k]:q),0,25,64,changed?brick:seaInk,'Georgia','bold')
+  if(!d)L(amber,4,-12,61,12,61)
+  for(let j=0;j<d;j++)dot((j-(d-1)/2)*31,60,13,grass,pine,3)
+  e()
+ })
+ surround()
+}
+function ledger(book,truth,value){
+ waterSky(1)
+ const col=['#ffdf92','#fff2c9']
+ join(86,90,828,820,21,brass(105,144,393,85),char,7)
+ join(108,111,784,778,13,grad(0,99,0,892,cream,ivory,butter),roof,3)
+ word('The keeper’s book',500,197,64,roof,'Georgia','italic')
+ for(let j=0;j<2;j++){
+  const u=145+j*382
+  word('Place      Ink      Light',u+159,268,33,pine,'Georgia','bold')
+  for(let k=0;k<9;k++){
+   const i=9*j+k,v=326+58*k,row=slips[i]
+   const bad=book[i]!==truth[i]
+   join(u-12,v-41,349,55,9,bad?brick:col[k%2],'#b878373c',1.6)
+   word(row.p+'/'+row.t,u+56,v,36,bad?ivory:deep,'Georgia')
+   word(book[i]+'',u+184,v,39,bad?milk:deep,'Georgia')
+   word(truth[i]+'',u+286,v,39,bad?lemon:pine,'Georgia','bold')
+   if(bad)L(amber,4,u+170,v-3,u+200,v-26)
+  }
+ }
+ word('At One     ·     '+['No lights','One light','Two lights'][value],500,868,48,roof,'Georgia','bold')
+ surround()
+}
+
+{
+ const id=k=>document.getElementById(k)
+ const put=(k,s)=>{if(id(k).textContent!==s)id(k).textContent=s}
+ const press=(k,on)=>id(k).setAttribute('aria-pressed',String(on))
+ const get=k=>id(k).valueAsNumber
+ const tabs=['story','game','more','after']
+ let mode=0,t=0,playing=false,device,node,gain,raf,serial=0
+ const duration=()=>seconds
+
+ const now=()=>performance.now()/1000
+ function note(title,head,desc){
+  put('smallTitle',title);put('headline',head);stage.setAttribute('aria-label',desc+'. '+head)
+ }
+ function showFilm(){
+  movie(t)
+  const [,who,q]=cue(t)
+  note(who,q.trim()||'Tap   ·   tap      ·      tap',describe(t))
+  put('go',playing?'Pause':t===0?'Play':t>=seconds?'Replay':'Resume')
+  put('elapsed',t.toFixed(1)+' / 98 s');id('time').value=t
+ }
+ function hush(){
+  ++serial
+  cancelAnimationFrame(raf)
+  if(node){node.stop();node.disconnect();gain.disconnect();node=null}
+  playing=false
+ }
+ async function run(){
+
+  if(playing){hush();showFilm();return}
+  const tag=++serial
+  if(t>=duration())t=0
+  playing=true;showFilm()
+  put('warning','')
+  let now=()=>performance.now()/1000
+  try{
+   device??=new AudioContext()
+   await device.resume()
+   if(tag!==serial)return
+   const buf=device.createBuffer(1,duration()*rate,rate)
+   buf.copyToChannel(surf(),0)
+   node=device.createBufferSource();node.buffer=buf
+   gain=device.createGain();gain.gain.value=Number(id('sound').checked)
+   node.connect(gain);gain.connect(device.destination)
+   node.start(0,t)
+   now=()=>device.currentTime
+  }catch{
+   if(tag!==serial)return
+   put('warning','The sound is unavailable. Follow the pictures instead.')
+  }
+  const origin=now()-t
+  function tick(){
+   if(tag!==serial)return
+   t=min(duration(),max(0,now()-origin))
+   if(t>=duration())hush()
+   else raf=requestAnimationFrame(tick)
+   showFilm()
+  }
+  tick()
+ }
+
+ function stop(){hush()}
+ function seek(v){stop();;t=v;showFilm()}
+
+
+
+ function describe(t){
+  if(t<6.8)return 'Two little foxes carry a sleeping red chair'
+  if(t<12.3||t>=25.1&&t<31.6)return 'Two knees rise out of the sea and giggle'
+  if(t<35.2)return 'The chair turns a somersault. The foxes change places'
+  if(t<41.4)return 'The two children speak in turn'
+  if(t<45.2||t>=48.6&&t<51.7)return 'The third zero on the ticket flies a little red flag'
+  if(t<55)return 'The moon steps onto a gangplank carrying one ticket. Her reflection looks up at her'
+  if(t<62.6)return 'Two crescents, one in the sky and one in the water'
+  if(t<79.2)return 'The reflection turns into a boat with a ticket for a sail. She carries the sleeping chair'
+  if(t<85.8)return 'The foxes take each other by the paw'
+  return 'A rocking chair holds a sleeping crescent at Window Sixteen'
+ }
+ const on=(key,f)=>id(key).onclick=f
+ function menu(k,values,sel=0){
+  const field=id(k)
+  field.replaceChildren(...values.map((v,i)=>new Option(v,String(i))))
+  field.selectedIndex=sel
+ }
+ const ix=k=>id(k).selectedIndex
+ const roster=a=>a.map(i=>names[i]).join(' + ')||'None'
+ const asText=data=>data.map((q,i)=>'ABCD'[i]+' '+square(q)).join('    ·    ')
+ const titles=['Smooth','Dimple','Moon','Oar','All dark','My four pairs']
+ const pickOne=arr=>floor(Math.random()*arr.length)
+ const datum=i=>i===5?mine.slice():stationDay(i).data
+ let mine=stationDay(0).data,g=2,j=4
+ function stamps(){
+  dial(mine,g,j)
+  for(let i=0;i<4;i++){
+   put('kid'+i,'ABCD'[i]+' '+square(mine[i]))
+   id('kid'+i).setAttribute('aria-label','Change '+id('kid'+i).textContent)
+  }
+  checked.forEach((v,i)=>press('check'+i,g===i))
+  const out=strokes(mine)[g]
+  const a=facing[ways[g][j]],kid=j===4?'D again':'ABCD'[j]
+  const guides=ways[g].map((k,i)=>(i===4?'D again':'ABCD'[i])+' '+facing[k].toLowerCase()).join(' · ')
+  put('actions',guides+'. '+checked[g]+' gets '+square(sum(...out))+'.')
+  note(checked[g]+'   ·   '+(j+1)+' of '+out.length,kid+'   ·   '+square(mine[min(3,j)])+'   →   '+a.toLowerCase()+'   →   '+square(out[j]),'A three by three dial. '+out.map(square).join(' plus ')+' gives '+square(sum(...out)))
+ }
+ for(let i=0;i<4;i++){
+  let btn=document.createElement('button')
+  btn.id='kid'+i;id('pairs').append(btn)
+  btn.onclick=()=>{mine[i]=(mine[i]+1)%9;j=i;stamps()}
+ }
+ checked.forEach((v,i)=>{
+  let btn=document.createElement('button')
+  btn.id='check'+i;btn.textContent=v;id('who').append(btn)
+  btn.onclick=()=>{g=i;j=0;stamps()}
+ })
+ function jump(d){j=(j+d+ways[g].length)%ways[g].length;stamps()}
+ on('prev',()=>jump(-1));on('next',()=>jump(1))
+ on('resetStamp',()=>{mine=stationDay(0).data;g=2;j=4;stamps()})
+ menu('cast',titles);menu('which',titles.slice(0,-1))
+ const variation=()=>ix('fare')
+ let start=1,step=-1,isRead=false
+ function lost(){return gales(variation())[ix('wind')]}
+ function wet(){return showers(variation(),lost())[ix('rain')]}
+ function available(){return [-1,...range(orders[variation()].length).filter(i=>!lost().includes(i))]}
+ function ink(){return variation()===1?available()[ix('blot')]:-1}
+ function arrange(drops=[],b=-1,write=0){
+  const choices=showers(variation(),lost())
+  menu('rain',choices.map(roster),max(0,choices.findIndex(v=>String(v)===String(drops))))
+  id('edit').hidden=variation()!==1
+  menu('blot',available().map(v=>v===-1?'None':names[v]),max(0,available().indexOf(b)))
+  menu('sub',range(9).map(square),write)
+ }
+ function deal(game=1,cast=0,first=false){
+  id('cast').selectedIndex=cast;id('fare').selectedIndex=game
+  menu('wind',gales(game).map(roster),first?2:0)
+  start=first?1:0;step=first?-1:1
+  if(first)arrange([6],5,1)
+  else arrange()
+  isRead=false
+ }
+ function crossing(subject=ix('cast')){
+  const game=variation(),all=printSet(datum(subject))
+  const p=sail(game,lost(),wet(),ink(),ix('sub'),start,step,all)
+  const {ids,gone,wet:rain}=readDots(game,p.map(a=>a.d))
+  const {row,wrong}=readPairs(game,ids,p.map(a=>a.q))
+  return {p,fix:{ids,gone,rain,row,wrong}}
+ }
+ function showCrossing(){
+  const game=variation(),{p,fix}=crossing()
+  const {ids,gone,rain,row,wrong}=fix
+  passage(p,isRead?fix:null,gone)
+  const rule=[
+   'Lose up to two neighbours. Each survivor may lose a dot.',
+   'Lose one ticket, wash one dot away, replace one surviving pair. Any, all or none.',
+   'Lose any two tickets and wash one dot away. Smaller storms welcome.'
+  ][game]
+  put('rules',rule+' Start with '+names.slice(0,orders[game].length).join(' ')+' on '+orders[game].join(' ')+'.')
+  id('sub').disabled=ink()<0
+  put('repair',isRead?'Hide names':'Read the string')
+  const d=p.map(v=>v.d).join(' '),pairs=p.map(v=>square(v.q)).join(' ')
+  const order=ids.map(v=>names[v]).join(' · ')
+  put('shown','From the star, clockwise. Dots   '+d+'. Pairs   '+pairs+'.')
+  let a='Gone   '+roster(gone)+'.   Wet   '+roster(rain)+'. '
+  if(wrong.length){
+   const w=wrong[0]
+   a+=names[w]+' had '+square(p[ids.indexOf(w)].q)+'. Restore '+square(row[w])+'. '
+  }else if(game===1)a+='No pair changed. '
+  const outcome=asText([row[0],row[1],row[3],row[4]])
+  put('got',isRead?a+outcome:'')
+  note(isRead?'The names from the star':'The bend   ·   '+titles[ix('cast')],isRead?order:'Who is under the star?',isRead?order+'. '+a+outcome:'Dots '+d+'. Pairs '+pairs)
+ }
+ function resetRead(){isRead=false;showCrossing()}
+ on('example',()=>{deal(1,0,true);resetRead()})
+ on('repair',()=>{isRead=!isRead;showCrossing()})
+ on('spin',()=>{start=(start+1)%crossing().p.length;showCrossing()})
+ on('flip',()=>{step*=-1;showCrossing()})
+ on('shuffle',()=>{
+  const game=variation()
+  id('wind').selectedIndex=pickOne(gales(game))
+  const drops=showers(game,lost()),all=available()
+  arrange(drops[pickOne(drops)],all[pickOne(all)],pickOne(range(9)))
+  step=Math.random()<.5?-1:1;start=pickOne(all.slice(1))
+  id('weather').open=false;resetRead()
+ })
+ id('fare').onchange=()=>{deal(variation(),ix('cast'));resetRead()}
+ id('wind').onchange=()=>{arrange();resetRead()}
+ for(let k of ['rain','blot','sub','cast'])id(k).onchange=resetRead
+ function books(){
+  const v=ix('which')
+  const {book}=stationDay(v)
+  const {fix:{row}}=crossing(v)
+  const answer=pencilBack(book,asEight(row))
+  const {truth,value,checks}=answer
+  ledger(book,truth,value)
+  let repair=[],full=[]
+  slips.forEach(({p,t},i)=>{
+   full.push(p+'/'+t+'     '+book[i]+'   →   '+truth[i])
+   if(book[i]!==truth[i])repair.push(p+'/'+t+' to '+truth[i])
+  })
+  put('storyLine','Back from the ferry. '+asText([row[0],row[1],row[3],row[4]])+'. '+['The two zeroes are right.','Same old book. Two different zeroes.','The third zero raises the flag.','Three zeroes again. The flag stays down.','All lamps out.'][v])
+  put('longPage','Window / beat     Ink   →   Light\n'+full.join('\n'))
+  const msg=repair.length?'Change '+repair.join(', ')+'.':'Keep the whole page.'
+  put('mend',msg)
+  put('doubt',checks.length===1?'The only possible places for trouble are '+checks[0].m+' at home and '+checks[0].a+' in the afternoon.':checks.length+' pairs of places could have had trouble. All give the same answers.')
+  note('The keeper’s book   ·   '+titles[v],['No lights','One light','Two lights'][value]+' at One.',msg)
+ }
+ function select(k){
+  stop();mode=k
+  tabs.forEach((v,i)=>press(v,i===mode))
+  ;['film','stamps','ferry','station'].forEach((v,i)=>id(v).hidden=i!==mode)
+  if(k===3){
+   id('independent').hidden=ix('cast')!==5
+   id('which').selectedIndex=ix('cast')===5?0:ix('cast')
+   isRead=false
+  }
+  ;[showFilm,stamps,showCrossing,books][mode]()
+ }
+ id('which').onchange=()=>{id('independent').hidden=true;isRead=false;books()}
+ on('again',()=>{id('cast').selectedIndex=ix('which');isRead=true;select(2)})
+ on('take',()=>{mine=datum(ix('which'));j=0;select(1)})
+ on('use',()=>{id('cast').selectedIndex=5;isRead=false;select(2)})
+ id('sound').onchange=()=>{if(node)gain.gain.value=Number(id('sound').checked)}
+ on('go',run);on('reset',()=>seek(0))
+ id('time').oninput=()=>seek(get('time'))
+ on('knee',()=>seek(12.3));on('moon',()=>seek(45.2));on('hand',()=>seek(79.2))
+ tabs.forEach((v,i)=>on(v,()=>select(i)))
+ deal(1,0,true);select(0)
+}
+
+
+})();</script>
+</body>
+</html>

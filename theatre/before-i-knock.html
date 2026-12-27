@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-qRl4lMUY1Vvp0eHKhmPeM0YO1xR2qSBOZCYRA/0QPm8='; style-src 'sha256-jGtOdvxjUnxCqSbB+rj1zm0iyU3zTx/W9Tan9OhtnJg=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before I Knock · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#12263c;--gold:#ffe192;--milk:#fff1cc;--foam:#ffcf94;--line:#ad9a71}
+body{margin:0 auto;max-width:1350px;min-height:100vh;padding:0 4vw;color:var(--milk);font:18px/1.35 Georgia,serif;background:radial-gradient(ellipse at 23% 34%,#264a4d,#16283d 57%,#10162d)}
+header,footer,nav,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0 10px;border-bottom:3px double var(--line)}
+header p{width:22%}.right{text-align:right}
+h1,h2{font-weight:400;line-height:1.07;margin:0}
+h1{color:var(--milk);font-size:clamp(2rem,3.5vw,3.5rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.7rem,2.3vw,2.4rem);color:var(--gold);letter-spacing:-.02em}
+.small,footer,nav,#smallTitle,label,output,summary,button{font-family:system-ui,sans-serif}
+.small,footer,#smallTitle,label{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--foam);font-weight:650}
+p{margin:.9rem 0}
+b{color:var(--gold)}
+nav{justify-content:center;margin:14px auto 20px}
+button{color:var(--milk);border:1px solid #e2c281a1;background:#153855;cursor:pointer;min-height:45px;padding:9px 10px;line-height:1.18;font-size:.96rem;font-weight:580;border-radius:6px}
+button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+nav button{width:165px}
+.pair{gap:6px;margin:.5rem 0 .78rem}
+.pair button{flex:1}
+button.red{background:#ad283a;color:white;border-color:#fc9679}
+.text{color:var(--gold);border:none;background:none;padding-left:3px}
+.layout{display:grid;grid-template-columns:minmax(0,min(105vh,886px)) minmax(312px,360px);justify-content:center;gap:clamp(28px,3.2vw,61px);align-items:start}
+canvas{display:block;width:100%;height:auto;box-shadow:0 14px 28px #02132170;border-radius:2.5%}
+.bar{display:block;text-align:center;margin:1rem 0}
+#headline{font-size:clamp(1.17rem,1.85vw,1.85rem);font-style:italic;display:block;margin:.36rem 0 0;min-height:2.7em}
+#smallTitle{display:block;color:var(--gold)}
+input[type=range]{accent-color:var(--gold);min-width:0;width:100%;margin:0;cursor:pointer;height:30px}
+output{font-size:.95rem;font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
+.aside{font-size:1rem;line-height:1.35;margin:.7rem 0;color:#ffefca}
+details{margin-top:.54rem;padding:.55rem 0}
+summary{color:var(--foam);font-size:.92rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin:1.42rem 0 0;padding:1rem 0 1.5rem}
+@media(max-width:870px){
+ body{padding:0 4vw;max-width:690px;font-size:17px}
+ header{padding:1rem 0;display:block;text-align:center}
+ .small{width:100%;margin:0 0 .4rem;font-size:.58rem}
+ .right{display:none}
+ .layout{display:block}
+ nav{gap:6px;margin:12px auto}
+ nav button{flex:1;width:auto;min-width:0}
+ button{font-size:.87rem;padding:8px 4px}
+ .bar{margin:.8rem 0}
+ footer{font-size:.55rem}
+}
+[hidden]{display:none!important}
+section{align-self:start;padding-bottom:1rem}
+.row{display:flex;gap:8px;align-items:center;margin:.6em 0 .5em}
+.row input{flex:1}
+.row label{width:auto}
+.row output{white-space:nowrap}
+@media(max-width:870px){
+ .scene{max-width:min(92vh,100%);margin:0 auto}
+ #headline{font-size:1.18rem;margin-bottom:0;min-height:0}
+ nav button{font-size:.81rem}
+}
+@media(max-width:360px){.row label{letter-spacing:.07em}}
+@media(min-width:871px){.scene{position:sticky;top:1rem}}
+@media(max-width:420px){nav button{padding:7px 0;font-size:.78rem}nav{gap:4px}.pair button{font-size:.8rem}}
+.wide,select,input[type=text]{width:100%;margin:.28rem 0 .55rem}
+select,input[type=text]{font:1rem/1.45 system-ui;background:var(--milk);color:var(--ink);border:2px solid #e1bb69;padding:9px;border-radius:5px}
+#elapsed{min-width:6.6em}
+#heading{margin:.1rem 0 .85rem}
+#fulltext,.aside{line-height:1.39}
+#fulltext p{margin:.67rem 0}
+#headline{line-height:1.2}
+
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.65rem 0}
+#stage{cursor:pointer}
+@media(max-width:396px){nav #pockets{flex-grow:1.35}}
+
+.answer,.note{font-size:.97rem;margin:.82rem 0;color:#ffe79f}
+.note{color:#97ddd5}
+.answer:empty{display:none}
+#effects{color:#9ee6dc;border-color:#82d9cb87;background:#121f3a;margin-top:1.1rem}
+#script p{font-size:.97rem}
+#leaf{min-width:0}
+#clock output{min-width:5.7em}
+#clock label{display:block;margin-top:1em}
+#stage[data-static=yes]{cursor:default}
+#stage[data-mark=yes]{cursor:crosshair}
+@media(max-width:480px){.small{font-size:.63rem}.aside{font-size:.97rem}h1{font-size:1.95rem}h2{font-size:1.48rem}footer{letter-spacing:.08em}}
+@media(max-width:370px){nav button{font-size:.7rem}nav #pockets{flex-grow:1}h1{font-size:1.78rem}}
+
+#rhythm,#holes{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:.8rem 0}
+#holes{grid-template-columns:repeat(14,1fr)}
+#rhythm button,#holes button{padding:10px 1px}
+#rhythm [data-now=yes]{background:var(--gold);color:var(--ink)}
+#shoes button{font-size:.87rem;padding:7px 2px}
+#under{text-align:center;font-size:1rem}
+#under h2{font-size:1.32rem}
+#under p{margin:.45rem 0}
+#game p{font-size:1rem;margin:.52rem 0}
+#game h3{font-size:1.12rem;font-weight:400;color:var(--gold);margin-bottom:.5rem}
+#game summary{color:#ffe9ac}
+#game .pair{margin:.36rem 0 .73rem}
+#trains,#partners{font-size:1rem;font-family:monospace;line-height:1.5}
+#partners div,#trains div{padding:.4rem 0;border-top:1px solid #fed37550}
+#partners div{display:flex;justify-content:space-between;gap:.6rem}
+#result{color:#a9ece0}
+#headline[data-waves=yes]{font:clamp(1rem,2vw,1.45rem)/1.4 monospace;letter-spacing:.025em;min-height:0}
+select{max-width:100%}
+@media(max-width:1150px){#holes{grid-template-columns:repeat(7,1fr)}}
+@media(max-height:860px){.scene:has(#under:not([hidden])){position:static}}
+@media(max-width:870px){#under{margin-bottom:1rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<header><p class="small">The Repair Book &nbsp; · &nbsp; 192</p><h1>Before I Knock</h1><p class="small right">At the green door</p></header>
+<nav aria-label="At the door"><button id="book">Story</button><button id="steps">Footsteps</button><button id="rail">Railway</button></nav>
+<main class="layout">
+<div class="scene">
+<canvas id="stage" width="1280" height="800" role="img">At the green door, a child in red wellies with a little dog.</canvas>
+<div class="bar"><span id="smallTitle"></span><span id="headline" aria-live="polite"></span></div>
+<div id="under" hidden>
+<h2>Seven windows</h2>
+<p>How few can you leave open and still win all four games? Tap to cover or uncover a window. You can ask about the gold ones.</p>
+<div id="holes"></div>
+<div class="pair"><button id="fill">Open all</button><button id="clear">Cover all</button><button id="seven">Show seven</button></div>
+<p class="note" id="pass" aria-live="polite"></p>
+</div>
+</div>
+<section id="panel">
+<div id="read">
+<h2 id="chapter"></h2>
+<p class="aside" id="setting"></p>
+<div class="pair"><button id="back">Back</button><button id="forward" class="red">Begin</button></div>
+<div class="row"><input id="leaf" type="range" aria-label="Page" min="1" max="13" value="1"><output for="leaf" id="folio"></output></div>
+<div class="pair"><button id="auto">Turn for me</button><button id="motion">Hold still</button></div>
+<button id="make" class="wide">Try the footsteps</button>
+<details><summary>Read the whole story</summary><div id="script"></div></details>
+</div>
+<div id="walk" hidden>
+<h2>Who’s there?</h2>
+<p class="aside">Tap a step to change it. Choose a pair of feet. Play the steps yourself, or close your eyes and ask a friend to pick the feet in secret.</p>
+<div id="rhythm"></div>
+<p class="note">L for left, R for right. A dot means listen, a star means jump. When the dog listens he sniffs.</p>
+<div class="triple" id="shoes"></div>
+<div class="pair"><button id="try" class="red">Play aloud</button><button id="silent">Show quietly</button></div>
+<div class="pair"><button id="reset">Tavi’s steps</button><button id="dog">Dog’s steps</button></div>
+<p id="heard" class="answer" aria-live="polite"></p>
+</div>
+<div id="game" hidden>
+<label for="variant">Choose the rules</label>
+<select id="variant"></select>
+<p class="aside" id="rules"></p>
+<details><summary>How to ask</summary>
+<p>Someone is waving a string of connecting train tickets. One gesture can go missing, change or slip in anywhere along the journey. You see the waves without breaks.</p>
+<p>Find the first ticket on the board. Remember their day and route. The passenger answers truthfully about their <b>dry</b> ticket. Pick a gold place and ask if it holds a left sleeve (L), a right sleeve (R), a tea towel (T) or anything at all. The dot after a ticket ends means sky. All four answers there are no.</p>
+<p>Each ending below lists tickets the waves alone can’t tell apart. Your questions must separate them within every row, whichever ending comes. Other endings settle themselves. A journey that stops can be read to the last ticket.</p>
+<p>These 164 files are a selection. For every strip that fails anywhere on the railway, at least one file here catches it in that game.</p>
+</details>
+<div class="pair"><button id="prev">Previous</button><button id="next">Next</button></div>
+<p id="count" class="note"></p>
+<button id="fail" class="wide" hidden>Find a file I can’t solve</button>
+<label for="ask" id="prompt">First question</label>
+<select id="ask"></select>
+<div class="pair"><button id="check" class="red">Test it</button><button id="hint">Find one</button></div>
+<div id="result" aria-live="polite"></div>
+<details id="routes"><summary>Read the dry tickets</summary><div id="trains"></div></details>
+<h3>Possible endings</h3>
+<div id="partners"></div>
+</div>
+<button id="effects" class="wide">Sound off</button>
+</section></main><footer><span>Little pip &amp; company</span><span>For Fold</span></footer>
+
+<script>(() => {
+'use strict'
+const surface=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const stage=document.getElementById('stage')
+'use strict'
+const {PI,sin,cos,max,min,exp,hypot}=Math,T=PI*2,S=stage.width/1000
+const night='#102537',pink='#f88e7a',gold='#ffda62'
+let c=stage.getContext('2d')
+c.lineCap='round';c.lineJoin='round'
+let seed=1
+const r=()=>((seed=(seed*16807)%2147483647)/2147483647)
+const clamp=x=>max(0,min(1,x))
+function b(x=0,y=0,a=0,s=1,o=1){c.save();c.translate(x,y);if(a)c.rotate(a);if(s!==1)c.scale(s,s);if(o!==1)c.globalAlpha*=clamp(o)}
+const e=()=>c.restore()
+function fill(f){c.fillStyle=f;c.fill()}
+function stroke(f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function R(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function C(x,y,u,v=u,a=0){c.beginPath();c.ellipse(x,y,u,v,a,0,T)}
+function O(x,y,u,v,f,a=0){C(x,y,u,v,a);fill(f)}
+function D(x,y,s,f){O(x,y,s,s,f)}
+function ring(x,y,s,f,w){C(x,y,s);stroke(f,w)}
+function A(x,y,s,dh,dw,f,w){c.beginPath();c.arc(x,y,s,dh,dw);stroke(f,w)}
+function P(...a){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])}
+function poly(f,...a){P(...a);c.closePath();fill(f)}
+function L(f,w,...a){P(...a);stroke(f,w)}
+function Q(f,w,x,y,u,v,p,q){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,p,q);stroke(f,w)}
+function curve(f,w,x,y,...a){c.beginPath();c.moveTo(x,y);c.bezierCurveTo(...a);stroke(f,w)}
+function blend(g,a){a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function grad(x,y,u,v,...a){return blend(c.createLinearGradient(x,y,u,v),a)}
+function light(x,y,z,...a){return blend(c.createRadialGradient(x,y,0,x,y,z),a)}
+function anise(x,y,size,col=gold){
+ b(x,y,.09,size);poly(col,0,-1,.14,-.18,.72,0,.14,.16,0,1,-.15,.15,-.72,0,-.16,-.11);e()
+}
+
+function box(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);fill(f)}
+const red='#e3422a',ink='#132338',milk='#fffae8',clay='#782f2b',copper='#bb612b',cream='#ffecbb',maple='#e4a347',scarlet='#ca392b'
+const {abs,round}=Math
+function oc(x,y,u,v,f,l,w,a=0){O(x,y,u,v,f,a);stroke(l,w)}
+function dot(x,y,u,f,l,w){D(x,y,u,f);stroke(l,w)}
+function word(v,x,y,w,f,family='Georgia',bold='',align='center'){
+ c.fillStyle=f;c.font=bold+' '+w+'px '+family;c.textAlign=align;c.fillText(v,x,y)
+}
+function join(x,y,w,h,rad,f,g,z=2){box(x,y,w,h,rad,f);stroke(g,z)}
+function star(x,y,s,f,a=.01){
+ b(x,y,a,s);c.beginPath()
+ for(let j=0;j<10;j++){let h=(j*PI/5)-PI/2,l=j%2?.46:1;c.lineTo(l*cos(h),l*sin(h))}
+ c.closePath();fill(f);e()
+}
+
+function shape(spec,f,out,w){
+ const p=new Path2D(spec)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(out){c.lineWidth=w;c.strokeStyle=out;c.stroke(p)}
+}
+
+function layer(w,h,q,paint){
+ const im=surface(round(w*q),round(h*q))
+ const saved=c;c=im.getContext('2d');c.lineJoin=c.lineCap='round';c.scale(q,q)
+ paint();c=saved
+ return im
+}
+
+const {atan2,sqrt,floor}=Math
+function ease(x){return clamp(x)*clamp(x)*(3-2*clamp(x))}
+const at=(v,l,h)=>ease((v-l)/(h-l))
+const mix=(v,w,a)=>v+(w-v)*a
+const soft='#ffeed3',honey='#fec854',coral='#fe815c',coal='#1e1834'
+
+
+const dim='#1d274a',skyblue='#367d91',sea='#143e59',teal='#1f716f',deep='#101f39'
+const crimson='#b63237',sunset='#ef5429',yolk='#efaf36',linen='#faf3d8'
+function glow(x,y,s,col){
+ D(x,y,s,light(x,y,s,col,col.slice(0,7)+'00'))
+}
+function strokeArc(x,y,w,h,a,z,col,sz){
+ c.beginPath();c.ellipse(x,y,w,h,0,a,z);stroke(col,sz)
+}
+function rivet(x,y,s=1){
+ b(x,y,.73,s);dot(0,0,5,yolk,'#833833',1.6)
+ A(0,0,3.6,.7*PI,1.55*PI,cream,1.2)
+ L('#883835',1,-3,0,3,0);e()
+}
+function pearl(x,y,s,f,g=deep){
+ b(x,y,0,s);dot(0,0,11,f,g,1.1);ring(0,0,8,'#4023385e',1.4)
+ for(let i of [-2.7,2.7])for(let j of [-2.7,2.7])D(i,j,1.45,g)
+ A(0,0,9.7,-2.7,-1.6,'#ffffd9b0',1.2);e()
+}
+function bloom(x,y,scale,f,h){
+ b(x,y,-.25,scale)
+ for(let i=0;i<6;i++){c.rotate(PI/3);O(0,6,3.7,5.7,f)}
+ D(0,0,3.8,h);e()
+}
+function bounce(t,from,to){
+ let y=clamp((t-from)/(to-from));return sin(y*PI)**2
+}
+function foil(x,y,w,h){
+ box(x,y,w,h,6,grad(x,y,x+w,y+h,'#ab642f','#e7a645','#fcda88','#b36b37','#f6c25b'));stroke('#4c2233',1.8)
+}
+const parchment=layer(1000,1000,1,()=>{
+ seed=5817
+ for(let k=0;k<74000;k++){
+  O(1000*r(),1000*r(),.42+r()*1.31,.22+r()*.48,r()>.5?'#ffedcf1c':'#06082418',-.6+r()*.15)
+ }
+})
+
+
+const bronze='#c27431',butter='#ffdf95',ivory='#fff8db',brick='#a33431',roof='#5f2a39',water='#113a51',pine='#164f50',char='#211d31',fog='#99d5ca',amber='#ffa51d',grass='#509476',rose='#e26154',flame='#ffc14f',lemon='#feea6e'
+const brass=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6f311f','#df8021','#ffde72','#ffedb7','#ffb640','#af4e13','#793925')
+const flow=(x,y,w,h)=>grad(x,y,x+w,y+h,'#0d3b48','#216361','#47877b','#196466','#102437')
+
+const plum='#5d203b',claret='#a6223f',sugar='#fff7da',choc='#30172d',spark='#ff8b54',lagoon='#338683',lilac='#c5bacf'
+const reds=(x,y,w,h)=>grad(x,y,x+w,y+h,'#580f34','#a31439','#df3040','#f76951','#c22647','#63132e')
+const silk=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6f1946','#b42046','#f24247','#fe8158','#c32740','#6d0d2d')
+function kissheart(x,y,z,a,f='#f94052',o=choc,w=1.3){
+ b(x,y,a,z)
+ shape('M0 -6 C-9 -19 -24 -8 -14 4 Q-12 8 0 17 Q13 7 15 2 C21 -12 7 -16 0 -6Z',f,o,w)
+ Q('#ffeda8',1.8,-11,-5,-10,-10,-6,-8)
+ e()
+}
+function stitch(y,w,h,color=butter){
+ c.setLineDash([6,7]);Q(color,2.8,-w,y,0,y+2*h,w,y);c.setLineDash([])
+}
+function peep(t,x,y,z=1,gaze=0,joy=0){
+ b(x,y,0,z)
+ const q=max(joy,at(cos(1.86*t),.972,.999))
+ if(q>.72){Q(choc,6,-20,6,-2,-20,21,5);e();return}
+ c.scale(1,1-.69*q)
+ oc(0,0,24,30,ivory,choc,4)
+ oc(gaze*5,1,18,25,grad(0,-14,0,20,choc,deep,'#874631'),choc,3)
+ D(-5+gaze*5,-9,6.9,milk);D(6+gaze*5,10,2.9,cream)
+ e()
+}
+function puffCheek(x,y,scale=1){
+ b(x,y,0,scale);O(0,0,23,10,'#f56462b7')
+ for(let k=-1;k<=1;k++)L('#ffd5a2',2.3,7*k,3,7*k+3,-4);e()
+}
+function rosette(x,y,z=1,f=claret){
+ b(x,y,0,z)
+ for(let i of [-1,1]){
+  b();c.scale(i,1)
+  shape('M0 -8Q67 -59 52 -10Q74 45 0 9Z',f,choc,5);Q(butter,3,4,0,27,-6,39,-5);e()
+ }
+ dot(0,0,17,brass(-13,-9,24,13),choc,4);e()
+}
+const knitShape='M-81 -156L69 -156L74 35Q79 50 131 50C235 55 231 170 151 183Q68 196 -37 179Q-112 172 -101 85Z'
+function snowStar(x,y,z,col=milk,a=.1){
+ b(x,y,a,z)
+ for(let j=0;j<6;j++){c.rotate(T/6);L(col,2,0,0,0,19);L(col,1.3,-4,13,0,9,4,13)}
+ e()
+}
+
+function weave(x,y,width,scale,f=ivory,h=coral){
+ b(x,y,0,scale)
+ for(let j=-1;j<=width;j++){
+  let k=j*40
+  L(f,6,k-9,8,k+11,-9,k+31,8)
+  L(h,4,k-9,17,k+11,0,k+31,17)
+  D(k+11,25,3.3,f)
+ }
+ e()
+}
+function rib(x,y,w,h,f,l=ivory){
+ join(x,y,w,h,h*.28,f,char,5)
+ for(let i=x+11;i<x+w-4;i+=13)Q(l,3.6,i+2,y+5,i-5,y+h*.47,i+2,y+h-5)
+}
+function sewn(x,y,w,f){
+ for(let j=0;j<w;j++){
+  let u=x+12*j;L(f,2.7,u,y,u+4,y+6,u+8,y)
+ }
+}
+
+const list=n=>Array.from({length:n},(_,i)=>i)
+const mod=(x,d)=>((x%d)+d)%d
+const haze='#ffb4a5',spruce='#19574f',bright='#54ab9d',berry='#bf2030',tint='#ecf7fa',lake='#163b56',bark='#4e2833',peach='#ffba58',indigo='#1e3355'
+const cobalt=(x,y,w,h)=>grad(x,y,x+w,y+h,'#0e2f68','#1f65ad','#4caed4','#256aa6','#213766')
+function border(t=0,flakes=0){
+ if(flakes){
+  seed=8897
+  for(let j=0;j<155;j++){
+   let x=1280*r(),y=mod(r()*900+t*(51+101*r()),900)-50,size=r()
+   let u=x+19*sin(t*1.3+x)
+   if(j%11===2)snowStar(u,y,.28+.43*size,'#ffffffaf',sin(t+.9*x))
+   else D(u,y,1+2.9*size,'#fffbecb8')
+  }
+ }
+ c.drawImage(parchment,0,0,1280,800)
+ c.beginPath();c.roundRect(-5,-5,1290,810,58);stroke('#0e2749',37)
+ c.beginPath();c.roundRect(11,11,1258,778,42);stroke(butter,4)
+ c.beginPath();c.roundRect(18,18,1244,764,35);stroke('#ffeab09c',2)
+ for(let i of [-1,1])for(let j of [-1,1]){
+  b(640+i*589,400+j*351);c.scale(-i,-j)
+  dot(0,0,22,brass(-23,-14,36,37),choc,3);dot(0,0,15,lake,plum,2)
+  snowStar(0,0,.64,ivory)
+  for(let k=0;k<4;k++){
+   let x=32+14*k
+   O(x,-13-k*3,7-k,3.6,butter,.43);O(-13-3*k,x,3.6,7-k,butter,-.43)
+  }
+  e()
+ }
+}
+
+const peachy='#ffcc81',ruby='#b42a48',aqua='#96efd5',misty='#8acbdd',pacific='#133461'
+function moon(t,x,y,z=1,gaze=-1,pull=0){
+ b(x,y,.035*sin(t*3)-.24*pull,z)
+ glow(0,0,206,'#ffe9a775')
+ for(let i=0;i<14;i++){
+  b(0,0,i*T/14+t*.066)
+  let a=135+8*cos(t*3+i)
+  L('#ffedb98f',4,0,118,0,a)
+  D(0,a+11,2,milk);e()
+ }
+ dot(0,0,109,light(-34,-43,165,'#fffac8','#ffeb95','#ffd360','#ff9b43'),cream,5)
+ for(let [x,y,d] of [[-75,-33,14],[41,-77,12],[71,-52,9],[-17,70,15],[-39,57,6],[-77,-57,6]]){
+  D(x-1,y+3,d,'#fff7c352');D(x,y,d,'#dc832d50')
+ }
+ for(let i of [-1,1]){
+  peep(t+1,38*i,-7,.74,gaze,pull)
+  Q(clay,5,i*27,-42,i*44,-54+14*pull,i*56,-37)
+  puffCheek(i*68,20,.84)
+ }
+ Q(choc,6,-21,29,0,51+8*pull,21,29)
+ e()
+}
+function rope(x,y,u,v,h,j,col=red,z=9){
+ for(let [f,w,d] of [[choc,z+6,1],[col,z,0],['#ff9261',z*.21,-z/5]])Q(f,w,x,y+d,u,v+d,h,j+d)
+}
+
+const oak=(x,y,w,h)=>grad(x,y,x+w,y+h,'#ffdd8d','#eb9d4b','#d56d36','#893632')
+const wood=(x,y,w,h)=>grad(x,y,x+w,y+h,'#602337','#b34929','#f38942','#bb602d','#6b2c34')
+const blueInk='#183554',sap='#174965',ice='#e4feff',mist='#a2d2da'
+function nameplate(x,y,w,s,size=42){
+ b(x,y)
+ join(-w/2,-54,w,108,24,wood(-w/2,-51,w,35),choc,6)
+ join(-w/2+9,-46,w-18,92,18,flow(-w/2,0,w,76),butter,3)
+ word(s,0,size*.31,size,milk,'Georgia','bold')
+ for(let d of [-1,1])rivet(d*(w*.5-30),0,1.47)
+ e()
+}
+function track(x,y,z,a=0,col='#8abace'){
+ b(x,y,a,z)
+ for(let j of [-1,1]){
+  O(8*j,-19,6,9,col,.22*j);O(20*j,-7,5,8,col,.55*j)
+ }
+ shape('M-16 10Q0 -17 16 10Q24 28 0 21Q-26 28 -16 10',col);e()
+}
+
+const navy='#122f46',ivy='#167165',plush='#c72f44',whip='#fff4dc',olive='#648549',golden='#ffca53',fern='#478769'
+function sign(s,x,y,w,z=40,f=navy){
+ b(x,y)
+ join(-w/2,-48,w,96,20,brass(-w*.55,-8,w,128),choc,6)
+ join(-w/2+9,-39,w-18,78,15,f,choc,3)
+ for(let i of [-1,1])rivet(i*(w/2-28),0,1.2)
+ word(s,0,z*.32,min(z,z*(w-78)/(c.measureText(' ').width||1)),ivory,'Georgia','bold')
+ e()
+}
+function leaf(x,y,a=0,z=1,mid=bright,lit=lemon){
+ b(x,y,a,z)
+ shape('M0 0 Q-55 -70 59 -115 Q69 -17 0 0',mid,'#163e3f',4)
+ Q(lit,3,-2,2,9,-35,42,-88)
+ for(let j of [0,1,2])Q(lit,2.5,6+10*j,-24-19*j,21+13*j,-26-19*j,33+8*j,-35-20*j)
+ e()
+}
+function pearFlower(x,y,z,a=0,col=milk){
+ b(x,y,a,z)
+ for(let i=0;i<5;i++){
+  O(0,-15,11,15,col)
+  L('#f58a557a',2,0,-5,0,-17)
+  c.rotate(T/5)
+ }
+ D(0,0,8,amber);D(-2,-2,5,golden);e()
+}
+
+const soot='#3b3341',cloud='#fffcda'
+function smallFace(t,x,y,z,a=0,gaze=1,joy=0,sleep=false){
+ b(x,y,a,z)
+ for(let i of [-1,1]){
+  b(110*i,-39,i*(.21+.095*sin(6*t)));c.scale(i,1)
+  shape('M-55 -52 Q8 -102 53 -44 C112 6 111 93 46 96 Q2 96 -55 -52',grad(-24,-14,104,99,soot,'#64546a',coal),coal,7)
+  Q('#c89f94',6,24,-34,85,19,64,58);e()
+ }
+ shape('M-128 -24 C-128 -136 -42 -127 6 -119 Q49 -154 96 -143 L79 -101 C149 -52 159 72 48 99 C-46 120 -144 80 -128 -24',grad(0,-114,10,111,'#fffef8',cloud,'#e7c699'),coal,7)
+ oc(62,-18,57,70,'#54475a','#453346',3,-.11)
+ for(let i of [-1,1]){
+  let X=i*58+4
+  peep(sleep?0:t,X,-13,.93,gaze,sleep?1:joy)
+  Q(i===1?cream:soot,6,X-17,-58,X,-66-gaze*5*i,X+12,-58)
+  puffCheek(i*74,30,.8)
+ }
+ b(12*gaze,0)
+ if(joy>.11&&!sleep){oc(0,65,20,16+15*joy,rose,choc,4);L(berry,3,0,67,0,75)}
+ for(let i of [-1,1])Q(soot,5,0,43,i*18,76+22*joy,i*45,42)
+ shape('M-32 29 Q-33 8 0 14 Q33 9 31 28 Q26 50 1 51 Q-20 50 -32 29',soot,coal,5)
+ O(-14,23,10,4,ivory,-.14);e()
+ for(let i of [-1,1])for(let j=0;j<3;j++)D(i*(39+10*j),27-15*(j%2),3,bark)
+ e()
+}
+function little(t,x,y,z,joy=0,tilt=.04,walk=0,dir=1){
+ b(x,y,0,z);c.scale(dir,1)
+ let u=walk
+ b(-110,52,-.52+(.21+.28*joy)*sin(12*t))
+ curve(soot,47,0,0,-64,-29,-79,-75,-62,-141)
+ curve(cream,36,0,0,-64,-29,-79,-75,-62,-141)
+ Q(soot,39,-68,-98,-69,-126,-62,-141)
+ e()
+ oc(-50,31,110,81,cloud,soot,7)
+ O(-98,17,42,38,soot);D(-110,12,8,milk)
+ for(let i of [-1,1]){
+  b(-50+i*77,74-33*max(0,i*u),i*.34*u)
+  join(-23,-11,45,62,17,cloud,coal,6)
+  oc(3,42,35,23,cloud,soot,6,-.1)
+  for(let j of [0,1])Q(soot,2,18*j,46,18*j,52,18*j-2,62)
+  e()
+ }
+ shape('M-82 -12L-8 70 L108 7Z',ivy,soot,6)
+ pearFlower(-5,40,.6)
+ smallFace(t,16,-84+4*sin(4*t),1,tilt,dir===1?1:-1,joy)
+ e()
+}
+
+
+const milkglass='#ffeaac',wet='#71c5d6',slate='#19324b',blush='#ffa29a'
+const say=(s,x,y,w,f=ivory,style='bold')=>word(s,x,y,w,f,'Georgia,serif',style)
+function lamplight(x,y,s=1){
+ b(x,y,0,s)
+ glow(0,0,177,'#ffc04ae0')
+ ring(0,-75,16,navy,8)
+ shape('M-37 -47H37L27 39H-27Z',grad(0,-44,9,42,amber,milk,butter,bronze),char,7)
+ shape('M-52 -46Q-29 -72 0 -73 Q32 -70 52 -46Z',flow(-44,1,80,4),char,6)
+ join(-36,37,72,15,6,bronze,char,5)
+ D(0,3,15,milk);star(0,4,12,butter)
+ L(char,4,-17,-44,-12,38);L(char,4,17,-44,12,38)
+ dot(0,58,7,amber,char,4)
+ e()
+}
+function plant(x,y,z){
+ b(x,y,0,z)
+ for(let i of list(13))leaf(9*sin(i),-49,1.6*sin(9*i),.65+.49*sin(i*45)**2,[ivy,fern,lagoon][i%3],butter)
+ for(let j of list(7))pearFlower(-76+j*25,-83-58*sin(j)**2,.66+j*.035,.54*j,j%2?blush:ivory)
+ shape('M-69 -47H69 L47 52H-47Z',wood(-50,-60,140,25),char,5)
+ join(-82,-66,164,33,11,oak(0,-68,0,37),char,6)
+ track(0,8,1,0,cream);e()
+}
+const arch='M-228 601V237A228 228 0 0 1 228 237V601Z'
+function entry(unlatched){
+ b(694,6)
+ shape(arch,oak(-261,0,525,18),char,14)
+ b(0,20,0,.933)
+ shape(arch,unlatched?grad(0,26,0,570,'#c35742','#ffb963','#fff3a6','#feb258'):flow(-270,0,610,0),char,10)
+ c.clip()
+ if(!unlatched){
+  for(let j=-3;j<=3;j++){L('#09294286',4,j*64,42,j*64,599);L('#9ae5b948',2,j*64+5,35,j*64+5,590)}
+  dot(0,157,94,brass(-97,30,198,203),navy,8)
+  dot(0,157,76,light(-21,161,94,ivory,honey,sunset),char,6)
+  for(let i of [-1,1])L(char,6,i*54,103,-i*54,211)
+  dot(0,157,12,brass(-15,144,34,25),navy,4)
+  join(-110,298,220,56,16,brass(-100,290,218,78),char,6)
+  join(-91,313,182,21,9,char,navy,3)
+  dot(162,394,34,brass(133,361,62,47),char,5)
+  dot(162,394,21,brass(140,373,42,31),char,4)
+  for(let i of [-1,1])join(96*i-58,425,116,128,19,flow(61,426,165,18),navy,5)
+ }else{
+  R(-230,472,461,146,grad(-237,470,56,600,amber,'#eb7747',peach))
+  for(let j=-6;j<=7;j++)L(bronze,4,j*55,469,j*78,610)
+  for(let j=0;j<5;j++)star(110*cos(j*6),106+j*69,13,ivory)
+ }
+ e()
+ if(unlatched){
+  shape('M210 591V236L319 109L341 566Z',flow(205,133,198,300),navy,7)
+  dot(296,364,17,honey,navy,4)
+ }
+ e()
+}
+function veranda(unlatched){
+ return layer(1280,800,1,()=>{
+  seed=886
+  R(0,0,1280,800,grad(0,0,0,606,'#14233b','#31587c','#e59888'))
+  for(let i=0;i<77;i++)D(r()*385,r()*343,1+r()*2,i%2?ivory:peach)
+  moon(.88,167,141,.78)
+  for(let i=0;i<8;i++){
+   let x=i*67-16,y=419+31*cos(i*7)
+   R(x,y,75,198,i%2?navy:plum)
+   poly(char,x-9,y,x+41,y-66,x+93,y)
+   for(let k of [0,1])join(x+15+k*29,y+22,14,29,4,butter,char,3)
+  }
+  for(let j=0;j<6;j++)join(j*68-5,462,55,141,23,oak(1,432,44,185),navy,4)
+  for(let j of [0,1])join(0,484+j*73,460,24,6,wood(0,461,0,103),navy,4)
+  for(let i=0;i<12;i++){
+   let y=i*56-33
+   join(367,y,1029,58,4,grad(0,y,24,y+74,'#3f364d','#84515a','#481f37'),navy,3)
+   for(let j=0;j<6;j++){
+    let x=r()*980+333
+    Q('#ffbf833b',1.8,x,y+13,x+44,y+3,x+130,y+12)
+   }
+  }
+  join(348,-10,74,626,12,wood(344,171,96,10),char,6)
+  entry(unlatched)
+  lamplight(391,207,.96);lamplight(1099,206,.96)
+  R(0,583,1280,234,grad(0,584,0,800,brassBrown,'#af6644','#352034'))
+  for(let i=-6;i<=6;i++)L('#4e2936',4,620+i*129,583,620+i*156,810)
+  join(253,569,862,57,12,oak(254,529,1,107),char,6)
+  join(235,604,904,38,12,wood(235,583,0,72),char,6)
+  plant(1164,539,.95);plant(115,546,.71)
+  oc(658,676,345,51,reds(380,650,557,126),navy,5)
+  for(let j of [-1,1])track(657+244*j,676,1,.44*j,butter)
+  O(238,686,148,17,'#63bde09e')
+ })
+}
+const brassBrown='#984943'
+let rooms=[]
+function porch(t=0,unlatched=false){
+ let k=+unlatched
+ if(!rooms[k])rooms[k]=veranda(k)
+ c.drawImage(rooms[k],0,0)
+ for(let j=0;j<41;j++){
+  let x=mod(j*71+18,322),y=mod(273*j+230*t,590)
+  L('#b7e6fd7a',2,x,y,x-4,y+17)
+ }
+}
+
+
+const curls='#321b2b',pepper='#4b2731',sienna='#a35237',sand='#ef9055'
+function face(t,d,g,j){
+ const sk=light(-36,-28,167,d?'#efa562':'#ffc881',d?'#bf633a':'#e18a52','#a44834')
+ const hair=light(-51,-90,180,'#703831',pepper,'#201427')
+ for(let a of list(14)){
+  let x=143*cos(a*.45),y=119*sin(a*.45)-29
+  if(y<(d?1:66))dot(x,y,36+11*cos(3*a),hair,curls,5)
+ }
+ for(let i of [-1,1]){dot(134*i,13,30,sand,leather,6);D(139*i,16,14,'#c35d40')}
+ oc(0,-3,143,133,sk,curls,7)
+ if(d){
+  shape('M-137 2 Q-96 88 -31 51Q-3 33 30 51 Q102 86 137 2 Q145 147 0 152 Q-141 144 -137 2',hair,curls,4)
+  for(let i of [-1,1])for(let q of list(3))Q('#b97857',3,i*(91-10*q),105,i*(97-8*q),98,i*(97-7*q),88)
+ }
+ for(let a of list(8)){
+  let x=-128+a*36,y=-98+20*cos(a*1.04)
+  if(d&&a>4)continue
+  let rad=37+14*cos(a*2)
+  dot(x,y,rad,hair,curls,4)
+  A(x,y,rad*.62,2.85,4.49,d&&a===0?'#bb9c8a':'#85453b',5)
+ }
+ if(!d){
+  for(let i of [-1,1]){b(i*159,-74,i*.4);dot(0,-26,51,hair,curls,6);dot(i*21,-17,30,hair,curls,5);pearFlower(-i*26,9,.97,i*.56);e()}
+ }
+ b(g*10,0)
+ if(d)Q(char,6,-17,-2,1,-10,17,-2)
+ for(let i of [-1,1]){
+  let x=i*60
+  Q(curls,d?12:8,x-20,-46,x,-59-9*j,x+18,-47)
+  if(d)oc(x,0,43,40,'#ffd79538',char,7)
+  peep(t,x,0,d?.86:1,g,j<.8?j*.25:j)
+  puffCheek(x*1.23,d?46:42,.89)
+  if(!d)for(let h of list(3))D(x+8*h,30-6*(h%2),2.3,pepper)
+  if(d)A(x,1,36,3.6,4.28,cream,3)
+ }
+ O(0,29,d?24:13,d?18:10,'#bd513a')
+ Q(leather,3,d?-23:-12,31,-4,d?53:43,d?20:10,32)
+ O(-4,23,6,3,'#ffd093')
+ if(j>.1){
+  b(0,d?82:71,0,.59+.48*j)
+  shape('M-32 -11Q-2 1 32 -11 Q28 21 4 23 Q-25 23 -32 -11Z',leather,curls,5)
+  Q(rose,10,-13,11,0,4,13,11)
+  Q(ivory,6,-23,-5,1,2,23,-5);e()
+ }else Q(d?ivory:curls,5,-24,d?76:64,2,d?99:88,25,d?74:63)
+ e()
+}
+function mitt(d){
+ shape('M-30 2Q-40 41 -18 58Q28 84 31 37Q34 12 31 -4Q5 -31 -30 2',d?sienna:reds(-39,6,68,6),leather,5)
+ oc(-26,21,17,24,d?sienna:rose,leather,4,.27)
+ if(!d)star(6,27,13,butter)
+ else for(let j of [-1,0,1])Q(leather,3,j*13,51,j*13,54,j*13-1,60)
+}
+function person(t,x,y,z,d=false,g=1,j=0,left=0,right=0,beat=patter(-1,'',0),tilt=0,wetFoot=false){
+ b(x,y,0,z)
+ const h=d?97:0
+ groupFeet(t,0,0,1,d,beat,wetFoot)
+ b(0,-beat.sky*93-3*sin(t*4),tilt*.047)
+ const fabric=(w,dx=0)=>d?grad(dx-w,-222,dx+w,-201,'#4b1f42','#8c2741','#c64748','#631532'):grad(dx-w,-222,dx+w,-201,'#943526','#ef8e12','#ffdd57','#ffb616','#be4619')
+ function arm(i,k){
+  b(i*76,-224-h,.04*sin(6*t+i)-i*(.49+k*2.4))
+  join(-39,-21,78,129+h*.53,38,fabric(45),curls,6)
+  b(0,106+h*.53)
+  mitt(d)
+  join(-38,-25,76,34,11,d?flow(-38,0,75,11):oak(-31,-22,85,18),leather,5)
+  L(d?butter:milk,3,-31,-10,31,-10)
+  e();e()
+ }
+ for(let i of [-1,1])arm(i,i<0?left:right)
+ b(0,-h)
+ if(!d){
+  shape('M-51 -266 Q-141 -214 -225 -237 L-207 -179 Q-133 -151 -53 -218Z',reds(-194,-190,151,0),char,6)
+  for(let k of list(6))L(butter,5,-222+k*3,-230+10*k,-239+k*3,-229+k*10)
+ }
+ b(0,-267);c.scale(1,1+h/258)
+ shape('M-94 21Q-53 -11 70 9Q105 16 105 67 L136 173Q34 211 -134 173 L-105 53Z',fabric(147),leather,7)
+ c.clip()
+ if(d)for(let q of list(18))L('#ed978746',6,-148,8*q+38,-117,8*q+30,57,8*q+30,115,8*q+41)
+ Q(d?rose:ivory,6,-137,156,-10,196,139,155)
+ L(leather,4,0,57,0,190)
+ for(let i of [-1,1]){
+  b(i*77,131,-i*.24)
+  shape('M-33 -19H33V-13Q32 25 0 24Q-33 25 -33 -13Z',d?plum:flame,leather,4)
+  L(d?haze:cream,5,-29,-11,28,-11);e()
+ }
+ for(let q of list(3))pearl(12,87+36*q,.83,d?gold:ivy)
+ e()
+ if(!d)oc(0,-281,172,93,fabric(157),leather,7)
+ oc(0,-246,127,42,d?flow(-150,-240,333,16):reds(-123,-241,230,-4),char,7,-.05)
+ Q(d?bright:butter,5,-104,-231,-28,-201,104,-240)
+ pearFlower(-72,-219,.65)
+ b(0,d?-398:-371,tilt+.03*sin(4.8*t),d?1.06:1)
+ face(t,d,g,j);e()
+ e();e();e()
+}
+
+const leather='#451d31',under='#292037'
+function shower(x,y,z,u){
+ if(u<=0)return
+ b(x,y,0,z,1-u)
+ for(let j of list(13)){
+  let a=3.59+j*.19
+  let v=162+61*cos(j*4)**2
+  let X=cos(a)*v*u,Y=sin(a)*v*u+121*u*u
+  oc(X,Y,6+5*sin(j),12+7*cos(j),aqua,sea,2,a+PI/2)
+  D(X-1,Y-4,3,ivory)
+ }
+ e()
+}
+function dish(x,y,z,front=false){
+ b(x,y,0,z)
+ if(!front){
+  O(1,27,130,24,'#190f3580')
+  oc(0,-27,114,28,cobalt(-97,0,201,0),under,6)
+  oc(0,-19,100,18,wet,cream,3)
+  O(-33,-23,41,3,'#fffbda99')
+ }else{
+  shape('M-115 -28 Q-106 13 0 3 Q101 7 115 -28L130 16 Q138 53 0 52Q-134 54 -130 20Z',cobalt(-130,0,264,11),under,6)
+  Q(cream,5,-112,-17,-30,23,112,-16)
+  track(0,27,.7,0,ivory)
+  for(let i of [-1,1]){star(54*i,26,10,butter);D(81*i,21,4,ivory)}
+ }
+ e()
+}
+function duck(i){
+ b(0,0);c.scale(i,1)
+ oc(8,-4,61,29,grad(0,-46,0,31,lemon,golden,'#ee7637'),under,6)
+ oc(30,-27,35,29,grad(0,-60,0,-3,ivory,lemon,honey),under,5)
+ Q(under,4,12,-52,2,-66,11,-64)
+ Q(under,4,13,-53,12,-67,20,-64)
+ dot(40,-32,6,choc,char,3);D(38,-34,2,ivory)
+ O(32,-21,7,4,coral)
+ shape('M53 -23 Q90 -33 75 -18 Q63 -6 51 -14Z',sunset,choc,3)
+ oc(-16,-3,26,14,lemon,copper,3,.28)
+ Q(ivory,3,-29,-12,-15,-3,-6,-5)
+ shape('M-50 -19 Q-77 -41 -52 -9',gold,copper,3)
+ e()
+}
+function welly(i){
+ b(0,0);c.scale(i,1)
+ shape('M-36 -85H21L28 -38C90 -46 94 16 64 18H-34Q-50 12 -42 -16Z',silk(-55,-23,136,6),leather,6)
+ join(-46,7,131,20,8,grad(0,10,0,29,'#614653',char),char,4)
+ for(let a of list(10))L(soot,5,a*13-36,25,a*13-33,19)
+ join(-46,-97,78,22,6,oak(-40,-88,66,33),leather,5)
+ L('#ffd5a4a6',6,-23,-61,-25,-31)
+ O(50,-23,13,5,milk,-.01);pearFlower(-4,-33,.46)
+ e()
+}
+function trousers(i,parent,long=false){
+ b(0,0)
+ join(-32,long?-366:parent?-172:-133,64,long?(parent?355:321):(parent?161:88),12,parent?flow(-37,0,85,4):cobalt(-51,0,97,8),char,6)
+ if(parent){
+  for(let j of [-1,0,1])L('#68aea3',3,j*23,long?-362:-162,j*23,-42)
+  join(-41,-49,81,28,8,flow(-43,-57,87,9),under,5)
+  L(gold,4,-30,-38,34,-38)
+  duck(i)
+ }else welly(i)
+ e()
+}
+function patter(t,pattern,position,length=.48){
+ let s=(t-position)/length,n=floor(s)
+ let y=pattern[n]
+ let k=clamp(s-n)
+ let sky=y==='*'?sin(k*PI):0
+ return {n,sky,y,pace:i=>sky*96+(y===(i<0?'L':'R')?sin(k*PI)*37:0)}
+}
+function groupFeet(t,x,y,z,parent,beat,wetFoot=false){
+ b(x,y,0,z)
+ for(let i of [-1,1]){
+  const a=beat.pace(i)
+  O(i*68,20,77,17,'#3e112b70')
+  if(i===1&&wetFoot)dish(103,18,.92)
+  b(65*i,-a-7,-i*a*.003)
+  trousers(i,parent)
+  e()
+  if(i===1&&wetFoot)dish(103,18,.92,true)
+ }
+ e()
+}
+function buttonLamp(x,y,z){
+ b(x,y,0,z)
+ for(let i of [-1,1])for(let j of [0,1,2]){
+  let p=-.7+.64*j
+  L(butter,6,i*58*cos(p),58*sin(p),i*(93+18*sin(j))*cos(p),(89+19*sin(j))*sin(p))
+ }
+ e()
+}
+
+const steps=['LR.LR.L*','LRLR..**','LR.LR.L*']
+const walkers=['Tavi','Little grey ears','Dad'], sounds=['Boots','Paws','Slippers']
+const tale=[
+ ['The last train','A passenger','“Yes. Dad calls my name before I knock.”','At the station a dog asked the last passenger, “Will someone know it’s you just by the sound of your footsteps?” He walked home with the answer.','In the lamplight, a child in red boots and a little dog stand at a green door.'],
+ ['On the boards','Tavi','“I keep stopping to listen, and when Dad calls, I jump!”','Two red boots went left, right, listen. Left, right, listen. Left …','Red boots take five steps. The dog watches for the jump.'],
+ ['Number eight','Dad','“Tavi! I’d know those footsteps anywhere!”','The name came through the letterbox. Both boots went up together.','Tavi springs into the air. A name shines on the door.'],
+ ['Before the jump','Dad','“That tiny giggle you try to swallow, Tavi!”','The dog lifted his nose towards the letterbox. “Which step gives it away?”','Little grey ears and Tavi lean in to listen.'],
+ ['Your turn','Little grey ears','“Tavi, the two quiet ones are sniffs.”','Four steps, two sniffs, two jumps. The dog had brought his very own way of coming home.','The dog sniffs the air twice for a giggle. Two pairs of paws take off.'],
+ ['A question','Tavi','“Can you smell my giggle when I swallow it?”','Tavi gave the little dog a very small sample.','Tavi brings a red mitten to a smile. The dog leans close.'],
+ ['A very small answer','Little grey ears','“Just a whiff. It sneaks out your nose.”','There was a noise on the other side of the door. Somebody was trying the steps.','A little golden curl of laughter floats from Tavi’s nose to the dog.'],
+ ['The other side','Dad','“My slippers go squeak, squeak, squeak, squeak, squeak, SPLAT!”','Left, right, listen. Left, right, listen. Left. Both feet up …','Two yellow duck slippers jump. One comes down in a blue dish of water.'],
+ ['Same steps','Little grey ears','“That’s Dad, Tavi. One slipper’s in my water bowl.”','Tavi looked down. Both red boots were perfectly dry. The water was coming from under the door.','A trickle of water runs under the green door between Tavi and the dog.'],
+ ['The door opens','Dad','“Look, Tavi! One slipper and one flipper!”','A very wet duck looked out over the edge of the bowl.','Dad is wearing two duck slippers. His right-hand duck is in the water.'],
+ ['Make room','Tavi','“Wait, Dad! I’ll dip mine too, and we can waddle together!”','Two feet took turns in the dish. Left a little. Right a little.','A red boot and a yellow duck paddle at opposite ends of a blue bowl.'],
+ ['A small request','Little grey ears','“Save me a sip, you two!”','Four feet stopped. The smallest member of the party stepped forward.','The little dog has his very own bowl back. Dad and Tavi step aside.'],
+ ['Home','The boards','Left, right, listen. Left, right, listen.','This time they were waiting to hear him drink.','The dog laps the water while Tavi and Dad stand very still. Two sets of wet prints lead to the water.']
+]
+const markTime=.43,interval=.49
+function splashWay(t,x,y,z){
+ b(x,y,0,z)
+ for(let i of list(9)){
+  let u=mod(t*.67+i*.314,1)
+  O(116*i+35*u,9*cos(5*i),28+u*20,9+5*u,'#83edffab')
+  O(116*i+35*u,9*cos(5*i),12+u*20,3,ice)
+ }
+ e()
+}
+function calls(t,x,y,z){
+ b(x,y,0,z)
+ buttonLamp(0,0,2+.17*sin(5*t))
+ nameplate(0,0,249,'Tavi!',59)
+ e()
+}
+function giggle(t,x,y,dx,dy){
+ for(let i of list(7)){
+  let u=mod(t*.48-.052*i,1),z=sin(u*PI)
+  let X=x+dx*u,Y=y+dy*u-84*z+26*sin(11*u)
+  if(i%2)anise(X,Y,z*22,lemon)
+  else kissheart(X,Y,.4+z*.49,u,sunset,cream,2)
+ }
+}
+const alphabet='LR.*', actions=['Left','Right','Listen','Jump']
+const symbol=y=>['L','R','·','★'][alphabet.indexOf(y)]
+function barsteps(s,h=-1,cy=708){
+ b(640,cy)
+ join(-380,-52,760,104,39,wood(-391,-41,709,18),char,6)
+ join(-370,-43,740,86,34,navy,butter,3)
+ for(let i of list(8)){
+  let x=-301+86*i,a=h===i
+  dot(x,0,a?37:31,a?lemon:s[i]==='.'?lake:ivory,a?coral:bronze,4)
+  if(s[i]==='*')star(x,0,24,plush)
+  else if(s[i]==='.')for(let k of [-1,0,1])D(x+13*k,0,4,whiteInk)
+  else say(s[i],x,14,42,s[i]==='R'?plum:ivy)
+ }
+ e()
+}
+const whiteInk='#fffed3'
+function knockScene(t,i,s,playing=true,board=true){
+ let v=playing?t:0,a=patter(v,s,markTime,interval)
+ porch(t,i===2)
+ if(i===0){
+  person(t,516,board?619:681,.96,false,1,.38,.12+.41*a.sky,.34+.25*a.sky,a,-.08)
+  little(t,937,board?472:538,.91,0,.11+.1*sin(t*3),0,-1)
+  if(a.n===7&&s[7]==='*')calls(t,854,146,.91)
+ }else if(i===1){
+  const nose=a.y==='.'?sin(PI*mod((v-markTime)/interval,1)):0
+  person(t,327,board?611:680,.81,false,1,.3,.01,.24,undefined,.09)
+  little(t,863,(board?466:540)-a.sky*101+abs(a.pace(-1)-a.pace(1))*.11,1.06,a.sky,.125+.19*nose,(a.pace(-1)-a.pace(1))/37,-1)
+  if(nose>.01)giggle(t,390,357,442,32)
+ }else{
+  person(t,663,board?592:649,board?.81:.89,true,-1,.37,.33,.11+.48*a.sky,a,-.07,true)
+  for(let k of list(s.length))if(s[k]==='*')shower(761,board?571:626,1.29,clamp((v-markTime-interval*(k+.83))/.68))
+ }
+ if(board)barsteps(s,a.n)
+}
+function duckClose(t,together=false){
+ b(642,720,0,2.87);b(-664,-639);porch(t,true);e();e()
+ let u=t-markTime-interval*7
+ let a=patter(t,steps[2],markTime,interval)
+ b(666,522,0,2.3)
+ O(3,48,184,22,'#1b102b77')
+ dish(together?12:89,-5,together?1.23:.85)
+ for(let i of [-1,1]){
+  let v=together?8*(cos(5*t+i)+1):a.pace(i)
+  b(i*(together?73:82),-21-v+(i===-1&&!together?34:0),-i*v*.004)
+  trousers(together?-i:i,!together||i===1,true);e()
+ }
+ dish(together?12:89,-5,together?1.23:.85,true)
+ shower(68,-16,1,together?mod(t,1):clamp((u-interval*.83)/.77))
+ e()
+ if(!together)barsteps(steps[2],a.n)
+}
+function drawStory(k,t){
+ if(k===1||k===4)knockScene(t,k===1?0:1,steps[k===1?0:1])
+ if(k===0){
+  porch(t)
+  little(t,928,485,1,0,.12+.08*sin(t*4),0,-1)
+  person(t,462,616,.963,false,1,.39,.15,.47,undefined,.11)
+  nameplate(646,690,673,'Before I Knock',73)
+ }
+ if(k===2){
+  porch(t)
+  const s=patter(mod(t+.09,2.75),'*',0,.81)
+  little(t,967,558,.91,.85,.11,0,-1)
+  person(t,444,716,.94,false,1,1,.74,.77,s,-.15)
+  calls(t,818,151,.97)
+  for(let k of list(4))anise(247+133*k,687+7*sin(k),12+s.sky*15)
+ }
+ if(k===3){
+  porch(t)
+  person(t,358,751,1.14,false,1,.92,.07,.2,undefined,.19)
+  little(t,915,559,1.36,.02,.24,0,-1)
+  buttonLamp(691,338,1.05)
+ }
+ if(k===5||k===6){
+  b(-217,0,0,1.36);porch(t);e()
+  person(t,374,1015,1.65,false,1,k===5?.39:.89,.03,.09,undefined,.18)
+  oc(1023,798,175,202,milk,soot,9);shape('M869 664L928 858L1150 691Z',ivy,soot,6);pearFlower(942,750,.81)
+  b(952,516);c.scale(-1,1);smallFace(t,0,0,1.48,-.21,1,k===5?0:.24);e()
+  if(k===5){b(414,590,3.03,1.52);mitt(false);join(-41,-25,78,26,7,honey,leather,5);e()}
+  else giggle(t,427,478,501,81)
+ }
+ if(k===7||k===10)duckClose(t,k===10)
+ if(k===8){
+  porch(t)
+  splashWay(t,606,625,.53)
+  person(t,420,693,.97,false,1,0,.16,.22,undefined,.13)
+  little(t,931,542,.99,.15,-.23,0,-1)
+ }
+ if(k===9){
+  porch(t,true)
+  person(t,699,620,.84,true,-1,.5,.23,.53,undefined,.066,true)
+  person(t,288,691,.82,false,1,.98,.32,.22,undefined,.19)
+  little(t,1040,568,.83,.53,-.06,0,-1)
+  shower(794,599,.81,mod(t*.81,1))
+ }
+ if(k>=11){
+  porch(t,true)
+  for(let i of [-1,1])for(let n of list(3))track(632+i*(140+n*86),668+n*24-i*6,1,.17*i,wet)
+  person(t,300,660,.79,false,1,k===11?0:.26,.2,.13,undefined,.23)
+  person(t,975,662,.88,true,-1,k===11?.11:.28,.09,.18,undefined,-.2)
+  let sip=k===12
+  let u=sip?sin(t*9):0
+  if(!sip)little(t,644,520,.92,.43,.16)
+  else oc(625,573,107,99,cloud,soot,5)
+  dish(635,691,1)
+  if(sip){smallFace(t,635,593+9*u,.98,.02,0,1);O(642,667+9*u,15,16,rose)}
+  dish(635,691,1,true)
+  if(sip)kissheart(663,363,2.54+sin(4*t)*.22,-.16,red,ivory,2)
+ }
+ border()
+}
+
+
+function foley(len,job){
+ let state=812711
+ const noise=()=>((state=state*16807%2147483647)/2147483647)*2-1
+ const data=new Float32Array(round(len*rate))
+ function add(t,len,f){
+  const j=round(t*rate)
+  for(let i=0;i<len*rate&&i+j<data.length;i++)data[i+j]+=f(i/rate)
+ }
+ function sweep(t,len=.6,g=.4,cut=.18){
+  let z=0,x=0
+  add(t,len,u=>{
+   z+=cut*(noise()-z);x+=cut*.25*(z-x)
+   return g*(z-x)*sin(PI*u/len)**2
+  })
+ }
+ function voice(t,len,f,g){
+  let phase=0
+  add(t,len,u=>{
+   const q=u/len
+   phase+=T*f(q)/rate
+   return g*sin(phase)*min(1,q*14)*min(1,(1-q)*10)
+  })
+ }
+ function knock(t,g=.85){
+  sweep(t,.21,.19,.25)
+  add(t,.22,u=>at(u,0,.002)*exp(-28*u)*g*(.28*sin(T*u*(246-228*u))+.14*noise()))
+ }
+ function paperAir(t){
+  for(let j=0;j<15;j++){
+   sweep(t+.23+.21*noise(),.066+.04*noise(),.33,.5+.37*noise())
+  }
+ }
+ job({sweep,knock,paperAir,voice,noise,add})
+ for(let j=3866;j<data.length;j++)data[j]+=.17*data[j-2474]+.079*data[j-3829]
+ return data
+}
+
+const rate=24000
+let audio=null,sounding=false,source=null
+function stopAudio(){
+ if(source){source.stop();source=null}
+}
+function waterSound(s,delay=0,g=1){
+ s.sweep(delay,.45,.61*g,.55);s.sweep(delay,.32,.85*g,.17)
+ for(let i of list(24)){
+  let w=490+s.noise()*280
+  s.voice(delay+.14+.14*s.noise(),.051+s.noise()*.03,k=>w+600*k,.049*g)
+ }
+}
+function noiseFor(who,score){
+ return foley(5,s=>{
+  function foot(t,h){
+   if(who===0){
+    s.knock(t,1.09*h);s.knock(t+.053,.43*h)
+    s.sweep(t,.087,.49*h,.29)
+   }else if(who===1){
+    s.knock(t,.45*h);s.sweep(t,.14,.46*h,.21)
+    for(let i of list(3))s.knock(t+.008+i*.011,.22)
+   }else{
+    s.sweep(t,.147,.24,.29)
+    s.voice(t+.017,.151,u=>580+h*117+359*sin(3.24*u)+15*cos(45*u),.117)
+    s.voice(t+.017,.11,u=>1650+712*sin(3.6*u),.031)
+   }
+  }
+  Array.from(score).forEach((letter,n)=>{
+   let t=markTime+interval*n+.41*interval
+   if(letter==='.') {
+    if(who===1){s.sweep(t-.121,.225,.68,.71);s.sweep(t-.07,.14,.67,.27)}
+   }else if(letter==='*'){
+    if(who===2)waterSound(s,t+.22)
+    else{foot(t+.19,1);foot(t+.24,.94);s.sweep(t+.18,.19,.46,.42)}
+   }else foot(t,letter==='L'?1:.78)
+  })
+ })
+}
+function playSound(raw){
+ stopAudio()
+ try{
+  if(!audio)audio=new AudioContext()
+  if(audio.state==='suspended')audio.resume().catch(quiet)
+  let h=audio.createBuffer(1,raw.length,rate)
+  h.getChannelData(0).set(raw)
+  let src = audio.createBufferSource()
+  src.buffer=h;src.connect(audio.destination);src.start()
+  src.onended=()=>{src.disconnect();if(source===src)source=null}
+  source=src
+ }catch{quiet()}
+}
+function pageSound(k){
+ stopAudio()
+ if(!sounding)return
+ let z=[1,4,7].indexOf(k)
+ if(z>=0)playSound(noiseFor(z,steps[z]))
+ else playSound(foley(3.4,s=>{
+  if(k===10||k===12){
+   for(let j of list(k===10?2:5))waterSound(s,.29+j*(k===10?1.22:.52),k===10?.61:.23)
+  }else if(k===2||k===9){
+   if(k===9)s.voice(.11,.49,x=>202+145*sin(x*4)+7*cos(x*85),.051)
+   s.knock(.62);s.knock(.66,.6)
+  }else{
+   s.sweep(.02,1.7,.19,.081);s.sweep(.74,1.97,.12,.125)
+   if(k===6)s.sweep(.62,.24,.69,.68)
+  }
+ }))
+}
+
+const railNames=["Sill","Kitchen","Post","Tree","Pond","Garden","Sea","Hall","Mitten"],slips=[["LRLRLRLRLRTLTL",6,7],["LRLRLRLRTRTRTR",0,8],["LRLRLRLTLRLRTL",3,8],["LRLRLRLTLTLTLT",8,0],["LRLRLRLTLTRL",0,1],["LRLRLRTLRLRLRT",8,3],["LRLRLRTLRTRTLR",5,8],["LRLRLRTRLTRLR",3,7],["LRLRLRTRTLTR",0,2],["LRLRLTLRLTRT",1,1],["LRLRLTLTLRTR",0,3],["LRLRLTLTRLTL",0,0],["LRLRLTLTRTLRLR",4,8],["LRLRLTLTRTRTRT",1,8],["LRLRLTRLRLRTL",4,7],["LRLRLTRLRTLR",2,2],["LRLRLTRTLRLT",0,5],["LRLRLTRTLTLTRT",8,4],["LRLRLTRTRTRL",0,4],["LRLRTLRLRLTL",6,1],["LRLRTLRTLTLR",3,2],["LRLRTLRTRLRT",2,3],["LRLRTLTLTLRLRT",8,5],["LRLRTLTRLTLRT",5,7],["LRLRTLTRTRTLTL",6,8],["LRLRTRLTLRLR",4,4],["LRLRTRLTRTRT",1,6],["LRLRTRTLRTRLT",0,7],["LRLRTRTLTRTL",3,3],["LRLRTRTRTRLRL",8,8],["LRLTLRLRTRLR",4,2],["LRLTLRLTRTLRL",1,7],["LRLTLRTRTRTL",2,5],["LRLTLTLRTRLTLR",8,2],["LRLTLTLTLRTRLR",2,8],["LRLTLTLTRTRT",2,4],["LRLTLTRLTLTR",0,6],["LRLTLTRTLTLRL",7,7],["LRLTLTRTRLRLRT",8,6],["LRLTRLRLRLRT",5,2],["LRLTRLRLRLTLR",7,6],["LRLTRLRLTRTL",2,6],["LRLTRLRTLRTR",1,3],["LRLTRLRTRTRTRT",7,8],["LRLTRLTLRTLT",3,1],["LRLTRLTRLTL",5,5],["LRLTRTLRLTLRL",7,1],["LRLTRTLTRLRLT",2,7],["LRLTRTRLRTRL",1,2],["LRLTRTRTLTLT",3,0],["LRTLRLRTLTRT",6,4],["LRTLRLRTRLTL",4,6],["LRTLRTLTLRLT",5,1],["LRTLRTLTRTLR",6,5],["LRTLRTRLRTLRT",6,6],["LRTLRTRLTLTL",5,6],["LRTLTLRLRLRL",1,0],["LRTLTLTLTLRT",3,5],["LRTLTLTRTLTL",5,3],["LRTLTRLRLTLR",4,5],["LRTLTRLTLTRTR",7,0],["LRTLTRLTRLRT",5,4],["LRTLTRTLRTRT",6,3],["LRTLTRTRTRLR",3,6],["LRTRLRLTLTLT",2,0],["LRTRLRLTRLTR",1,5],["LRTRLRLTRTRTL",7,4],["LRTRLRTLTRLRT",7,5],["LRTRLRTRTLRL",2,1],["LRTRLTLRLRLT",4,1],["LRTRLTLRTRTR",5,0],["LRTRLTRTLTLTL",7,3],["LRTRTLRLTLRTR",7,2],["LRTRTLRTRTLT",6,0],["LRTRTLTLTRLR",3,4],["LRTRTLTRLRLRLR",8,1],["LRTRTLTRLRTL",4,3],["LRTRTRLRTLTR",1,4],["LRTRTRTLRLRL",4,0],["LRTRTRTRLTRT",6,2],["LRTRTRTRTRLTLR",8,7],["LTLRLRLRTRLT",6,3],["LTLRLRLTLRTRTR",4,8],["LTLRLRLTRLRL",1,6],["LTLRLRTLRTLR",0,6],["LTLRLRTLTLTL",2,0],["LTLRLRTRTLRLR",7,2],["LTLRLTLTRTLT",2,4],["LTLRLTRLRLRLR",7,0],["LTLRLTRTRLTR",4,6],["LTLRLTRTRTRTLT",8,2],["LTLRTLRLTLTLT",7,3],["LTLRTLRTLRL",5,5],["LTLRTLRTLRTRT",8,0],["LTLRTLTLRLRL",0,0],["LTLRTLTLTLTR",2,6],["LTLRTRLRLTRL",6,4],["LTLRTRLRTRTR",1,1],["LTLRTRTLTLRT",1,2],["LTLRTRTRLRLT",4,3],["LTLTLRLRLRTR",4,2],["LTLTLRLRTLTLR",1,7],["LTLTLRTLTRTR",6,1],["LTLTLRTRLTRL",6,5],["LTLTLRTRTLRT",0,3],["LTLTLTLRLRTRTR",8,1],["LTLTLTLRTLTRT",0,7],["LTLTLTLRTRLRLT",1,8],["LTLTLTLTLRLR",0,1],["LTLTLTLTLTLTL",8,8],["LTLTLTLTRTLRTR",8,7],["LTLTLTRLRLTL",0,2],["LTLTLTRTLRTRL",3,7],["LTLTRLRLRLRLRL",7,6],["LTLTRLRLTLTRT",2,7],["LTLTRLRTRTLTLT",8,4],["LTLTRLTLRLTR",3,6],["LTLTRLTRLTRLR",0,8],["LTLTRLTRTRTL",0,5],["LTLTRTLRLTLT",4,4],["LTLTRTLTLTRL",3,5],["LTLTRTRLRTLR",0,4],["LTLTRTRTLTRLRL",8,6],["LTLTRTRTRTRT",1,0],["LTRLRLRLRLTR",5,3],["LTRLRLRLTLRT",1,5],["LTRLRLRTLRLRL",7,4],["LTRLRLTLRLRLRL",8,3],["LTRLRLTLTRLR",2,1],["LTRLRLTRLTLTLT",8,5],["LTRLRTLRLTRTR",7,5],["LTRLRTLTRTRL",3,4],["LTRLRTRLTRLT",5,6],["LTRLRTRTRLRTL",7,7],["LTRLRTRTRTLR",5,1],["LTRLTLRLRTRT",4,0],["LTRLTLRTLTLT",2,2],["LTRLTLTRLRLR",3,0],["LTRLTRLTLTRT",6,0],["LTRLTRTLRLRT",4,1],["LTRLTRTLTRLTR",6,6],["LTRTLRLRLRLRLT",7,8],["LTRTLRLRTLRL",6,2],["LTRTLRLTRTLTR",5,7],["LTRTLRLTRTRTLT",2,8],["LTRTLRTLRLTR",4,5],["LTRTLTLRTRLT",5,4],["LTRTLTLTLRTLT",6,7],["LTRTLTRLTRTR",3,2],["LTRTLTRTLTLR",3,1],["LTRTLTRTRLRL",3,3],["LTRTRLRLRLTRTR",5,8],["LTRTRLRTRLRT",1,3],["LTRTRLTLRTLR",1,4],["LTRTRLTLTRTRT",7,1],["LTRTRLTRLTLT",2,3],["LTRTRTLRLRTRL",4,7],["LTRTRTLRTLTL",5,0],["LTRTRTLTLRLRTR",6,8],["LTRTRTRLTLRL",5,2],["LTRTRTRLTRTRTR",3,8],["LTRTRTRTLRTR",2,5],["RLRLRLRLRLRLR",8,8],["RLRLRLRLRTRT",0,1],["RLRLRLRLTLRTLT",8,7],["RLRLRLRTLRLTL",0,7],["RLRLRLRTLTRTRL",1,8],["RLRLRLRTRTLTLT",8,1],["RLRLRLTLRTLTR",3,7],["RLRLRLTRTRLR",0,2],["RLRLRTLRLTLT",6,1],["RLRLRTLTLRTL",0,3],["RLRLRTLTRLTR",6,5],["RLRLRTRTLRLRT",1,7],["RLRLRTRTRTLT",4,2],["RLRLTLRLRLTR",3,5],["RLRLTLRTRLRL",4,4],["RLRLTLTLRLTRTR",8,6],["RLRLTLTLTLTL",1,0],["RLRLTLTRTLRT",0,4],["RLRLTRLRTRLT",3,6],["RLRLTRLTLTLR",0,5],["RLRLTRLTRLTRT",0,8],["RLRLTRTLTLRLRL",8,4],["RLRLTRTRLRLTL",2,7],["RLRLTRTRTRTRTR",7,6],["RLRTLRLRLRLT",2,6],["RLRTLRLRTRTR",0,0],["RLRTLRTLRTLTL",8,0],["RLRTLRTLRTR",5,5],["RLRTLRTRLRLRL",7,3],["RLRTLTLRLRTL",1,2],["RLRTLTLTRTRL",4,3],["RLRTLTRTLTLT",1,1],["RLRTLTRTRLTR",6,4],["RLRTRLRLTLRL",2,4],["RLRTRLTLTLTLRL",8,2],["RLRTRLTLTRLT",4,6],["RLRTRLTRTRTRT",7,0],["RLRTRTLRLRLR",2,0],["RLRTRTLRTLRT",0,6],["RLRTRTLTLRTRT",7,2],["RLRTRTRLRTLTLT",4,8],["RLRTRTRLTRTR",1,6],["RLRTRTRTLTRL",6,3],["RLTLRLRLRTLRL",6,7],["RLTLRLRTLTRL",5,4],["RLTLRLTLRLRT",3,1],["RLTLRLTLTRTR",3,3],["RLTLRLTRLTLT",3,2],["RLTLRTLRTRLT",4,5],["RLTLRTRLTLRLT",5,7],["RLTLRTRLTLTLRL",2,8],["RLTLRTRTLRTR",6,2],["RLTLRTRTRTRTRL",7,8],["RLTLTLRLRTRTLT",6,8],["RLTLTLRTLRLR",5,0],["RLTLTLRTRTLTR",4,7],["RLTLTLTLRTLT",2,5],["RLTLTLTRLRTR",5,2],["RLTLTLTRLTLTLT",3,8],["RLTLTRLRLTLTL",7,1],["RLTLTRLRTLRT",1,4],["RLTLTRLTRLRL",2,3],["RLTLTRTLTRTL",1,3],["RLTLTRTRTRLTLT",5,8],["RLTRLRLTRTRT",3,0],["RLTRLRTLRLRL",2,2],["RLTRLRTRTLTL",4,0],["RLTRLTLRLTRLT",6,6],["RLTRLTLRTRTL",4,1],["RLTRLTRLRLTL",6,0],["RLTRTLRLTLTR",3,4],["RLTRTLRTRLTLT",7,5],["RLTRTLTLTLRT",5,1],["RLTRTLTLTRTLR",7,7],["RLTRTLTRLTRL",5,6],["RLTRTRLRLTRT",2,1],["RLTRTRLRTRTRTR",8,3],["RLTRTRLTRLRLRL",8,5],["RLTRTRTLRTRTR",7,4],["RLTRTRTRLRTL",1,5],["RLTRTRTRTRLT",5,3],["RTLRLRLRLRTL",3,5],["RTLRLRLTLRLR",5,3],["RTLRLRTRTRTR",1,0],["RTLRLTLRTLTL",6,3],["RTLRLTLTLTRT",3,6],["RTLRLTRLRLTLT",7,0],["RTLRLTRLTRTL",5,4],["RTLRLTRTRLRT",4,5],["RTLRTLRLRTRL",5,1],["RTLRTLRLTLRT",6,5],["RTLRTLTRLRLR",5,6],["RTLRTLTRTLRTL",6,6],["RTLRTRTLRLTL",6,4],["RTLRTRTLTRLR",4,6],["RTLTLRLRLTRT",3,4],["RTLTLRLTRTLR",4,3],["RTLTLRLTRTRTRT",8,1],["RTLTLRTLTLRL",6,0],["RTLTLRTRLRTLT",7,2],["RTLTLTLRTRTR",4,0],["RTLTLTLTLTRLRT",8,7],["RTLTLTLTRLTL",6,2],["RTLTLTRTLRLT",1,4],["RTLTRLRTLTLT",5,0],["RTLTRLRTRTRL",4,1],["RTLTRLTLRLRLR",7,3],["RTLTRTLRLTRTL",7,5],["RTLTRTLTLRTR",2,1],["RTLTRTRLRLRL",2,0],["RTLTRTRLTLTLR",7,4],["RTLTRTRLTRLT",1,5],["RTRLRLRLRTLTRT",2,8],["RTRLRLRLTLTL",2,4],["RTRLRLRTLTRLRT",8,2],["RTRLRLTLRLRTR",7,7],["RTRLRLTLTRTRTL",8,6],["RTRLRLTRLRLT",0,6],["RTRLRTLTLTLR",2,5],["RTRLRTRLTLRTR",1,7],["RTRLRTRTLTRT",4,2],["RTRLTLRLTRTRL",2,7],["RTRLTLRTRLRTR",7,1],["RTRLTLTLRLRL",3,0],["RTRLTLTRTLTR",1,2],["RTRLTRLRTLRL",3,1],["RTRLTRLTRLR",5,5],["RTRLTRTLRTLT",1,3],["RTRLTRTLTLTLTL",7,8],["RTRLTRTRLTLR",2,6],["RTRLTRTRTRLRT",7,6],["RTRLTRTRTRTL",5,2],["RTRTLRLRLRTRTL",8,5],["RTRTLRLTLTLRLR",6,8],["RTRTLRLTRLRTL",5,7],["RTRTLRTLRLRT",3,2],["RTRTLRTLTRTL",2,3],["RTRTLRTRTRLR",6,1],["RTRTLTLRLTLR",3,3],["RTRTLTLRTLTRL",0,7],["RTRTLTLTLTRTR",8,8],["RTRTLTRLRTRT",4,4],["RTRTLTRLTLTL",1,6],["RTRTRLRLRTLT",0,3],["RTRTRLRLTLRTRT",4,8],["RTRTRLRLTLTLTL",1,8],["RTRTRLRLTRLR",0,0],["RTRTRLRTRLTL",1,1],["RTRTRLTLRLRLTL",8,4],["RTRTRLTLRTRL",0,5],["RTRTRLTLTLTR",0,4],["RTRTRLTRTLRT",2,2],["RTRTRLTRTRTLR",4,7],["RTRTRTLRTLTLRT",5,8],["RTRTRTLRTRTRTL",8,3],["RTRTRTLTLRLT",0,2],["RTRTRTLTRLTRT",3,7],["RTRTRTRLRLRLRL",8,0],["RTRTRTRLRLTR",0,1],["RTRTRTRLRTRTLR",3,8],["RTRTRTRTLTLTLT",0,8],["RTRTRTRTRTLRLR",6,7],["TLRLRLRLRLTRTL",8,7],["TLRLRLRLTRLR",6,2],["TLRLRLRTLTLT",4,0],["TLRLRLTLRTRL",1,4],["TLRLRTLRLRTR",6,0],["TLRLRTLTRTLRL",7,2],["TLRLRTRLTLRT",4,3],["TLRLRTRLTLTLTL",8,1],["TLRLRTRTRLTL",3,4],["TLRLTLRLRTLT",2,1],["TLRLTLRTRLTLR",7,5],["TLRLTLTRLRLRT",7,4],["TLRLTLTRLTRL",1,5],["TLRLTLTRTRTR",2,0],["TLRLTRLRTRTRT",7,3],["TLRLTRTLRLRL",5,0],["TLRLTRTLTLTR",4,1],["TLRTLRLTLRTLR",6,6],["TLRTLRLTRTRT",5,6],["TLRTLRTRLRTL",6,5],["TLRTLRTRTLTR",5,1],["TLRTLTLRLTRT",4,6],["TLRTLTLRTRLR",6,4],["TLRTRLRLRLTL",3,6],["TLRTRLRTLRLR",6,3],["TLRTRLTLTRTL",4,5],["TLRTRLTRLTLR",5,4],["TLRTRLTRTRLRL",7,0],["TLRTRTLTLTLT",1,0],["TLRTRTRLRTRT",5,3],["TLRTRTRTRTLR",3,5],["TLTLRLRLRLTLT",8,8],["TLTLRLRTLRLTR",0,7],["TLTLRLRTRLRT",3,3],["TLTLRLTRLRLR",1,6],["TLTLRLTRTLTL",4,4],["TLTLRTLRLTLR",2,3],["TLTLRTLRTRTL",3,2],["TLTLRTLTLTRT",6,1],["TLTLRTRLRLRTRT",6,8],["TLTLRTRLTRTLR",5,7],["TLTLRTRTRTLTLR",8,5],["TLTLTLRLRTRL",0,2],["TLTLTLRLTRLTL",3,7],["TLTLTLRTLRLRTL",5,8],["TLTLTLRTLTLTLR",8,3],["TLTLTLTLRLRLRL",0,8],["TLTLTLTLTLRTRT",6,7],["TLTLTLTRTLTLRT",3,8],["TLTLTLTRTRLT",0,1],["TLTLTLTRTRTRTR",8,0],["TLTLTRLRLRLT",0,4],["TLTLTRLRTLTR",0,5],["TLTLTRLRTRTRLR",8,4],["TLTLTRLTLRTL",2,2],["TLTLTRLTLTLRT",4,7],["TLTLTRTLTRLR",1,1],["TLTLTRTRLRLRLR",1,8],["TLTLTRTRLRTLTL",4,8],["TLTLTRTRLTRT",0,0],["TLTLTRTRTLRL",0,3],["TLTRLRLRTRTR",3,0],["TLTRLRLTLRLT",1,2],["TLTRLRTLTRTLT",7,1],["TLTRLRTRLTLTR",2,7],["TLTRLTLRLRLRLR",7,8],["TLTRLTLRTLRL",1,3],["TLTRLTLTLTLR",5,2],["TLTRLTLTLTRTL",7,6],["TLTRLTLTRLRT",2,6],["TLTRLTRLTRT",5,5],["TLTRLTRTLRTR",3,1],["TLTRTLRLRLRT",2,5],["TLTRTLTLRLTL",4,2],["TLTRTLTRLRTLT",1,7],["TLTRTRLRLTLTLR",8,6],["TLTRTRLRTRTLT",7,7],["TLTRTRLTRTRL",0,6],["TLTRTRTLRLTRTL",8,2],["TLTRTRTRLRLR",2,4],["TLTRTRTRTLRLTL",2,8],["TRLRLRLRTLRL",2,5],["TRLRLRLTRLRLRL",3,8],["TRLRLRLTRTLT",5,2],["TRLRLRTLRTRT",5,0],["TRLRLRTLTLRLT",4,7],["TRLRLRTRTLTLRL",6,8],["TRLRLTLRLTLR",1,3],["TRLRLTLTLTRLRL",5,8],["TRLRLTRLTRTR",2,3],["TRLRLTRTLRTL",1,4],["TRLRLTRTRLRLR",7,1],["TRLRTLRTLTRL",4,5],["TRLRTLTLRTLT",6,2],["TRLRTLTLTLTLTR",7,8],["TRLRTLTRLRLRTR",2,8],["TRLRTLTRLRTRL",5,7],["TRLRTRLRLTLT",3,3],["TRLRTRLRTRTL",3,1],["TRLRTRLTRLRL",3,2],["TRLRTRTLRLTR",5,4],["TRLRTRTRTLRTR",6,7],["TRLTLRLRLRTL",5,1],["TRLTLRLRLTLRT",7,7],["TRLTLRLTRLTR",5,6],["TRLTLRTLTRLRL",7,5],["TRLTLRTRLRLT",3,4],["TRLTLTLRTLTLT",7,4],["TRLTLTLTLTRL",5,3],["TRLTLTLTRTLR",1,5],["TRLTLTRLTRTRTR",8,5],["TRLTLTRTLTLTLT",8,3],["TRLTLTRTRLTL",2,1],["TRLTRLRTLTLR",4,1],["TRLTRLRTRLTRL",6,6],["TRLTRLTRTRLR",6,0],["TRLTRTLRTRTR",2,2],["TRLTRTLTLRLR",4,0],["TRLTRTRLTLTL",3,0],["TRTLRLRLTLTR",4,3],["TRTLRLRTRTLR",1,2],["TRTLRLTLRLRL",1,1],["TRTLRLTLTRLT",6,4],["TRTLRTLRTLRLR",8,0],["TRTLRTLRTLT",5,5],["TRTLRTLTRTRTR",7,3],["TRTLRTRTLTLT",0,0],["TRTLRTRTRTRL",2,6],["TRTLTLRLRTLTL",7,2],["TRTLTLRTLRTL",0,6],["TRTLTLRTRTRT",2,0],["TRTLTLTLRLTR",6,3],["TRTLTLTRLTLT",1,6],["TRTLTLTRTLRLRL",4,8],["TRTLTRLRLRLRTR",8,2],["TRTLTRLRLTRL",4,6],["TRTLTRLTLTLTL",7,0],["TRTLTRTRLRTR",2,4],["TRTRLRLRLRLR",1,0],["TRTRLRLRTRLTLT",8,6],["TRTRLRLTLRTL",0,4],["TRTRLRTLTRTR",4,4],["TRTRLRTRTRLT",3,5],["TRTRLTLRLRTRTR",8,4],["TRTRLTLTLTLTLT",7,6],["TRTRLTLTRTRLR",2,7],["TRTRLTRLRLRT",0,5],["TRTRLTRLTRLTL",0,8],["TRTRLTRTLTRL",3,6],["TRTRTLRLRTLR",0,3],["TRTRTLRLTRLT",6,5],["TRTRTLRTRLRL",6,1],["TRTRTLTLRTRTL",1,7],["TRTRTLTLTLRL",4,2],["TRTRTRLRTLRLT",3,7],["TRTRTRLTLTRT",0,2],["TRTRTRTLRLTLTR",1,8],["TRTRTRTLRTRLR",0,7],["TRTRTRTLTLRLRL",8,1],["TRTRTRTRLRTLRL",8,7],["TRTRTRTRTLTL",0,1],["TRTRTRTRTRTRT",8,8]],cases=[[["RLTRLTRLTRLRL",[["TR",223,236,288],["RT",223,236,288],["TL",223,236,288],["RL",223,236,239,288]]],["TRTRTLRTLTLRL",[["RT",157,448,477],["RL",157,448,477,482],["TR",448,477]]],["TLTLRTLTRTLTL",[["TL",359,361,387],["RL",359,361,365,387],["TR",359,361,387],["RT",359,365,372,387]]],["LRLRTLRLTLRLR",[["LT",20,25,46],["LR",20,25,46],["TR",20,22,25,46],["TL",2,22,25,46]]],["RTRLTRLTLRLRL",[["TR",285,287,288],["RT",268,285,287,288],["TL",285,287,288,310],["RL",268,285,287,288]]],["RTRLTRTRTTLRT",[["RT",291,292,293],["RL",291,292,293],["LT",291,292,293],["LR",291,292]]],["RLRLTRTRTRLTL",[["TL",18,180,184,225],["RT",18,180,184],["RL",18,180,184],["TR",18,180,184,225]]],["RTRLRLTLRLRLR",[["LR",127,244,277,285],["TR",244,277,285],["TL",244,277],["LT",127,244,277]]],["LTLTLTLTLRTRL",[["TR",57,108,112],["TL",57,108,112],["RT",34,57,108,112],["RL",34,108,112]]],["LRLRLRTRTLRLR",[["LT",8,68,86],["LR",8,68,86],["TR",8,68,86,173],["TL",68,86,173]]],["TRTRTRTLRLRLR",[["LR",78,481,482],["TR",78,481],["LT",481,482]]],["LTRLRTLTLTLTR",[["TR",85,95],["TL",85,95]]],["RLTRLRTRLRLTL",[["TR",227,231],["TL",227,231],["RL",227,231]]],["RTRLTRTRTRTRT",[["RT",185,292,293],["RL",185,292,293],["LT",292,293],["LR",292,293]]],["RTLTRLRLRLRLR",[["LR",113,268,271],["TR",268,271],["LT",113,268]]],["LTLTLRTRLRTRL",[["TL",100,103,104],["RL",100,103,104],["TR",100,103,104],["RT",100,103]]],["LRLRLTRTLRTLT",[["RL",16,414],["RT",16,17,414],["LR",16,414],["LT",16,414]]],["LRTRTLRTLTRLR",[["TL",67,74,77],["LT",74,77],["LR",74,77],["TR",67,74,77]]],["LRLRTLTRLRLRT",[["LT",14,23],["LR",14,23],["RT",23,419],["RL",23,419]]],["RTLTRLTRTRTLR",[["LT",118,314],["LR",118,314],["TR",118,314],["TL",118,314]]],["RLTRTRLTLTLRT",[["RT",234,272,442],["RL",234,272,442],["LR",234,272],["LT",234,272]]],["LTLRTLRTLTLRT",[["LR",20,92,98],["LT",20,92,98],["RT",20,92,98],["RL",20,92,98]]],["RLRLRLTLTRLTL",[["TL",4,11,197],["RT",4,11,197],["RL",4,11,197],["TR",4,11,197]]],["LTLRTLTLTLRLR",[["LR",94,95,108],["TR",22,94,95,108],["TL",22,95,108]]],["LRLRLTRTLTLTL",[["TR",16,17,71],["TL",16,17,71],["RT",16,17,71],["RL",16,71]]],["RTLTRTRLTLRLR",[["LR",271,272,291],["TR",271,272,291],["TL",272,291]]],["LRLRTRTRTRLTL",[["TL",18,27,29],["RT",18,27,29,80],["RL",18,27,29,80],["TR",18,27,29]]],["TRTRTRTLRTRTL",[["TL",161,476],["RT",161,476,481],["RL",161,476,481],["TR",161,476]]],["RLRTLTLRLRLRL",[["TR",56,191],["RT",56,191],["TL",56,191,199],["RL",56,191,199]]],["RLTLTRTRLTLTL",[["TL",220,221,436],["RT",221,272,436],["RL",212,221,272,436],["TR",220,221,436]]],["TLTRTRTRTLRTR",[["LR",161,354],["LT",161,354],["TL",161,354]]],["TLTRTRLRLRLTL",[["TR",271,347,375],["TL",271,347,375],["RT",347,375,399],["RL",347,375,399]]],["LRLRTLTLTLRTR",[["LR",10,20,23,34],["TR",10,20,22,23],["LT",10,20,23],["TL",10,20,22,23]]],["LTLRTLRLTLTRL",[["TR",91,95,119],["TL",91,95,119],["RT",95,119],["RL",95,119]]],["LTLRTLTLTLRTL",[["TR",98,147],["TL",95,98,147],["RT",95,98],["RL",95,98]]],["LTLTRTRTLRTRL",[["TL",104,112,161],["RL",104,112,122,161],["TR",104,112,161],["RT",112,161]]],["RTRTLRTRLRLRL",[["TL",190,299,475],["RT",190,299,475],["RL",190,299,319,475],["TR",190,299,475]]],["LTLTRTLRLTRTL",[["TL",116,119,269],["RT",116,119,269],["RL",116,119,269],["TR",119,269]]],["LRLRLTRTLRTRL",[["TR",10,16,18,27],["TL",10,16,18,27],["RT",10,16,18],["RL",10,18]]],["TRLTRLRTRTLTL",[["TR",228,422],["RT",228,422],["TL",228,422],["RL",228,410,422]]],["RLRTRLRTRTLRL",[["TR",68,422],["RT",68,422],["TL",68,422],["RL",68,422]]],["RTRLRLRLTLRTR",[["LT",125,281],["LR",125,281],["TR",125,281,306],["TL",125,281,306]]],["LTLTLRLRTLRLR",[["LT",101,142],["LR",101,142],["TR",101,142],["TL",101,142]]],["LTLTLTLTLTLRL",[["TR",108,109],["TL",108,109],["RT",108,109],["RL",108,109]]],["RLRLTLTLRLTLR",[["TR",177,178]]],["LRLTRTRLRTLRL",[["TR",48,121],["TL",48,121],["RT",48,121],["RL",48,121]]],["RLTLRTRTLTLRL",[["RT",212,228],["RL",212,228],["TL",211,212],["TR",211,212]]],["LTRTRTLRTLTLR",[["TT",157,315],["TL",157,315],["TR",157,315]]],["RLRTRLTRTRTLR",[["TL",26,198,314],["LR",26,314],["TR",26,198,314]]],["LTLTRTLTLTRLR",[["LL",120,122],["LT",120,122],["LR",120,122]]]],[["LTLTLTLTLRTR",[["LTRTLTRLT",57,112],["LTLRLRTLT",57,112],["LTLTRTRTR",57,108],["TLRLRLTLR",57,108],["TRLRLTLRL",105,108],["TRLRLTRTR",105,371],["TRLTLRTRT",105,371],["LRTLTLRLR",34,108],["LRTLTLRTR",34,112],["LRTLTRTRL",34,112],["LRLRLTLTR",34,108],["LRLRTRLTR",108,112],["LRLRTRTLT",34,112],["LRLTLRLTR",34,108],["LRLTLTRLR",34,112],["TRTLRLTRL",57,371],["TRTLTRLTL",105,371],["TRTRLRLTL",105,371],["TLTLRLTRL",108,371]]],["TRLTRTRLRLTL",[["RLRLTLTRT",430,442],["TRTRLTRLR",421,442],["TRTRTLRLR",430,442],["TLTLTLTRT",421,442],["TRLTRTLRL",421,430],["TLRLRTLRT",399,421],["TLRLRTRTL",399,421],["TLRLTRTRT",399,421],["TLRTLTLTL",399,421],["TLRTRTLTL",399,421]]],["LRLRLTLTRTLR",[["TLRLRLTLT",12,179],["TLRTLRLRT",12,179],["TLRTRTLTR",12,179],["TRTLRLRLR",12,13],["TRTLRLRTR",12,13],["TRTLRTRTL",13,179],["TRTLTLRLT",13,179],["TRTLTLRTL",11,13],["TRTLTLTLR",12,179],["TRTLTLTLT",12,13],["TRTLTLTRL",12,13],["TRTRLRLTR",11,13],["TRTRTLTLR",11,13],["TRTRTLTRL",12,179],["TRTRTRLRL",11,12,13,179],["TRTRTRTLT",11,13],["TRTRTRTRT",12,13],["TRLRLRTRT",12,179],["TRLTLRTLR",12,179],["LRTLRLRTR",11,12],["LRTRTLRTL",11,12],["LRLRLRLRT",11,12],["LRLRLRTLR",11,12],["LRLRLTRTR",11,12],["LRLRTLTLR",11,12],["LRLTLTRTL",11,12],["LRLTRLTLT",11,12],["LRLTRLTRL",11,12]]],["TLTLTRLRLTLT",[["LTLRLRLTL",221,375],["LTLTRLTLR",111,221],["RLRLRLRTL",111,376],["RLRLTRLTR",111,376],["RLRTLTLTR",375,376],["RTRLRTRTL",114,375,376],["RTRTRLRLT",114,375],["RTRTRLTRT",114,375],["LRLRTLTRT",221,399],["LRLTLRLRT",111,375],["LTRTRTRTL",111,221],["RLTLRTLRT",375,376],["RLTRLRTRT",375,376],["RTLRLTRTL",114,376],["RTLRTRLTR",114,376],["RTLTLRLTR",114,375],["RTLTLTLRT",375,376],["RTLTRLRTR",114,375],["LRTLRLRTR",221,375],["LRTRTLTRL",221,375],["LRTRTRTLR",375,399]]],["LTRLTRLTRLTL",[["TLRLRLRTR",132,155],["TLTLRTLTR",129,132],["TLTLRTRLT",45,129,132],["TLTLTLRTL",45,129],["TLTLTRTLT",129,155],["TLTRLTLTL",45,129],["TLTRLTLTR",129,155],["TLTRTLTRL",129,155],["TRTRTLTLR",132,155],["TRLTLRLTR",45,155]]],["RTRLRLTLRLRL",[["RLRLRLTLR",127,244],["RLRLTLTRT",277,285],["RLRLTRLRL",127,277],["RLRLTRTLR",127,277],["RLRTRTLRT",127,285],["RTRTRLTLT",277,285],["TRTLRLTLR",277,279],["TRTLRTRTL",279,285],["TRTLTLRTL",279,285],["TRTLTRTRL",244,277],["TRTRTRLTL",277,285],["TRTRTRTRT",279,285],["TLTLRLRLR",279,310],["TLTLTLTRT",285,310],["TLTRLTRTL",279,310],["TLTRTLRLR",279,310],["TLTRTLTLT",244,279,310],["TLTRTRTLT",279,310],["TRLRTLTRT",244,279],["TRLTLTRLR",244,277],["RLTLRLRTR",127,277],["RLTLTRLRL",127,277],["RLTRLTLRT",127,244]]],["TLRLTRTRLTLT",[["LTLTLTLRL",331,442],["LTLTLTLTR",331,442],["LTLTLTRLR",331,442],["LTLTRLTLT",331,332],["LTLTRTRLR",331,332],["LRLRLRTLT",332,442],["RTLRLRLTL",332,340],["RTLTLTRTL",332,340],["RTLTRLRLT",332,340]]],["LRTRLRLTLTRL",[["TLRLTLTRL",4,64],["RLTRLRLRL",65,128],["TRLRLRLRL",64,65],["RLRTLTLRL",4,128],["TRTRLRLRL",4,65],["TRTRTLTLR",4,64],["TRTRTRLTL",64,65],["RTRLTLRTR",65,67],["RTRLTLTLT",67,128],["RTRLTLTRT",4,67],["RTRTRTRTL",67,128],["RTLRTRLTL",65,67],["RTLTLTRTL",4,65,128],["TLTLTRTRL",4,64]]],["TRLRLTRLTRLR",[["LTRLRTLTR",413,423],["LTRTLTRTR",413,423],["LRTLTRTLT",415,423],["LRTRTLTLT",413,415],["LRLRLRLTL",406,413,415],["LRLRLRTRL",406,413,415],["LRLRLTRTR",406,415,423],["LRLRTLTLR",406,415],["LRLRTRLRL",406,415,423],["LRLRTRTLR",406,423],["LRLRTRTLT",406,413],["LRLRTRTRL",406,415],["LRLTLRLRL",406,415],["LRLTLRTRL",415,423],["LRLTLTLRL",406,415],["LRLTLTLTL",406,415,423],["LRLTLTRTR",406,415],["LRLTRTRLR",406,415,423],["LRLTRTRLT",406,415]]],["LTLTLRLTRTLR",[["TLTLTLTRT",104,258],["TRTLRLTLT",104,110],["TRTRLTLTL",104,110],["TRTRTLRTL",104,110],["TRTRTLTLR",104,110],["TRLRLTRLR",104,110],["TRLRTRLRL",110,258],["TRLRTRLRT",110,258],["TRLRTRLTR",110,258],["TRLTLRLTR",104,110],["TRLTRTLRL",104,110],["TRLTRTRLT",110,258],["LTRTLTRLT",31,258],["LTLTRLTLR",31,258],["LRLRTRTLT",31,258],["LRLTRTRTL",31,258]]],["LTRLRTLTLTLT",[["RTRLTRLTR",85,95],["RTRTRTLRT",85,95]]],["LRLTRTRLRTLR",[["LTRLTRTLR",48,121],["LTLTRTLRL",48,121],["LRTRLTLRL",48,121],["TLTRTLTLR",48,121]]],["RLRLTRTRTRLT",[["LTLRLRLRT",180,225],["LTLRLRTLT",184,225],["LTLRLTLTR",184,225],["LTLTRLTLT",18,184],["LTLTRTRLR",18,184],["LRTLTRTLR",180,184],["RTRLRTLTR",18,185],["RTRTLTLTL",18,185],["LRLTRTLTL",18,184],["LTRLRLTRT",184,225],["LTRTLTLRL",18,184,225],["LTRTLTLTL",180,225],["LTRTRTLTL",180,225]]],["RTRLTRLTLRLR",[["LTRTLTLRT",285,288],["LTRTRTRLT",285,288],["LRTLTLRLR",268,287],["LRTLTRLTR",268,288],["LRTRLTLRT",268,288],["LRTRTRLTR",268,287],["LRTRTRTRL",268,285],["LTLTLRLRT",285,310],["LTLTLTLRL",285,310],["LTLTLTLTR",285,310],["LTLTRLRTL",287,310],["LTLTRTLTR",287,310],["LRLRLRLRL",268,285],["LRLRLRLRT",268,285],["LRLRLRTLR",268,288],["LRLRLRTLT",285,287],["LRLRLTRLT",268,285],["LRLRTRTLR",285,287],["TRTLTRLTL",277,287],["TRLRTLTRL",277,288],["TRLRTRTLR",277,288],["TRLTLRLTR",277,288]]],["RLRLTRTRTRLR",[["TRTLRTLRL",185,292],["TRTLTLRTL",185,292],["TRTLTLTLT",185,292],["TRTRTLRLT",185,292],["TRLRLRTLR",185,292],["TRLRLRTLT",185,292],["TRLRTLTRT",185,292],["TRLRTRTRT",185,292],["TRLTLRLRL",185,292],["TRLTRLTRL",185,292],["TLTLTLRTR",18,292]]],["RLTRLRTRLRLT",[["LTRTRTRTL",227,231]]],["RTLTRLRLRLRL",[["RLRLRLRTL",113,271],["RLRLTRLTL",113,268,271],["RLRLTRLTR",113,271],["RLRTLTLTL",113,268],["RLRTRTLRT",113,271],["RTRTRTRLR",268,271],["RLTRLRTLT",113,268]]],["LRLRTLTLTLRT",[["RLRLRLRLT",10,34],["RLRLRLRTL",20,34],["RLRLRLRTR",10,34],["RLRLRTRTL",10,34],["RLRLTRTRT",10,23],["RLRTLTLTL",10,34],["RLRTLTRTR",10,34],["RLRTRTLTL",10,23],["RTRLTLRTR",10,22,23],["RTRLTLTRT",20,22],["RTRLTRTLT",22,23],["RTRLTRTRT",22,23],["RTRTRLTRT",10,22],["RLTRTLRTR",20,23],["RTLRLTRLR",22,23],["RTLRTRTRT",10,20],["RTLTLRTLR",10,22],["RTLTRLRLR",10,22],["RTLTRTLRL",22,23],["RTLTRTRLR",20,22],["LTLRTLRLT",20,23],["LTRTLRLRL",20,23],["LRTRLTRTL",22,23],["LRTRTLRLT",22,23]]],["LTRLRLRLTLTR",[["LTRTLTRLT",124,125],["LTLTLTRTL",4,124],["LTLTRLTLR",4,124],["TRLTLRTRL",124,125],["TLTLRTLRT",124,125]]],["LTRTRTRTLTLR",[["TRTRTLTLR",149,157],["LRTRTLRTL",157,159],["LRLRLRLRT",157,482],["LRLRLTLTR",149,482],["LRLRLTRTR",157,159,482],["LRLRTLRLR",159,482],["LRLRTRLTR",149,482],["LRLTLTRLT",159,482],["LRLTLTRTL",157,482],["LRLTRLRTL",149,159],["LRLTRLTLT",157,482],["LRLTRTRLR",149,159,482],["LTLTRTRTR",149,159]]],["LRTRTRTLTRLR",[["LTRTRTLRL",74,78],["LRLRLTLTR",74,78],["TRLRTLRTL",67,74],["TRLTRLRTL",74,204],["TRLTRTLTL",67,74],["TLRLRLRTL",67,74],["TRTLRLRLT",67,74],["TRTLRTLRL",67,204],["TLTRTLTLR",67,74]]],["LRLRTRTRTRLT",[["LTLTRTRLR",18,29],["LRTLTLRLT",18,29],["LRTLTRLTL",27,80],["LRTRLRLTR",27,80],["LRTRLRTLT",27,80],["LRTRTRLTL",29,80],["RLRTRTLTL",27,29],["LRLRLTRTL",29,80],["LRLRTRLTL",18,29],["LRLTRLRLR",27,80],["LRLTRLRTR",27,80],["LRLTRTLRL",27,80],["LRLTRTRLT",29,80]]],["TRLRLTRTLRLT",[["RTLRLRLTL",16,414]]],["RLRTLTLRLRLR",[["LTRTRLRLT",56,191],["LTLTLTLRT",191,199],["LTLTLTLTL",56,199],["LTLTLTRLR",56,199],["LTLTRLTRL",191,199],["LRLRLRLRT",56,199],["LRLRLTLTR",56,199],["LRLRTRTLR",56,199]]],["RLRLTLTRTLTL",[["RLRLRLTRT",37,178],["RLRLTLTRT",178,179],["RLRTRLTLR",37,179],["TRTRTLRLR",178,179],["TLTLTLRLR",178,193],["TLTLTLTLR",178,193],["TLTLTRTRT",178,193],["TLRLRLTLR",179,193],["TLRLTRTRL",179,193],["TLRTRTRLR",179,193]]],["RLRLTLTLRTLT",[["LTRTLTLRT",178,218],["LTRTRTRLT",178,218],["LRTRTRTRT",171,178],["RLRTRLRLT",168,171],["RTRLRTRTR",171,177],["RTRLTLRLR",168,177],["RTRLTLTLR",168,177],["RTRLTRLTR",177,218],["RTRLTRTLT",171,177],["RTRLTRTRT",177,218],["RTRTLRTLT",168,177],["RTRTRLRTL",171,177],["RLTRTRLTL",168,171],["RTLTRLRTL",168,218]]],["RTLTRTRLTLRL",[["RLRLRLRLR",271,291],["RLRTLRLRT",271,272],["RTRTRTLTL",271,272],["TRTRLTRLT",271,273],["TRTRTRTLR",271,273],["TRLTRTLTR",273,291]]],["LTLRLRTRTLTL",[["RTRLRLTRL",85,86],["RTRTLTLRT",85,86],["RTRTRLTLT",85,86],["TRTLRTRTL",85,115],["TLTLTLRLR",85,115]]],["LRLRLTRTLRTR",[["LTRLRTLRT",18,27],["LTRLTLTRL",10,27],["LTRLTRTLT",18,27],["LTRTLTRLT",10,16,27],["LTRTLTRTL",10,27],["LTRTLTRTR",10,27],["LTLRLTRTL",18,27],["LTLRTRLTL",16,18],["LTLTLRLTR",18,27],["LTLTLRTLR",16,27],["LTLTLTRLR",16,27],["LTLTRTLTL",10,18],["TLRLRTRTR",6,10],["TLRTLRLRT",6,16],["TLRTRTRTR",6,10],["LRLTRLTLR",10,18]]],["LTLRTLTLTLRT",[["LTRTLRLTR",98,147],["LTLRLTLTR",98,147],["LTLRTLTLT",95,98],["LTLRTRLRL",95,147],["RTRLRTLTL",95,98]]],["LTLTLTLRLTLT",[["LTLTLRLRL",109,119],["RTRLRTRTL",106,119],["RTRTRLRLT",106,119],["RTRTRLTRT",106,119],["LRLRTRLTL",109,119],["LRLTLRLRT",111,119],["LTRLTLTRL",109,111],["LTRTLRTLR",109,119],["LTRTRTRTL",109,111],["RTLTLRLTR",106,119],["RTLTRLRTR",106,119],["LRTRTRTLR",109,119]]]],[["LRLRLTLTRTLRTRT",[["LRLRLR",12,13],["LRLRTR",12,13],["LRTRTL",13,179],["LTLRLT",13,179],["LTLRTL",11,13],["LTLTLR",12,179],["LTLTLT",12,13],["LTLTRL",12,13],["RLRLTR",11,13],["RTLTLR",11,13],["RTLTRL",12,179],["RTRLRL",11,12,13,179],["RTRTLT",11,13],["RTRTRT",12,13]]],["TRLTRTRLRLTLTRT",[["RLTRLR",421,442],["RTLRLR",430,442]]],["RTRLTRLTLRLRLRL",[["RLRLRL",268,285],["RLRLRT",268,285],["RLRTLR",268,288],["RLRTLT",285,287],["RLTRLT",268,285],["RTRTLR",285,287]]],["TRLRLTRLTRLRLRL",[["RLRLTL",406,413,415],["RLRTRL",406,413,415],["RLTRTR",406,415,423],["RTLTLR",406,415],["RTRLRL",406,415,423],["RTRTLR",406,423],["RTRTLT",406,413],["RTRTRL",406,415],["TLRLRL",406,415],["TLRTRL",415,423],["TLTLRL",406,415],["TLTLTL",406,415,423],["TLTRTR",406,415],["TRTRLR",406,415,423],["TRTRLT",406,415]]],["LTLTLTLRTLRTRTR",[["LRLTLR",105,106],["LRLTRT",105,106,110],["LRTLTL",105,110],["LTLRLR",105,110],["LTLRTR",105,106],["LTLTLR",105,110],["TLTLRL",105,110],["TLTRLT",105,106,110],["TLTRTL",105,106],["TRLRLT",105,106],["TRLTLT",105,110]]],["LTRTRTRTLTLRLRL",[["RLRLRT",157,482],["RLTLTR",149,482],["RLTRTR",157,159,482],["RTLRLR",159,482],["RTRLTR",149,482],["TLTRLT",159,482],["TLTRTL",157,482],["TRLRTL",149,159],["TRLTLT",157,482],["TRTRLR",149,159,482]]],["TLTLTRLRLTLTLRL",[["RTLTRT",221,399],["TLRLRT",111,375]]],["LRTRLTRLTLTRLTL",[["RLTRLT",45,155]]],["TLTLRLRTRTLTLTR",[["TLRLRL",359,361]]],["LRTLRTRTLRLRLRL",[["RLRTLT",68,78],["RTRTLR",68,78]]],["LTRLRTLTLTLTRTR",[["LTRLTR",85,95],["TRTLRT",85,95]]],["RLRLTRTRTRLRTRT",[["LRTLRL",185,292],["LTLRTL",185,292],["LTLTLT",185,292],["RTLRLT",185,292]]],["RLRLTRTRTRLTLTL",[["RLRLRT",180,225],["RLRTLT",184,225],["RLTLTR",184,225],["TRLTLT",18,184],["TRTRLR",18,184]]],["TRTLRTLRTRTLTRT",[["LTLRTR",361,448]]],["TRLRTLTRLTLRTRT",[["LTLRTR",23,419],["LTRTRL",23,419]]],["LRTRLRTRLTLTLTL",[["TLTLTL",51,55]]],["LLRTLTLRLRLRLRL",[["RLRLRT",56,94]]],["LTLTLTLTLRTRLRT",[["LTLRLR",34,108],["LTLRTR",34,112],["LTRTRL",34,112]]],["RTRLRLRLTLRTRTR",[["LRLTRT",281,306],["TLTLRL",281,306]]],["LTLTLRTRLTLRTLT",[["RLRTLT",103,104]]],["RLTRLRTRLRLTLTR",[["TRTRTL",227,231]]],["LTLRTLTRTRLRLTR",[["LTLRTR",131,150]]],["LRLRTRTRTRLTLRT",[["LTLRLT",18,29],["LTRLTL",27,80],["RLRLTR",27,80],["RLRTLT",27,80],["RTRLTL",29,80]]],["LTRTRTRLRTLRLTL",[["RLTLTR",159,478],["TLRTLR",159,241,478],["TLTRLR",241,478],["TRLRTR",159,478],["TRTLRL",121,159,478],["TRTRTR",159,241]]],["LRLTRLRLRTRTLTL",[["RTLRTR",41,42]]],["LTLTRLRLTRLRLRL",[["RLRTLR",83,117],["RLRTLT",83,113],["RTLTLT",113,117],["RTRTRT",83,96,113,117],["TLRLRL",83,113],["TLRTRL",96,113],["TLTLRT",113,117],["TRLTRL",83,113]]],["RTRLRLTLRLRLRLR",[["LRLTLR",127,244],["LTLTRT",277,285],["LTRLRL",127,277],["LTRTLR",127,277],["TRTLRT",127,285]]],["TLTLTLTLTLRLRLR",[["LRLTLT",108,370],["LRTRLT",108,370],["LTRLRT",108,391],["LTRTRL",108,370],["TLTLRL",108,370],["TRLRLT",108,370]]],["RTLTRLRLRLRLRLR",[["LRLRTL",113,271],["LTRLTL",113,268,271],["LTRLTR",113,271],["TLTLTL",113,268],["TRTLRT",113,271]]],["TLTLRTLTLRLRLRL",[["RLRLRL",94,370],["RLRLRT",94,260],["RLRLTR",94,370],["RLRTLR",260,370],["RLTRTR",260,370],["RTLTLR",260,370],["RTRTLR",94,370],["TRLTLT",260,370]]],["RLRLRTRTLTRTLTR",[["LRTRLT",8,28],["TRTRLR",8,28],["TRTRTL",8,282]]],["TLTRTRLRLRLTLTL",[["RLRTLR",271,347]]],["RTRLTRLTLRLRLTR",[["TLTLRT",285,288],["TRTRLT",285,288]]],["TRTLTLTLTRLTLTR",[["LTRTLR",264,432,446]]],["RLTRTRLTLTLRLRT",[["LRLRTR",272,442],["RTRTLR",212,272]]],["TRTRLTLTLRLRLTR",[["TRLRLT",285,477]]],["RTRLTRLRLTLTLTL",[["RLRTLR",231,248,307],["RLRTRL",275,307],["RTLTLR",248,275,307],["TLRLRT",231,307],["TLTLRL",231,307],["TLTLRT",248,307],["TLTLTL",248,307],["TLTRTR",231,275,307],["TRTRLR",248,307],["TRTRLT",231,307]]],["TRTLRTRLRTRTLRT",[["RLTLTR",422,461]]],["TLRLTRTRLTLTLRL",[["RLRTLT",332,442]]],["RLRTRLRTRTLRLTL",[["TRTLTR",68,422]]],["TLTLRLRTLTLTLRL",[["RLRLRL",85,369],["RLRLRT",85,326,369],["RLRTLT",85,359],["RLRTRT",326,369],["RLTLTR",85,326],["RLTRLT",85,369],["RLTRTR",326,369],["RTRTLR",85,326],["TLTRLT",326,369]]]],[["LRLTLTLTLRTRTLRTLRLRTR",[["LTLRLRL",35,57],["LTLRLTL",35,57],["LTLRTRT",35,57],["LTLTLRL",35,57],["LTLTLTL",34,35],["LTLTRLR",35,57],["LTLTRLT",35,57],["LTLTRTL",35,57]]],["LRLRLRTLRTRTLRLRLRTRTL",[["TRLRLRL",6,408],["TRLRLRT",6,408],["TRLRLTL",6,408],["TRLRLTR",6,408]]],["RLRTLTLRLRLRLTLTLTLRTL",[["TRTLRLT",191,199],["TRTLRTL",191,199],["TRTLTRL",191,199],["TRTRLTR",191,199],["TRTRTLR",191,199]]],["LRLRLRTLTRLRTRTLTRLTLT",[["LTLRLRL",4,7],["LTLRLRT",4,7],["LTLRTRL",4,7],["LTLTLTL",4,7]]],["RLRLTRTRTRLRTRTLRTLRLT",[["LRTLRLR",185,292],["LRTLRLT",185,292],["LRTLRTL",185,292],["LRTLRTR",185,292]]],["RTRLTRLRLTLTRTRTRTRTLT",[["LTLTLRL",231,248],["LTLTLTR",231,248],["LTLTRLR",231,248],["LTLTRLT",231,248],["LTLTRTL",231,248]]],["LTRLRTLTLTLTRTRTRTLRTR",[["LRLRLTL",85,95],["LRLRLTR",85,95],["LRLRTLT",85,95],["LRLRTRL",85,95],["LRLRTRT",85,95],["LRLTLRL",85,95],["LRLTLRT",85,95],["LRLTLTR",85,95],["LRLTRLR",85,95],["LRLTRTL",85,95],["LRLTRTR",85,95]]],["LTLRLTRLRLTLRLTLTLTLRT",[["LTRTLRL",88,111],["LTRTLRT",88,111],["LTRTLTR",88,111],["LTRTRLT",88,111],["LTRTRTL",88,111],["LTRTRTR",88,111]]],["LTRTRTRTLTLRLRLRLTRTRL",[["RLTLRLR",157,159],["RLTLRLT",157,159],["RLTLRTL",157,159],["RLTLTRL",157,159]]],["TRTLTRLRLTLRLTRLRTRTRT",[["LRTRLRL",59,459],["LRTRLTL",59,459],["LRTRTLR",59,459],["LRTRTLT",59,459],["LRTRTRL",59,459],["LRTRTRT",59,459]]],["LTLRLRTRTLRTLRTLTRTRTR",[["LRLRLRL",86,104],["LRLRLRT",86,104],["LRLRTLR",86,104],["LRLRTLT",86,104],["LRLRTRT",86,104]]],["RLRLRLRTRTLTRTRLRLRLRT",[["LTRTRLR",167,174],["LTRTRLT",167,174]]],["LTLTLTRTLRLRLRLRTRLTRT",[["RTRTLRL",108,112],["RTRTLTL",108,112],["RTRTRTR",108,112]]],["RTLTLTRLRLTLTRLRLRLRTL",[["RLTLRLT",111,248],["RLTLRTL",111,248],["RLTLRTR",111,248],["RLTLTLR",111,248],["RLTLTLT",111,248],["RLTLTRL",111,248]]],["LRLRLTLRTRTRLRTRTRLTRT",[["RTLRLRL",9,18],["RTLRLRT",9,18],["RTLRTLR",9,18],["RTLRTLT",9,18],["RTLRTRL",9,18]]],["LRTLTLRTLTLRTRTLRTLRLR",[["TRLRLTR",57,58],["TRLRTLR",57,58],["TRLRTRL",57,58],["TRLRTRT",57,58],["TRLTLRT",57,58],["TRLTLTL",57,58],["TRLTLTR",57,58],["TRLTRLR",57,58],["TRLTRTR",57,58]]],["LRLRLRLTLRLRLTLRLTRTRL",[["TRLRLRL",2,25]]],["LTLTLTLTLTLRTLRTRTLTLT",[["LTRTRLR",108,109],["LTRTRTL",108,109],["LTRTRTR",108,109]]],["TLTLTLTLTLRLRLRLTRLRTL",[["RTRLRLR",108,391],["RTRLRLT",108,391],["RTRLRTL",108,391],["RTRLTLT",108,391],["RTRLTRT",108,391],["RTRTLRT",108,391],["RTRTLTL",108,391],["RTRTLTR",108,391],["RTRTRLT",108,391]]],["TRTRTRTLRTRTLRTLTRLTLR",[["LRLRLRL",476,481],["LRLRLRT",476,481]]],["RTLRTLTLTRTRLRTRTRTLTR",[["LTRTRLR",192,247],["LTRTRLT",192,247],["LTRTRTR",192,247]]],["RTLTRTLTLRLRLRTLRLRTRT",[["RLTLRLR",260,268],["RLTLRTL",260,268],["RLTLTLR",260,268],["RLTLTLT",260,268],["RLTLTRL",260,268],["RLTLTRT",260,268]]],["LRLRLRLTLTLTLTLRLRTLRT",[["LRTRLTR",3,64]]],["LTLRTLRLTLTRLTLRLRLRTR",[["LTRLRLR",91,95],["LTRLRLT",91,95]]],["RTRLTRLRLTLTLTLRLRTLRT",[["LRTLTLR",248,307],["LRTLTLT",248,307]]],["LRLRLTLTLRTRLRLRTRTLTR",[["LRLRLRL",10,34]]],["RLTRLTRLTRLTLRTLRTRLRT",[["LRTLRLR",229,236],["LRTLRTL",229,236],["LRTLTRL",229,236],["LRTRLTR",229,236],["LRTRTLR",229,236],["LRTRTRT",229,236]]],["TRLTRTLTLTLTLTRTRTRTRT",[["RTRTRTL",290,418],["RTRTRTR",290,418]]],["TRTLRTRLRTRTLRTRLTLTRT",[["LTRLRLR",422,461],["LTRLRLT",422,461],["LTRLRTR",422,461],["LTRLTLR",422,461],["LTRLTLT",422,461]]],["TRTRTRLTLTLRLRLRLTRTRL",[["RLTLRLR",442,477],["RLTLRLT",442,477],["RLTLRTL",442,477],["RLTLTRL",442,477]]],["RTRTLRLRTRLTLTLTRTLTRL",[["RTLTLRL",251,309],["RTLTLTR",251,309],["RTLTRLR",251,309],["RTLTRLT",251,309],["RTLTRTL",251,309]]],["LRLRLTRTLTRLTRTLRTLRLR",[["TRLTLRL",16,17],["TRLTLRT",16,17],["TRLTLTL",16,17],["TRLTLTR",16,17]]],["RTRLTRTRTRTLRTLRTLRTLT",[["RTLRLRL",292,293],["RTLRLTL",292,293],["RTLRLTR",292,293],["RTLRTLR",292,293],["RTLRTLT",292,293],["RTLRTRL",292,293],["RTLRTRT",292,293]]],["RLTLTLTLTLTLTRTRTRLTLR",[["LRLTLRT",218,220],["LRLTLTL",218,220],["LRLTLTR",218,220]]],["RLRTLRLRLTLRLRTRTRLTRT",[["RTLRLRL",19,195],["RTLRLRT",19,195],["RTLRTLR",19,195],["RTLRTLT",19,195],["RTLRTRL",19,195]]],["LTLTRTLTLTRLRLLRTRTRTR",[["LTRTLRL",120,122],["LTRTLTL",120,122],["LTRTRLT",120,122],["LTRTRTL",120,122],["LTRTRTR",120,122]]],["TRTRTLRTRTRLRLTLTLTLRT",[["RLRLTLR",299,440],["RLRLTLT",299,440],["RLRLTRL",299,440]]],["LRLRLTLTRTLTLRTLRLRTRL",[["TLTLTLR",12,87],["TLTLTLT",12,87]]],["LRTLRLRTLTLTLRLRTLRLRT",[["RTRTLTL",51,85],["RTRTRTL",51,85],["RTRTRTR",51,85]]],["RLTRTRLRTRLTLTLTRLTLRT",[["LRLRLTR",48,309],["LRLRTLR",48,309],["LRLRTRL",48,309],["LRLRTRT",48,309],["LRLTLRT",48,309],["LRLTLTL",48,309],["LRLTLTR",48,309],["LRLTRLR",48,309],["LRLTRTR",48,309]]],["RTRLRTRTLRLTLRLRLTLRTR",[["LRLRLRT",68,255],["LRLRLTL",68,255],["LRLRTLT",68,255],["LRLRTRL",68,255],["LRLRTRT",68,255],["LRLTLRT",68,255],["LRLTLTL",68,255],["LRLTRLR",68,255],["LRLTRLT",68,255]]],["RLRLTLTLRLTLTRTRTRTLRT",[["RLRLRLT",177,178],["RLRLRTL",177,178],["RLRLRTR",177,178],["RLRLTLR",177,178],["RLRLTLT",177,178],["RLRLTRL",177,178],["RLRLTRT",177,178]]]]]
+
+const formats=[
+ ['Two sniffs','Ask after 13 waves. Hear the answer and two more waves, then ask again. Name the first ticket at 15.'],
+ ['Both early','Ask after 12. Hear the answer and ask again straight away. Finish at 21.'],
+ ['Together','Choose both questions at 15 before hearing either answer. Finish at 21.'],
+ ['One knock','Fold’s game. Ask just once after 22 waves. Finish at 29.']
+]
+const digits='LRT+',gestures=['left sleeve','right sleeve','tea towel','anything']
+const fasten=[4,8,10,11,12,13,14].reduce((x,i)=>x|(1<<(i-1)),0)
+const where=q=>floor(q/4)
+const optionsFor=m=>list(56).filter(q=>m&(1<<where(q)))
+const testQ=(i,q)=>q%4===3?slips[i][0].length>where(q):slips[i][0][where(q)]===digits[q%4]
+const qName=q=>(where(q)+1)+' · '+gestures[q%4]+'?'
+const files=cases.map((F,j)=>F.map(([start,groups])=>{
+ let pairs=[],ids=[...new Set(groups.flatMap(([_,...g])=>g))].sort((a,b)=>a-b)
+ for(let [end,...t] of groups){
+  t.forEach((x,i)=>{
+   for(let y of t.slice(i+1))pairs.push([x,y,j===0?end:''])
+  })
+ }
+ return {start,groups,pairs,ids,j}
+}))
+function solve(file,q,options){
+ let need=new Map()
+ for(let [i,h,end] of file.pairs){
+  let v=testQ(i,q)
+  if(v!==testQ(h,q))continue
+  if(file.j===3)return null
+  let key=file.j===2?'Choose alongside':(v?'Yes':'No')+(end?' + '+end:'')
+  if(!need.has(key))need.set(key,[])
+  need.get(key).push([i,h])
+ }
+ let plan=[]
+ for(let [key,wants] of need){
+  let second=options.find(p=>wants.every(([i,h])=>testQ(i,p)!==testQ(h,p)))
+  if(second===undefined)return null
+  plan.push([key,second])
+ }
+ return plan
+}
+const firstGood=(file,opts)=>opts.find(q=>solve(file,q,opts)!==null)
+const works=(j,mask)=>{let opts=optionsFor(mask);return files[j].every(f=>firstGood(f,opts)!==undefined)}
+const abc='ABCDEF'
+const day=word=>['Mon','Tue','Wed','Thu','Fri','Sat'][['LR','LT','RL','RT','TL','TR'].indexOf(word.slice(0,2))]
+const route=i=>day(slips[i][0])+' · '+railNames[slips[i][1]]+' → '+railNames[slips[i][2]]
+function ticketBoard(file,m,q=-1){
+ porch(1)
+ little(1,1058,225,.69,.21,.14,0,-1)
+ nameplate(545,108,624,formats[file.j][0],62)
+ join(57,201,1166,526,31,oak(0,208,1024,542),char,7)
+ join(73,217,1134,492,22,grad(0,213,445,755,ivory,butter),leather,4)
+ let rail=598-file.ids.length*36,z=62
+ b(631,rail-57)
+ for(let a of file.ids.keys()){
+  let num=file.ids[a],w=slips[num][0]
+  let y=73*a
+  join(-508,y-32,1016,65,8,ivory,bronze,3)
+  dot(-464,y,26,plush,leather,3);say(abc[a],-464,y+14,41,ivory)
+  for(let u of list(14)){
+   let x=-385+u*z,seen=(m>>u)&1,chosen=seen&&u===where(q)
+   join(x-28,y-28,56,56,7,chosen?lemon:seen?'#fff3c3':'#435360',chosen?red:seen?bronze:navy,chosen?4:2)
+   say(w[u]||'·',x,y+15,44,seen?plum:'#bac6c8')
+   if(!a)say(String(u+1),x,y-48,37,seen?plum:'#54656e')
+  }
+  if(q>=0)star(538,y,20,testQ(num,q)?ivy:rose)
+ }
+ e()
+ border()
+}
+
+const el=id=>document.getElementById(id)
+const put=(id,v)=>el(id).textContent=v
+const num=id=>Number(el(id).value)
+const show=(id,on)=>el(id).hidden=!on
+const on=(id,task,when='click')=>el(id).addEventListener(when,task)
+const attr=(node,k,v)=>node.setAttribute(k,String(v))
+function child(node,tag,text){
+ let a=document.createElement(tag);a.textContent=text;node.append(a);return a
+}
+function keyPad(id,items,action){
+ return items.map((v,i)=>{
+  let a=child(el(id),'button',v)
+  a.addEventListener('click',()=>action(i));return a
+ })
+}
+let mode='book',page=0,autoPlay=false,stillness=matchMedia('(prefers-reduced-motion: reduce)').matches
+let frame=0,delay=0,position=-1,who=0,score=steps[0],active=false
+const panels={book:'read',steps:'walk',rail:'game'}
+function quiet(){
+ stopAudio()
+ sounding=false;put('effects','Sound off');attr(el('effects'),'aria-pressed',false)
+ if(audio)audio.suspend().catch(()=>{})
+}
+function caption(label,msg,alt=msg){
+ put('smallTitle',label);put('headline',msg)
+ el('headline').dataset.waves=mode==='rail'?'yes':'no'
+ stage.setAttribute('aria-label',alt)
+}
+function pause(){
+ autoPlay=false;clearTimeout(delay);put('auto','Turn for me')
+}
+function setMode(m){
+ mode=m;pause();stopAudio();cancelAnimationFrame(frame)
+ for(let k in panels){
+  show(panels[k],k===m)
+  attr(el(k),'aria-pressed',k===m)
+ }
+ show('under',m==='rail');show('effects',m==='book')
+ stage.dataset.static=m==='book'?'no':'yes'
+ if(m==='book')turn(page)
+ if(m==='steps')walk()
+ if(m==='rail')testStrip()
+}
+function live(){
+ cancelAnimationFrame(frame)
+ let birth=performance.now(),prev=-90
+ function render(now){
+  let t=max((now-birth)/1000,0)
+  if(now-prev>1000/25||stillness){
+   if(mode==='book'){
+    const best=[1,2.1,.31,1.2,2.56,1,1.4,4.6,1,1,.62,1,1.15]
+    drawStory(page,stillness?best[page]:t)
+   }
+   if(mode==='steps'){
+    let k=active?floor((t-markTime)/interval):-1
+    if(position!==k){
+     for(let [i,a] of squares.entries())a.dataset.now=i===k?'yes':'no'
+     position=k
+    }
+    if(active&&t>4.98){
+     active=false;put('heard',walkers[who]+' came home.');put('try','Play aloud')
+    }
+    if(!stillness||prev<0||!active){
+     knockScene(stillness?1.23:t,who,score,active&&!stillness);border()
+    }
+   }
+   prev=now
+  }
+  if(!stillness||mode==='steps'&&active)frame=requestAnimationFrame(render)
+ }
+ render(performance.now())
+}
+function turn(n,keep=false){
+ if(!keep)pause()
+ page=mod(n,tale.length)
+ const [title,speaker,line,detail,alt]=tale[page]
+ put('chapter',title);put('setting',detail);caption(speaker,line,alt)
+ el('back').disabled=!page
+ put('forward',page===0?'Begin':page===12?'Cover':'Next')
+ el('leaf').value=page+1;put('folio',(page+1)+' / '+tale.length)
+ put('motion',stillness?'Let it move':'Hold still')
+ pageSound(page);live()
+ if(autoPlay){
+  clearTimeout(delay)
+  delay=setTimeout(()=>page===12?pause():turn(page+1,true),page===0?8700:6400)
+ }
+}
+function walk(play=false,sound=false){
+ stopAudio()
+ active=play
+ squares.forEach((a,i)=>{
+  a.textContent=symbol(score[i])
+  a.title=score[i]==='.'&&who===1?'Sniff':actions[alphabet.indexOf(score[i])]
+  let action=a.title
+  attr(a,'aria-label','Step '+(i+1)+' · '+action+'. Change step')
+ })
+ shoes.forEach((a,i)=>attr(a,'aria-pressed',who===i))
+ caption(walkers[who],Array.from(score,x=>x==='.'&&who===1?'Sniff':actions[alphabet.indexOf(x)]).join(' · '),walkers[who]+' on the front step.')
+ put('heard',play?(sound?'Listening …':'Watching …'):'');put('try',sound?'Play again':'Play aloud')
+ if(sound)playSound(noiseFor(who,score))
+ live()
+}
+const squares=keyPad('rhythm',list(8),i=>{
+ score=score.slice(0,i)+alphabet[(1+alphabet.indexOf(score[i]))%4]+score.slice(i+1)
+ walk()
+})
+const shoes=keyPad('shoes',sounds,i=>{who=i;walk()})
+on('try',()=>walk(true,true));on('silent',()=>walk(true))
+on('reset',()=>{score=steps[0];who=0;walk()})
+on('dog',()=>{score=steps[1];who=1;walk()})
+for(let k in panels)on(k,()=>setMode(k))
+on('make',()=>setMode('steps'))
+on('auto',()=>{
+ if(autoPlay){pause();return}
+ autoPlay=true;put('auto','Pause here')
+ turn(page===12?0:page,true)
+})
+on('effects',()=>{
+ if(sounding){quiet();return}
+ sounding=true;put('effects','Sound on')
+ attr(el('effects'),'aria-pressed',true);turn(page,autoPlay)
+})
+on('stage',()=>{if(mode==='book')turn(page+1)})
+on('back',()=>turn(page-1));on('forward',()=>turn(page+1))
+on('leaf',()=>turn(num('leaf')-1),'input')
+on('motion',()=>{stillness=!stillness;turn(page,autoPlay)})
+document.addEventListener('keydown',ev=>{
+ if(mode!=='book'||ev.altKey||ev.ctrlKey||ev.metaKey||['INPUT','SUMMARY'].includes(ev.target.tagName))return
+ if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
+  ev.preventDefault();turn(ev.key==='ArrowLeft'?max(0,page-1):page+1)
+ }
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopAudio();if(mode==='steps')walk()}})
+for(let [title,speaker,line,detail] of tale){
+ child(el('script'),'h3',title)
+ child(el('script'),'p',detail)
+ child(el('script'),'p',speaker+' · '+line)
+}
+let variant=0,index=0,mask=16383,choices=[],misses=[],file
+const holes=keyPad('holes',list(14).map(i=>String(i+1)),i=>{mask^=1<<i;testStrip()})
+const letters=ids=>ids.map(v=>abc[file.ids.indexOf(v)]).join(' ')
+function testStrip(){
+ holes.forEach((a,i)=>{attr(a,'aria-pressed',!!(mask&(1<<i)));attr(a,'aria-label','Window '+(i+1))})
+ choices=optionsFor(mask)
+ misses=files.map(F=>F.filter(f=>firstGood(f,choices)===undefined))
+ let yes=misses.flatMap((s,j)=>s.length?[]:[formats[j][0]])
+ put('pass',(choices.length/4)+' open · '+(yes.length===4?'All four games work!':yes.length?yes.join(' · ')+' can always be won.':'No game can always be won yet.'))
+ updateCase()
+}
+function updateCase(){
+ let j=variant,pack=files[j],failed=misses[j]
+ index=mod(index,pack.length)
+ file=pack[index]
+ put('rules',formats[j][1])
+ put('count',(pack.length-failed.length)+' of '+pack.length+' sample files work with this strip.'+(failed.includes(file)?' This one is stuck.':''))
+ show('fail',!!failed.length)
+ put('prompt',j===3?'Only question':'First question')
+ caption('File '+(index+1)+' of '+pack.length+' · Waves so far',file.start,
+  'Dry tickets at the counter. '+file.ids.map((v,k)=>abc[k]+' '+slips[v][0]).join('. '))
+ ticketBoard(file,mask)
+ put('ask','');put('partners','');put('trains','');put('result','')
+ for(let q of choices)child(el('ask'),'option',qName(q)).value=q
+ for(let id of ['ask','check','hint'])el(id).disabled=choices.length===0
+ if(!choices.length)put('result','Open a window first.')
+ file.ids.forEach((v,k)=>{
+  let a=child(el('trains'),'div',abc[k]+' · '+route(v))
+  child(a,'br','');child(a,'b',slips[v][0])
+ })
+ for(let [end,...ids] of file.groups){
+  let a=child(el('partners'),'div','')
+  child(a,'span',end);child(a,'b',letters(ids))
+ }
+}
+function askQuestion(hint){
+ let res=el('result')
+ put('result','')
+ let q=hint?firstGood(file,choices):num('ask')
+ if(q===undefined){
+  ticketBoard(file,mask)
+  put('result','No first question here works. Try opening another window.')
+  return
+ }
+ el('ask').value=q
+ ticketBoard(file,mask,q)
+ let ans=v=>letters(file.ids.filter(i=>testQ(i,q)===v))||'none'
+ child(res,'p','Green yes · '+ans(true)+' / Red no · '+ans(false))
+ let plan=solve(file,q,choices)
+ if(!plan){
+  child(res,'p',file.j===3?'Two tickets still match. Try another question.':'That leaves too much for one question. Try another.')
+  return
+ }
+ if(!plan.length){child(res,'p','That question alone settles it by the last wave!');return}
+ child(res,'p',file.j===2?'That works. Send both questions together.':'That works. Here’s what to ask next. If a reply or ending is missing, the waves and first answer will be enough.')
+ for(let [k,p] of plan)child(res,'p',k+' → '+qName(p))
+}
+formats.forEach(([s],j)=>child(el('variant'),'option',s).value=j)
+on('variant',()=>{variant=num('variant');index=0;updateCase()},'change')
+on('next',()=>{index++;updateCase()});on('prev',()=>{index--;updateCase()})
+on('fail',()=>{index=files[variant].indexOf(misses[variant][0]);updateCase()})
+on('ask',()=>{ticketBoard(file,mask);put('result','')},'change')
+on('check',()=>askQuestion(false));on('hint',()=>askQuestion(true))
+on('clear',()=>{mask=0;testStrip()});on('fill',()=>{mask=16383;testStrip()})
+on('seven',()=>{mask=fasten;testStrip()})
+setMode('book')
+
+
+})();</script>
+</body>
+</html>

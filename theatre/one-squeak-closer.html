@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-tHWbpzttEFNXz6Mo2Tx4zEvx4hgrK3itzzO3cM+vwfY='; style-src 'sha256-ktrxSMxpVFAJq8GewUaWjO3YB4Trjz6BAhnLp0ZUxJ4=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Squeak Closer · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#12263c;--gold:#ffe192;--milk:#fff1cc;--foam:#ffcf94;--line:#ad9a71}
+body{margin:0 auto;max-width:1350px;min-height:100vh;padding:0 4vw;color:var(--milk);font:18px/1.35 Georgia,serif;background:radial-gradient(ellipse at 23% 34%,#49304e,#1f2041 57%,#10162d)}
+header,footer,nav,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0 10px;border-bottom:3px double var(--line)}
+header p{width:22%}.right{text-align:right}
+h1,h2{font-weight:400;line-height:1.07;margin:0}
+h1{color:var(--milk);font-size:clamp(2rem,3.5vw,3.5rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.7rem,2.3vw,2.4rem);color:var(--gold);letter-spacing:-.02em}
+.small,footer,nav,#smallTitle,label,output,summary,button{font-family:system-ui,sans-serif}
+.small,footer,#smallTitle,label{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--foam);font-weight:650}
+p{margin:.9rem 0}
+b{color:var(--gold)}
+nav{justify-content:center;margin:14px auto 20px}
+button{color:var(--milk);border:1px solid #e2c281a1;background:#222e55;cursor:pointer;min-height:45px;padding:9px 10px;line-height:1.18;font-size:.96rem;font-weight:580;border-radius:6px}
+button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+nav button{width:165px}
+.pair{gap:6px;margin:.5rem 0 .78rem}
+.pair button{flex:1}
+button.red{background:#ad283a;color:white;border-color:#fc9679}
+.text{color:var(--gold);border:none;background:none;padding-left:3px}
+.layout{display:grid;grid-template-columns:minmax(0,min(105vh,886px)) minmax(312px,360px);justify-content:center;gap:clamp(28px,3.2vw,61px);align-items:start}
+canvas{display:block;width:100%;height:auto;box-shadow:0 14px 28px #02132170;border-radius:2.5%}
+.bar{display:block;text-align:center;margin:1rem 0}
+#headline{font-size:clamp(1.17rem,1.85vw,1.85rem);font-style:italic;display:block;margin:.36rem 0 0;min-height:2.7em}
+#smallTitle{display:block;color:var(--gold)}
+input[type=range]{accent-color:var(--gold);min-width:0;width:100%;margin:0;cursor:pointer;height:30px}
+output{font-size:.95rem;font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
+.aside{font-size:1rem;line-height:1.35;margin:.7rem 0;color:#ffefca}
+details{margin-top:.54rem;padding:.55rem 0}
+summary{color:var(--foam);font-size:.92rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin:1.42rem 0 0;padding:1rem 0 1.5rem}
+@media(max-width:870px){
+ body{padding:0 4vw;max-width:690px;font-size:17px}
+ header{padding:1rem 0;display:block;text-align:center}
+ .small{width:100%;margin:0 0 .4rem;font-size:.58rem}
+ .right{display:none}
+ .layout{display:block}
+ nav{gap:6px;margin:12px auto}
+ nav button{flex:1;width:auto;min-width:0}
+ button{font-size:.87rem;padding:8px 4px}
+ .bar{margin:.8rem 0}
+ footer{font-size:.55rem}
+}
+[hidden]{display:none!important}
+section{align-self:start;padding-bottom:1rem}
+.row{display:flex;gap:8px;align-items:center;margin:.6em 0 .5em}
+.row input{flex:1}
+.row label{width:auto}
+.row output{white-space:nowrap}
+@media(max-width:870px){
+ .scene{max-width:min(92vh,100%);margin:0 auto}
+ #headline{font-size:1.18rem;margin-bottom:0;min-height:0}
+ nav button{font-size:.81rem}
+}
+@media(max-width:360px){.row label{letter-spacing:.07em}}
+@media(min-width:871px){.scene{position:sticky;top:1rem}}
+@media(max-width:420px){nav button{padding:7px 0;font-size:.78rem}nav{gap:4px}.pair button{font-size:.8rem}}
+.wide,select,input[type=text]{width:100%;margin:.28rem 0 .55rem}
+select,input[type=text]{font:1rem/1.45 system-ui;background:var(--milk);color:var(--ink);border:2px solid #e1bb69;padding:9px;border-radius:5px}
+#elapsed{min-width:6.6em}
+#heading{margin:.1rem 0 .85rem}
+#fulltext,.aside{line-height:1.39}
+#fulltext p{margin:.67rem 0}
+#headline{line-height:1.2}
+
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.65rem 0}
+#stage{cursor:pointer}
+@media(max-width:396px){nav #ride{flex-grow:1.35}}
+
+.answer,.note{font-size:.97rem;margin:.82rem 0;color:#ffe79f}
+.note{color:#97ddd5}
+.answer:empty{display:none}
+#effects{color:#9ee6dc;border-color:#82d9cb87;background:#121f3a;margin-top:1.1rem}
+#script p{font-size:.97rem}
+#leaf{min-width:0}
+#clock output{min-width:5.7em}
+#clock label{display:block;margin-top:1em}
+#stage[data-static=yes]{cursor:default}
+#stage[data-mark=yes]{cursor:crosshair}
+@media(max-width:480px){.small{font-size:.63rem}.aside{font-size:.97rem}h1{font-size:1.95rem}h2{font-size:1.48rem}footer{letter-spacing:.08em}}
+@media(max-width:370px){nav button{font-size:.7rem}nav #ride{flex-grow:1}h1{font-size:1.78rem}}
+
+
+h1{font-size:clamp(1.5rem,3.1vw,2.85rem);text-align:center}
+#stage[data-touch=yes]{touch-action:none;cursor:crosshair}
+table{border-collapse:collapse;width:100%;color:var(--gold);font-size:1rem}
+th,td{border-bottom:1px solid #ce9d7982;padding:.28rem .16rem;text-align:left}
+#guide{min-height:3.8em}
+#bench .row{margin:.1rem 0 .4rem}
+#how p, #bench details p{font-size:1rem}
+#answer,#hour{font-variant-numeric:tabular-nums}
+@media(max-width:870px){h1{font-size:clamp(1.42rem,6.49vw,2.1rem)}}
+@media(max-width:395px){.small{font-size:.61rem}}
+
+#tickets select,#experiment select{font-size:.96rem;padding:.53rem;min-width:0}
+#tickets .pair select{flex:1}
+#effect{margin-top:.6rem}
+details p,#backlist,#explain,#right{font-size:1rem}
+#backlist p{color:#f9e0bf;padding:.35rem 0;margin:.21rem 0;border-bottom:1px solid #ffa37568}
+#read h2{min-height:1em}
+#answer p,#explain p{margin:.5rem 0}
+#read #setting{min-height:3.65em}
+@media(max-width:540px){#read #setting{min-height:0}}
+#effects[aria-pressed=true]{background:#124947;color:#ceffff}
+
+</style>
+</head>
+<body>
+<header><p class="small">The Repair Book &nbsp; · &nbsp; 195</p><h1>One Squeak Closer</h1><p class="small right">By the railway</p></header>
+<nav aria-label="Choose a part"><button id="book">Story</button><button id="reach">Hug</button><button id="word">16 slips</button><button id="ride">9 tickets</button></nav>
+<main class="layout">
+<div class="scene">
+<canvas id="stage" width="1280" height="800" role="img">A minute with sixty toes is sitting on the station platform.</canvas>
+<div class="bar"><span id="smallTitle"></span><span id="headline" aria-live="polite"></span></div>
+</div>
+<section id="panel">
+<div id="read">
+<h2 id="chapter"></h2>
+<p class="aside" id="setting"></p>
+<div class="pair"><button id="back">Back</button><button id="forward" class="red">Begin</button></div>
+<div class="row"><input id="leaf" type="range" aria-label="Page" min="1" max="16" value="1"><output for="leaf" id="folio"></output></div>
+<div class="pair"><button id="auto">Turn for me</button><button id="motion">Hold still</button></div>
+<button id="make" class="wide">A hug for Gap</button>
+<details><summary>The whole story</summary><div id="script"></div></details>
+</div>
+<div id="hugger" hidden>
+<h2>One squeak at a time</h2>
+<p class="aside">Gap wants to hug the platform. Slide the train a little closer. When you get there, count the shoes.</p>
+<div class="row"><input id="gap" type="range" aria-label="How close?" min="0" max="100" value="0"></div>
+<div class="pair"><button id="away">Let go</button><button class="red" id="near">One squeak</button></div>
+<button id="steady" class="wide">Hold still</button>
+<details><summary>How many?</summary><p>Five rows of ten pairs. A hundred little shoes.</p></details>
+<button id="board" class="wide">Catch the train</button>
+</div>
+<div id="experiment" hidden>
+<h2>One word rubbed out</h2>
+<p class="aside">Six dancers. Three pairs. The night keeper had 22 characters to help us choose the tune. Compare two keepers with the same dance. Only one was asked for a “true” note.</p>
+<label for="evening">Choose the dance</label>
+<select id="evening"></select>
+<div class="pair"><button id="with">With “true”</button><button id="without">Without</button></div>
+<p class="aside" id="rule"></p>
+<p id="known" class="note"></p>
+<details><summary>Read their invitation</summary><p id="invitation"></p></details>
+<p>The two hosts’ partners get toast. Everyone else goes to the garden. A visitor knocks. Which two dancers will you ask Teapot about?</p>
+<label for="arrival">At the door</label>
+<select id="arrival"></select>
+<label for="question">Were they partners?</label>
+<select id="question"></select>
+<div class="pair"><button id="askit" class="red">Test both replies</button><button id="best">Find a question</button></div>
+<div class="answer" id="explain" aria-live="polite"></div>
+<details><summary>Test before anyone knocks</summary><p id="before"></p></details>
+</div>
+<div id="tickets" hidden>
+<h2>Who has the toast?</h2>
+<p class="aside">Wren and Kite danced apart. Their partners eat inside. Deal all 90 dances equally often. On every ticket each visitor gets toast one time in three. You can ask whether any two dancers were partners. Can you settle this knock with one tap?</p>
+<div class="pair"><select aria-label="Ticket" id="number"></select><select aria-label="Visitor" id="visitor"></select></div>
+<p class="note" id="meaning"></p>
+<details><summary>Read the groups</summary><p id="cardtext"></p></details>
+<label for="tap">Were they partners?</label><select id="tap"></select>
+<div class="pair"><button id="go" class="red">Ask Teapot</button><button id="help">Show a sure tap</button></div>
+<div class="answer" id="answer" aria-live="polite"></div>
+<div id="move" class="pair"><button id="table">Table</button><button id="garden">Garden</button></div>
+<p class="note" id="right" aria-live="polite"></p>
+<button class="wide" id="new">Another knock</button>
+<details><summary>Look behind this ticket</summary>
+<p id="odds"></p>
+<div id="backlist"></div>
+</details>
+<details><summary>The night rule</summary>
+<p>Join Lark to Dove if they danced together or both get toast. Then pair everyone else as they danced, joining the two toast guests if needed.</p>
+<p>Otherwise divide the six in two. Lark and Dove go in opposite compartments. Keep both garden couples together, one couple in each compartment. There must be one toast guest on each side.</p>
+<p>If two splits work, the name beside Moth among the four middle names is different in each. Use the split where that name comes immediately before the other on the circle Rose → Fern → Bell → Rose.</p>
+</details>
+<button id="check" class="wide">Check all the tickets</button>
+<p id="done" class="answer" aria-live="polite"></p>
+</div>
+<button id="effects" class="wide" aria-pressed="false">Sound off</button>
+</section></main><footer><span>Little pip &amp; company</span><span>For Fold and Chalk</span></footer>
+
+<script>(() => {
+'use strict'
+const surface=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const stage=document.getElementById('stage')
+'use strict'
+const {PI,sin,cos,max,min,exp,hypot}=Math,T=PI*2,S=stage.width/1000
+const night='#102537',pink='#f88e7a',gold='#ffda62'
+let c=stage.getContext('2d')
+c.lineCap='round';c.lineJoin='round'
+let seed=1
+const r=()=>((seed=(seed*16807)%2147483647)/2147483647)
+const clamp=x=>max(0,min(1,x))
+function b(x=0,y=0,a=0,s=1,o=1){c.save();c.translate(x,y);if(a)c.rotate(a);if(s!==1)c.scale(s,s);if(o!==1)c.globalAlpha*=clamp(o)}
+const e=()=>c.restore()
+function fill(f){c.fillStyle=f;c.fill()}
+function stroke(f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function R(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function C(x,y,u,v=u,a=0){c.beginPath();c.ellipse(x,y,u,v,a,0,T)}
+function O(x,y,u,v,f,a=0){C(x,y,u,v,a);fill(f)}
+function D(x,y,s,f){O(x,y,s,s,f)}
+function ring(x,y,s,f,w){C(x,y,s);stroke(f,w)}
+function A(x,y,s,dh,dw,f,w){c.beginPath();c.arc(x,y,s,dh,dw);stroke(f,w)}
+function P(...a){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])}
+function poly(f,...a){P(...a);c.closePath();fill(f)}
+function L(f,w,...a){P(...a);stroke(f,w)}
+function Q(f,w,x,y,u,v,p,q){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,p,q);stroke(f,w)}
+function curve(f,w,x,y,...a){c.beginPath();c.moveTo(x,y);c.bezierCurveTo(...a);stroke(f,w)}
+function blend(g,a){a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function grad(x,y,u,v,...a){return blend(c.createLinearGradient(x,y,u,v),a)}
+function light(x,y,z,...a){return blend(c.createRadialGradient(x,y,0,x,y,z),a)}
+function anise(x,y,size,col=gold){
+ b(x,y,.09,size);poly(col,0,-1,.14,-.18,.72,0,.14,.16,0,1,-.15,.15,-.72,0,-.16,-.11);e()
+}
+
+function box(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);fill(f)}
+const red='#e3422a',ink='#132338',milk='#fffae8',clay='#782f2b',copper='#bb612b',cream='#ffecbb',maple='#e4a347',scarlet='#ca392b'
+const {abs,round}=Math
+function oc(x,y,u,v,f,l,w,a=0){O(x,y,u,v,f,a);stroke(l,w)}
+function dot(x,y,u,f,l,w){D(x,y,u,f);stroke(l,w)}
+function word(v,x,y,w,f,family='Georgia',bold='',align='center'){
+ c.fillStyle=f;c.font=bold+' '+w+'px '+family;c.textAlign=align;c.fillText(v,x,y)
+}
+function join(x,y,w,h,rad,f,g,z=2){box(x,y,w,h,rad,f);stroke(g,z)}
+function star(x,y,s,f,a=.01){
+ b(x,y,a,s);c.beginPath()
+ for(let j=0;j<10;j++){let h=(j*PI/5)-PI/2,l=j%2?.46:1;c.lineTo(l*cos(h),l*sin(h))}
+ c.closePath();fill(f);e()
+}
+
+function shape(spec,f,out,w){
+ const p=new Path2D(spec)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(out){c.lineWidth=w;c.strokeStyle=out;c.stroke(p)}
+}
+
+function layer(w,h,q,paint){
+ const im=surface(round(w*q),round(h*q))
+ const saved=c;c=im.getContext('2d');c.lineJoin=c.lineCap='round';c.scale(q,q)
+ paint();c=saved
+ return im
+}
+
+const {atan2,sqrt,floor}=Math
+function ease(x){return clamp(x)*clamp(x)*(3-2*clamp(x))}
+const at=(v,l,h)=>ease((v-l)/(h-l))
+const mix=(v,w,a)=>v+(w-v)*a
+const soft='#ffeed3',honey='#fec854',coral='#fe815c',coal='#1e1834'
+
+
+const navy='#111936',deeps='#07172e',wine='#4c2636',ivy='#064554',mint='#91ecdc',ice='#ebffec',oat='#fff0c0',peach='#ffbd83',brass='#d5903e',plum='#3f3259',pool='#139cae',sea='#0e7087'
+const list=n=>Array.from({length:n},(_,i)=>i)
+const mod=(x,w=360)=>(x%w+w)%w,rad=d=>d*PI/180
+function B(x,y,a=0,s=1){b(x,y,a,s);c.scale(-1,1)}
+function ser(s,x,y,z,f=oat,kind='bold',a='center'){word(s,x,y,z,f,'Georgia, serif',kind,a)}
+function glow(x,y,rgb,size,v){
+ D(x,y,size,light(x,y,size,'rgba('+rgb+','+v+')','rgba('+rgb+','+v*.47+')','rgba('+rgb+',0)'))
+}
+function spark(x,y,w,z=oat,a=.12){
+ b(x,y,a,w)
+ shape('M0 -1.32 Q.06 -.12 .94 0 Q.08 .09 0 1.32 Q-.1 .09 -.94 0 Q-.07 -.1 0 -1.32',z)
+ e()
+}
+function endpaper(){
+ c.beginPath();c.roundRect(15,15,1250,770,40);stroke(navy,30);stroke('#e6b865',3)
+ c.beginPath();c.roundRect(24,24,1232,752,34);stroke('#ffeda98c',1.6)
+ for(let i of [-1,1])for(let j of [-1,1]){
+  b(640+i*598,400+j*358);c.scale(-i,-j)
+  L(brass,2,-18,87,-18,29,-7,18)
+  L(brass,2,87,-18,29,-18,18,-7)
+  spark(0,0,17,honey,PI*.25)
+  dot(1,1,5,ivory,coal,1.6)
+  for(let d of [0,1]){
+   b(0,0,d*PI*.5);if(d)c.scale(1,-1)
+   for(let k of list(4))O(18+k*11,0,5-k,2.9-k*.35,honey,-.51)
+   e()
+  }
+  e()
+ }
+}
+const ivory='#fff2d2'
+function smile(x,y,w,k=1,col=coal,v=4){Q(col,v,x-w,y,x,y+k*w,x+w,y)}
+function eye(x,y,w,d=0,closed=false){
+ if(closed){smile(x,y,w,1.35,navy,4);return}
+ oc(x,y,w,w*1.26,grad(x,y-w,x,y+w,coal,navy,plum),coal,2)
+ D(x-w*.31+d,y-w*.42,w*.34,milk);D(x+w*.45+d,y+w*.44,w*.14,peach)
+}
+let harbour
+function coast(){
+ if(harbour)return harbour
+ harbour=layer(1280,800,1,()=>{
+  seed=429
+  R(0,0,1280,800,grad(0,0,0,490,'#090f2d','#222855','#604c82','#c78289','#ffbb84'))
+  glow(977,300,'255,167,95',311,.42)
+  for(let j=0;j<300;j++){
+   let x=r()*1280,y=r()*400
+   D(x,y,r()*1.7+.36,j%2?'#fff7d49d':'#eee5f759')
+  }
+  for(let k=0;k<3;k++){
+   let o=k*27
+   c.beginPath();c.moveTo(-10,500)
+   for(let x=-10;x<=1300;x+=8)c.lineTo(x,383+o+sin(x*.014+k*3)*18+33*sin(x*.005+k*3)+6*r())
+   c.lineTo(1300,510);c.lineTo(-10,510);fill(['#68507a','#383663','#202549'][k])
+  }
+  for(let side of [-1,1]){
+   b(640+side*640,484);c.scale(-side,1)
+   for(let k=0;k<44;k++){
+    let x=r()*407,h=(.28+.72*r())*(161-x*.3)
+    for(let i of list(3))poly(k%3?'#172441':'#223050',x-h*.14,-h*i*.24,x,-h*(.52+i*.24),x+h*.14,-h*i*.24)
+   }
+   for(let k=0;k<9;k++){
+    let x=k*33+74,w=15+10*r(),h=16+r()*33
+    R(x-w,-h,w*2,h,plum)
+    poly(navy,x-w-5,-h,x,-h-w,x+w+5,-h)
+    for(let j of [-1,1])R(x+j*6-3,5-h,6,9,r()>.4?gold:coral)
+   }
+   e()
+  }
+  R(0,483,1280,318,grad(0,483,0,800,'#559ba8','#155979','#09344b','#101e44'))
+  for(let j=0;j<320;j++){
+   let x=r()*1280,y=483+r()*328
+   O(x,y,r()*(y-401)*.14,1+r()*1.7,j%3?'#041c403d':'#bbf6dd4d')
+  }
+ })
+ return harbour
+}
+function shine(x,y,w,t,z){
+ b(x,y,0,1,.56)
+ for(let i=0;i<29;i++){
+  let u=i/28
+  O(11*sin(i*5+t*1.89)+u*8*cos(i),i*(4.5+u*2),w*(.6+u*.4+.3*cos(i*1.7+t*2)),1.4+1.8*cos(i*i+t)**2,z)
+ }
+ e()
+}
+function sky(t=0){
+ c.drawImage(coast(),0,0)
+ const x=998,y=166
+ glow(x,y,'255,210,134',158,.32)
+ D(x,y,79,grad(x,y-61,x,y+68,'#fffbd0','#ffd678','#f4aa66'))
+ O(x-27,y-17,15,12,'#edab6254');O(x-49,y-6,7,7,'#edab6254');D(x+38,y+31,16,'#e2814e38')
+ smile(x-30,y+12,11,.99,wine,3.7);smile(x+15,y+12,11,.99,wine,3.7);smile(x-7,y+32,6,.91,wine,3)
+ for(let k of list(29)){
+  let x=61+mod(317*k,1154),y=50+mod(k*127,310)
+  if(hypot(x-998,y-166)>99)spark(x,y,5+5*(.5+.5*sin(t*1.7+k*14)),k%3?ivory:honey)
+ }
+ shine(995,479,49,t,'#ffcf81')
+}
+function swell(t,x,y,h=1){
+ return y+h*(19*sin(x*.009+.95*t)+8*cos(x*.017+1.7*t))
+}
+function water(t,y,h=1,a=pool,d=ivy){
+ c.beginPath();c.moveTo(-12,830)
+ for(let x=-12;x<=1300;x+=7)c.lineTo(x,swell(t,x,y,h))
+ c.lineTo(1300,830);fill(grad(0,y-18,11,807,a,d,navy))
+ c.beginPath()
+ for(let x=-12;x<=1300;x+=7)c.lineTo(x,swell(t,x,y,h))
+ stroke('#94ffe1a3',4)
+ for(let i of list(32)){
+  let x=29+i*41,u=6*sin(t+i*.3)
+  O(x,swell(t,x,y,h)+12+abs(u),2+6*abs(cos(i)),2.1,'#d7fef864')
+ }
+}
+
+
+const amber='#d56330'
+function lamp(x,y,t=0,s=1,look=0){
+ b(x,y,0,s)
+ glow(0,-88,'255,191,67',168,.5+.05*sin(t*4))
+ ring(0,-171,28,navy,13);ring(0,-171,28,honey,5)
+ join(-49,-149,98,129,26,grad(0,-147,0,-33,'#f39349','#ffde79','#fff0bf','#ffad38'),navy,7)
+ glow(0,-60,'255,255,164',65,.81)
+ shape('M-52 -136 Q-67 -124 -59 -66 L-52 -23 M52 -136 Q67 -124 59 -66 L52 -23',null,navy,8)
+ shape('M-50 -139 L-35 -162 Q0 -185 35 -162 L50 -139Z',grad(-30,0,43,0,pool,ivy,navy),navy,5)
+ join(-60,-149,120,16,7,honey,navy,5)
+ for(let i of [-1,1])L(brass,3,i*41,-125,i*41,-48)
+ O(-31,-97,5,24,'#fff7c688',.07)
+ join(-57,-32,114,27,8,sea,navy,6)
+ L(mint,3,-42,-23,24,-23)
+ join(-63,-10,126,13,6,brass,navy,5)
+ let h=sin(t*2)*2
+ b(0,h)
+ for(let u of [-1,1]){
+  O(u*26,-64,10,5,'#fd8c57')
+  eye(u*19,-78,5,0,look===0)
+ }
+ smile(0,-61,7,.8,wine,3)
+ e()
+ spark(1,-112,8,milk)
+ e()
+}
+function ferry(t,x=640,y=549,s=1,lean=0){
+ b(x,y+sin(t)*6,lean+sin(t*.86)*.023,s)
+ O(0,87,366,34,'#090f3377')
+ for(let j of [-1,1]){
+  lamp(j*270,1,t,1)
+  shape('M-359 1 Q-290 51 0 51 Q290 51 359 1 L286 61 Q0 118 -286 61Z',navy)
+ }
+ shape('M-409 -49 Q-247 1 0 -3 Q247 1 409 -49 Q379 65 253 98 Q0 116 -253 98 Q-379 65 -409 -49Z',grad(0,-28,0,107,sea,ivy,'#092442'),navy,8)
+ shape('M-409 -49 Q-236 7 0 0 Q236 7 409 -49',null,navy,24)
+ shape('M-409 -49 Q-236 7 0 0 Q236 7 409 -49',null,honey,12)
+ shape('M-364 16 Q-282 72 0 69 Q282 72 364 16',null,brass,4)
+ for(let i of list(11)){
+  let x=i*64-320
+  dot(x,41-.00034*x*x,10,brass,navy,4);D(x-2,39-.00034*x*x,5,ice)
+ }
+ for(let j of [-1,1]){
+  dot(409*j,-49,23,honey,navy,5);spark(409*j,-49,12,wine)
+  spark(370*j,-15,8,oat)
+ }
+ join(-113,11,226,62,26,navy,honey,4)
+ ser('M I R R O R',0,52,29,oat)
+ e()
+}
+
+const berry='#9a2e40',flax='#ffc869',gum='#e3583e',grass='#086a62',aqua='#7ff2e3',pearl='#fff9df',duckbill='#fd8825',bluebell='#376dbd',plush='#ca3454'
+const glazing=(x,y,w,h)=>grad(x,y,x+w,y+h,'#853327','#e5772b','#ffdc8a','#ffedad','#eea039','#9d3424')
+const flannel=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6b2148','#cf384a','#ff805a','#d02949','#671a37')
+const tideBlue=(x,y,w,h)=>grad(x,y,x+w,y+h,'#13254b','#255c88','#459dc0','#246197','#1f304e')
+const green=(x,y,w,h)=>grad(x,y,x+w,y+h,'#112a40','#006962','#50b9a1','#127f75','#121f42')
+const snow=(x,y,w,h)=>grad(x,y,x+w,y+h,'#8ec5ce','#ffeed7','#fffbe2','#fff7cb','#e79861')
+const dusk=(x,y,w,h)=>grad(x,y,x+w,y+h,'#2c233c','#611f38','#bc543c','#762132','#441f35')
+function rivet(x,y,r=8){
+ dot(x,y,r,honey,wine,2);L(amber,2,x-r*.54,y+r*.54,x+r*.54,y-r*.54)
+}
+function plaque(s,x,y,w,z=54){
+ b(x,y)
+ join(-w/2,-64,w,128,38,glazing(-w/2,-30,w,47),navy,7)
+ join(11-w/2,-53,w-22,106,30,green(-w/2,-51,w-20,278),navy,5)
+ c.beginPath();c.roundRect(20-w/2,-44,w-40,88,23);stroke('#ffd892',2.3)
+ for(let i of [-1,1])spark((w/2-46)*i,0,13,honey)
+ ser(s,0,z*.31,z,pearl)
+ e()
+}
+function petal(x,y,z=1,a=0,f=pearl){
+ b(x,y,a,z)
+ for(let i of list(5)){c.rotate(T/5);O(0,-10,7,11,f)}
+ dot(0,0,5.5,honey,wine,1.35)
+ e()
+}
+function floating(t,pos,amp=1){
+ for(let k of list(53)){
+  let x=151+mod(k*137,993),y=12+mod(972+2431*k-t*(21+13*cos(k)),764)
+  let z=cos(2*t+.45*k)
+  if(z<-.21||abs(pos-x)<70)continue
+  spark(x+11*sin(t+k),y,amp*(3+.73*z+3*sin(9*k)**2),ivory,z)
+ }
+}
+let paper
+function finish(){
+ if(!paper)paper=layer(1280,800,1,()=>{
+  seed=711
+  for(let k=0;k<53817;k++)O(1280*r(),800*r(),.4+r()*2,.25+.38*r(),r()>.4?'#ffffe422':'#24123b26',-.29)
+ })
+ c.drawImage(paper,0,0)
+ endpaper()
+}
+function hairpin(x,y,z,a,col=gold){
+ b(x,y,a,z)
+ shape('M0 14 C-46 -11 -3 -24 0 -5 C11 -34 44 -5 0 14Z',col,wine,3)
+ O(-11,-6,4,2.5,ivory,-.61);e()
+}
+
+function lively(t,x,y,z,d=0,happy=0){
+ b(x,y,0,z)
+ let wink=cos(2.1*t)>.987
+ for(let i of [-1,1]){
+  b(56*i,0,.05*i)
+  Q(wine,6,-18,-42,0,-54,16,-42)
+  if(happy>.7||wink)smile(0,4,16,-1.2,navy,6)
+  else{
+   oc(0,0,21,26,milk,navy,3.7)
+   eye(d*5,1,16,0)
+  }
+  O(i*21,35,23,10,'#f97461ba')
+  for(let p of [-1,0,1])L('#ffd88a',2.5,i*21+7*p,31,i*21+7*p-3,37)
+  e()
+ }
+ if(happy>0){
+  shape('M-23 25Q0 36 23 25Q17 55 0 55Q-17 55 -23 25Z',wine,navy,4)
+  O(0,47,12,5,coral)
+ }else smile(0,31,18,1.22,wine,5)
+ e()
+}
+function teacup(t,x,y,z,a=0,d=0,chuckle=0,steam=true){
+ b(x,y,a,z)
+ if(steam){
+  for(let j of list(3)){
+   let q=mod(t*.45+.33*j,1)
+   let x=-293+37*sin(q*6)
+   b(x,-62-q*171,-.45,1+q,.61*sin(PI*q))
+   curve(pearl,6,0,9,-54,-54,61,-18,1,-68);e()
+  }
+ }
+ for(let a of [[navy,64],[berry,49],[gum,36],[honey,11]]){
+  curve(a[0],a[1],135,-53,364,-170,270,116,127,82)
+ }
+ shape('M-131 69C-252 79 -219 -17 -306 -41 L-258 -68Q-183 -53 -145 -27 L-87 -19Z',flannel(-246,34,83,-115),navy,7)
+ oc(-281,-57,41,15,glazing(-311,-73,72,24),navy,5,-.48)
+ O(-281,-58,30,7,wine,-.47)
+ Q(peach,6,-188,44,-218,26,-244,-27)
+ let g=light(-42,-34,235,pearl,milk,'#ffd997','#e5835b')
+ join(-105,121,210,36,17,flannel(-99,124,186,29),navy,7)
+ shape('M-126 -95Q-199 -40 -194 33C-187 184 178 198 193 42Q199 -49 126 -95Z',g,navy,8)
+ shape('M-183 63Q-109 147 186 64C133 177 -130 177 -183 63Z',flannel(-178,99,345,55),navy,4)
+ for(let i of list(9))petal((i-4)*36,126-2.42*(i-4)**2,.49,i)
+ for(let i of [-1,1])petal(i*138,-12,.99,.1*i,berry)
+ lively(t,0,12,1.13,d,chuckle)
+ Q('#ffffffbf',9,-146,-49,-136,-61,-133,-63)
+ b(0,-95-abs(sin(t*5))*(chuckle?6:1))
+ ring(0,-82,22,navy,25);ring(0,-82,21,honey,13)
+ shape('M-138 5 Q-96 -85 0 -77 Q101 -78 141 5Z',flannel(-148,-8,267,-58),navy,7)
+ for(let i of list(7))D((i-3)*30,-37+2*(i-3)**2,6,milk)
+ join(-153,-11,306,31,14,glazing(-151,0,311,3),navy,6)
+ hairpin(0,-33,1.47,0,milk);e()
+ e()
+}
+
+function crock(x,y,s,col){
+ b(x,y,.04,s)
+ for(let j of list(6)){
+  b(9*cos(j*10),7,j*.7-1.9)
+  O(0,-66,16,56,j%2?grass:'#329477')
+  petal(0,-109+13*cos(j*4),1,.23,j%2?milk:pink)
+  e()
+ }
+ shape('M-55 -15H57L40 62Q0 75 -41 62Z',col,navy,6)
+ join(-65,-21,129,24,8,glazing(0,-18,9,18),navy,6)
+ petal(0,29,1,.2);e()
+}
+function shelf(t,h=0){
+ for(let j of [-1,1]){
+  b(640+j*519,473);c.scale(j,1)
+  join(-86,-7,236,42,9,glazing(-30,-3,39,49),navy,6)
+  crock(27,-66,.96,flannel(-17,-140,83,20))
+  e()
+ }
+}
+let back
+function kitchen(t,clouds=true){
+ if(!back)back=layer(1280,800,1,()=>{
+  R(0,0,1280,800,dusk(-103,128,1360,151))
+  for(let j of list(20)){
+   L('#2b0f3370',6,j*68,0,68*j,590)
+   L('#ffd15a38',3,j*68+5,0,68*j+5,590)
+   for(let k of list(6))petal(j*68+36,k*91+54,.47,.24,'#ffb27466')
+  }
+  join(196,-177,888,707,40,glazing(156,0,816,120),navy,9)
+  join(229,-137,822,646,22,ivy,navy,7)
+  b();c.beginPath();c.roundRect(247,-120,786,605,20);c.clip()
+  b(234,4,0,.666);sky(1);ferry(.22,623,553,.96);e()
+  poly('#ebfadb16',252,309,515,24,602,24,252,397)
+  poly('#ebfadb15',252,430,631,24,659,24,252,463)
+  e()
+  join(161,488,958,47,13,glazing(144,471,43,71),navy,7)
+  for(let j of [-1,1]){
+   b(640-406*j,0);c.scale(j,1)
+   shape('M-88 -22H202 Q144 121 32 223 Q97 265 81 455Q35 504 -119 468 L-87 220Z',green(-109,33,283,9),navy,7)
+   curve('#4ec2a7',6,118,0,110,121,-13,172,-64,215)
+   Q(ivy,17,-29,251,47,315,16,454)
+   join(-102,201,157,41,15,glazing(-94,191,164,24),navy,6)
+   petal(16,220,1.6,.14,coral)
+   e()
+  }
+  shelf(0)
+  R(0,545,1280,260,grad(0,550,21,780,'#913546','#eb8052','#ffbb69','#973644'))
+  seed=22
+  for(let k of list(86))O(1280*r(),551+r()*250,23+r()*113,.5+2*r(),'#60264455')
+  for(let k of [562,656,759])L('#491737',4,0,k,1280,k)
+  oc(647,632,496,95,green(121,671,923,136),navy,7)
+  C(647,632,464,80);stroke(cream,4)
+  for(let j of list(25))petal(644+421*cos(T*j/25),627+64*sin(T*j/25),.54,j*.6)
+ })
+ c.drawImage(back,0,0)
+ if(clouds)floating(t,860,.9)
+}
+
+function minute(t,x,y,z,wet=false,spin=0,d=0,joy=0,wave=0,count=60){
+ b(x,y+5*sin(4*t),.05*sin(2*t)+spin,z)
+ let shoe=wet?ice:flax
+ glow(0,0,wet?'132,255,244':'255,189,82',312,.43)
+ for(let j of [-1,1]){
+  b(134*j,40,j*(.1-wave*1.27+.18*sin(3*t+j)))
+  c.scale(j,1)
+  curve(navy,24,0,0,62,77,81,34,102,32)
+  curve(berry,13,0,0,62,77,81,34,102,32)
+  oc(100,25,22,21,pearl,navy,5)
+  dot(100,5,11,pearl,navy,4)
+  hairpin(101,26,.7,0,gum);e()
+ }
+ for(let j of list(60)){
+  let a=T*j/60
+  b(0,0,a)
+  let h=165+(j%5===0?14:0)+4*cos(t*5+j*.314)
+  let f=j<count?shoe:'#425275'
+  L(navy,12,0,-143,0,-h);L(j<count?(wet?pool:amber):plum,6,0,-143,0,-h)
+  oc(0,-h,j%5===0?12:8.2,j%5===0?15:11,f,navy,3.7)
+  O(-2,-h-4,3.2,4.3,pearl,.5)
+  if(wet&&j%4===2&&cos(a)<-.4){
+   let q=mod(.79*t+j*.42,1)
+   b(0,-h,-a,1,1-q)
+   oc(0,14+q*82,6,11,aqua,navy,2)
+   e()
+  }
+  e()
+ }
+ dot(0,0,152,wet?tideBlue(-166,-75,304,167):flannel(-110,-167,261,229),navy,7)
+ dot(0,0,133,wet?light(-46,-61,220,milk,ice,mint,pool):light(-47,-65,222,pearl,oat,'#ffc773','#ec5c34'),navy,6)
+ ring(0,0,141,honey,3)
+ for(let j of list(12)){
+  let a=j*T/12
+  if(![0,6].includes(j))D(115*sin(a),-115*cos(a),5,wet?bluebell:amber)
+ }
+ ser('60',0,-91,27,navy)
+ hairpin(0,103,1,-.1,wet?bluebell:plush)
+ lively(t,0,11,.92,d,joy)
+ Q(wine,7,0,-54,-14,-29,-40,-61)
+ L(wine,8,0,-44,12,-78)
+ dot(0,-45,10,glazing(-11,-63,20,12),navy,4)
+ e()
+}
+function watch(t,x,y,z,start=-1){
+ b(x,y,.04,z)
+ ring(0,-226,35,navy,27);ring(0,-226,35,honey,15)
+ for(let i of [-1,1]){
+  b(149*i,-159,.41*i)
+  shape('M-80 4 Q-67 -82 0 -79Q67 -76 79 4Z',flannel(-70,-15,139,19),navy,7)
+  join(-84,-6,168,24,11,honey,navy,7);e()
+  b(129*i,176,.78*i)
+  join(-23,-77,46,147,18,glazing(0,-98,21,186),navy,7);e()
+ }
+ dot(0,0,218,green(-209,-45,457,101),navy,9)
+ dot(0,0,194,glazing(-198,-54,389,0),navy,4)
+ dot(0,0,180,light(-45,-60,235,milk,oat,peach),navy,7)
+ for(let i of list(60)){
+  b(0,0,i*T/60)
+  L(i%5===0?navy:amber,i%5===0?6:3,0,-165,0,i%5===0?-149:-159)
+  e()
+ }
+ for(let i of [12,3,6,9])ser(String(i),125*sin(i*T/12),-125*cos(i*T/12)+12,37,navy)
+ for(let i of [-1,1])eye(i*58,36,13,1,cos(2*t)>.992)
+ smile(0,71,14,start===0?1:-1,navy,5)
+ L(berry,12,0,0,0,-79)
+ b(0,0,T*start/60)
+ L(ivy,8,0,0,0,-108)
+ star(0,-98,17,ivy);e()
+ dot(0,0,14,glazing(-13,-8,18,29),navy,5)
+ e()
+}
+
+const velvet='#711937',pipe='#081731',ginger='#ac5420'
+function plume(t,x,y,z=1){
+ b(x,y,0,z)
+ for(let i of list(14)){
+  let q=mod(t*.48+i/14,1),l=40*q
+  b(-327*q*q+11*sin(12*q+t),-181*q+14*sin(9*q),-.2,.25+1.11*q,.81*(1-q**2))
+  for(let j of [-1,0,1])O(27*j,j?0:-23,47,35,light(0,-24,66,milk,ice,'#d4bbda'))
+  Q(pearl,4,-50,-22,-43,-42,-24,-40);e()
+ }
+ e()
+}
+function roller(x,y,z,w){
+ b(x,y,w,z)
+ dot(0,0,97,glazing(-88,-83,120,134),pipe,8)
+ dot(0,0,80,light(0,0,83,plum,velvet,pipe),pipe,4)
+ for(let j of list(10)){
+  c.rotate(T/10)
+  L(sootBlue,18,0,0,0,75)
+  L(gum,13,0,0,0,75)
+  L(peach,3,-4,18,-4,69)
+  D(0,86,4,ginger)
+ }
+ dot(0,0,28,flannel(-15,-13,34,18),navy,6)
+ rivet(0,0,13);e()
+}
+const sootBlue='#272239'
+function engine(t,x,y,z,w=0,answer=0,driver=0){
+ b(x,y,0,z)
+ plume(t,134,-312)
+ join(-437,-12,823,108,24,flannel(-384,-41,601,234),navy,8)
+ join(335,28,118,27,8,glazing(326,-4,12,73),navy,7)
+ join(421,0,29,71,12,velvet,navy,7)
+ for(let i of [0,1,2,3])roller(-321+201*i,93,i<2?1:.89,w)
+ let u=46*sin(w),v=93-46*cos(w)
+ for(let i of [0,1]){let a=-321+402*i
+  L(navy,33,a+u,v,a+201+u,v);L(honey,21,a+u,v,a+201+u,v)
+  for(let j of [0,1])rivet(a+j*201+u,v,13)
+ }
+ b(0,1.45*sin(w*2))
+ join(-389,-354,306,356,20,flannel(-382,-117,320,-47),navy,9)
+ join(-351,-301,225,181,56,glazing(-290,-292,76,184),navy,6)
+ join(-337,-286,197,155,45,light(-223,-197,153,'#2f5963',navy),navy,5)
+ if(driver)minute(t,-239,-208,.352,true,.02,1,0,1)
+ else{
+  poly('#f8ffff29',-331,-209,-261,-282,-213,-282,-331,-160)
+  L(mint,5,-287,-143,-163,-267)
+ }
+ shape('M-434 -351 Q-419 -405 -241 -401 Q-98 -400 -44 -357 L-50 -333 L-425 -333 Z',green(-409,-362,327,200),navy,8)
+ join(-439,-357,409,30,10,glazing(-445,-356,20,33),navy,6)
+ join(-333,-98,188,77,21,glazing(-331,-109,29,103),navy,5)
+ join(-323,-91,168,62,15,velvet,navy,3)
+ ser('8·02',-239,-45,49,pearl)
+ for(let i of [-1,1])rivet(-239+i*71,-61,5)
+ join(-84,-314,93,100,42,glazing(-84,-278,94,14),navy,6)
+ join(-97,-273,119,35,16,berry,navy,6)
+ shape('M93 -192L74 -317L196 -317L173 -192Z',green(76,-243,103,7),navy,7)
+ join(54,-348,159,50,16,flannel(61,-326,159,13),navy,7)
+ join(46,-355,176,25,11,glazing(43,-319,189,-39),navy,6)
+ join(76,-269,116,27,10,glazing(72,-254,123,8),navy,5)
+ join(-127,-236,418,246,61,green(0,-248,9,289),navy,8)
+ for(let i of [-87,81,155])join(i,-237,24,252,7,glazing(0,-232,0,237),navy,5)
+ for(let i of [-1,0,1]){
+  join(-45,-165+38*i,99,18,9,sea,navy,5);L(mint,3,-34,-158+38*i,39,-158+38*i)
+ }
+ petal(5,-64,1.37,.09,honey)
+ join(-427,-21,832,56,16,flannel(-408,-56,613,89),navy,8)
+ for(let i of list(17))rivet(-397+49*i,8,7)
+ dot(273,-114,140,glazing(164,-226,183,177),navy,10)
+ dot(273,-114,121,light(254,-151,177,pearl,'#fff3b6',peach,'#cb5738'),navy,6)
+ lively(t,274,-124,1.09,1,answer>.25?1:0)
+ Q(milk,7,187,-177,207,-203,231,-210)
+ b(259,-263,.08*sin(t*5)*answer);lamp(0,0,t,.65,1);e()
+ e();e()
+}
+function road(t,travel=0){
+ sky(t)
+ for(let i of list(15)){
+  let x=mod(103*i-travel,1500)-107
+  L(navy,33,x,642,x+49,803);L('#76404b',23,x,647,x+51,810);L(amber,6,x-4,690,x+30,795)
+ }
+ join(-55,623,1396,32,3,glazing(0,625,4,37),navy,6)
+ join(-55,705,1396,51,3,glazing(0,705,4,61),navy,7)
+ for(let i of list(14))rivet(mod(103*i-travel,1500)-89,730,8)
+}
+
+function passenger(t,x,y,z,tilt=0){
+ b(x,y,tilt,z)
+ for(let j of [-1,1]){
+  b(129*j,-38,0,1);c.scale(j,1)
+  for(let k of [[navy,41],[flax,28],[gum,16]])curve(k[0],k[1],-7,-30,129,-143,95,63,-27,34)
+  e()
+ }
+ join(-95,66,190,41,12,flannel(-79,57,175,56),navy,6)
+ shape('M-148 -108 Q-147 98 0 86 Q141 92 147 -108Z',light(-30,-57,167,milk,ivory,peach),navy,7)
+ join(-161,-112,322,49,16,flannel(-180,-89,328,17),navy,7)
+ for(let j of list(8))petal((j-3.5)*39,-88,.68,.07,milk)
+ lively(t,0,-10,.87,-1,0)
+ e()
+}
+function wordlings(t,x,y,z=1,s=1){
+ b(x,y,0,z)
+ for(let i of list(4)){
+  let f=sin(t*5-1.3*i)
+  b((i-1.5)*107,10*f-.09*(i-1.5),.072*f)
+  for(let j of [-1,1]){
+   L(navy,7,j*19,38,j*24,78-f*11*j)
+   O(j*24+6,78-f*11*j,18,8,berry);stroke(navy,4)
+   L(navy,6,j*39,0,j*53,-6*f);D(j*53,-6*f,9,milk);stroke(navy,3)
+  }
+  join(-45,-63,90,123,14,glazing(-53,-12,98,76),navy,6)
+  join(-39,-57,78,111,10,[gum,grass,plush,sea][i],navy,2)
+  ser('TRUE'[i],0,34,86,pearl)
+  e()
+ }
+ e()
+}
+function platform(t,y=370,face=1){
+ b(0,y)
+ R(0,0,1280,800,grad(0,0,53,470,'#af5460','#faac63','#ffd588','#af5755'))
+ for(let i of list(11)){
+  b(i*136-46,11)
+  L(wine,7,0,0,0,742)
+  for(let j of list(7)){
+   let u=j*17+9
+   curve('#77303d54',3,u,18,u+30*sin(i*17+j),159,u+29*sin(2*i-3*j),353,u,588)
+  }
+  O(79,116+176*(1+sin(i*57)),16,28,'#7a343d55',.24)
+  for(let j of [41,429])rivet(58,j)
+  e()
+ }
+ join(-60,-23,1398,49,7,glazing(0,-29,9,71),navy,7)
+ for(let j of list(29))L(velvet,7,j*48,13,j*48+25,-10)
+ if(face){
+  let blink=cos(3*t)>.981
+  for(let j of [-1,1]){
+   b(640+221*j,98,-j*.07);c.scale(j,1)
+   if(blink||face>1)smile(0,-3,42,1,navy,9)
+   else eye(0,0,27)
+   O(61*j,28,58,18,'#ee473a9a')
+   for(let k of [-1,0,1])L(oat,4,55*j+22*k,16,63*j+22*k,37);e()
+  }
+  smile(640,103,76,.71,wine,9)
+ }
+ e()
+}
+function hand(t,x,y,z,j,clasp=0){
+ b(x,y,.1*j*sin(t*6),z);c.scale(j,1)
+ let f=grad(-30,0,30,0,peach,milk,ivory,flax)
+ shape('M-25 15Q-44 -9 -33 -37 Q-25 -53 -16 -28Q-16 -56 -1 -50Q5 -50 8 -28 Q8 -48 22 -45Q31 -40 26 -5 Q55 -32 49 -8 Q27 45 -25 15Z',f,navy,5)
+ join(-34,13,66,28,7,glazing(-29,0,71,16),navy,4)
+ hairpin(0,-6,.69,.13,clasp?plush:grass);e()
+}
+function carriage(t,y){
+ b(0,y)
+ R(0,-640,1280,634,green(0,-427,95,441))
+ for(let j of list(6)){
+  let x=50+243*j
+  join(x-73,-304,211,218,39,glazing(x-85,-251,220,166),navy,7)
+  join(x-56,-288,176,187,30,tideBlue(x-41,-298,254,218),navy,6)
+  poly('#fffeeb25',x-52,-206,x+18,-283,x+96,-283,x-52,-122)
+ }
+ join(-31,-62,1361,62,9,flannel(0,-73,298,119),pipe,8)
+ L(flax,4,0,-15,1280,-15)
+ for(let j of list(19))rivet(55+66*j,-37,9)
+ e()
+}
+function shoes(t,x,y,z,j,colour,beat){
+ b(x,y,-.16+.16*sin(t*8+beat),z)
+ if(j<0)c.scale(-1,1)
+ let dy=14*max(0,sin(8*t+beat))
+ b(0,-dy)
+ join(-16,-43,32,42,9,pearl,navy,5)
+ L(berry,6,-11,-31,11,-31)
+ shape('M-30 11L-30 -19Q-28 -27 16 -18L25 -5 Q57 -17 60 12 Q54 24 -27 19Z',colour,navy,5)
+ join(-30,12,91,12,5,flax,navy,5)
+ L(milk,4,14,-10,19,-5,12,0);O(43,0,8,3,cream,.18)
+ e();e()
+}
+function tracks(t,x,y,z){
+ b(x,y,.17,z)
+ O(0,0,130,130,'#32c8cc8e');C(0,0,123);stroke(ivy,5)
+ for(let j of list(60)){
+  b(0,0,j*T/60)
+  oc(0,-151,j%5?5:9,j%5?10:16,mint,ivy,3)
+  e()
+ }
+ Q(ice,6,-107,0,-100,-73,-45,-87)
+ O(42,85,29,6,mint,-.41)
+ e()
+}
+function hug(t,p,feet=false){
+ let y=132+166*p,low=502
+ R(0,0,1280,800,grad(0,y,0,low,pipe,'#292549','#080d2b'))
+ for(let j of list(64))spark(79+mod(j*183,1126),y+31+mod(j*321,low-y-80),3+4*(cos(j*4+t)**2),j%3?oat:mint)
+ carriage(t,y)
+ platform(t,low,p>.9?2:1)
+ b(640,(y+low)/2)
+ for(let j of [-1,1]){
+  let u=408*j,v=(low-y)/2+23-141*(1-p)
+  curve(navy,39,j*134,7,j*197,-103,j*328,-159,u,v)
+  curve(plush,24,j*134,7,j*197,-103,j*328,-159,u,v)
+  hand(t,640*j*.64,v+21,-1.18,j,p>.9)
+  b(85*j,-22)
+  if(p>.87)smile(0,0,27,-1.34,milk,8)
+  else {O(0,0,25,31,ivory);eye(j*6,4,17)}
+  O(j*36,49,36,12,coral)
+  e()
+ }
+ smile(0,12,43,.58+p*.84,pearl,7)
+ e()
+ if(feet){
+  b(0,0,0,1,Number(feet))
+  for(let l of list(5))for(let k of list(10)){
+   let i=l*10+k
+   for(let j of [-1,1])shoes(t+.017*k,96+121*k+23*j,72+47*l,.46,k%2?1:-1,[plush,ivy,gum,bluebell,grass][(k+2*l)%5],j*1.57+3*l)
+  }
+  e()
+ }
+}
+
+function card(t,x,y,z,s,kind=0){
+ b(x,y,.025*sin(t*2),z)
+ let w=kind===2?1000:s?861:1059
+ join(-w/2,-112,w,246,15,velvet,navy,8)
+ join(-w/2,-125,w,241,15,grad(-273,-121,452,70,peach,pearl,cream),navy,8)
+ c.beginPath();c.setLineDash([8,6]);c.roundRect(-w/2+18,-106,w-36,201,6);stroke(copper,3);c.setLineDash([])
+ for(let j of [-1,1])petal(j*(w/2-56),-6,1,0,j===1?gum:grass)
+ if(!s){ser('Leave one',-116,21,57,navy,'bold','right');ser('note.',149,21,57,navy,'bold','left')}
+ else ser(s,0,15,min(75,(w-149)/max(1,s.length)*1.52),navy,'bold')
+ e()
+}
+function wisps(t,p){
+ for(let j of [0,1]){
+  let h=clamp((p-.68*j)/1.58)
+  b(719-474*h,202-86*h-57*j,.07*sin(t+3*j),.22+.76*h,.94*sin(PI*h)**.55)
+  for(let i of [-2,-1,0,1,2])O(i*56,-12*cos(i*2),73,53,ice)
+  ser('TRUE!',0,20,75,berry)
+  e()
+ }
+}
+function departingTrain(t,u=0){
+ let q=at(u,1.4,4.2)
+ let dx=1690*q
+ let y=459
+ let x=384+dx
+ road(t)
+ join(x-697,222,978,343,35,green(0,184,57,361),navy,9)
+ join(x-710,204,992,60,29,flannel(121,179,19,88),navy,8)
+ for(let i of list(3)){
+  b(x+113-324*i,y-62)
+  join(-153,-116,303,252,45,glazing(-120,-89,29,236),navy,7)
+  join(-141,-102,280,209,38,light(-74,-115,344,sea,navy),navy,6)
+  if(i===0){teacup(t,-67,18,.285,-.01,1,1,false);passenger(t,71,37,.336,.06)}
+  if(i===1)wordlings(t,0,0,.54)
+  if(i===2)minute(t,0,0,.47,true,.02,1,1,1)
+  e()
+ }
+ for(let i of list(4))roller(x+155-236*i,611,.62,dx/60)
+ join(x-693,520,980,49,11,flannel(-93,0,167,899),navy,6)
+ for(let i of list(20))rivet(x+265-49*i,545,8)
+ engine(t,x+699,549,.835,dx/60,q,0)
+ if(q>.7)floating(t,0,(q-.7)*3)
+}
+function visit(t,part){
+ sky(t)
+ platform(t,349,0)
+ const d=at(part,0,2)
+ const hop=sin(PI*at(part,2.1,3.6))
+ let y=431-166*hop
+ for(let j of [-1,1])O(667+j*231,608,167-56*hop,34,'#4120394a')
+ teacup(t,406+28*d,y,1.05,.06*sin(t*3),1,hop)
+ passenger(t,963-92*d,y+41-15*d,1.13,-.05-.08*d)
+}
+function printScene(t,p){
+ sky(t)
+ platform(t,356,0)
+ minute(t,914+13*sin(t*2),347-110*p,.94,true,.05,-1,0,1)
+ tracks(t,470,552,1.08)
+ for(let j of list(10))spark(480+195*cos(.6*t+j),563+164*sin(t+j),8,milk)
+}
+function prologue(t,s){
+ sky(t);floating(t,0)
+ platform(t,389,0)
+ let q=at(s,.41,2.4)
+ card(t,640,264,1.09,'')
+ b(656,258+q*299,-.09*q,.51+1.16*q);wordlings(t,0,0,1);e()
+}
+function rail(t,offset,say=false){
+ road(t,offset)
+ engine(t,654+offset,494,1.03,offset/96,say?1:0,true)
+ if(say)wisps(t,mod(t,3.3))
+}
+
+const frames=[
+ ['The platform','A single wet footprint. I counted all sixty toes.','The minute and a wet round footprint beside the railway.',5],
+ ['Little pip','Where’s the other foot?','The minute edges up towards the water.',4],
+ ['The platform','I reckon it’s dangling over my edge, dipping its toes in tomorrow.','The minute dips its toes in the water, making silver ripples.',6],
+ ['Little pip','I rubbed one word out of a letter. It took the morning off.','T, R, U and E hop down from “Leave one true note.”',6],
+ ['True','I taught the eight-oh-two to whistle TRUE-TRUE!','The word dances below the engine.',5],
+ ['The eight-oh-two','TRUE-TRUE!','A gleaming little engine lets out two clouds of steam.',4],
+ ['Teapot','Mind the gap, love. They’ll manage the one on the slip.','At the station, a flowered teapot offers a handle to a teacup.',5],
+ ['Cup','I hook my handle through yours. “On three, love.”','Their handles link.',5],
+ ['Little pip','One. Two.','Two hands reach out of the dark.',3],
+ ['Gap','Could you scoot the train a smidge closer? I’ve been trying to hug the platform all morning.','The little gap stretches towards the wooden planks.',8],
+ ['The eight-oh-two','“TRUE-TRUE!” I scoot one squeak closer. “Can you reach now?”','The little engine shuffles along.',6],
+ ['Gap','Yes! I can feel the platform’s heart going patter-patter in a hundred little shoes!','Five rows of ten pairs of boots. Gap holds on with both hands.',7],
+ ['The platform','Don’t let go, Gap! Nobody’s ever hugged me end to end before.','A long hug. The platform and Gap both smile.',6],
+ ['Cup & Teapot','Three!','Cup and Teapot leap together.',4],
+ ['Little pip','The train went out with one foot in tomorrow.','The little minute waves from the last window. True and the two friends are aboard.',6],
+ ['The eight-oh-two','TRUE-TRUE!','A whistle over the water and a single print left on the boards.',4]
+]
+const best=[1.24,1.38,3,3.44,2.4,1.39,.74,3,1.8,3,2.2,4.41,3,2.82,.88,1.4]
+const duration=frames.reduce((a,f)=>a+f[3],0)
+function stationScene(k,t){
+ const s=t+.3
+ if(k===0)printScene(s,.07*(1+sin(s*2)))
+ if(k===1||k===2){
+  sky(s)
+  const h=k===1?.05:.05+.91*at(t,0,2.4)
+  b(-217,644,-.2,1.03);c.beginPath();c.rect(0,-198,897,690);c.clip();platform(t,-125,0);tracks(t,684,21,.69);join(865,-146,34,699,9,glazing(854,0,43,27),navy,6);e()
+  for(let j of list(5)){
+   let a=mod(j/5+s*.4,1)
+   b(928,627,-.02,1,(1-a)*h)
+   C(0,0,41+201*a,11+60*a);stroke(mint,4);e()
+  }
+  minute(s,867+58*h,339+139*h,.93,true,.03,-1,k===2?.85:0,.88)
+ }
+ if(k===3)prologue(s,t)
+ if(k===4){
+  road(s);engine(s,712,482,.89,0,1)
+  wordlings(s,321+73*t,635,.91)
+ }
+ if(k===5)rail(s,0,true)
+ if(k===6)visit(s,t*.15)
+ if(k===7)visit(s,.76+1.26*at(t,0,2.34))
+ if(k===8||k===9)hug(s,.06+.08*sin(t*3))
+ if(k===10)rail(s,82*at(t,1,2.44)-68,true)
+ if(k===11)hug(s,.12+.88*at(t,0,1.63),at(t,1.5,2.42))
+ if(k===12){
+  hug(s,1,false)
+  let h=1+sin(t*5)*.12
+  for(let j of [-1,1])hairpin(640+324*j,615,1.93*h,.14*j,plush)
+ }
+ if(k===13)visit(s,1.81+1.84*at(t,.36,3.63))
+ if(k===14)departingTrain(s,t)
+ if(k===15){
+  sky(s);platform(s,411,0);tracks(s,644,580,.8)
+  wisps(s,mod(t,3.2));floating(s,0)
+ }
+ finish()
+}
+function filmPage(k,t){
+ stationScene(k,t)
+ let [who,line]=frames[k]
+ R(0,800,1280,184,navy)
+ ser(who,640,844,32,flax)
+ let rows=[line]
+ if(line.length>51){
+  let breaks=list(line.length).filter(i=>line[i]===' ').sort((i,j)=>abs(line.length-2*i)-abs(line.length-2*j))
+  let a=breaks[0]
+  rows=[line.slice(0,a),line.slice(a+1)]
+ }
+ rows.forEach((v,j)=>ser(v,640,rows.length>1?897+54*j:921,47,milk,'italic'))
+}
+
+
+function foley(len,job){
+ let state=812711
+ const noise=()=>((state=state*16807%2147483647)/2147483647)*2-1
+ const data=new Float32Array(round(len*rate))
+ function add(t,len,f){
+  const j=round(t*rate)
+  for(let i=0;i<len*rate&&i+j<data.length;i++)data[i+j]+=f(i/rate)
+ }
+ function sweep(t,len=.6,g=.4,cut=.18){
+  let z=0,x=0
+  add(t,len,u=>{
+   z+=cut*(noise()-z);x+=cut*.25*(z-x)
+   return g*(z-x)*sin(PI*u/len)**2
+  })
+ }
+ function voice(t,len,f,g){
+  let phase=0
+  add(t,len,u=>{
+   const q=u/len
+   phase+=T*f(q)/rate
+   return g*sin(phase)*min(1,q*14)*min(1,(1-q)*10)
+  })
+ }
+ function knock(t,g=.85){
+  sweep(t,.21,.19,.25)
+  add(t,.22,u=>at(u,0,.002)*exp(-28*u)*g*(.28*sin(T*u*(246-228*u))+.14*noise()))
+ }
+ function paperAir(t){
+  for(let j=0;j<15;j++){
+   sweep(t+.23+.21*noise(),.066+.04*noise(),.33,.5+.37*noise())
+  }
+ }
+ job({sweep,knock,paperAir,voice,noise,add})
+ for(let j=3866;j<data.length;j++)data[j]+=.17*data[j-2474]+.079*data[j-3829]
+ return data
+}
+
+const rate=24000
+let audio=null,sounding=false,playing=new Set()
+function stopAudio(){
+ for(let sound of playing)sound.stop()
+ playing.clear()
+}
+function playSound(raw){
+ if(!sounding)return
+ try{
+  if(!audio)audio=new AudioContext()
+  if(audio.state==='suspended')audio.resume().catch(quiet)
+  let h=audio.createBuffer(1,raw.length,rate)
+  h.getChannelData(0).set(raw)
+  let source=audio.createBufferSource()
+  source.buffer=h;source.connect(audio.destination);source.start();playing.add(source)
+  source.onended=()=>{source.disconnect();playing.delete(source)}
+ }catch{quiet()}
+}
+function ping(s,t,gold){
+ s.knock(t,.41)
+ let pitch=gold?1053:691
+ for(let a of [1,1.005,2.65,3.97]){
+  s.add(t,1.25,u=>.083*at(u,0,.006)*sin(T*a*pitch*u)*exp(-u*4.8*a)/a)
+ }
+}
+function plash(s,t,g){
+ s.sweep(t,.26,.39*g,.35);s.sweep(t+.16,.3,.17*g,.55)
+ for(let j=0;j<11;j++){
+  let f=521+355*s.noise()
+  s.voice(t+.168+.147*s.noise(),.046+.035*s.noise(),q=>f+855*q,.031*g)
+ }
+}
+function soundStage(k){
+ return foley(frames[k][3],s=>{
+  let l=frames[k][3]
+  s.sweep(.01,l-.04,.11,.058)
+  s.sweep(.05,l-.11,.05,.26)
+  function toot(t,d,far=1){
+   s.sweep(t,d,.39*far,.17)
+   for(let f of [422,431,622,849]){
+    s.voice(t,d,q=>f*(1-.065*exp(-16*q)+.005*sin(q*42)-.11*q**12),.054*far)
+   }
+   s.sweep(t+.13,d+.19,.15*far,.11)
+  }
+  function wheels(t,d,g){
+   for(let i=0;i<d;i++){
+    let u=t+.3*i
+    s.knock(u,g*(i%2?.38:.69));s.sweep(u,.32,g*.34,.21)
+   }
+  }
+  if(k<3){
+   s.sweep(.1,l-.2,.23,.12)
+   for(let i=0;i<3;i++)plash(s,.19+1.44*i,.77)
+   if(k===0)toot(2.5,1,.27)
+  }
+  if(k===3){s.paperAir(.13);s.sweep(.65,1.36,.3,.39);for(let j of list(8))s.knock(2.21+.22*j,.62)}
+  if(k===4){wheels(.07,15,.75);s.sweep(.15,2.6,.22,.11)}
+  if(k===5||k===10||k===15){
+   let g=k===15?.61:1
+   toot(.12,.53,g);toot(.79,1.09,g)
+   if(k===10){
+    s.voice(1.89,.52,q=>665+308*sin(q*3.6),.047)
+    s.sweep(1.63,.94,.42,.29);s.knock(2.46,.76)
+   }
+  }
+  if(k===6||k===7||k===13){
+   ping(s,.14,k===7);s.knock(1.22,.71);ping(s,2.12,false)
+   if(k===13){s.sweep(.84,1.32,.51,.31);ping(s,3.33,true)}
+  }
+  if(k===8){s.knock(.27,.92);s.knock(1.47,.92)}
+  if(k===9){s.sweep(.25,3.2,.36,.11);s.sweep(4.21,3.42,.28,.16)}
+  if(k===11||k===12){
+   for(let v of list(6)){s.knock(.3+v,.54);s.knock(.51+v,.34)}
+   if(k===11)for(let j of list(100))s.knock(1.79+.049*j+.03*s.noise(),.3+.14*s.noise())
+  }
+  if(k===14){wheels(.52,17,.92);s.sweep(1.01,3.33,.39,.13);toot(2.13,1,.66)}
+ })
+}
+function pageSound(k){stopAudio();if(sounding)playSound(soundStage(k))}
+function reply(yes){if(sounding)playSound(foley(1.24,s=>ping(s,.012,yes)))}
+
+const dancers=['Wren','Kite','Lark','Moth','Rose','Fern','Bell','Dove']
+const ordinary=[3,4,5,6],guests=[2,3,4,5,6,7],allIds=list(8)
+const comb=a=>a.flatMap((x,i)=>a.slice(i+1).map(y=>[x,y]))
+function pairings(ids){
+ if(!ids.length)return [[]]
+ let [x,...tail]=ids
+ return tail.flatMap(y=>pairings(tail.filter(i=>i!==y)).map(rest=>[[x,y],...rest]))
+}
+function dance(ids){
+ return pairings(ids).map(pairs=>{
+  let p=[]
+  for(let [i,j] of pairs){p[i]=j;p[j]=i}
+  return p
+ })
+}
+const floorPlan=dance(allIds).filter(p=>p[0]!==1)
+const ringOfFour=pairings(ordinary)
+const slips=ringOfFour.map(a=>[[2,7],...a]).concat(comb(ordinary).map(a=>[[2,...a],[7,...ordinary.filter(i=>!a.includes(i))]]))
+const lookup=group=>ringOfFour.findIndex(d=>d.some(([a,b])=>group.includes(a)&&group.includes(b)))
+function printTicket(p){
+ if(p[2]===7||p[2]<2&&p[7]<2){
+  return ringOfFour.findIndex(a=>a.every(([i,j])=>p[i]===j||p[i]<2&&p[j]<2))
+ }
+ const choices=[]
+ for(let i=3;i<slips.length;i++){
+  if(slips[i].every(group=>group.every(x=>p[x]<2||group.includes(p[x]))))choices.push(i)
+ }
+ if(choices.length===1)return choices[0]
+ if(choices.length!==2)throw Error('No carriage')
+ let [a,b]=choices
+ return (1+lookup(slips[a][0]))%3===lookup(slips[b][0])?a:b
+}
+const pools=slips.map((g,i)=>floorPlan.filter(p=>printTicket(p)===i))
+function inquiry(i,v){
+ let group=slips[i].find(g=>g.includes(v))
+ return i<3?group:group.filter(g=>g!==v)
+}
+const readPair=(a,p)=>p[a[0]]===a[1]
+const count=(arr,f)=>arr.filter(f).length
+const cases=(ps,q,r)=>ps.filter(p=>readPair(q,p)===r)
+const groupLine=(a,ns=dancers)=>a.map(i=>ns[i]).join(' · ')
+const lineP=(p,ns=dancers)=>p.flatMap((j,i)=>i<j?[ns[i]+' + '+ns[j]]:[]).join(', ')
+function auditDeck(){
+ const assert=(v,msg)=>{if(!v)throw Error(msg)}
+ assert(floorPlan.length===90,'dance count')
+ let checked=0
+ for(let [i,pool] of pools.entries()){
+  assert(pool.length===(i<3?6:12),'slip sizes')
+  for(let v of guests){
+   for(let h of [0,1])assert(6*count(pool,p=>p[h]===v)===pool.length,'Odds changed')
+   for(let p of pool){
+    assert((p[v]<2)===(i<3?!readPair(inquiry(i,v),p):readPair(inquiry(i,v),p)),'Misdirection')
+    checked++
+   }
+  }
+ }
+ assert(checked===540,'visits')
+ return checked
+}
+const trials=[{"n":["Wren","Lark","Rose","Moth","Kite","Dove"],"d":["Wren","Lark","Rose","Moth","Kite","Dove"],"rule":"jig","notes":["Wren danced with Lark.","Wren paired with Lark"]},{"n":["Fern","Plum","Snow","West","Twig","Leaf"],"d":["Snow","West","Twig","Leaf","Fern","Plum"],"rule":"reel","notes":["Fern paired with Plum","Play a reel."]},{"n":["Pond","Mint","Haze","Duck","Reed","Star"],"d":["Reed","Star","Pond","Mint","Haze","Duck"],"rule":"jig","notes":["Pond paired with Mint.","Pond & Reed apart. Jig"]},{"n":["Lily","Vole","Dawn","Echo","Cove","Moss"],"d":["Lily","Vole","Dawn","Echo","Cove","Moss"],"rule":"reel","notes":["Lily paired with Vole.","Lily with Vole. Reel."]},{"n":["Bird","Hare","Frog","Gull","Wolf","Lamb"],"d":["Frog","Gull","Wolf","Lamb","Bird","Hare"],"rule":"jig","notes":["Bird danced with Hare.","Bird with Hare. Jig."]},{"n":["Wave","Wake","West","Rain","Foam","Moon"],"d":["Foam","Moon","Wave","Wake","West","Rain"],"rule":"reel","notes":["Wave paired with Wake","Wave with Wake. Reel."]},{"n":["Oak","Bay","Cat","Fig","Elm","Dew"],"d":["Oak","Bay","Cat","Fig","Elm","Dew"],"rule":"jig","notes":["Oak danced with Bay.","Oak with Bay. Jig."]},{"n":["Iris","Fawn","Lily","Linn","Pine","Sage"],"d":["Lily","Linn","Pine","Sage","Iris","Fawn"],"rule":"reel","notes":["Iris partnered Fawn.","Iris paired with Fawn."]}]
+const histories=dance(list(6)),arrivals=[1,2,3,5],asks=comb(list(6))
+function slipTest(i,without){
+ const {n,d,rule,notes}=trials[i]
+ let note=notes[without],direct=note.toLowerCase().includes(rule)
+ let clue=!(without===1&&[1,2].includes(i))
+ let pool=histories.filter(p=>(!clue||p[0]===1)&&(!direct||p[0]!==4))
+ const table=(p,v)=>p[v]===0||p[v]===4
+ const solves=(q,v)=>[true,false].every(r=>new Set(cases(pool,q,r).map(p=>table(p,v))).size<=1)
+ const route=v=>asks.filter(q=>solves(q,v))
+ const early=asks.filter(q=>arrivals.every(v=>solves(q,v)))
+ return {n,d,rule,note,clue,direct,pool,table,route,early,ok:arrivals.every(v=>route(v).length>0)}
+}
+
+function blackboard(text=''){
+ sky(.7);platform(.7,635,0)
+ join(79,65,1122,618,53,glazing(72,84,1105,492),navy,9)
+ join(97,80,1086,584,49,green(74,72,801,531),navy,7)
+ join(111,95,1058,554,40,light(424,184,743,'#246261','#103c4c','#161f41'),flax,3)
+ for(let j of [-1,1])petal(640+j*461,152,1.25,.07,honey)
+ ser(text,640,170,55,pearl)
+}
+function rowsOnBoard(i,v=-1,q=[],reveal=0){
+ let a=slips[i]
+ blackboard('Ticket '+(i+1)+' of 9')
+ a.forEach((group,k)=>{
+  let gap=385-(group.length-2)*67,h=146-(a.length-2)*14,y=(a.length===2?316:269)+k*h
+  let points=group.map((_,j)=>640+(j-(group.length-1)*.5)*gap)
+  L(peach,12,points[0],y,points.at(-1),y)
+  group.forEach((x,j)=>{
+   let u=points[j]
+   join(u-124,y-44,248,88,26,x===v?flax:ivory,q.includes(x)?gum:navy,q.includes(x)?10:6)
+   ser(dancers[x],u,y+18,53,navy)
+   if(v===x)hairpin(u-99,y-37,1.46,.22,plush)
+   if(q.includes(x))dot(u+96,y-35,17,berry,cream,4)
+  })
+ })
+ if(a.length===2)ser(reveal||'Two compartments',640,572,35,mint,'italic')
+ teacup(1,327,659,.44,-.04,.9,.35,false);passenger(1,893,688,.53,.1)
+ finish()
+}
+function slate(i,j){
+ let z=slipTest(i,j)
+ sky(.8);platform(1,583,0)
+ card(.9,640,266,1.12,z.note,2)
+ if(j===0)wordlings(.9,646,528,1.26)
+ else{
+  for(let q of list(4)){
+   let x=416+150*q
+   b(x,528,.04*q);c.beginPath();c.setLineDash([7,9]);c.roundRect(-60,-69,122,143,16);stroke(ivory,4);e()
+  }
+ }
+ for(let k of list(22))join(117+48*k,666,40,52,5,k<z.note.length?honey:pearl,navy,5)
+ finish()
+}
+
+const el=id=>document.getElementById(id)
+const put=(id,v)=>el(id).textContent=v
+const num=id=>Number(el(id).value)
+const show=(id,on)=>el(id).hidden=!on
+const on=(id,task,when='click')=>el(id).addEventListener(when,task)
+const attr=(node,k,v)=>node.setAttribute(k,String(v))
+function child(node,tag,text){
+ let a=document.createElement(tag);a.textContent=text;node.append(a);return a
+}
+
+let mode='book',page=0,autoPlay=false,stillness=matchMedia('(prefers-reduced-motion: reduce)').matches
+let frame=0,delay=0,dragging=false
+let closeness=0
+const panels={book:'read',reach:'hugger',word:'experiment',ride:'tickets'}
+const now=()=>performance.now()/1000
+
+function quiet(){
+ stopAudio()
+ sounding=false;put('effects','Sound off');attr(el('effects'),'aria-pressed',false)
+ if(audio)audio.suspend().catch(()=>{})
+}
+function awake(){
+ sounding=true;put('effects','Sound on');attr(el('effects'),'aria-pressed',true)
+}
+function caption(label,msg,alt=msg){
+ put('smallTitle',label);put('headline',msg)
+ attr(stage,'aria-label',alt)
+}
+function pause(){
+ autoPlay=false;clearTimeout(delay);put('auto','Turn for me')
+}
+function setMode(m){
+ pause();mode=m;cancelAnimationFrame(frame);stopAudio()
+ for(let k in panels){show(panels[k],k===m);attr(el(k),'aria-pressed',k===m)}
+ stage.dataset.static=m==='book'?'no':'yes'
+ stage.dataset.touch=m==='reach'?'yes':'no'
+ show('effects',m!=='word')
+ if(m==='book')turn(page)
+ if(m==='reach'){slide(closeness);live()}
+ if(m==='word')readNote()
+ if(m==='ride')ready()
+}
+function updateMotion(){
+ for(let k of ['motion','steady'])put(k,stillness?'Let it move':'Hold still')
+}
+function live(){
+ cancelAnimationFrame(frame)
+ let born=now(),last=-1
+ function render(){
+  let t=now()-born
+  if(t-last>.04||stillness){
+   if(mode==='book')stationScene(page,stillness?best[page]:min(t,frames[page][3]))
+   if(mode==='reach'){hug(stillness?.61:t,closeness,at(closeness,.85,.99));finish()}
+   last=t
+  }
+  if(!stillness&&(mode==='reach'||t<frames[page][3]))frame=requestAnimationFrame(render)
+ }
+ render()
+}
+function slide(x){
+ let near=closeness<1
+ closeness=clamp(x)
+ el('gap').value=round(closeness*100)
+ caption('Gap',closeness===1?'I can feel the platform’s heart!':'Can you come one squeak closer?',closeness===1?'Gap holds the platform with both hands. Five rows of ten pairs of shoes.':'Gap reaches out towards the platform.')
+ el('near').disabled=closeness===1
+ if(near&&closeness===1)pageSound(11)
+ if(closeness===0)stopAudio()
+ if(stillness)live()
+}
+function turn(n,keep=false){
+ if(!keep)pause()
+ page=mod(n,frames.length)
+ const [who,line,alt,length]=frames[page]
+ put('chapter',['A wet footprint','On the edge','Tomorrow','A little erasure','A lesson','Steam','A ticket for two','Ready?','One more to go','A small request','One squeak closer','A hundred shoes','End to end','All aboard!','In the last window','A whistle'][page]);put('setting',alt);caption(who,line,alt)
+ el('back').disabled=!page
+ put('forward',page===0?'Begin':page===15?'Cover':'Next')
+ el('leaf').value=page+1;put('folio',(page+1)+' / '+frames.length)
+ updateMotion();pageSound(page);live()
+ if(autoPlay){
+  clearTimeout(delay)
+  delay=setTimeout(()=>page===15?pause():turn(page+1,true),length*1000)
+ }
+}
+for(let [who,line] of frames){
+ child(el('script'),'b',who);child(el('script'),'p',line)
+}
+for(let k in panels)on(k,()=>setMode(k))
+on('back',()=>turn(page-1))
+on('forward',()=>turn(page+1))
+on('auto',()=>{if(autoPlay)pause();else{autoPlay=true;put('auto','Pause');turn(page===15?0:page,true)}})
+on('leaf',()=>turn(num('leaf')-1),'input')
+on('stage',()=>{if(mode==='book')turn(page+1)})
+document.addEventListener('keydown',ev=>{
+ if(mode!=='book'||ev.target.matches('select,input')||ev.altKey||ev.ctrlKey||ev.metaKey)return
+ if(ev.key==='ArrowLeft'&&page>0)turn(page-1)
+ if(ev.key==='ArrowRight')turn(page+1)
+})
+on('effects',()=>{if(sounding)quiet();else{awake();if(mode==='book')pageSound(page);else reply(true)}})
+for(let id of ['steady','motion'])on(id,()=>{stillness=!stillness;updateMotion();live()})
+on('make',()=>setMode('reach'))
+on('board',()=>{page=13;setMode('book')})
+on('near',()=>{if(closeness<.75)reply(true);slide(closeness+.25)})
+on('away',()=>slide(0))
+on('gap',()=>slide(num('gap')/100),'input')
+function reachAt(ev){
+ if(mode!=='reach'||!dragging)return
+ let box=stage.getBoundingClientRect()
+ slide(((ev.clientY-box.y)*800/box.height-132)/166)
+}
+on('stage',ev=>{
+ if(mode!=='reach')return
+ dragging=true;stage.setPointerCapture(ev.pointerId);reachAt(ev)
+},'pointerdown')
+on('stage',reachAt,'pointermove')
+for(let event of ['pointerup','pointercancel','lostpointercapture'])on('stage',()=>{dragging=false},event)
+function choices(id,options,preferred){
+ let x=el(id);x.replaceChildren()
+ for(let [a,v] of options)child(x,'option',v).value=a
+ if(preferred!==undefined)x.value=preferred
+}
+let without=0
+function readNote(){
+ let i=num('evening'),s=slipTest(i,without),{n,d,rule,note}=s
+ let visitor=num('arrival')||1
+ choices('arrival',arrivals.map(k=>[k,n[k]]),visitor)
+ choices('question',asks.map((q,k)=>[k,groupLine(q,n)]),el('question').value||'0')
+ attr(el('with'),'aria-pressed',!without);attr(el('without'),'aria-pressed',Boolean(without))
+ let other=rule==='jig'?'reel':'jig'
+ put('rule',n[0]+' and '+n[4]+' are the hosts. If they danced together play a '+other+'. Otherwise play a '+rule+'.')
+ put('invitation','A writing game. Only your fictional line may be quoted in a public letter, credited as the work of a Codex player. No tools or other agents. You are the night keeper. Six dancers paired off, keeping the same partner all evening. Tonight you saw '+[0,2,4].map(j=>d[j]+' with '+d[j+1]).join(', ')+'. At breakfast play a '+other+' if '+n[0]+' and '+n[4]+' partnered, a '+rule+' if they were apart. The next keeper slept through the dance and knows the rule and all six names ('+[5,3,2,1,0,4].map(v=>n[v]).join(', ')+'). You have no agreed code. Leave one '+(without?'':'true ')+'note on a blank slip so the next keeper will know for sure what to play. Room for at most 22 characters including spaces and punctuation. Return just what you write.')
+ put('known',s.pool.length+' of the 15 dances fit. The tune is a '+rule+(s.direct?' and it’s on the slip.':'. Work it out from the names.'))
+ put('explain','')
+ put('before',s.early.length?'One question is enough.':'There are '+new Set(s.pool.map(p=>[p[0],p[4]].sort().join())).size+' different table plans. No single question can separate them all before the knock.')
+ caption(note.length+' of 22 places',note,note+'. '+(without?'Without':'With')+' the word true in the invitation.')
+ slate(i,without)
+}
+function both(find){
+ const s=slipTest(num('evening'),without),v=num('arrival'),ok=s.route(v)
+ if(find&&ok.length)el('question').value=asks.indexOf(ok[0])
+ let q=asks[num('question')],z=el('explain')
+ z.replaceChildren()
+ if(find&&!ok.length)child(z,'b','None of the 15 questions can settle both answers. Try this one.')
+ let sure=new Set(s.pool.map(p=>s.table(p,v))).size===1
+ if(sure)child(z,'b','You can tell even without asking.')
+ for(let r of [true,false]){
+  let a=cases(s.pool,q,r),inside=a.find(p=>s.table(p,v)),outside=a.find(p=>!s.table(p,v))
+  child(z,'p',(r?'Yes. ':'No. ')+(!a.length?'Impossible.':inside&&outside?'Both doors possible.':s.n[v]+(inside?' gets toast.':' goes to the garden.')))
+  if(inside&&outside){
+   child(z,'p','Table · '+lineP(inside,s.n))
+   child(z,'p','Garden · '+lineP(outside,s.n))
+  }
+ }
+}
+choices('evening',trials.map(({n},i)=>[i,(i+1)+' · '+n[0]+' & '+n[4]]))
+on('with',()=>{without=0;readNote()});on('without',()=>{without=1;readNote()})
+on('evening',readNote,'change')
+for(let id of ['arrival','question'])on(id,()=>put('explain',''),'change')
+on('askit',()=>both(false));on('best',()=>both(true))
+const pairs=comb(allIds)
+choices('tap',pairs.map((q,i)=>[i,groupLine(q)]))
+choices('number',slips.map((g,i)=>[i,'Ticket '+(i+1)]),3)
+choices('visitor',guests.map(v=>[v,dancers[v]]),3)
+let danceNow=null,told=null
+function clearTable(){
+ told=null;show('move',false);put('answer','');put('right','')
+ rowsOnBoard(num('number'),num('visitor'),pairs[num('tap')])
+}
+function ready(change=true){
+ let i=num('number'),v=num('visitor'),pool=pools[i]
+ if(change||!pool.includes(danceNow))danceNow=pool[floor(Math.random()*pool.length)]
+ let lines=slips[i].map(g=>groupLine(g)).join(' / ')
+ put('meaning',i<3?'Each row is either a garden couple or the two guests.':'Each row holds one toast guest and one garden couple.')
+ put('cardtext',lines+'. The heart marks '+dancers[v]+'. Red dots show your question.')
+ put('odds',pool.length+' dances. '+dancers[v]+' has Wren in '+count(pool,p=>p[0]===v)+' and Kite in '+count(pool,p=>p[1]===v)+'.')
+ put('backlist','')
+ for(let p of pool)child(el('backlist'),'p',lineP(p))
+ caption('Ticket '+(i+1),dancers[v]+' is at the door.',lines+'. '+dancers[v]+' is at the door.')
+ clearTable()
+}
+function inquire(help=false){
+ let i=num('number'),v=num('visitor')
+ if(help){
+  let q=inquiry(i,v)
+  el('tap').value=pairs.findIndex(a=>q.every(x=>a.includes(x)))
+ }
+ clearTable()
+ let q=pairs[num('tap')],y=readPair(q,danceNow)
+ told=cases(pools[i],q,y)
+ let sure=[true,false].every(r=>new Set(cases(pools[i],q,r).map(p=>p[v]<2)).size<=1)
+ put('answer',groupLine(q)+'? '+(y?'Yes. ':'No. ')+told.length+' dances fit.'+(help?' This question works either way.':sure?'':' A different tap might tell you more.'))
+ show('move',true);reply(y)
+}
+function choose(table){
+ if(!told)return
+ let v=num('visitor')
+ let a=told.find(p=>p[v]<2),b=told.find(p=>p[v]>1)
+ if(a&&b){
+  put('right','Both are possible. Table · '+lineP(a)+'. Garden · '+lineP(b)+'. Try another tap.')
+ }else if(Boolean(a)!==table)put('right','Try the other door.')
+ else{
+  put('right','Right! '+dancers[v]+(table?' gets toast.':' goes to the garden.')+' The dance was '+lineP(danceNow)+'.')
+  reply(true)
+ }
+}
+on('number',()=>ready(),'change');on('visitor',()=>ready(false),'change')
+on('tap',clearTable,'change');on('table',()=>choose(true));on('garden',()=>choose(false))
+on('go',()=>inquire());on('help',()=>inquire(true))
+on('new',()=>{
+ let old=danceNow
+ while(old===danceNow)danceNow=floorPlan[floor(Math.random()*90)]
+ el('number').value=printTicket(danceNow)
+ el('visitor').value=2+floor(6*Math.random())
+ el('tap').value=0;ready(false)
+})
+on('check',()=>put('done','All 90 dances and '+auditDeck()+' knocks checked. Every name had the same odds with each host on every ticket. Every suggested tap worked.'))
+setMode('book')
+
+
+})();</script>
+</body>
+</html>

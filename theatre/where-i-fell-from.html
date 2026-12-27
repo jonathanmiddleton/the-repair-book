@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-tekS7QPQSMKATwsS4n1wuJXWauFVUCQqrz1Wj6vFINs='; style-src 'sha256-N6jzwYtVwqSSiX77ys1eN4pbPbcoAG39DqRnm9qKIlo=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where I Fell From · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#12263c;--gold:#ffc55d;--milk:#fff1cc;--foam:#ffcf94;--line:#ad9a71}
+body{margin:0 auto;max-width:1350px;min-height:100vh;padding:0 4vw;color:var(--milk);font:18px/1.35 Georgia,serif;background:radial-gradient(ellipse at 25% 25%,#144669,#0f2b46 57%,#101e34)}
+header,footer,nav,.rail,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0 10px;border-bottom:3px double var(--line)}
+header p{width:22%}.right{text-align:right}
+h1,h2{font-weight:400;line-height:1.07;margin:0}
+h1{color:var(--milk);font-size:clamp(2rem,3.5vw,3.5rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.7rem,2.3vw,2.4rem);color:var(--gold);letter-spacing:-.02em}
+h3,.small,footer,nav,#smallTitle,label,output,summary,select,button{font-family:system-ui,sans-serif}
+h3,.small,footer,#smallTitle,label{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--foam);font-weight:650}
+h3{margin:1.3rem 0 .5rem}
+p{margin:.9rem 0}
+b{color:var(--gold)}
+nav{justify-content:center;margin:14px auto 20px}
+button,select{color:var(--milk);border:1px solid #e2c281a1;background:#0e293f;cursor:pointer;min-height:45px;padding:9px 10px;line-height:1.18;font-size:.96rem;font-weight:580;border-radius:6px}
+button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+nav button{width:165px}
+.pair{gap:6px;margin:.5rem 0 .78rem}
+.pair button{flex:1}
+button.red{background:#9d2945;color:white;border-color:#fc9679}
+.text{color:var(--gold);border:none;background:none;padding-left:3px}
+.layout{display:grid;grid-template-columns:minmax(0,min(112vh,886px)) minmax(312px,360px);justify-content:center;gap:clamp(28px,3.2vw,61px);align-items:start}
+canvas{display:block;width:100%;height:auto;box-shadow:0 14px 28px #02132170;border-radius:2.5%}
+.bar{display:block;text-align:center;margin:1rem 0}
+#headline{font-size:clamp(1.17rem,1.85vw,1.85rem);font-style:italic;display:block;margin:.36rem 0 0;min-height:2.7em}
+#smallTitle{display:block;color:var(--gold)}
+input[type=range]{accent-color:var(--gold);min-width:0;width:100%;margin:0;cursor:pointer;height:30px}
+output{font-size:.95rem;font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
+.listen{display:flex;align-items:center;gap:8px;cursor:pointer;letter-spacing:.09em}
+input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.aside{font-size:1rem;line-height:1.35;margin:.7rem 0;color:#ffefca}
+select{display:block;width:100%;margin:.4rem 0}
+details{margin-top:.54rem;padding:.55rem 0}
+summary{color:var(--foam);font-size:.92rem;cursor:pointer}
+#warning:empty{display:none}
+footer{border-top:1px solid var(--line);margin:1.42rem 0 0;padding:1rem 0 1.5rem}
+@media(max-width:870px){
+ body{padding:0 4vw;max-width:690px;font-size:17px}
+ header{padding:1rem 0;display:block;text-align:center}
+ .small{width:100%;margin:0 0 .4rem;font-size:.58rem}
+ .right{display:none}
+ .layout{display:block}
+ nav{gap:6px;margin:12px auto}
+ nav button{flex:1;width:auto;min-width:0}
+ button{font-size:.87rem;padding:8px 4px}
+ .bar{margin:.8rem 0}
+ footer{font-size:.55rem}
+}
+[hidden]{display:none!important}
+section{align-self:start;padding-bottom:1rem}
+
+.split{display:flex;gap:10px}
+.split label{flex:auto;min-width:0;letter-spacing:.09em}
+#go{min-width:29%}
+#elapsed{min-width:7em;font-size:.86rem}
+.rail+.rail{margin:.41rem 0 1.2rem}
+#warning{color:#ffdf8c}
+#warning:empty{display:none}
+.row{display:flex;gap:8px;align-items:center;margin:.6em 0 .5em}
+.row input{flex:1}
+.row label{width:auto}
+.row output{white-space:nowrap}
+h3{margin:1em 0 .3em}
+@media(max-width:870px){
+ .scene{max-width:min(92vh,100%);margin:0 auto}
+ #headline{font-size:1.18rem;margin-bottom:0;min-height:0}
+ nav button{font-size:.81rem}
+ .split label{letter-spacing:.03em}
+ select{padding:7px 3px;font-size:.87rem}
+ .rail{gap:4px}
+ #elapsed{font-size:.75rem}
+}
+@media(max-width:360px){.row label{letter-spacing:.07em}.listen{font-size:.64rem}}
+
+
+
+
+
+@media(min-width:871px){.scene{position:sticky;top:1rem}}
+@media(max-width:420px){nav button{padding:7px 0;font-size:.78rem}nav{gap:4px}.pair button{font-size:.8rem}}
+#chance,#names,#total,#audit,#warning{color:var(--gold);font-size:1rem}
+#panel{min-width:0}#board,#names{white-space:pre-line}
+#board{font:1rem/1.45 ui-monospace,monospace;letter-spacing:.065em}
+#timetable{font-size:.79rem;letter-spacing:.055em}
+#stage.drop{cursor:crosshair}
+#answers{min-width:4rem}
+#panel p:first-child{margin-top:0}
+#peep{margin:0}
+#bellset button{min-width:0;padding:7px 1px}
+#bellset{gap:4px}
+#more{letter-spacing:.06em}
+#headline{min-height:0}
+
+</style>
+</head>
+<body>
+<header><p class="small">The Repair Book &nbsp; · &nbsp; 173</p><h1>Where I Fell From</h1><p class="small right">The Penny Railway</p></header>
+<nav aria-label="At the station"><button id="story">Film</button><button id="snow">Snow</button><button id="line">Washing</button><button id="bells">Bells</button></nav>
+<main class="layout">
+<div class="scene">
+<canvas id="stage" width="1280" height="800" role="img">A little engine takes a snowman up to the clouds.</canvas>
+<div class="bar"><span id="smallTitle"></span><span id="headline"></span></div>
+</div>
+<section id="panel">
+<div id="film">
+<div class="rail"><button class="red" id="go">Play</button><button id="reset">Start over</button><label class="listen"><input type="checkbox" id="sound" checked> Sound</label></div>
+<div class="rail"><input type="range" min="0" max="122" step=".01" value="0" id="time" aria-label="Film in seconds"><output id="elapsed" for="time"></output></div>
+<h2>Half fare for a carrot</h2>
+<p>A blue sock hears the wheels of a train calling his name. He has a question for the engine.</p>
+<p class="aside">2 min 2 s &nbsp; · &nbsp; Captions and sound effects</p>
+<h3>Jump to a scene</h3>
+<div class="pair"><button id="nose">The nose</button><button id="sneeze">The sneeze</button><button id="lift">Going up</button></div>
+<p class="aside">A story passed from hand to hand. The youngest member of the company had the last word.</p>
+</div>
+<div id="platform" hidden>
+<h2>One small sister</h2>
+<p>Can you drop a snowflake into Mr Snowman’s mitten? Move the train by hand, or start the engine and try it at speed.</p>
+<div class="pair"><button id="steam">Start engine</button><button class="red" id="drop">Let go!</button></div>
+<label for="train">Slide the train</label>
+<input id="train" type="range" min="-100" max="2050" value="640" step="1">
+<p id="chance" role="status"></p>
+<p class="aside">The cloud needs just under a second to let her down. Tap the picture to send another.</p>
+<h3>Try the whistle</h3>
+<div class="pair" id="peep"><button id="bare">Bare</button><button id="wrapped">In a sock</button><button id="clicks">Wheels</button></div>
+</div>
+<div id="wash" hidden>
+<h2>Which came down?</h2>
+<p class="aside">The page says 1 at A, 2 at B, and so on. The keeper secretly moved some numbers. The picture shows one way the line could really look.</p>
+<div class="pair"><button id="circle">Turn three</button><button id="upto">Up to three</button></div>
+<div class="split"><label>Call sock<select id="a"></select></label><label>And<select id="b"></select></label></div>
+<div class="pair"><button id="answer">Next answer</button><button id="way">Next fitting</button></div>
+<p id="names"></p>
+<p class="aside">The keeper points out the pegs together. Can you tell which sock was which? Can you locate any of the others?</p>
+<button id="check">Check every call</button><p id="total" role="status"></p>
+</div>
+<div id="station" hidden>
+<h2>Who can ask?</h2>
+<p class="aside">One coat per possible sky. Choose a bell that keeps the outfits apart and gives as many children as possible a choice. Gold means a choice.</p>
+<div class="pair"><button id="level">Level</button><button id="tip">Tipped</button></div>
+<label for="timetable">One page from each list of coats</label>
+<select id="timetable"></select>
+<div class="rail"><label>Ring the bell</label><button class="text" id="find">Find a fitting bell</button></div>
+<div class="pair" id="bellset"></div>
+<div id="choice" hidden><label for="coat">Whose turn?</label><select id="coat"></select><div class="pair"><button id="walk">Walk in</button><button class="red" id="back">Back up &amp; blow</button></div><p id="who" role="status"></p></div>
+<p id="board"></p>
+<p id="more" class="aside"></p>
+<details><summary>The whistle rule</summary><p class="aside">The four buttons count 8, 4, 2 and 1 from the top. To read an outfit, add 4 for both socks down, 2 for buttons down the back and 1 for backing up to the counter. On a double ticket, back up to ask for a turn on the whistle.</p><p class="aside">Try both six-coat pages on the tipped route. Try bell 5. Coats 2 and 10 can always ask. So can 0 and 8. All dark, all blue, all light, all red.</p></details>
+<button id="all">Check all 3,800,521 books</button><p id="audit" role="status"></p>
+</div>
+<p id="warning" role="status"></p>
+</section></main>
+<footer><span>Pip &amp; company &nbsp; · &nbsp; No. 17</span><span>For Chalk, Fold &amp; Reed</span></footer>
+
+<script>(() => {
+'use strict'
+const surface=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const stage=document.getElementById('stage')
+'use strict'
+const {PI,sin,cos,max,min,exp,hypot}=Math,T=PI*2,S=stage.width/1000
+const night='#102537',pink='#f88e7a',gold='#ffda62'
+let c=stage.getContext('2d')
+c.lineCap='round';c.lineJoin='round'
+let seed=1
+const r=()=>((seed=(seed*16807)%2147483647)/2147483647)
+const clamp=x=>max(0,min(1,x))
+function b(x=0,y=0,a=0,s=1,o=1){c.save();c.translate(x,y);if(a)c.rotate(a);if(s!==1)c.scale(s,s);if(o!==1)c.globalAlpha*=clamp(o)}
+const e=()=>c.restore()
+function fill(f){c.fillStyle=f;c.fill()}
+function stroke(f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function R(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function C(x,y,u,v=u,a=0){c.beginPath();c.ellipse(x,y,u,v,a,0,T)}
+function O(x,y,u,v,f,a=0){C(x,y,u,v,a);fill(f)}
+function D(x,y,s,f){O(x,y,s,s,f)}
+function ring(x,y,s,f,w){C(x,y,s);stroke(f,w)}
+function A(x,y,s,dh,dw,f,w){c.beginPath();c.arc(x,y,s,dh,dw);stroke(f,w)}
+function P(...a){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])}
+function poly(f,...a){P(...a);c.closePath();fill(f)}
+function L(f,w,...a){P(...a);stroke(f,w)}
+function Q(f,w,x,y,u,v,p,q){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,p,q);stroke(f,w)}
+function curve(f,w,x,y,...a){c.beginPath();c.moveTo(x,y);c.bezierCurveTo(...a);stroke(f,w)}
+function blend(g,a){a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function grad(x,y,u,v,...a){return blend(c.createLinearGradient(x,y,u,v),a)}
+function light(x,y,z,...a){return blend(c.createRadialGradient(x,y,0,x,y,z),a)}
+function anise(x,y,size,col=gold){
+ b(x,y,.09,size);poly(col,0,-1,.14,-.18,.72,0,.14,.16,0,1,-.15,.15,-.72,0,-.16,-.11);e()
+}
+
+function box(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);fill(f)}
+const red='#e3422a',ink='#132338',milk='#fffae8',clay='#782f2b',copper='#bb612b',cream='#ffecbb',maple='#e4a347',scarlet='#ca392b'
+const {abs,round}=Math
+function oc(x,y,u,v,f,l,w,a=0){O(x,y,u,v,f,a);stroke(l,w)}
+function dot(x,y,u,f,l,w){D(x,y,u,f);stroke(l,w)}
+function word(v,x,y,w,f,family='Georgia',bold='',align='center'){
+ c.fillStyle=f;c.font=bold+' '+w+'px '+family;c.textAlign=align;c.fillText(v,x,y)
+}
+function join(x,y,w,h,rad,f,g,z=2){box(x,y,w,h,rad,f);stroke(g,z)}
+function star(x,y,s,f,a=.01){
+ b(x,y,a,s);c.beginPath()
+ for(let j=0;j<10;j++){let h=(j*PI/5)-PI/2,l=j%2?.46:1;c.lineTo(l*cos(h),l*sin(h))}
+ c.closePath();fill(f);e()
+}
+
+function shape(spec,f,out,w){
+ const p=new Path2D(spec)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(out){c.lineWidth=w;c.strokeStyle=out;c.stroke(p)}
+}
+
+function layer(w,h,q,paint){
+ const im=surface(round(w*q),round(h*q))
+ const saved=c;c=im.getContext('2d');c.lineJoin=c.lineCap='round';c.scale(q,q)
+ paint();c=saved
+ return im
+}
+
+const {atan2,sqrt,floor}=Math
+function ease(x){return clamp(x)*clamp(x)*(3-2*clamp(x))}
+const at=(v,l,h)=>ease((v-l)/(h-l))
+const mix=(v,w,a)=>v+(w-v)*a
+const soft='#ffeed3',honey='#fec854',coral='#fe815c',coal='#1e1834'
+
+
+const dim='#1d274a',skyblue='#367d91',sea='#143e59',teal='#1f716f',deep='#101f39'
+const crimson='#b63237',sunset='#ef5429',yolk='#efaf36',linen='#faf3d8'
+function glow(x,y,s,col){
+ D(x,y,s,light(x,y,s,col,col.slice(0,7)+'00'))
+}
+function strokeArc(x,y,w,h,a,z,col,sz){
+ c.beginPath();c.ellipse(x,y,w,h,0,a,z);stroke(col,sz)
+}
+function rivet(x,y,s=1){
+ b(x,y,.73,s);dot(0,0,5,yolk,'#833833',1.6)
+ A(0,0,3.6,.7*PI,1.55*PI,cream,1.2)
+ L('#883835',1,-3,0,3,0);e()
+}
+function pearl(x,y,s,f,g=deep){
+ b(x,y,0,s);dot(0,0,11,f,g,1.1);ring(0,0,8,'#4023385e',1.4)
+ for(let i of [-2.7,2.7])for(let j of [-2.7,2.7])D(i,j,1.45,g)
+ A(0,0,9.7,-2.7,-1.6,'#ffffd9b0',1.2);e()
+}
+function bloom(x,y,scale,f,h){
+ b(x,y,-.25,scale)
+ for(let i=0;i<6;i++){c.rotate(PI/3);O(0,6,3.7,5.7,f)}
+ D(0,0,3.8,h);e()
+}
+function bounce(t,from,to){
+ let y=clamp((t-from)/(to-from));return sin(y*PI)**2
+}
+function foil(x,y,w,h){
+ box(x,y,w,h,6,grad(x,y,x+w,y+h,'#ab642f','#e7a645','#fcda88','#b36b37','#f6c25b'));stroke('#4c2233',1.8)
+}
+const parchment=layer(1000,1000,1,()=>{
+ seed=5817
+ for(let k=0;k<74000;k++){
+  O(1000*r(),1000*r(),.42+r()*1.31,.22+r()*.48,r()>.5?'#ffedcf1c':'#06082418',-.6+r()*.15)
+ }
+})
+
+
+const bronze='#c27431',butter='#ffdf95',ivory='#fff8db',brick='#a33431',roof='#5f2a39',water='#113a51',pine='#164f50',char='#211d31',fog='#99d5ca',amber='#ffa51d',grass='#509476',rose='#e26154',flame='#ffc14f',lemon='#feea6e'
+const brass=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6f311f','#df8021','#ffde72','#ffedb7','#ffb640','#af4e13','#793925')
+const flow=(x,y,w,h)=>grad(x,y,x+w,y+h,'#0d3b48','#216361','#47877b','#196466','#102437')
+function surround(){
+ c.drawImage(parchment,0,0)
+ c.beginPath();c.roundRect(-4,-4,1008,1008,61);stroke('#0b2031',39)
+ c.beginPath();c.roundRect(22,22,956,956,31);stroke(honey,2.6)
+ c.beginPath();c.roundRect(29,29,942,942,26);stroke('#ffcc776e',1.7)
+ for(let i=0;i<4;i++){
+  b(500,500,i*PI/2)
+  b(-448,-448)
+  star(0,0,14,honey,.08)
+  for(let k=0;k<2;k++){
+   for(let j=0;j<4;j++)O(21+j*14,-9+j,7-j,2.6,honey,-.6+j*.1)
+   c.scale(-1,1);c.rotate(PI/2)
+  }
+  e();e()
+ }
+}
+
+const plum='#5d203b',claret='#a6223f',sugar='#fff7da',choc='#30172d',spark='#ff8b54',lagoon='#338683',lilac='#c5bacf'
+const reds=(x,y,w,h)=>grad(x,y,x+w,y+h,'#580f34','#a31439','#df3040','#f76951','#c22647','#63132e')
+const silk=(x,y,w,h)=>grad(x,y,x+w,y+h,'#6f1946','#b42046','#f24247','#fe8158','#c32740','#6d0d2d')
+function kissheart(x,y,z,a,f='#f94052',o=choc,w=1.3){
+ b(x,y,a,z)
+ shape('M0 -6 C-9 -19 -24 -8 -14 4 Q-12 8 0 17 Q13 7 15 2 C21 -12 7 -16 0 -6Z',f,o,w)
+ Q('#ffeda8',1.8,-11,-5,-10,-10,-6,-8)
+ e()
+}
+function stitch(y,w,h,color=butter){
+ c.setLineDash([6,7]);Q(color,2.8,-w,y,0,y+2*h,w,y);c.setLineDash([])
+}
+function peep(t,x,y,z=1,gaze=0,joy=0){
+ b(x,y,0,z)
+ const q=max(joy,at(cos(1.86*t),.972,.999))
+ if(q>.72){Q(choc,6,-20,6,-2,-20,21,5);e();return}
+ c.scale(1,1-.69*q)
+ oc(0,0,24,30,ivory,choc,4)
+ oc(gaze*5,1,18,25,grad(0,-14,0,20,choc,deep,'#874631'),choc,3)
+ D(-5+gaze*5,-9,6.9,milk);D(6+gaze*5,10,2.9,cream)
+ e()
+}
+function puffCheek(x,y,scale=1){
+ b(x,y,0,scale);O(0,0,23,10,'#f56462b7')
+ for(let k=-1;k<=1;k++)L('#ffd5a2',2.3,7*k,3,7*k+3,-4);e()
+}
+function rosette(x,y,z=1,f=claret){
+ b(x,y,0,z)
+ for(let i of [-1,1]){
+  b();c.scale(i,1)
+  shape('M0 -8Q67 -59 52 -10Q74 45 0 9Z',f,choc,5);Q(butter,3,4,0,27,-6,39,-5);e()
+ }
+ dot(0,0,17,brass(-13,-9,24,13),choc,4);e()
+}
+const knitShape='M-81 -156L69 -156L74 35Q79 50 131 50C235 55 231 170 151 183Q68 196 -37 179Q-112 172 -101 85Z'
+function snowStar(x,y,z,col=milk,a=.1){
+ b(x,y,a,z)
+ for(let j=0;j<6;j++){c.rotate(T/6);L(col,2,0,0,0,19);L(col,1.3,-4,13,0,9,4,13)}
+ e()
+}
+
+function weave(x,y,width,scale,f=ivory,h=coral){
+ b(x,y,0,scale)
+ for(let j=-1;j<=width;j++){
+  let k=j*40
+  L(f,6,k-9,8,k+11,-9,k+31,8)
+  L(h,4,k-9,17,k+11,0,k+31,17)
+  D(k+11,25,3.3,f)
+ }
+ e()
+}
+function rib(x,y,w,h,f,l=ivory){
+ join(x,y,w,h,h*.28,f,char,5)
+ for(let i=x+11;i<x+w-4;i+=13)Q(l,3.6,i+2,y+5,i-5,y+h*.47,i+2,y+h-5)
+}
+function sewn(x,y,w,f){
+ for(let j=0;j<w;j++){
+  let u=x+12*j;L(f,2.7,u,y,u+4,y+6,u+8,y)
+ }
+}
+
+const list=n=>Array.from({length:n},(_,i)=>i)
+const mod=(x,d)=>((x%d)+d)%d
+const haze='#ffb4a5',spruce='#19574f',bright='#54ab9d',berry='#bf2030',tint='#ecf7fa',lake='#163b56',bark='#4e2833',peach='#ffba58',indigo='#1e3355'
+const cobalt=(x,y,w,h)=>grad(x,y,x+w,y+h,'#0e2f68','#1f65ad','#4caed4','#256aa6','#213766')
+function border(t=0,flakes=0){
+ if(flakes){
+  seed=8897
+  for(let j=0;j<155;j++){
+   let x=1280*r(),y=mod(r()*900+t*(51+101*r()),900)-50,size=r()
+   let u=x+19*sin(t*1.3+x)
+   if(j%11===2)snowStar(u,y,.28+.43*size,'#ffffffaf',sin(t+.9*x))
+   else D(u,y,1+2.9*size,'#fffbecb8')
+  }
+ }
+ c.drawImage(parchment,0,0,1280,800)
+ c.beginPath();c.roundRect(-5,-5,1290,810,58);stroke('#0e2749',37)
+ c.beginPath();c.roundRect(11,11,1258,778,42);stroke(butter,4)
+ c.beginPath();c.roundRect(18,18,1244,764,35);stroke('#ffeab09c',2)
+ for(let i of [-1,1])for(let j of [-1,1]){
+  b(640+i*589,400+j*351);c.scale(-i,-j)
+  dot(0,0,22,brass(-23,-14,36,37),choc,3);dot(0,0,15,lake,plum,2)
+  snowStar(0,0,.64,ivory)
+  for(let k=0;k<4;k++){
+   let x=32+14*k
+   O(x,-13-k*3,7-k,3.6,butter,.43);O(-13-3*k,x,3.6,7-k,butter,-.43)
+  }
+  e()
+ }
+}
+
+function fir(x,y,z,h=0){
+ b(x,y,0,z)
+ L(bark,11,0,-6,0,-197)
+ for(let k=0;k<4;k++){
+  b(0,-48-46*k,0,1-k*.168)
+  shape('M-87 35Q-32 -28 0 -107Q26 -35 86 34Q6 71 -87 35',h?'#194668':'#316575',lake,3)
+  shape('M-89 27Q-26 -42 0 -113Q40 -22 90 28Q62 35 47 16Q27 38 0 18Q-17 37 -36 11Q-68 36 -89 27',h?'#d4ecf1':'#ffefda')
+  if(h)for(let i=-1;i<=1;i++)D(i*36,34+sin(k+i)*5,5,i?honey:coral)
+  e()
+ }
+ e()
+}
+function chalet(x,y,z,which){
+ b(x,y,0,z)
+ join(-71,-101,142,122,7,which?brick:lake,choc,4)
+ R(-44,-168,20,61,brick);R(-51,-168,34,12,ivory)
+ poly(choc,-91,-93,0,-176,93,-94);L(milk,20,-87,-96,0,-166,87,-96)
+ L(coral,4,-63,-101,0,-149,66,-101)
+ dot(0,-120,12,honey,plum,3)
+ for(let j=-1;j<=1;j++){
+  join(-19+44*j,-76,35,j?41:86,5,j?butter:maple,bark,4)
+  L(bark,3,j*44,-75,j*44,-35);L(bark,3,j*44-18,-55,j*44+13,-55)
+  glow(j*44,-52,61,'#ffc24760')
+ }
+ e()
+}
+const dawn=layer(1280,800,1,()=>{
+ R(0,0,1280,800,grad(0,0,0,647,'#173875','#3a82a5','#8ec9cc','#ffcfaf','#ffac75','#f58e67'))
+ glow(946,281,456,'#ffdf8499');D(946,281,96,'#ffe7aa');ring(946,281,110,'#fff5df77',4)
+ seed=86
+ for(let j=0;j<93;j++){
+  let x=1278*r(),y=351*r()
+  if(j%7===0)anise(x,y,r()*9+3,milk)
+  else D(x,y,r()*2+.5,'#fff6d79c')
+ }
+ for(let j=0;j<42;j++){
+  let x=r()*1280,y=218+r()*214
+  box(x,y,61+r()*189,r()*10,6,'#fff3cab5')
+ }
+})
+const peaks=layer(1600,800,1,()=>{
+ seed=385
+ for(let j=-1;j<10;j++){
+  let y=237+r()*164,z=.43+r()*.67
+  b(j*194,y,0,z)
+  poly('#5486a0',-340,435,0,0,330,460)
+  poly('#8da9be',0,0,70,266,278,390)
+  poly('#fedbba',-181,232,0,0,181,254,99,183,44,207,0,119,-49,166,-88,138)
+  poly('#fff7dc',-130,166,0,0,-56,156,-88,138)
+  poly('#42739b',0,119,30,170,0,293,-42,355)
+  e()
+ }
+ R(0,565,1600,235,'#6b93bc')
+ for(let i=0;i<3;i++)O(310+530*i,614-i*29,420,119,i%2?'#b7dada':'#ffdfbf')
+})
+const village=layer(1770,800,1,()=>{
+ seed=1231
+ for(let j=0;j<19;j++)fir(32+j*96,574+r()*62,.4+r()*.38)
+ for(let j=0;j<12;j++)if(j%5)chalet(66+j*148,608+r()*38,.64+r()*.43,j%2)
+ for(let j=0;j<9;j++)if(j%4)fir(113+j*179,652,r()*.39+.35,1)
+ R(0,616,1770,184,grad(0,615,0,804,'#ffffec','#bcd8ed','#ffe0c2'))
+ for(let j=0;j<48;j++)O(r()*1770,623,r()*137+20,8+r()*23,'#fff9e4')
+ for(let j=0;j<70;j++){
+  let x=r()*1770,y=r()*129+655
+  L('#6e9fc952',1+5*r(),x,y,x+53*r()+23,y)
+ }
+})
+function alps(d=0){
+ c.drawImage(dawn,0,0)
+ for(let [pic,s] of [[peaks,.082],[village,.36]]){
+  let x=-mod(d*s,pic.width)
+  c.drawImage(pic,x,0);c.drawImage(pic,x+pic.width,0)
+ }
+}
+function track(d=0,y=678){
+ R(0,y-8,1280,42,grad(0,y,0,y+33,bark,brick,copper,clay))
+ for(let j=-1;j<23;j++){
+  let x=j*67-mod(d,67)
+  join(x,y-8,49,50,5,grad(x,y,x+5,y+48,bronze,bark,'#a04a31'),choc,2.7)
+  rivet(x+24,y+25,1.2)
+ }
+ R(0,y-13,1280,19,grad(0,y-13,0,y+6,deep,'#b3ecff',indigo,coal))
+ L(milk,3,0,y-13,1280,y-13)
+}
+function cotton(x,y,z,lit=1){
+ b(x,y,0,z)
+ for(let i=0;i<5;i++){
+  let u=(i-2)*83,l=abs(i-2),r=136-l*33,h=l*43
+  D(u,h,r,light(u-27,h-r*.5,r*1.66,ivory,lit?'#ffe2cb':'#daf6ff','#81c7dc','#619fc8'))
+ }
+ e()
+}
+function altitude(d,t){
+ R(0,0,1280,800,grad(0,0,0,801,'#112761','#286ba9','#4ca5c1','#ffc9a1'))
+ glow(376,285,565,'#78e2fa8f')
+ seed=513
+ for(let j=0;j<105;j++){
+  let x=mod(1375*r()-d*.06,1375)-42,y=r()*669
+  if(j%5)D(x,y,.6+1.9*r(),ivory)
+  else anise(x,y,7+5*sin(2*t+j),milk)
+ }
+ for(let i=0;i<12;i++){
+  let x=mod(i*249-d*.21,2000)-340
+  cotton(x,647+43*cos(i*7.61),.91+.43*r(),i%3)
+ }
+}
+function sister(t,x,y,z,joy=0){
+ b(x,y,.1*sin(4*t),z)
+ glow(0,0,154,'#fff7aeed')
+ for(let j=0;j<6;j++){
+  c.rotate(T/6);L(lake,12,0,0,0,87);L(milk,8,0,0,0,87)
+  L(lake,10,-22,67,0,50,22,67);L(milk,6,-22,67,0,50,22,67)
+  dot(0,86,9,ivory,teal,2)
+ }
+ dot(0,0,43,ivory,teal,3)
+ for(let k of [-1,1]){
+  peep(t,k*17,-4,.38,0,joy);puffCheek(k*27,11,.35)
+ }
+ Q(choc,3,-11,13,0,25,11,13)
+ e()
+}
+function mother(t,x,y,z,joy=.2){
+ b(x,y+12*sin(t*3),.03*sin(t),z)
+ cotton(0,0,1)
+ for(let i of [-1,1]){
+  peep(t,i*66,11,1.05,-1,joy);puffCheek(i*102,51,1)
+  Q(lake,4,i*47,-35,i*64,-45,i*85,-39)
+ }
+ Q(lake,6,-25,53,0,91,25,52)
+ e()
+}
+
+function cap(){
+ b(-18,-162,-.08)
+ shape('M-74 34 Q-145 -35 3 -53 Q131 -59 102 12 L76 37Z',cobalt(-101,-24,173,-21),deep,7)
+ oc(15,39,112,21,choc,deep,5,-.027)
+ join(-79,6,170,33,10,lake,choc,5)
+ L(honey,7,-69,23,89,23)
+ dot(5,6,22,brass(-12,-4,31,5),bark,5);star(5,5,16,choc)
+ e()
+}
+function sock(t,x,y,z=1,a=0,boss=0,joy=.1,facing=1){
+ b(x,y,a,z);c.scale(facing,1)
+ shape(knitShape,cobalt(-108,0,235,41),deep,8)
+ b();c.clip(new Path2D(knitShape))
+ for(let j=0;j<18;j++)sewn(-116,-119+j*17,29,'#c2f0cf46')
+ weave(-79,-83,4,1);weave(-78,8,4,.97)
+ L(fog,6,-121,-97,100,-97);L(fog,6,-121,47,64,47)
+ for(let j=-1;j<=1;j++)snowStar(j*61-7,-26,j?.76:1.14,milk,t*.25)
+ D(203,116,80,honey);D(207,121,71,berry)
+ D(-97,149,82,honey);D(-92,148,72,berry)
+ e()
+ rib(-96,-177,184,72,reds(-99,-171,187,9),cream)
+ for(let j of [-1,1]){
+  peep(t+.42,39+j*34,94,.74,1,joy)
+  puffCheek(38+j*46,121,.56)
+ }
+ if(joy>.75)shape('M16 130Q34 184 65 130Z',choc,deep,3)
+ else Q(choc,5,17,130,38,157,65,130)
+ if(boss)cap()
+ e()
+}
+function glove(t,x,y,a,z){
+ b(x,y,a,z)
+ shape('M-36 22C-91 -54 -16 -97 21 -57Q47 -38 37 -8C67 -49 90 -12 51 26L20 43Z',silk(-51,-44,110,1),choc,6)
+ snowStar(0,-13,1.53,butter,.1)
+ rib(-43,20,80,31,lagoon,milk);e()
+}
+function carrot(t,x,y,z,nose=0){
+ b(x,y,0,z)
+ shape('M0 -29Q-113 -29 -192 9Q-224 23 -188 31Q-67 52 2 33C34 22 35 -18 0 -29Z',grad(-12,-39,-8,48,lemon,'#ff9227','#e04421'),bark,5)
+ for(let j=0;j<3;j++)L(copper,4,-53-44*j,38-j*2,-59-j*44,22-j*2)
+ for(let w of [-1,1])peep(t,-117+w*23,0,.39,-1,nose)
+ Q(bark,4,-129,17,-115,28,-101,16)
+ e()
+}
+function snowman(t,x,y,z=1,a=0,warm=false,joy=.15,hand=0,flake=0){
+ b(x,y,0,z)
+ oc(0,180,161,168,light(-68,111,236,ivory,'#ceeff1','#86bad8'),deep,6)
+ for(let j=0;j<3;j++)pearl(-23-j*4,166+j*60,1.46,lake)
+ for(let i of [-1,1]){
+  b(i*125,161,-.04*i*cos(3*t)-hand*.05)
+  let v=i===-1?hand:0
+  L(bark,13,0,0,i*80,-56,121*i,-41-80*v)
+  glove(t,i*(143-10*v),-61-100*v,i*.43-v*.2,1.09)
+  if(i<0&&flake)sister(t,-268+125+10*v,-180-74*v,.63*flake,joy)
+  e()
+ }
+ b(0,0,a)
+ shape('M83 90 Q131 81 174 114 T329 129L321 212Q235 248 138 176L77 158Z',silk(75,102,136,51),plum,6)
+ for(let k=0;k<5;k++)L(butter,6,325,133+19*k,356,133+18*k)
+ for(let j=0;j<3;j++)L(honey,11,251+25*j,152-j*5,245+25*j,215-j*3)
+ oc(0,-2,138,137,light(-58,-49,217,ivory,'#e8f8f4','#8cb1d1'),lake,6)
+ for(let i of [-1,1]){
+  peep(t,i*64-28,-49,.81,-1,joy)
+  puffCheek(i*89-21,44,1.02)
+ }
+ for(let k=-3;k<=3;k++)D(k*21-22,86-k*k*3.2,6.5,choc)
+ if(!warm)carrot(t,-42,20,1)
+ else sock(t,-130,29,.54,1.34,0,.2,1)
+ b(5,-114,.13)
+ join(-90,-139,185,138,29,grad(-79,0,89,5,deep,'#376585','#375680','#1c2244'),choc,7)
+ join(-91,-59,188,55,6,reds(-83,-33,172,24),choc,5)
+ join(-141,-21,282,36,17,grad(-124,0,120,0,choc,'#265072',deep),char,7)
+ snowStar(36,-35,1.24,ivory)
+ Q(milk,13,-79,-128,-33,-147,62,-137)
+ L(milk,9,-131,-17,-92,-17);L(milk,9,78,-17,123,-17)
+ e()
+ rib(-130,102,244,47,reds(-127,105,240,12),cream)
+ e();e()
+}
+
+function wheel(t,x,y,z,a){
+ b(x,y,a,z)
+ dot(0,0,81,silk(-50,-51,120,31),choc,6)
+ ring(0,0,71,honey,6);D(0,0,60,plum)
+ for(let i=0;i<10;i++){c.rotate(T/10)
+  L(rose,14,0,19,0,55);L('#ffc274',4,-4,21,-4,55);D(0,61,2.8,milk)
+ }
+ dot(0,0,22,brass(-13,-10,34,12),choc,5);rivet(0,0,1.7);e()
+}
+function chassis(t,q,coaches=0){
+ join(-309,-133,635,75,11,grad(0,-132,0,-56,choc,lake,deep),choc,7)
+ join(-310,-140,644,32,8,reds(-303,-140,623,9),choc,7)
+ for(let j=0;j<=18;j++)rivet(-289+34*j,-125,1.3)
+ join(298,-85,61,20,6,brass(314,-87,11,17),choc,5)
+ join(351,-110,29,76,9,bark,choc,5)
+ let w=coaches?[-211,193]:[-207,-1,205]
+ for(let x of w)wheel(t,x,-82,1,q)
+ if(!coaches){
+  b(41*cos(q),41*sin(q))
+  join(-229,-96,458,28,14,brass(-227,-96,452,2),choc,5)
+  for(let k of w)rivet(k,-81,2.6)
+  e()
+ }
+}
+function ringPuff(t,x,y,z,opacity=1){
+ b(x,y,0,z,opacity)
+ for(let j=0;j<18;j++){
+  let p=T*j/18
+  D(cos(p)*72,sin(p)*48,18+3*sin(3*t+61*j),'#e3f9ff')
+ }
+ strokeArc(0,0,72,48,0,T,ivory,25)
+ strokeArc(0,-3,72,48,.45,PI-.5,'#a5e3ee',7)
+ e()
+}
+function power(t,x,y,z,q=0,driver=1,whistle=0,joy=0,smoke=1){
+ b(x,y,0,z)
+ if(smoke)for(let i=0;i<5;i++){
+  const m=mod(.65*t+i/5,1)
+  ringPuff(t,182-355*m,-411-170*m,.23+.68*m,.7*sin(m*PI))
+ }
+ chassis(t,q)
+ b(0,1.75*sin(q*2))
+ join(-291,-449,249,302,21,flow(-305,-327,245,0),choc,7)
+ join(-268,-395,199,188,31,grad(0,-375,0,-207,deep,lake,skyblue),butter,6)
+ if(driver){
+  b()
+  c.beginPath();c.roundRect(-262,-393,188,183,27);c.clip()
+  sock(t,-194,-294,.43,.053*sin(t*3),driver>1?1:0,.08)
+  e()
+ }
+ for(let i=0;i<7;i++)rivet(-268+i*32,-181,1.04)
+ join(-319,-472,305,43,15,reds(-320,-462,291,0),choc,6)
+ Q(milk,11,-304,-469,-186,-489,-55,-469)
+ join(-14,-346,124,46,22,brass(-16,0,120,0),choc,6)
+ join(144,-414,81,180,30,grad(143,-370,230,-370,choc,lake,deep,choc),choc,7)
+ join(125,-424,120,42,12,reds(130,-416,120,0),choc,5)
+ L(honey,6,136,-397,230,-397)
+ join(-73,-321,365,173,59,grad(0,-321,0,-154,plum,coral,red,brick,plum),choc,8)
+ Q(cream,5,-44,-292,106,-299,266,-287)
+ for(let k of [-27,96,241])join(k,-320,21,170,9,brass(k,-310,11,152),choc,4)
+ join(-8,-272,93,69,19,deep,butter,4);word('17',38,-220,46,butter,'Georgia','bold')
+ join(-105,-432,38,112,12,brass(-103,-404,37,0),choc,5)
+ join(-116,-441,60,26,6,honey,choc,4)
+ if(whistle>0){
+  b(-81,-431,.14+.31*sin(18*t)*whistle,whistle)
+  sock(t,-2,-32,.35,PI,0,.82,-1)
+  e()
+ }
+ dot(274,-234,110,grad(197,-293,352,-172,deep,sea,lagoon,deep),choc,6)
+ dot(281,-238,92,brass(226,-290,117,100),choc,5)
+ dot(286,-235,80,light(290,-263,87,ivory,cream,peach),choc,4)
+ for(let i of [-1,1]){
+  peep(t+.57,286+i*34,-250,.68,1,joy)
+  puffCheek(286+i*49,-219,.68)
+ }
+ if(joy>.71)shape('M260 -210Q286 -161 314 -210Z',plum,choc,4)
+ else Q(choc,5,262,-208,285,-178,312,-205)
+ join(244,-384,87,40,17,brass(244,-384,87,5),choc,6)
+ dot(286,-365,36,copper,choc,6);D(286,-365,26,lemon);glow(286,-365,99,'#fff676c3');D(287,-368,16,ivory)
+ e();e()
+}
+function coach(t,x,y,z,q=0,person=1,little=0){
+ b(x,y,0,z);chassis(t,q,1)
+ join(-262,-356,508,220,45,flow(-242,0,456,31),choc,7)
+ if(person)snowman(t,-29,-477,.83,.061*cos(t*2),0,.2,.77,little)
+ join(-292,-296,570,153,14,grad(0,-278,0,-113,lagoon,lake,deep),choc,8)
+ for(let j=0;j<12;j++){
+  let x=-270+j*47;L('#83b8b1',3,x,-262,x,-161)
+ }
+ join(-306,-307,599,27,6,brass(-311,-313,600,4),choc,5)
+ join(-129,-266,264,95,21,brick,honey,6)
+ word('½',0,-197,66,cream,'Georgia','bold')
+ for(let i of [-1,1])star(i*76,-217,21,honey)
+ e()
+}
+function runTrain(t,d,x=654,y=665,z=.77,boss=2,whistle=1,passenger=1,little=0){
+ let q=d/(z*82)
+ coach(t,x-672*z,y,z,q,passenger,little)
+ power(t,x,y,z,q,boss,whistle,.77)
+}
+function plainRide(t,d=205*t){
+ alps(d);track(d);runTrain(t,d,865,665,.77);border(t,1)
+}
+
+function climb(t,d=270*t,angle=-.24,scale=.7,pass=1,little=0){
+ altitude(d,t)
+ b(670,564,angle)
+ for(let j=-8;j<=9;j++){
+  let x=j*134-mod(d,134),v=x>440?clamp((926-x)/484):1
+  b(x,27,0,1,min(1,v*1.33))
+  c.scale(1,.54)
+  ringPuff(t+x,0,0,.87+.15*v);e()
+ }
+ runTrain(t,d,210,3*cos(d*.034),scale,2,1,pass,little)
+ e()
+ border()
+}
+function hill(t,p=.6){
+ alps(20)
+ const y=x=>473+161*Math.tanh((x-576)/375)+.000052*(x-700)**2
+ b()
+ c.beginPath();c.moveTo(0,800)
+ for(let x=0;x<=1300;x+=10)c.lineTo(x,y(x))
+ c.lineTo(1300,800);c.closePath();fill(grad(0,359,46,816,milk,'#cfe1f0','#97bddd','#7fa4c2'))
+ c.clip()
+ seed=18
+ for(let i=0;i<120;i++){
+  let x=r()*1280,v=r()*410+368
+  L(i%2?'#fffcf471':'#72abce60',1+r()*3,x,v,x+7+r()*49,v+4)
+ }
+ e()
+ fir(1143,478,.94,1);fir(1025,533,.64);fir(1210,510,.47)
+ const x=205+817*p*p,z=.58+.56*p
+ const u=y(x)-71*z
+ for(let j=0;j<8;j++){
+  let m=clamp((p-j*.107-.07)*5)
+  if(m>0)sister(t,152+346*m*m-13*j,y(152+346*m*m-13*j)-21+19*cos(j),.22+m*.2,1)
+ }
+ b(x,u,x/77,z)
+ if(p>.19)dot(0,0,86*at(p,.19,.81),light(0,-51,141,ivory,milk,'#95bad4'),lake,2)
+ e()
+ sister(t,x,u,z*.87,p>.47?1:0)
+ border(t,1)
+}
+
+const captions=[
+ [0,'The Repair Book   ·   A railway story','Where I Fell From'],
+ [4,'The wheels','Pip-pity-Pip!'],
+ [7,'Pip, a blue sock','Were you calling me,'],
+ [9.45,'Pip, a blue sock','or do your wheels always say my name?'],
+ [13.2,'The engine','They’ve been calling you for miles, Pip!'],
+ [17.1,'The engine','Hop aboard, Conductor!'],
+ [20.2,'Pip','All aboard! Next stop,'],
+ [23.4,'Pip','wherever my other sock’s got to!'],
+ [27.3,'The other sock','Over here, Pip!'],
+ [30,'The other sock','I’m on the station snowman’s nose.'],
+ [33.7,'The other sock','His carrot was getting cold!'],
+ [37.2,'Pip','All aboard, Mr Snowman!'],
+ [40.2,'Pip','Half fare for the carrot, and my twin rides free!'],
+ [45,'The carrot','Open a window, Conductor!'],
+ [48.3,'The carrot','I’ll sneeze it right onto the train.'],
+ [51.7,'The carrot','Ah… ah… CHOO-CHOO!'],
+ [55.7,'The engine','I catch the sock on my whistle'],
+ [59.1,'The engine','and toot a very muffled “Welcome aboard!”'],
+ [63.1,'The other sock','I puff out my heel and toot back,'],
+ [66.4,'The other sock','“Pip, Pip, hooray!”'],
+ [69.4,'Pip','Where to, Mr Snowman?'],
+ [72.3,'Mr Snowman','Up to the clouds, please!'],
+ [75.6,'Mr Snowman','I’d like to see where I fell from.'],
+ [80.1,'The engine','I puff out a ladder of smoke rings'],
+ [83.9,'The engine','and climb it, one red wheel at a time!'],
+ [90.1,'A small cloud','I drop a snowflake into his mitten.'],
+ [95.1,'A small cloud','“You were this little once!”'],
+ [99.5,'Mr Snowman','“Hop on, little sister,” I whisper.'],
+ [103.4,'Mr Snowman','“I know a lovely hill for growing up.”'],
+ [108.5,'The snowflake','I roll down the hill, picking up speed.'],
+ [114.1,'The snowflake','And sisters.'],
+ [118.6,'Pip and company',' ']
+]
+const seconds=122
+function cue(t){
+ let k=captions.length-1
+ while(k>0&&captions[k][0]>t)k--
+ return captions[k]
+}
+function subtitle(t){
+ R(0,800,1280,132,deep)
+ let [,who,q]=cue(t)
+ word(who,640,844,28,honey,'Georgia','bold')
+ word(q,640,901,q.length>44?42:q.length>38?46:49,milk,'Georgia','italic')
+ if(c.measureText(q).width>1210)throw Error(q)
+}
+function arrival(t,p=1){
+ let d=486*p
+ alps(0);track(0)
+ power(t,305+d,666,.96,d/79,0,0,.07)
+ sock(t,308,524+8*sin(t*4.8),.764,.12*sin(3*t),0,p<.9?1:.1)
+ border(t,1)
+}
+function cab(t,extra=0,whistle=0){
+ alps(t*141);track(t*397,929)
+ power(t,928,1159,2.035,t*2.76,2,whistle,.06)
+ if(extra)for(let k=0;k<6;k++)anise(496+77*k,191+28*cos(k+t*4),11+8*sin(13*t+k),honey)
+ border(t,1)
+}
+function token(t){
+ alps();track(0);power(t,914,659,.88,0,2,0,.84)
+ b(444,442,-.18+.02*sin(4*t),1+.021*sin(3*t))
+ join(-294,-161,588,322,18,grad(0,-154,0,173,cream,milk,'#ffcd7b'),deep,7)
+ join(-276,-143,552,286,11,'#fcac671a',claret,4)
+ for(let s of [-1,1]){
+  for(let j=-2;j<=2;j++)dot(269*s,j*48,13,indigo,copper,2)
+  star(167*s,-81,22,claret)
+ }
+ word('RETURN',0,-70,38,deep,'Georgia','bold')
+ word('Half fare',0,31,101,plum,'Georgia','italic')
+ carrot(t,95,82,.92);e();border(t,1)
+}
+function noseRide(t,p=0){
+ alps()
+ const h=14*bounce(t,51.78,52.35)+21*bounce(t,52.48,53.12)
+ snowman(t,828+h,383+h*.5,1.16,.025*cos(t*3)+.5*bounce(t,53.37,53.86),p===0,.06)
+ if(p>0){
+  let x=677-617*p,y=426-328*sin(p*PI*.83)
+  for(let j=0;j<18;j++)D(x+54+j*10,y+26*sin(2*j+p*7),3+j%7,'#ffeed5c9')
+  sock(t,x,y,.63-.11*p,1.33-p*6,.0,.93)
+ }
+ border(t,1)
+}
+function hello(t,h=1){
+ alps()
+ power(t,690,831,1.167,0,2,h>.97?1:0,.8)
+ if(h<=.97)sock(t,545+623*(1-h),304-125*sin(PI*h),.49,.21+2.93*h,0,1,-1)
+ for(let j=0;j<3;j++){
+  let h=mod(1.53*t+.33*j,1)
+  if(t>58.7)ringPuff(t,529-73*h,270-h*191,.18+.22*h,.8*sin(PI*h))
+ }
+ border(t,1)
+}
+function ask(t){
+ let d=(t-69.4)*124
+ alps(d);track(d);coach(t,606,666,.872,d/72)
+ power(t,1192,666,.872,d/72,2,1,.14,.1);border(t,1)
+}
+function cloudDrop(t,p=1,v=0){
+ altitude(1730,1)
+ mother(t,302,222,.91,p>.98?1:.1)
+ snowman(t,846,461,.96,-.13,0,.15+v,.92,0)
+ const x=340+259*p+16*sin(p*T),y=326-106*sin(p*PI)+22*p
+ if(p>0)sister(t,x,y,.74*at(p,0,.25),v)
+ border(t,0)
+}
+function movie(t){
+ const u=(a,h)=>at(t,a,h)
+ if(t<4)climb(t,153*t,-.185,.69)
+ else if(t<7){
+  let d=(t-4)*332
+  alps(d);track(d,643);power(t,595,631,2.05,d/168,0,0,0,0);border(t,1)
+ }
+ else if(t<13.2)arrival(t,u(6.5,8.4))
+ else if(t<17.1){
+  alps();track()
+  power(t,367,665,1.19,0,0,0,.91);border(t,1)
+ }
+ else if(t<20.2){
+  let q=u(17.5,19.37)
+  alps();track()
+  power(t,807,666,.98,0,q>.96?2:0,0,.86)
+  if(q<=.96)sock(t,290+324*q,509-137*q-152*sin(PI*q),.82-.4*q,-.32*sin(PI*q),q>.54?1:0,1)
+  border(t,1)
+ }
+ else if(t<23.4)cab(t)
+ else if(t<27.3){
+  let d=298*(t-23.4)
+  alps(d);track(d);power(t,469+108*(t-23.4),665,1.02,d/84,2,0,.11);border(t,1)
+ }
+ else if(t<37.2)noseRide(t)
+ else if(t<40.2)cab(t,1)
+ else if(t<45)token(t)
+ else if(t<55.7)noseRide(t,u(53.42,55.7))
+ else if(t<63.1)hello(t,u(55.7,57.61))
+ else if(t<69.4)cab(t,1,1)
+ else if(t<75.6)ask(t)
+ else if(t<80.1)plainRide(t)
+ else if(t<90.1)climb(t,t*319,-.06-.24*u(80,85.1),.705)
+ else if(t<99.5)cloudDrop(t,u(90.93,94.5))
+ else if(t<103.4)cloudDrop(t,1,u(99.6,100.6))
+ else if(t<108.5)climb(t,t*253,.1,.7,1,1)
+ else if(t<118.6)hill(t,clamp((t-108.5)/10))
+ else plainRide(t)
+}
+
+
+function foley(len,job){
+ let state=812711
+ const noise=()=>((state=state*16807%2147483647)/2147483647)*2-1
+ const data=new Float32Array(round(len*rate))
+ function add(t,len,f){
+  const j=round(t*rate)
+  for(let i=0;i<len*rate&&i+j<data.length;i++)data[i+j]+=f(i/rate)
+ }
+ function sweep(t,len=.6,g=.4,cut=.18){
+  let z=0,x=0
+  add(t,len,u=>{
+   z+=cut*(noise()-z);x+=cut*.25*(z-x)
+   return g*(z-x)*sin(PI*u/len)**2
+  })
+ }
+ function voice(t,len,f,g){
+  let phase=0
+  add(t,len,u=>{
+   const q=u/len
+   phase+=T*f(q)/rate
+   return g*sin(phase)*min(1,q*14)*min(1,(1-q)*10)
+  })
+ }
+ function knock(t,g=.85){
+  sweep(t,.21,.19,.25)
+  add(t,.22,u=>at(u,0,.002)*exp(-28*u)*g*(.28*sin(T*u*(246-228*u))+.14*noise()))
+ }
+ function paperAir(t){
+  for(let j=0;j<15;j++){
+   sweep(t+.23+.21*noise(),.066+.04*noise(),.33,.5+.37*noise())
+  }
+ }
+ job({sweep,knock,paperAir,voice,noise,add})
+ for(let j=3866;j<data.length;j++)data[j]+=.17*data[j-2474]+.079*data[j-3829]
+ return data
+}
+
+const rate=24000
+function pipe({voice,sweep,noise,add},atime,d=.54,g=.6,muffled=false){
+ const f=muffled?438:672
+ for(let k of [1,1.019,2.01,3.015]){
+  let p=0,z=0
+  add(atime,d,u=>{
+   let q=u/d
+   z+=.041*(noise()-z)
+   p+=T*f*k*(.91+.09*at(q,.01,.28)-.16*at(q,.76,1)+.004*sin(39*u)+.06*z)/rate
+   return sin(p)*(.19/k)*g*(muffled&&k>2?.14:1)*at(u,0,.065)*(1-at(q,.61,1))
+  })
+ }
+ sweep(atime-.02,d+.12,g*.41,.44)
+}
+function wheelSound(a,t,g=.5){
+ a.knock(t,g)
+ a.sweep(t,.23,g*.81,.15)
+ a.sweep(t+.01,.09,g*.25,.76)
+ a.voice(t,.076,u=>896-493*u,.044*g)
+}
+function chuff(a,t,g=.5){
+ a.sweep(t,.31,g,.12)
+ a.sweep(t+.06,.16,g*.25,.46)
+}
+function callName(a,t,g=.72){
+ for(const k of [0,.27,.405,.73])wheelSound(a,t+k,k===.405?g*.51:g)
+ for(const k of [0,.72])pipe(a,t+k,.165,g*.57,true)
+}
+function surf(){
+ return foley(seconds,a=>{
+  const {voice,noise,sweep,knock}=a
+  for(let t=0;t<122;t+=2.4)sweep(t,4.41,.095,.041)
+  for(let [lo,hi,h] of [[0,4,.33],[4,7.3,.29],[20,27.3,.25],[62,89,.272],[101,108,.36],[118.61,122,.28]]){
+   for(let j=0;lo+j*h<hi;j++){
+    let t=lo+j*h
+    chuff(a,t,j%4?.22:.41)
+    if(j%4===0){wheelSound(a,t,.49);wheelSound(a,t+.083,.27)}
+   }
+  }
+  for(let t of [1.2,4.13,5.45,11.57,21.8,119.93])callName(a,t)
+  for(let [t,len] of [[14,.65],[17.51,.45],[24.6,.31],[80.86,.59],[84.5,.92],[104.6,.64],[118.93,.42]])pipe(a,t,len)
+  for(let t of [7.12,10.15,13.25,17.28,19.41,28.01,31.1,33.93,37.47,40.87,42.7,44.7,47.63,59,71.71,74.09,74.91,79.76,90.05,93.88,96.66,99.44,102.38,107.53,111.58])sweep(t,.74,.37,.29)
+  for(let t of [7.76,8.17,19.65,42,45.91,47,57.72,70.16,72.61,100.97])knock(t,.7)
+  for(let t of [26.96,38.18,43.08,57.39])a.paperAir(t)
+  for(let [t,len] of [[51.93,.39],[52.51,.62],[53.36,.84]]){
+   voice(t,len,u=>181+108*sin(2.7*u)+17*noise(),.093)
+   sweep(t,len,.51,.3)
+  }
+  for(let t of [53.72,54.39]){sweep(t,.63,.71,.82);sweep(t,.83,.51,.18);pipe(a,t,.47,.36)}
+  for(let t of [59.37,59.75,60.23,61.5,64.3,66.51,66.93,67.57])pipe(a,t,t===67.57?.87:.314,.59,true)
+  for(let t=82.4;t<88;t+=.54)sweep(t,.16,.28,.49)
+  sweep(90.17,4.21,.14,.15);sweep(108.76,8.91,.38,.136)
+  for(let i=0;i<15;i++){let t=108+.42*i+.13*noise();a.sweep(t,.32,.35,.67);knock(t,.23)}
+  for(let i=0;i<6;i++){let t=114.65+.49*i;voice(t,.16,k=>960+410*sin(4*k)+84*noise(),.039);sweep(t,.31,.24,.23)}
+ })
+}
+
+const pegs='ABCDEF'
+const turns=list(6)
+function fittings(a){
+ return !a.length?[[]]:a.flatMap(i=>fittings(a.filter(j=>i!==j)).map(q=>[i,...q]))
+}
+const lines=fittings(turns)
+const moved=p=>p.filter((v,j)=>v!==j).length
+const books=[lines.filter(p=>moved(p)===3),lines.filter(p=>moved(p)<=3)]
+const pairs=a=>a.flatMap((v,j)=>a.slice(j+1).map(w=>[v,w]))
+function groups(book,request){
+ const pile=new Map()
+ for(let p of book){
+  const answer=request.map(i=>pegs[p[i]]).sort().join('')
+  if(!pile.has(answer))pile.set(answer,[])
+  pile.get(answer).push(p)
+ }
+ return [...pile.entries()].sort(([a],[b])=>a<b?-1:a===b?0:1)
+}
+function laundryCheck(){
+ return books.map(book=>{
+  let count=0,bad=0,flips=0,short=6
+  for(let request of [...turns.map(i=>[i]),...pairs(turns)]){
+   const bins=groups(book,request)
+   if(bins.length!==(request.length===1?6:9))throw Error('Answers')
+   for(let [answer,possibilities] of bins){
+    count++
+    for(let i of turns){
+     const places=new Set(possibilities.map(p=>p[i])).size
+     if(!request.includes(i)){
+      short=min(places,short)
+      if(places<2)bad++
+     }
+    }
+    if(request.length===2&&new Set(possibilities.map(p=>p[request[0]])).size===2)flips++
+   }
+  }
+  return {count,bad,short,flips}
+ })
+}
+function noticeBoard(head,subtitle){
+ c.drawImage(dawn,0,0);c.drawImage(peaks,0,0)
+ join(52,52,1176,696,40,grad(0,70,114,752,indigo,lake,teal),deep,10)
+ join(68,68,1144,664,31,'#141d4238',butter,3)
+ word(head,640,165,65,ivory,'Georgia','italic')
+ word(subtitle,640,235,38,butter)
+ for(let i of [-1,1])snowStar(640+i*481,151,2.22,honey,.32)
+}
+function washing(p,request,modes){
+ noticeBoard('Which sock is which?',modes?'Move up to three numbers':'Turn three numbers in a circle')
+ Q(choc,12,84,289,640,423,1196,289)
+ Q(butter,6,84,289,640,423,1196,289)
+ turns.forEach(i=>{
+  const x=191+i*180,y=298+56*(1-((x-640)/556)**2)
+  const n=p.indexOf(i)
+  const active=request.includes(n)
+  if(active)glow(x,y+141,165,'#ffba4173')
+  b(x-24,y+127,.1*sin(2*i))
+  sock(.83,0,0,.47,0,0,active?.9:0)
+  dot(0,3,32,active?honey:cream,choc,4)
+  word(n+1,0,20,49,deep,'Georgia','bold')
+  join(-10,-147,22,68,7,brass(-10,-144,17,53),choc,3)
+  rivet(0,-130,1.1)
+  e()
+  dot(x,643,41,active?honey:deep,butter,4)
+  word(pegs[i],x,659,42,active?plum:milk,'Georgia','bold')
+ })
+ border()
+}
+
+const scaleCar=.635,dropX=640,speed=193
+const landings=[
+ [-918,-541,74,'The mitten','“Hop on, little sister.”'],
+ [-693,-745,113,'The top hat','A little extra snow on the brim.'],
+ [-163,-542,125,'The cab','The conductor has a new badge!'],
+ [182,-484,80,'The chimney','The little sister goes up again.'],
+ [-80,-593,78,'The whistle','Pip, Pip, hooray!'],
+ [-504,-543,68,'The other mitten','Two warm hands to choose from.'],
+ [1,-383,107,'The boiler','Psst! A tiny puff of steam.']
+]
+function finishAt(x){
+ const place=(dropX-x)/scaleCar
+ return landings.find(([j,y,w])=>abs(place-j)<=w)||[place,-22,0,'The track','A good place for starting a hill.']
+}
+function railway(t,x,h=0,landing=finishAt(x),phase=0){
+ alps(.45*x);track(x,736)
+ mother(t,dropX,148,.69,phase>.76?1:0)
+ L('#ffffff86',3,dropX,262,dropX,309)
+ for(let j=0;j<3;j++)anise(dropX,339+27*j,7,ivory)
+ runTrain(t,x,x,723,scaleCar)
+ const [tip,offset]=landing
+ let xx=mix(dropX,x+tip*scaleCar,h),yy=mix(249,723+offset*scaleCar,h)
+ if(phase>0){
+  yy-=32*sin(PI*phase)
+  for(let j=0;j<9;j++){
+   let a=j*T/9,u=50+48*phase
+   anise(xx+cos(a)*u,yy+sin(a)*u,19*sin(phase*PI),butter)
+  }
+ }
+ sister(t,xx,yy,.485,phase>.37?1:.08);border(t)
+}
+const bagOk=(row,coats,full=true)=>{
+ const outfits=coats.flatMap(i=>row[i].split(''))
+ return new Set(outfits).size===outfits.length&&(!full||outfits.length===min(8,coats.length*2))
+}
+const firstGood=(table,coats)=>table.findIndex(row=>bagOk(row,coats))
+function sampleBoard(stageName,coats,row,rung){
+ noticeBoard(stageName,rung)
+ const n=coats.length,gap=1032/n
+ for(const [j,h] of coats.entries()){
+  const x=640+(j-.5*(n-1))*gap
+  b(x,0)
+  join(-min(78,gap*.44),298,min(156,gap*.88),300,28,reds(-77,296,153,20),choc,6)
+  for(let k=0;k<4;k++){
+   const active=(h>>(3-k))&1
+   dot(0,352+62*k,24,active?butter:plum,choc,5)
+   if(active)star(0,352+62*k,17,claret)
+   else ring(0,352+62*k,16,rose,4)
+  }
+  join(-44,275,88,51,12,ivory,choc,5)
+  word(h,0,315,39,deep,'Georgia','bold')
+  const d=row[h]
+  if(d.length===2)join(-72,624,144,70,32,honey,choc,4)
+  word(d.split('').join(' / '),0,672,43,d.length===2?plum:ivory,'Georgia','bold')
+  e()
+ }
+ border()
+}
+function bellAudit(tables){
+ const sets=registers()
+ return sets.map((reg,i)=>{
+  const v=list(6).map(()=>0), promised=i?[0,2,8,10]:[0,2,5,8,10,13]
+  for(const row of tables[i]){
+   if(row.length!==16||!row.every(s=>/^[0-7]$|^(01|23|45|67)$/.test(s))||!promised.every(j=>row[j].length===2))throw Error("Ticket")
+  }
+  if(JSON.stringify(reg)!==JSON.stringify(routes[i]))throw Error("Pages")
+  for(let g of reg){
+   if(firstGood(tables[i],g.indices)<0)throw Error('No bell for '+g.word)
+   v[g.indices.length-1]+=g.count
+  }
+  return {pages:v,groups:reg.length}
+ })
+}
+
+function registers(){
+ const windows=[0,3,14,19,35],times=[[24,28,34,56],[3,31,59],[10,14,42,48],[15,19,43,47],[3,31,59]]
+ const stops=windows.flatMap((p,i)=>times[i].map(t=>[p,t]))
+ const lamps=[0,4,26,32,36,62,66,84,88,94,98,116]
+ const plans=[[[46,10],[46,20],[14,20],[28,34],[28,56]],[[46,10],[46,20],[14,20],[2,36],[19,37],[35,53]]]
+ function choices(page,early){
+  const result=[0]
+  for(let p of windows){
+   let edits=[0]
+   stops.forEach(([w,t],j)=>{
+    if(p===w&&early===(t<30||t===59))edits=edits.flatMap(prev=>[0,1,2].map(v=>prev+(v-page[j])*3**(17-j)))
+   })
+   result.push(...edits.filter(v=>v!==0))
+  }
+  return result
+ }
+ const pages=new Float64Array(4096*41*29)
+ let size=0
+ for(let k=0;k<4096;k++){
+  const lit=n=>lamps.includes(n)?1&(k>>lamps.indexOf(n)):0
+  const window=([p,t])=>lit((p-t+60)%60)+lit(60+(p+t)%60)
+  const old=stops.map(window),num=parseInt(old.join(''),3)
+  const [a,b]=plans.map((path,j)=>{
+   const [s,u,v,x,y,z]=path.map(window)
+   return 8*lit(36)+(j?4*((s+x)%2)+2*(u%2)+(y+z)%2:4*(s%2)+2*((u+y)%2)+(v+x+y)%2)
+  })
+  const hi=choices(old,true),lo=choices(old,false)
+  for(let i of hi)for(let j of lo)pages[size++]=(num+i+j)*256+16*b+a
+ }
+ if(size!==pages.length)throw Error('pages')
+ pages.sort()
+ const result=[new Map(),new Map()]
+ for(let i=0;i<pages.length;){
+  const book=Math.floor(pages[i]/256)
+  const digit=j=>Math.floor(book/(3**(17-j)))%3
+  const tip=+(digit(8)-digit(1)!==digit(12)-digit(15))
+  let mask=0
+  while(i<size&&Math.floor(pages[i]/256)===book){
+   const coat=(pages[i++]%256)>>(4*tip)&15
+   if(mask>>coat&1)throw Error('repeated')
+   mask|=1<<coat
+  }
+  const r=result[tip].get(mask)||{word:book.toString(3).padStart(18,'0'),indices:Array.from({length:16},(_,j)=>j).filter(j=>mask>>j&1),count:0}
+  r.count++
+  result[tip].set(mask,r)
+ }
+ return result.map(m=>[...m.values()])
+}
+
+const tables=[["01 2 01 45 2 67 3 01 01 2 01 2 67 45 3 23","01 01 23 3 45 67 2 23 23 67 23 67 2 45 01 3","01 23 45 67 01 45 23 67 01 23 67 45 23 01 67 67","01 23 01 45 23 67 45 67 45 23 01 23 67 01 23 45"],["01 23 45 23 67 45 23 01 45 01 67 23 01 45 23 67","01 23 45 67 23 01 23 45 01 67 01 67 01 23 45 23","01 23 01 23 23 45 67 45 01 67 67 23 45 23 45 67","01 23 45 23 67 01 67 45 01 67 23 45 67 01 67 01","01 01 01 23 4 3 2 5 01 6 67 45 3 4 5 2","01 2 45 67 67 01 3 2 45 23 01 7 7 45 6 23","01 2 45 3 2 01 3 45 01 2 67 3 2 01 3 67"]].map(arr=>arr.map(row=>row.split(" ")))
+const routes=[[{"word":"000000000000000000","indices":[0],"count":75968},{"word":"000000000000000001","indices":[0,12],"count":2340},{"word":"000000000000000010","indices":[0,2],"count":9480},{"word":"000000000000001010","indices":[2],"count":75950},{"word":"000000000000010000","indices":[0,1],"count":2816},{"word":"000000000000010011","indices":[12],"count":75839},{"word":"000000000000011010","indices":[2,3],"count":2816},{"word":"000000000010000000","indices":[0,1,2],"count":1408},{"word":"000000000010000010","indices":[3],"count":75890},{"word":"000000000010001000","indices":[1],"count":75861},{"word":"000000000010001010","indices":[0,2,3],"count":1408},{"word":"000000000010010001","indices":[12,14],"count":9476},{"word":"000000000010010010","indices":[1,3],"count":9480},{"word":"000000000100000000","indices":[0,4],"count":7688},{"word":"000000000100001010","indices":[2,6],"count":7684},{"word":"000000000100010001","indices":[8,12],"count":7688},{"word":"000000000110000000","indices":[0,6],"count":7636},{"word":"000000000110001010","indices":[2,4],"count":7640},{"word":"000000000110010000","indices":[1,5],"count":7656},{"word":"000000000110010001","indices":[10,12],"count":7640},{"word":"000000000110011010","indices":[3,7],"count":7688},{"word":"000000000120010000","indices":[1,7],"count":7642},{"word":"000000000120011010","indices":[3,5],"count":7610},{"word":"000000010000000000","indices":[0,3],"count":9460},{"word":"000000010000000001","indices":[15],"count":75763},{"word":"000000010010000000","indices":[0,1,2,3],"count":1024},{"word":"000000010010010001","indices":[13,15],"count":9441},{"word":"000000010100000000","indices":[0,3,4,7],"count":1024},{"word":"000000010100010001","indices":[11,15],"count":7688},{"word":"000000010101000010","indices":[4],"count":75839},{"word":"000000010101001020","indices":[6],"count":75807},{"word":"000000010110000000","indices":[0,3,5,6],"count":1020},{"word":"000000010110010001","indices":[9,15],"count":7642},{"word":"000000010111010010","indices":[5],"count":75609},{"word":"000000010111011020","indices":[7],"count":75763},{"word":"000000100000020001","indices":[13],"count":75609},{"word":"000000100010000001","indices":[1,13],"count":2325},{"word":"000000100110020001","indices":[9,13],"count":7656},{"word":"000000100120020001","indices":[11,13],"count":7610},{"word":"000000110000010000","indices":[1,2],"count":9460},{"word":"000000110000020001","indices":[14],"count":75807},{"word":"000000110101010011","indices":[8],"count":75968},{"word":"000000110110010000","indices":[1,2,5,6],"count":1020},{"word":"000000110110020001","indices":[10,14],"count":7684},{"word":"000000110111010011","indices":[10],"count":75950},{"word":"000000110120010000","indices":[1,2,4,7],"count":1024},{"word":"000000110120020001","indices":[8,14],"count":7636},{"word":"000000120101000010","indices":[4,7],"count":9460},{"word":"000000120101010011","indices":[11],"count":75890},{"word":"000000120111000010","indices":[5,6],"count":9435},{"word":"000000120111010011","indices":[9],"count":75861},{"word":"000010000000000011","indices":[2,14],"count":2336},{"word":"000010100010000011","indices":[3,15],"count":2362},{"word":"000100000100000001","indices":[4,8],"count":2340},{"word":"000100000100000010","indices":[4,6],"count":9476},{"word":"000100000100010000","indices":[4,5],"count":2805},{"word":"000100000100011010","indices":[6,7],"count":2816},{"word":"000100000110000000","indices":[4,5,6],"count":1397},{"word":"000100000110001010","indices":[4,6,7],"count":1408},{"word":"000100000110010001","indices":[8,10],"count":9480},{"word":"000100000110010010","indices":[5,7],"count":9441},{"word":"000100010110000000","indices":[4,5,6,7],"count":1020},{"word":"000100010110010001","indices":[9,11],"count":9480},{"word":"000100100110000001","indices":[5,9],"count":2325},{"word":"000110000100000011","indices":[6,10],"count":2336},{"word":"000110100110000011","indices":[7,11],"count":2362},{"word":"001000000010010000","indices":[1,2,3],"count":1408},{"word":"001000000010011010","indices":[0,1,3],"count":1408},{"word":"001100000110010000","indices":[5,6,7],"count":1397},{"word":"001100000110011010","indices":[4,5,7],"count":1408},{"word":"010011111111111111","indices":[5,6,13],"count":16},{"word":"010011121111111111","indices":[6,14],"count":56},{"word":"010111111011111111","indices":[1,2,15],"count":4},{"word":"010111111021111111","indices":[0,3,15],"count":1156},{"word":"010111111111111111","indices":[5,6,13,15],"count":4},{"word":"010111111121111111","indices":[4,7,15],"count":4},{"word":"010111121011111111","indices":[2,12],"count":4},{"word":"010111121111111111","indices":[6,12,14],"count":4},{"word":"010111121121111111","indices":[4,12],"count":26},{"word":"010211111011111111","indices":[1,2,11],"count":4},{"word":"010211111021111111","indices":[0,3,11],"count":4},{"word":"010211111111111111","indices":[5,6,11,13],"count":4},{"word":"010211111121111111","indices":[4,7,11],"count":1156},{"word":"010211121011111111","indices":[2,8],"count":4},{"word":"010211121021111111","indices":[0,8],"count":4},{"word":"010211121111111111","indices":[6,8,14],"count":4},{"word":"011011001110101111","indices":[1,3,5],"count":4},{"word":"011011101120111111","indices":[0,2,4],"count":4},{"word":"011011111111111111","indices":[1,2,5,6,13],"count":4},{"word":"011011111211111111","indices":[1,2,9],"count":4},{"word":"011011121111111111","indices":[2,6,14],"count":4},{"word":"011011121211111111","indices":[2,10],"count":22},{"word":"011111001100101101","indices":[3,5,7],"count":4},{"word":"011111101110111101","indices":[2,4,6],"count":4},{"word":"011111101111100110","indices":[1,6],"count":9},{"word":"011111111021111111","indices":[0,3,5,6,13],"count":4},{"word":"011111111111100111","indices":[1,5,6,13],"count":9},{"word":"011111111111100112","indices":[1,9],"count":48},{"word":"011111111121111111","indices":[4,5,6,7,13],"count":4},{"word":"011111111211111111","indices":[5,6,9,13],"count":4},{"word":"011111121021111111","indices":[0,6,14],"count":4},{"word":"011111121121111111","indices":[4,6,14],"count":4},{"word":"011111121211111111","indices":[6,10,14],"count":4},{"word":"011211111021111111","indices":[0,3,9],"count":4},{"word":"011211111121111111","indices":[4,7,9],"count":4},{"word":"011211121021111111","indices":[0,10],"count":4},{"word":"011211121121111111","indices":[4,10],"count":4},{"word":"100000000000000000","indices":[0,3,12],"count":1152},{"word":"100000000000020001","indices":[12,13],"count":2805},{"word":"100000000000021011","indices":[14,15],"count":2816},{"word":"100000000010010001","indices":[12,13,14],"count":1397},{"word":"100000000010011011","indices":[12,14,15],"count":1408},{"word":"100000010000000001","indices":[3,12,15],"count":1156},{"word":"100000010000010011","indices":[12,15],"count":9460},{"word":"100000010010010001","indices":[12,13,14,15],"count":1020},{"word":"100000010100010001","indices":[8,11,12,15],"count":1024},{"word":"100000010110010001","indices":[9,10,12,15],"count":1024},{"word":"100000100010000000","indices":[1,2,13],"count":1143},{"word":"100000110000020001","indices":[13,14],"count":9435},{"word":"100000110010000001","indices":[2,13,14],"count":1143},{"word":"100000110110020001","indices":[9,10,13,14],"count":1020},{"word":"100000110120020001","indices":[8,11,13,14],"count":1020},{"word":"100000120101010011","indices":[8,11],"count":9460},{"word":"100000120111010011","indices":[9,10],"count":9460},{"word":"100010000000000010","indices":[1,2,14],"count":1152},{"word":"100010010000000011","indices":[1,13,14],"count":1152},{"word":"100010110010000011","indices":[0,12,15],"count":1152},{"word":"100100000100000000","indices":[4,7,8],"count":1152},{"word":"100100000100020001","indices":[8,9],"count":2816},{"word":"100100000100021011","indices":[10,11],"count":2816},{"word":"100100000110010001","indices":[8,9,10],"count":1408},{"word":"100100000110011011","indices":[8,10,11],"count":1408},{"word":"100100010100000001","indices":[7,8,11],"count":1156},{"word":"100100010110010001","indices":[8,9,10,11],"count":1024},{"word":"100100100110000000","indices":[5,6,9],"count":1152},{"word":"100100110000010001","indices":[6,12],"count":64},{"word":"100100110110000001","indices":[6,9,10],"count":1152},{"word":"100100110110010011","indices":[6,10,12],"count":32},{"word":"100110000100000010","indices":[5,6,10],"count":1143},{"word":"100110010100000011","indices":[5,9,10],"count":1143},{"word":"100110110000011011","indices":[4,14],"count":64},{"word":"100110110110000011","indices":[4,8,11],"count":1152},{"word":"100110110110011021","indices":[4,8,14],"count":32},{"word":"101000000010020001","indices":[13,14,15],"count":1397},{"word":"101000000010021011","indices":[12,13,15],"count":1408},{"word":"101100000110020001","indices":[9,10,11],"count":1408},{"word":"101100000110021011","indices":[8,9,11],"count":1408},{"word":"101100110010010001","indices":[2,4,14],"count":32},{"word":"101101110001010002","indices":[7,13],"count":62},{"word":"101101110111010012","indices":[7,11,13],"count":32},{"word":"101110110010011011","indices":[0,6,12],"count":32},{"word":"101111110001011012","indices":[5,15],"count":62},{"word":"101111110111011022","indices":[5,9,15],"count":30},{"word":"102101110011010002","indices":[3,5,15],"count":32},{"word":"102111110011011012","indices":[1,7,13],"count":30},{"word":"110001011111111111","indices":[5,13],"count":133},{"word":"110011111110111111","indices":[1,5,13],"count":28},{"word":"110011121111111111","indices":[5,13,14],"count":16},{"word":"110101011011111111","indices":[1,15],"count":26},{"word":"110101011101101111","indices":[4,15],"count":11},{"word":"110101011111111111","indices":[5,13,14,15],"count":11},{"word":"110101011121111111","indices":[7,15],"count":48},{"word":"110111111110111111","indices":[4,5,13,15],"count":11},{"word":"110111111111111112","indices":[5,13,15],"count":24},{"word":"110111121011111111","indices":[1,12,15],"count":4},{"word":"110111121111111111","indices":[5,12,13,14,15],"count":4},{"word":"110111121121111111","indices":[7,12,15],"count":4},{"word":"110201011011111111","indices":[1,11],"count":26},{"word":"110201011021111111","indices":[3,11],"count":26},{"word":"110201011111111111","indices":[5,11,13],"count":26},{"word":"110211121011111111","indices":[1,8,11],"count":4},{"word":"110211121021111111","indices":[3,8,11],"count":4},{"word":"110211121111111111","indices":[5,8,11,13,14],"count":4},{"word":"111011001110111112","indices":[9,13,15],"count":2},{"word":"111011011110101111","indices":[0,2,6],"count":4},{"word":"111011101120121112","indices":[8,12,14],"count":4},{"word":"111011111120111111","indices":[1,3,7],"count":4},{"word":"111011121111111111","indices":[1,5,13,14],"count":4},{"word":"111011121211111111","indices":[1,9,10],"count":4},{"word":"111101011021111111","indices":[3,5,13],"count":26},{"word":"111101011111101111","indices":[4,5,6,13],"count":11},{"word":"111101011111110111","indices":[5,7,13],"count":24},{"word":"111101011111121111","indices":[5,12,13,14],"count":11},{"word":"111101011121111111","indices":[5,7,12,13],"count":11},{"word":"111101011211111111","indices":[5,9,13],"count":28},{"word":"111111001100111102","indices":[9,11,15],"count":4},{"word":"111111011100101101","indices":[0,4,6],"count":4},{"word":"111111101110121102","indices":[8,10,14],"count":4},{"word":"111111101111100111","indices":[5,6,10,13],"count":9},{"word":"111111111110111101","indices":[1,5,7,13],"count":2},{"word":"111111111111100110","indices":[1,2,5,13],"count":9},{"word":"111111111111100112","indices":[5,9,10,13],"count":9},{"word":"111111111111111122","indices":[5,9,13,15],"count":2},{"word":"111111111120111111","indices":[5,6,7,13],"count":11},{"word":"111111121021111111","indices":[3,5,13,14],"count":4},{"word":"111111121111100111","indices":[2,5,13,14],"count":9},{"word":"111111121121111111","indices":[5,7,13,14],"count":4},{"word":"111111121211111111","indices":[5,9,10,13,14],"count":4},{"word":"111201011021111111","indices":[3,9],"count":26},{"word":"111201011121111111","indices":[7,9],"count":26},{"word":"111211121021111111","indices":[3,9,10],"count":4},{"word":"111211121121111111","indices":[7,9,10],"count":4},{"word":"111211221111111111","indices":[1,5,7],"count":2},{"word":"112101011121121111","indices":[7,12],"count":11},{"word":"211011011110111112","indices":[10,12,14],"count":4},{"word":"211011111120121112","indices":[11,13,15],"count":4},{"word":"211111011100111102","indices":[8,10,12],"count":4},{"word":"211111111110121102","indices":[9,11,13],"count":4},{"word":"211111111111100111","indices":[5,9,13,14],"count":9},{"word":"211111121111100112","indices":[9,14],"count":9}],[{"word":"000000000000000100","indices":[0,4],"count":12026},{"word":"000000000000000101","indices":[0],"count":104380},{"word":"000000000000100001","indices":[4],"count":104376},{"word":"000000000010000100","indices":[0,2,4,6],"count":1020},{"word":"000000000010000101","indices":[0,6],"count":8726},{"word":"000000000010100001","indices":[2,4],"count":8690},{"word":"000000000100000100","indices":[0,1,4,5],"count":3072},{"word":"000000000100000101","indices":[0,5],"count":9216},{"word":"000000000100011101","indices":[12],"count":104376},{"word":"000000000100100001","indices":[1,4],"count":9216},{"word":"000000000100111201","indices":[8],"count":104380},{"word":"000000000110000100","indices":[0,3,4,7],"count":1024},{"word":"000000000110000101","indices":[0,3],"count":9092},{"word":"000000000110100001","indices":[4,7],"count":9060},{"word":"000000001000000000","indices":[0,1],"count":23172},{"word":"000000001000000001","indices":[13],"count":104534},{"word":"000000001000100100","indices":[4,5],"count":23175},{"word":"000000001000100101","indices":[9],"count":104466},{"word":"000000001010000000","indices":[0,1,6,7],"count":2048},{"word":"000000001010010001","indices":[11,13],"count":8680},{"word":"000000001010100100","indices":[2,3,4,5],"count":2040},{"word":"000000001010110101","indices":[9,15],"count":8704},{"word":"000000001100001100","indices":[1],"count":104466},{"word":"000000001100010001","indices":[8,13],"count":9216},{"word":"000000001100101200","indices":[5],"count":104534},{"word":"000000001100110101","indices":[9,12],"count":9216},{"word":"000000001110000000","indices":[0,1,2,3],"count":2032},{"word":"000000001110010001","indices":[13,14],"count":9110},{"word":"000000001110100100","indices":[4,5,6,7],"count":2025},{"word":"000000001110110101","indices":[9,10],"count":9126},{"word":"000000101011000010","indices":[6],"count":104218},{"word":"000000101011100110","indices":[2],"count":103848},{"word":"000000101111000010","indices":[3],"count":104198},{"word":"000000101111100110","indices":[7],"count":104364},{"word":"000000110011000110","indices":[2,6],"count":12030},{"word":"000000110101000110","indices":[1,5],"count":12022},{"word":"000000110111000110","indices":[3,7],"count":12059},{"word":"000000111011000010","indices":[6,7],"count":23169},{"word":"000000111011010011","indices":[11],"count":104198},{"word":"000000111011100110","indices":[2,3],"count":23102},{"word":"000000111011110111","indices":[15],"count":104364},{"word":"000000111111010011","indices":[14],"count":104218},{"word":"000000111111110111","indices":[10],"count":103848},{"word":"000001000100000101","indices":[1,12],"count":80},{"word":"000001000110011101","indices":[10,12],"count":8690},{"word":"000001000110111201","indices":[8,14],"count":8726},{"word":"000001000210011101","indices":[12,15],"count":9060},{"word":"000001000210111201","indices":[8,11],"count":9092},{"word":"000001001110001100","indices":[1,7],"count":8704},{"word":"000001001110101200","indices":[3,5],"count":8680},{"word":"000001001210001100","indices":[1,2],"count":9126},{"word":"000001001210101200","indices":[5,6],"count":9110},{"word":"000010000000100010","indices":[0,2,6],"count":318},{"word":"000010000000200110","indices":[4,6],"count":160},{"word":"000010000100001110","indices":[2,3,6,7],"count":3060},{"word":"000010000100001111","indices":[2,7],"count":9202},{"word":"000010000100101011","indices":[3,6],"count":9220},{"word":"000010000110001110","indices":[1,2,5,6],"count":1020},{"word":"000010001000000010","indices":[0,2,3],"count":88},{"word":"000010001000100110","indices":[0,4,6,7],"count":64},{"word":"000010001000100111","indices":[0,11],"count":68},{"word":"000010001100011011","indices":[10,15],"count":9202},{"word":"000010001100111111","indices":[11,14],"count":9220},{"word":"000010111010000010","indices":[2,3,6],"count":4},{"word":"000010111010100110","indices":[2,6,7],"count":7},{"word":"000011000100001111","indices":[3,14],"count":51},{"word":"000011111110000111","indices":[7,15],"count":32},{"word":"000011111111111111","indices":[2,3,10],"count":58},{"word":"000011112111111111","indices":[3,11],"count":140},{"word":"000011121111111111","indices":[3,10],"count":62},{"word":"000100000110000100","indices":[1,3,5,7],"count":1024},{"word":"000110000100100010","indices":[3,5,7],"count":320},{"word":"000110000100200110","indices":[1,3],"count":128},{"word":"000110001100000010","indices":[5,6,7],"count":64},{"word":"000110001100100110","indices":[1,2,3,5],"count":62},{"word":"000110001100100111","indices":[5,14],"count":80},{"word":"000110100001111010","indices":[0,7],"count":20},{"word":"000110100001211110","indices":[3,4],"count":23},{"word":"000110100111100010","indices":[0,3,7],"count":24},{"word":"000110100111200110","indices":[3,4,7],"count":23},{"word":"000110111000011010","indices":[0,6,7],"count":8},{"word":"000110111000111110","indices":[2,3,4],"count":7},{"word":"000110111110000010","indices":[0,3,6,7],"count":4},{"word":"000110111110100110","indices":[2,3,4,7],"count":7},{"word":"000111111011111111","indices":[6,7,12],"count":40},{"word":"000111111021111111","indices":[0,1,12],"count":16},{"word":"000111111111111111","indices":[2,3,10,12],"count":8},{"word":"000111111121111111","indices":[4,5,12],"count":8},{"word":"000111112011111111","indices":[6,13],"count":80},{"word":"000111112021111111","indices":[0,13],"count":76},{"word":"000111112111111111","indices":[3,11,13],"count":16},{"word":"000111112121111111","indices":[5,13],"count":28},{"word":"000111121011111111","indices":[6,12],"count":72},{"word":"000111121021111111","indices":[0,12],"count":16},{"word":"000111121111111111","indices":[3,10,12],"count":8},{"word":"000111121121111111","indices":[5,12],"count":8},{"word":"000211111011111111","indices":[6,7,9],"count":8},{"word":"000211111021111111","indices":[0,1,9],"count":8},{"word":"000211111111111111","indices":[2,3,9,10],"count":8},{"word":"000211111121111111","indices":[4,5,9],"count":8},{"word":"000211112011111111","indices":[6,8],"count":80},{"word":"000211112021111111","indices":[0,8],"count":32},{"word":"000211112111111111","indices":[3,8,11],"count":16},{"word":"000211112121111111","indices":[5,8],"count":76},{"word":"000211121011111111","indices":[6,9],"count":20},{"word":"000211121021111111","indices":[0,9],"count":8},{"word":"000211121111111111","indices":[3,9,10],"count":8},{"word":"000211121121111111","indices":[5,9],"count":8},{"word":"001000000000000101","indices":[0,4,6],"count":320},{"word":"001000000000100001","indices":[0,2,4],"count":316},{"word":"001001000000011101","indices":[4,10],"count":60},{"word":"001001000010000101","indices":[2,4,6],"count":320},{"word":"001001000110000101","indices":[4,7,10],"count":36},{"word":"001010000010200110","indices":[0,2],"count":158},{"word":"001010001010000010","indices":[4,5,6],"count":72},{"word":"001010001010100110","indices":[0,1,2,6],"count":64},{"word":"001011000110001111","indices":[5,6,8],"count":40},{"word":"001011111111111111","indices":[2,3,6,7,10],"count":12},{"word":"001011111211111111","indices":[6,7,15],"count":8},{"word":"001011112111111111","indices":[3,6,11],"count":16},{"word":"001011112211111111","indices":[6,14],"count":58},{"word":"001011121111111111","indices":[3,6,10],"count":8},{"word":"001011121211111111","indices":[6,15],"count":8},{"word":"001100000100000101","indices":[1,3,5],"count":320},{"word":"001100000100100001","indices":[1,5,7],"count":320},{"word":"001101000100011101","indices":[1,12,15],"count":40},{"word":"001101000110000101","indices":[1,3,7],"count":320},{"word":"001101000210000101","indices":[1,15],"count":76},{"word":"001110000110200110","indices":[5,7],"count":128},{"word":"001110001110000010","indices":[0,1,3],"count":64},{"word":"001110001110100110","indices":[3,4,5,7],"count":64},{"word":"001110001110100111","indices":[3,8],"count":68},{"word":"001110100011111010","indices":[1,2,6],"count":20},{"word":"001110100011211110","indices":[2,5,6],"count":22},{"word":"001110100121100010","indices":[1,6],"count":24},{"word":"001110100121200110","indices":[2,5],"count":22},{"word":"001110111010011010","indices":[0,1,2,3,6],"count":8},{"word":"001110111010111110","indices":[2,4,5,6,7],"count":7},{"word":"001110111120000010","indices":[0,1,6],"count":4},{"word":"001110111120100110","indices":[2,4,5],"count":7},{"word":"001111000100012111","indices":[3,13,14],"count":39},{"word":"001111000210001111","indices":[3,13],"count":59},{"word":"001111111000022111","indices":[4,12],"count":36},{"word":"001111111001111111","indices":[2,3,4,10],"count":1},{"word":"001111111021111111","indices":[0,1,2,3,10],"count":8},{"word":"001111111111100111","indices":[2,3,4,7,10],"count":1},{"word":"001111111121111111","indices":[2,3,4,5,10],"count":8},{"word":"001111111211111111","indices":[2,3,10,15],"count":8},{"word":"001111112021111111","indices":[0,3,11],"count":16},{"word":"001111112121111111","indices":[3,5,11],"count":16},{"word":"001111112211111111","indices":[3,11,14],"count":16},{"word":"001111121021111111","indices":[0,3,10],"count":8},{"word":"001111121121111111","indices":[3,5,10],"count":8},{"word":"001111121211111111","indices":[3,10,15],"count":8},{"word":"001210111110011010","indices":[3,6,7],"count":8},{"word":"001210111110111110","indices":[2,3,7],"count":7},{"word":"001211111021111111","indices":[0,1,15],"count":16},{"word":"001211111121111111","indices":[4,5,15],"count":40},{"word":"001211112021111111","indices":[0,14],"count":80},{"word":"001211121021111111","indices":[0,15],"count":16},{"word":"001211121121111111","indices":[5,15],"count":72},{"word":"002101000110011101","indices":[7,10],"count":48},{"word":"002211111111111111","indices":[2,3,7,10],"count":1},{"word":"010010001000100010","indices":[0,1,3,7],"count":64},{"word":"010010001000101001","indices":[7,12],"count":88},{"word":"010010001000200110","indices":[4,5,7],"count":64},{"word":"010011001100001111","indices":[2,15],"count":48},{"word":"010011112111111111","indices":[2,11],"count":62},{"word":"010110001100100010","indices":[2,4,5,6],"count":62},{"word":"010110001100101001","indices":[2,9],"count":62},{"word":"010110001100200110","indices":[0,1,2],"count":68},{"word":"010111112011111111","indices":[7,13],"count":72},{"word":"010111112021111111","indices":[1,13],"count":8},{"word":"010111112111111111","indices":[2,11,13],"count":8},{"word":"010111112121111111","indices":[4,13],"count":8},{"word":"010211112011111111","indices":[7,8],"count":16},{"word":"010211112021111111","indices":[1,8],"count":8},{"word":"010211112111111111","indices":[2,8,11],"count":8},{"word":"010211112121111111","indices":[4,8],"count":16},{"word":"011001001000011101","indices":[5,11],"count":59},{"word":"011001001110000101","indices":[5,6,11],"count":39},{"word":"011010001010100010","indices":[1,5,6,7],"count":64},{"word":"011010001010101001","indices":[1,10],"count":62},{"word":"011010001010200110","indices":[1,2,3],"count":64},{"word":"011011001000012111","indices":[7,9],"count":76},{"word":"011011001110001111","indices":[4,7,9],"count":40},{"word":"011011001110101011","indices":[0,3,6],"count":32},{"word":"011011001110201111","indices":[2,4,7],"count":30},{"word":"011011112111111111","indices":[2,7,11],"count":8},{"word":"011011112211111111","indices":[7,14],"count":8},{"word":"011101001100011101","indices":[0,13,14],"count":40},{"word":"011101110111101102","indices":[2,13],"count":8},{"word":"011110001110100010","indices":[0,2,3,4],"count":64},{"word":"011110001110101001","indices":[4,15],"count":88},{"word":"011110001110200110","indices":[4,6,7],"count":88},{"word":"011111001100012111","indices":[2,12,15],"count":36},{"word":"011111001210001111","indices":[2,12],"count":60},{"word":"011111110111002012","indices":[4,11],"count":12},{"word":"011111112001111111","indices":[2,5,11],"count":1},{"word":"011111112021111111","indices":[1,2,11],"count":8},{"word":"011111112111100111","indices":[2,5,6,11],"count":1},{"word":"011111112121111111","indices":[2,4,11],"count":8},{"word":"011111112211111111","indices":[2,11,14],"count":8},{"word":"011211112021111111","indices":[1,14],"count":20},{"word":"011211112121111111","indices":[4,14],"count":72},{"word":"012101001110011101","indices":[6,11],"count":51},{"word":"012111001110012111","indices":[4,9],"count":80},{"word":"012211112111111111","indices":[2,6,11],"count":1},{"word":"020011111111111111","indices":[2,10],"count":170},{"word":"020111111111111111","indices":[2,10,12],"count":22},{"word":"020211111021111111","indices":[1,9],"count":32},{"word":"020211111111111111","indices":[2,9,10],"count":26},{"word":"021011111111111111","indices":[2,7,10],"count":26},{"word":"021101111111101102","indices":[3,12],"count":12},{"word":"021111111021111111","indices":[1,2,10],"count":26},{"word":"021111111111002012","indices":[5,10],"count":8},{"word":"021111111121111111","indices":[2,4,10],"count":22},{"word":"021111111211111111","indices":[2,10,15],"count":26},{"word":"100000000000000101","indices":[8,12],"count":12026},{"word":"100000000010010101","indices":[8,10,12,14],"count":1020},{"word":"100000000100010101","indices":[8,9,12,13],"count":3072},{"word":"100000000110010101","indices":[8,11,12,15],"count":1024},{"word":"100000001000000001","indices":[12,13],"count":23175},{"word":"100000001000100101","indices":[8,9],"count":23172},{"word":"100000001010010001","indices":[10,11,12,13],"count":2040},{"word":"100000001010110101","indices":[8,9,14,15],"count":2048},{"word":"100000001110010001","indices":[12,13,14,15],"count":2025},{"word":"100000001110110101","indices":[8,9,10,11],"count":2032},{"word":"100000110011010111","indices":[10,14],"count":12030},{"word":"100000110101010111","indices":[9,13],"count":12022},{"word":"100000110111010111","indices":[11,15],"count":12059},{"word":"100000111011010011","indices":[10,11],"count":23102},{"word":"100000111011110111","indices":[14,15],"count":23169},{"word":"100010000000100010","indices":[0,10],"count":60},{"word":"100010000000110011","indices":[10,12,14],"count":320},{"word":"100010000000210111","indices":[8,10],"count":158},{"word":"100010000100011111","indices":[10,11,14,15],"count":3060},{"word":"100010000110011111","indices":[9,10,13,14],"count":1020},{"word":"100010001000010011","indices":[12,14,15],"count":88},{"word":"100010001000110111","indices":[8,10,11,12],"count":64},{"word":"100010011000100111","indices":[0,10,11],"count":28},{"word":"100010111010010011","indices":[10,14,15],"count":7},{"word":"100010111010110111","indices":[0,10,11,14],"count":4},{"word":"100100000110010101","indices":[9,11,13,15],"count":1024},{"word":"100100110110010111","indices":[5,8,11],"count":12},{"word":"100110000100110011","indices":[9,11,15],"count":320},{"word":"100110000100210111","indices":[13,15],"count":128},{"word":"100110001100010011","indices":[9,10,11],"count":64},{"word":"100110001100101100","indices":[2,3,9],"count":32},{"word":"100110001100110111","indices":[9,13,14,15],"count":64},{"word":"100110010100101001","indices":[3,9],"count":60},{"word":"100110011100100111","indices":[5,14,15],"count":28},{"word":"100110100001121011","indices":[11,12],"count":23},{"word":"100110100001221111","indices":[8,15],"count":20},{"word":"100110100111110011","indices":[11,12,15],"count":23},{"word":"100110100111210111","indices":[8,11,15],"count":24},{"word":"100110110001111010","indices":[0,7,10],"count":4},{"word":"100110110110011121","indices":[7,9,10],"count":16},{"word":"100110111000021011","indices":[10,11,12],"count":7},{"word":"100110111000121111","indices":[8,14,15],"count":8},{"word":"100110111110010011","indices":[10,11,12,15],"count":7},{"word":"100110111110110111","indices":[5,8,11,14,15],"count":4},{"word":"101000000000010102","indices":[8,10,12],"count":316},{"word":"101000000000110002","indices":[8,12,14],"count":320},{"word":"101001000010010102","indices":[8,10,14],"count":318},{"word":"101010000010210111","indices":[12,14],"count":160},{"word":"101010001010010011","indices":[8,9,10],"count":68},{"word":"101010001010101100","indices":[0,1,10],"count":30},{"word":"101010001010110111","indices":[10,12,13,14],"count":62},{"word":"101010011010100111","indices":[6,12,13],"count":32},{"word":"101100000100010102","indices":[9,13,15],"count":320},{"word":"101100000100110002","indices":[9,11,13],"count":320},{"word":"101100110010010101","indices":[0,3,14],"count":16},{"word":"101101000110010102","indices":[11,13,15],"count":320},{"word":"101101110111010111","indices":[1,5,10],"count":2},{"word":"101110000110210111","indices":[9,11],"count":128},{"word":"101110001110010011","indices":[12,13,15],"count":64},{"word":"101110001110110111","indices":[8,9,11,15],"count":64},{"word":"101110011110100111","indices":[3,8,9],"count":28},{"word":"101110100011121011","indices":[10,13,14],"count":22},{"word":"101110100011221111","indices":[9,10,14],"count":20},{"word":"101110100121110011","indices":[10,13],"count":22},{"word":"101110100121210111","indices":[9,14],"count":24},{"word":"101110110010011111","indices":[1,2,12],"count":12},{"word":"101110110011111010","indices":[1,2,6,12],"count":4},{"word":"101110111010021011","indices":[10,12,13,14,15],"count":7},{"word":"101110111010121111","indices":[8,9,10,11,14],"count":8},{"word":"101110111120010011","indices":[10,12,13],"count":7},{"word":"101110111120110111","indices":[3,8,9,14],"count":4},{"word":"101111110111011121","indices":[3,7,8],"count":4},{"word":"101111111111110111","indices":[1,2,3,5,10],"count":2},{"word":"101111121001111111","indices":[3,4,10],"count":1},{"word":"101111121111100111","indices":[3,4,7,10],"count":1},{"word":"101210110111111010","indices":[3,7,9],"count":8},{"word":"101210111110021011","indices":[10,11,15],"count":7},{"word":"101210111110121111","indices":[11,14,15],"count":8},{"word":"102211121111111111","indices":[3,7,10],"count":1},{"word":"110001011100000101","indices":[0,12,13],"count":8},{"word":"110010001000100010","indices":[0,1,11],"count":28},{"word":"110010001000110011","indices":[11,12,13,15],"count":64},{"word":"110010001000210111","indices":[8,9,11],"count":64},{"word":"110010011000101001","indices":[7,12,13],"count":40},{"word":"110010012000100111","indices":[1,11],"count":60},{"word":"110010112010110111","indices":[1,11,15],"count":8},{"word":"110011000101101111","indices":[2,3,14],"count":7},{"word":"110011011100001111","indices":[2,14,15],"count":7},{"word":"110011100111111111","indices":[2,3,10,14],"count":1},{"word":"110011111110011111","indices":[2,10,14,15],"count":1},{"word":"110011111111011111","indices":[2,6,10],"count":30},{"word":"110011111111111211","indices":[2,10,14],"count":30},{"word":"110011112111111111","indices":[2,10,11],"count":58},{"word":"110100111110010111","indices":[4,9,10],"count":12},{"word":"110110001100100010","indices":[4,5,14],"count":32},{"word":"110110001100110011","indices":[8,9,10,14],"count":64},{"word":"110110001100210111","indices":[12,13,14],"count":72},{"word":"110110002100101100","indices":[2,8],"count":60},{"word":"110110011100101001","indices":[2,8,9],"count":30},{"word":"110110111001111010","indices":[0,1,6,11],"count":4},{"word":"110110111110011121","indices":[6,8,11],"count":16},{"word":"110110112110110111","indices":[4,9,10,14],"count":4},{"word":"110111111011011111","indices":[3,7,12],"count":4},{"word":"110111111011111211","indices":[7,8,12],"count":4},{"word":"110111111021011111","indices":[1,5,12],"count":4},{"word":"110111111021111211","indices":[1,8,12],"count":4},{"word":"110111111110011111","indices":[2,6,10,12],"count":6},{"word":"110111111110011211","indices":[6,8,14],"count":8},{"word":"110111111110111211","indices":[2,8,14],"count":2},{"word":"110111111111111211","indices":[2,8,10,12,14],"count":4},{"word":"110111111121011111","indices":[0,4,12],"count":4},{"word":"110111111121111211","indices":[4,8,12],"count":4},{"word":"110111112021111111","indices":[1,12,13],"count":8},{"word":"110111112111111111","indices":[2,10,11,12,13],"count":8},{"word":"110111112121111111","indices":[4,12,13],"count":8},{"word":"110112111110011112","indices":[6,10],"count":4},{"word":"110112111110111212","indices":[2,14],"count":4},{"word":"110211111011111211","indices":[7,9,13],"count":4},{"word":"110211111021011111","indices":[1,5,9],"count":4},{"word":"110211111021111211","indices":[1,9,13],"count":4},{"word":"110211111111011111","indices":[2,6,9,10],"count":4},{"word":"110211111111011211","indices":[6,13,14],"count":4},{"word":"110211111111111211","indices":[2,9,10,13,14],"count":4},{"word":"110211111121011111","indices":[0,4,9],"count":4},{"word":"110211111121111211","indices":[4,9,13],"count":4},{"word":"110211112011111111","indices":[7,8,9],"count":16},{"word":"110211112021111111","indices":[1,8,9],"count":8},{"word":"110211112111111111","indices":[2,8,9,10,11],"count":8},{"word":"110211112121111111","indices":[4,8,9],"count":16},{"word":"111001000001111101","indices":[4,5,10],"count":9},{"word":"111001000111100101","indices":[4,5,6,7,10],"count":7},{"word":"111001011000011101","indices":[5,10,11],"count":7},{"word":"111001011110000101","indices":[5,6,10,11],"count":7},{"word":"111010001010100010","indices":[6,7,13],"count":28},{"word":"111010001010110011","indices":[9,10,11,13],"count":62},{"word":"111010001010210111","indices":[13,14,15],"count":64},{"word":"111010011010101001","indices":[1,10,11],"count":32},{"word":"111011000001112111","indices":[6,7,8],"count":12},{"word":"111011000111101111","indices":[4,5,6,7,8],"count":8},{"word":"111011001110111012","indices":[10,12,15],"count":30},{"word":"111011001110211112","indices":[8,11,14],"count":32},{"word":"111011011110001111","indices":[4,7,8,9],"count":8},{"word":"111011111111011211","indices":[3,6,14],"count":4},{"word":"111011111111111211","indices":[2,7,10,14],"count":4},{"word":"111011111211011111","indices":[3,7,15],"count":4},{"word":"111011111211111211","indices":[7,11,15],"count":4},{"word":"111011112111111111","indices":[2,7,10,11],"count":8},{"word":"111011112211111111","indices":[7,14,15],"count":8},{"word":"111100111010010101","indices":[1,2,15],"count":16},{"word":"111101000101111101","indices":[0,1,12,15],"count":8},{"word":"111101011100011101","indices":[0,12,13,14,15],"count":8},{"word":"111101011210000101","indices":[0,14,15],"count":12},{"word":"111101110111110111","indices":[0,1,10,14],"count":2},{"word":"111101111111010111","indices":[0,4,10,11],"count":2},{"word":"111110001110100010","indices":[2,3,8],"count":28},{"word":"111110001110110011","indices":[8,12,14,15],"count":64},{"word":"111110001110210111","indices":[8,10,11],"count":88},{"word":"111110011110101001","indices":[4,14,15],"count":40},{"word":"111110111010011111","indices":[0,3,13],"count":12},{"word":"111110111011111010","indices":[0,3,6,7,13],"count":4},{"word":"111110111110011111","indices":[0,2,6,10],"count":2},{"word":"111110111110011211","indices":[0,6,14],"count":8},{"word":"111110111110111211","indices":[2,4,14],"count":2},{"word":"111110112120110111","indices":[2,8,15],"count":4},{"word":"111111000101112111","indices":[2,3,13,14],"count":7},{"word":"111111000211101111","indices":[2,3,13],"count":7},{"word":"111111011100012111","indices":[2,12,13,14,15],"count":7},{"word":"111111011210001111","indices":[2,12,13],"count":9},{"word":"111111100111122111","indices":[2,3,10,13,14],"count":1},{"word":"111111100221111111","indices":[2,3,10,13],"count":1},{"word":"111111102111111101","indices":[2,8,10],"count":2},{"word":"111111110111111121","indices":[2,3,8,10,12],"count":2},{"word":"111111111000111002","indices":[3,15],"count":4},{"word":"111111111000211102","indices":[7,11],"count":4},{"word":"111111111002211111","indices":[2,4,5,10],"count":1},{"word":"111111111021011111","indices":[1,2,5,6,10],"count":4},{"word":"111111111021011211","indices":[5,6,14],"count":4},{"word":"111111111021111211","indices":[1,2,10,14],"count":4},{"word":"111111111101111212","indices":[2,8,10,12],"count":2},{"word":"111111111110022111","indices":[2,10,12,13,14,15],"count":1},{"word":"111111111110211101","indices":[2,4,7,10],"count":2},{"word":"111111111111011121","indices":[2,6,8,9,10],"count":2},{"word":"111111111111102210","indices":[0,1,2,10],"count":2},{"word":"111111111111110011","indices":[2,4,5,6,10],"count":2},{"word":"111111111111111002","indices":[2,8,9,10],"count":2},{"word":"111111111111111022","indices":[2,10,12,15],"count":2},{"word":"111111111111111221","indices":[2,10,12,13,14],"count":2},{"word":"111111111111210111","indices":[0,1,2,10,14],"count":2},{"word":"111111111112200111","indices":[2,4,5,6,7,10],"count":1},{"word":"111111111120011111","indices":[0,2,4,10],"count":2},{"word":"111111111121011111","indices":[0,2,4,6,10],"count":4},{"word":"111111111121111211","indices":[2,4,10,14],"count":6},{"word":"111111111211011111","indices":[2,6,10,15],"count":4},{"word":"111111111211011211","indices":[6,11,14],"count":4},{"word":"111111111211111211","indices":[2,10,11,14,15],"count":12},{"word":"111111111220011111","indices":[2,10,12,13],"count":1},{"word":"111111112021111111","indices":[1,2,10,11],"count":8},{"word":"111111112111110111","indices":[0,2,4,10,11],"count":2},{"word":"111111112121111111","indices":[2,4,10,11],"count":8},{"word":"111111120111102111","indices":[0,2,10],"count":2},{"word":"111111122001111111","indices":[2,5,10,11],"count":1},{"word":"111111122111100111","indices":[2,5,6,10,11],"count":1},{"word":"111112111111011112","indices":[6,10,12],"count":2},{"word":"111112111111111212","indices":[2,8,10,14],"count":2},{"word":"111121111111211121","indices":[2,3,8,12],"count":2},{"word":"111121112111111121","indices":[2,6,8,9],"count":2},{"word":"111210111111111010","indices":[2,3,6,8],"count":4},{"word":"111211111021011111","indices":[1,5,15],"count":4},{"word":"111211111121011111","indices":[0,4,15],"count":4},{"word":"111211111121111211","indices":[4,11,15],"count":4},{"word":"111211112021111111","indices":[1,14,15],"count":8},{"word":"112101000111111101","indices":[6,7,10],"count":7},{"word":"112101011110011101","indices":[6,10,11],"count":7},{"word":"112111000111112111","indices":[4,5,8],"count":8},{"word":"112111111111011112","indices":[0,6,10],"count":2},{"word":"112211111112211111","indices":[2,6,7,10],"count":1},{"word":"112211122111111111","indices":[2,6,10,11],"count":1},{"word":"120011101111111111","indices":[2,11,15],"count":1},{"word":"121101111111110111","indices":[0,11,15],"count":4},{"word":"121111101111122111","indices":[2,11,12,15],"count":1},{"word":"121111101221111111","indices":[2,11,12],"count":1},{"word":"121111111111111121","indices":[2,9,10,11,13],"count":2},{"word":"121121112111211121","indices":[2,9,13],"count":2},{"word":"210011110111111111","indices":[3,10,14],"count":1},{"word":"210110111001221111","indices":[8,9,14],"count":4},{"word":"211110111011221111","indices":[8,11,14,15],"count":4},{"word":"211111110111122111","indices":[3,10,13,14],"count":1},{"word":"211111110221111111","indices":[3,10,13],"count":1},{"word":"211210111111221111","indices":[10,11,14],"count":4},{"word":"220011111111111111","indices":[2,10,11,15],"count":1},{"word":"221111111111122111","indices":[2,10,11,12,15],"count":1},{"word":"221111111221111111","indices":[2,10,11,12],"count":1}]]
+
+{
+ const id=k=>document.getElementById(k)
+ const put=(k,s)=>{if(id(k).textContent!==s)id(k).textContent=s}
+ const press=(k,on)=>id(k).setAttribute('aria-pressed',String(on))
+ const get=k=>id(k).valueAsNumber
+ const tabs=['story','snow','line','bells']
+ let mode=0,t=0,playing=false,device,node,gain,raf,serial=0
+ const duration=()=>seconds
+
+ const now=()=>performance.now()/1000
+ function note(title,head,desc){
+  put('smallTitle',title);put('headline',head);stage.setAttribute('aria-label',desc+'. '+head)
+ }
+ function showFilm(){
+  movie(t)
+  const [,who,q]=cue(t)
+  note(who,q.trim()||'·   ·   ·',describe(t))
+  put('go',playing?'Pause':t===0?'Play':t>=seconds?'Replay':'Resume')
+  put('elapsed',t.toFixed(1)+' / 122 s');id('time').value=t
+ }
+ function hush(){
+  ++serial
+  cancelAnimationFrame(raf)
+  if(node){node.stop();node.disconnect();gain.disconnect();node=null}
+  playing=false
+ }
+ async function run(){
+
+  if(playing){hush();showFilm();return}
+  const tag=++serial
+  if(t>=duration())t=0
+  playing=true;showFilm()
+  put('warning','')
+  let now=()=>performance.now()/1000
+  try{
+   device??=new AudioContext()
+   await device.resume()
+   if(tag!==serial)return
+   const buf=device.createBuffer(1,duration()*rate,rate)
+   buf.copyToChannel(surf(),0)
+   node=device.createBufferSource();node.buffer=buf
+   gain=device.createGain();gain.gain.value=Number(id('sound').checked)
+   node.connect(gain);gain.connect(device.destination)
+   node.start(0,t)
+   now=()=>device.currentTime
+  }catch{
+   if(tag!==serial)return
+   put('warning','The sound is unavailable. Follow the pictures instead.')
+  }
+  const origin=now()-t
+  function tick(){
+   if(tag!==serial)return
+   t=min(duration(),max(0,now()-origin))
+   if(t>=duration())hush()
+   else raf=requestAnimationFrame(tick)
+   showFilm()
+  }
+  tick()
+ }
+
+ function stop(){hush()}
+ function seek(v){stop();t=v;showFilm()}
+
+
+
+
+ function describe(t){
+  const desc=[[0,'A little red-wheeled train among snowy mountains'],[4,'The wheels go round'],[7,'A blue sock stands on the tracks'],[17.5,'Pip jumps into the cab'],[27.3,'His twin is keeping a carrot warm'],[40.2,'A half-fare ticket'],[45,'The snowman’s nose twitches'],[53.43,'The sock flies through the air'],[57.6,'The sock lands on the whistle'],[69.4,'Mr Snowman rides in the goods wagon'],[80.1,'The engine climbs a ladder of steam'],[90.1,'A cloud sends down a smiling flake'],[94.6,'A tiny face in the snowman’s red mitten'],[103.4,'Coming down again'],[108.5,'A flake rolls down the hill'],[114,'A whole family tumbling together'],[118.6,'The train heads home']]
+  return desc.filter(([s])=>s<=t).pop()[1]
+ }
+ id('go').onclick=run
+ id('reset').onclick=()=>seek(0)
+ id('sound').oninput=()=>{if(gain)gain.gain.value=Number(id('sound').checked)}
+ id('time').oninput=()=>seek(get('time'))
+ for(let [k,s] of [['nose',27.3],['sneeze',51.7],['lift',80.1]])id(k).onclick=()=>seek(s)
+
+ let x=640,moving=false,flight=null,landed=false,prev=0
+ function trainAt(){
+  const start=now(),dt=max(0,start-prev)
+  prev=start
+  let fall=0,phase=0,place=finishAt(x)
+  if(flight){
+   const s=clamp((start-flight.at)/.95)
+   x=mix(flight.from,flight.to,s);fall=s**1.5;place=flight.place
+   phase=clamp((start-flight.at-.95)/.72)
+   if(s===1&&!landed){
+    landed=true;put('chance',place[3]+'! '+place[4]);note(place[3],place[4],'A snowflake lands')
+   }
+   if(phase===1)flight=null
+  }else if(moving)x=-100+(x+100+dt*speed)%2150
+  if(landed&&!flight)fall=phase=1
+  railway(start,x,fall,place,phase)
+  id('train').value=x
+  put('steam',moving?'Stop engine':'Start engine')
+  id('drop').disabled=!!flight
+  if(moving||flight)raf=requestAnimationFrame(trainAt)
+ }
+ function ready(){
+  cancelAnimationFrame(raf);flight=null;landed=false;prev=now()
+  note('From the cloud','Let go when you’re ready.','The snowflake is waiting above a passing train')
+  put('chance',moving?'Aim a little ahead of the mitten.':'The mitten is on your left as you look at Mr Snowman.')
+ }
+ id('steam').onclick=()=>{moving=!moving;ready();trainAt()}
+ id('train').oninput=()=>{moving=false;x=get('train');ready();trainAt()}
+ function release(){
+  if(mode!==1||flight)return
+  cancelAnimationFrame(raf)
+  const to=min(2050,x+(moving?speed*.95:0))
+  flight={from:x,to,at:now(),place:finishAt(to)}
+  moving=landed=false
+  note('From the cloud','Down she comes!','A little snowflake falls')
+  put('chance','');trainAt()
+ }
+ id('drop').onclick=release;stage.onclick=release
+ async function effect(which){
+  try{
+   device??=new AudioContext()
+   await device.resume()
+   if(mode!==1&&mode!==3)return
+   if(node){node.stop();node.disconnect();gain.disconnect();node=null}
+   const data=foley(2,a=>which===2?callName(a,.1):pipe(a,.06,.77,.57,which===1))
+   const buf=device.createBuffer(1,data.length,rate)
+   buf.copyToChannel(data,0)
+   node=device.createBufferSource();node.buffer=buf
+   gain=device.createGain()
+   node.connect(gain);gain.connect(device.destination);node.start()
+  }catch{put('warning','The whistle is unavailable.')}
+ }
+ ;['bare','wrapped','clicks'].forEach((k,j)=>id(k).onclick=()=>effect(j))
+
+ function option(target,v,label){id(target).add(new Option(label,String(v)))}
+ option('b',-1,'Nobody')
+ for(let j of turns)for(let k of ['a','b'])option(k,j,j+1)
+ id('b').value=1
+ let scheme=0,ans=0,way=0
+ function showWash(){
+  const a=+id('a').value
+  for(let opt of id('b').options)opt.disabled=+opt.value===a
+  if(+id('b').value===a)id('b').value=-1
+  const request=[a,+id('b').value].filter(i=>i>=0)
+  const answers=groups(books[scheme],request)
+  ans%=answers.length
+  const [name,possible]=answers[ans]
+  way%=possible.length
+  washing(possible[way],request,scheme)
+  const places=turns.map(i=>[...new Set(possible.map(p=>pegs[p[i]]))].sort().join(''))
+  const line=turns.map(i=>possible[way].indexOf(i)+1).join(' ')
+  note('Answer '+(ans+1)+' of '+answers.length+'   ·   '+name.split('').join(' and '),'Fitting '+(way+1)+' of '+possible.length,'Socks on pegs A to F read '+line)
+  put('names','All possible pegs after this answer\n'+turns.map(i=>(i+1)+' · '+places[i]+(request.includes(i)?'  ← called':'')).join('\n'))
+  press('circle',!scheme);press('upto',!!scheme)
+ }
+ function firstAnswer(){ans=way=0;showWash()}
+ id('a').onchange=firstAnswer;id('b').onchange=firstAnswer
+ id('answer').onclick=()=>{ans++;way=0;showWash()}
+ id('way').onclick=()=>{way++;showWash()}
+ for(let [k,i] of [['circle',0],['upto',1]])id(k).onclick=()=>{scheme=i;firstAnswer()}
+ id('check').onclick=()=>{
+  const checks=laundryCheck()
+  put('total',checks.map((r,i)=>(i?'Up to three':'Turn three')+' · '+(r.count-r.bad)+' answers out of '+r.count+' keep every remaining number uncertain. Both orders survive in '+r.flips+' of 135 pair answers.').join(' '))
+ }
+ let route=1,bell=0
+ const pagesBySize=routes.map(a=>a.slice().sort((a,b)=>b.indices.length-a.indices.length))
+ const ticket=()=>pagesBySize[route][+id('timetable').value]
+ function showBells(){
+  const g=ticket(),coats=g.indices,row=tables[route][bell],n=coats.length
+  const choices=coats.filter(i=>row[i].length>1)
+  const limit=min(n,8-n),apart=bagOk(row,coats,false)
+  const title=route?'Tipped route':'Level route'
+  sampleBoard(title,coats,row,'Bell '+(bell+1)+'   ·   '+n+(n===1?' sky':' skies'))
+  note('Bell '+(bell+1),!apart?'Two skies share an outfit.':choices.length===limit?'All aboard! Every spare place is taken.':'The outfits are apart. There’s room for more choices.',title+'. '+coats.map(i=>'Coat '+i+' has '+row[i].split('').join(' or ')).join('. '))
+  id('choice').hidden=!apart||!choices.length
+  id('coat').replaceChildren()
+  put('who','')
+  for(let h of choices)option('coat',h,'Coat '+h+'   ·   '+row[h].split('').join(' or '))
+  put('board',g.word+'\n'+g.count.toLocaleString('en-US')+(g.count===1?' book':' books')+' with this list')
+  put('more',apart?choices.length+' of '+limit+' possible whistle tickets.'+(choices.length?' Look at coat '+choices.join(', ')+'.':''):'Find a number that occurs twice. Try a different bell.')
+  tables[route].forEach((r,j)=>press('bell'+j,j===bell))
+ }
+ function timetable(r){
+  route=r;bell=0
+  press('level',!route);press('tip',!!route)
+  id('timetable').replaceChildren()
+  pagesBySize[route].forEach(({indices},j)=>option('timetable',j,(j+1)+'   ·   '+indices.join('  ')))
+  id('bellset').replaceChildren()
+  tables[route].forEach((r,j)=>{
+   const el=document.createElement('button')
+   el.id='bell'+j;el.textContent=j+1;el.setAttribute('aria-label','Bell '+(j+1))
+   el.onclick=()=>{bell=j;showBells()};id('bellset').append(el)
+  })
+  showBells()
+ }
+ id('coat').onchange=()=>put('who','')
+ function arrive(back){
+  const h=+id('coat').value,d=tables[route][bell][h][back],dress=(+d>=4?'Both socks down':'Both socks up')+', buttons '+(+d&2?'down the back':'in front')+'.'
+  put('who','Outfit '+d+'. '+dress+(back?' “May I blow the whistle?”':' The owl waves you through.'))
+  if(back)effect(0)
+ }
+ id('walk').onclick=()=>arrive(0)
+ id('back').onclick=()=>arrive(1)
+ id('level').onclick=()=>timetable(0)
+ id('tip').onclick=()=>timetable(1)
+ id('timetable').onchange=showBells
+ id('find').onclick=()=>{bell=firstGood(tables[route],ticket().indices);showBells()}
+ id('all').onclick=()=>{
+  put('audit','Trying all 4,096 skies…')
+  id('all').disabled=true
+  setTimeout(()=>{
+   try{
+    const results=bellAudit(tables)
+    put('audit',results.map((v,i)=>(i?'Tipped':'Level')+' · '+v.groups+' lists, '+v.pages.reduce((s,j)=>s+j).toLocaleString('en-US')+' books.').join(' ')+' A fitting bell for every book.')
+   }catch{put('audit','The check did not finish.')}
+   id('all').disabled=false
+  },48)
+ }
+ function visible(i){
+  hush();mode=i;put('warning','')
+  tabs.forEach((k,j)=>press(k,i===j))
+  ;['film','platform','wash','station'].forEach((k,j)=>id(k).hidden=i!==j)
+  stage.classList.toggle('drop',i===1)
+  if(i===0)showFilm()
+  if(i===1){moving=false;ready();trainAt()}
+  if(i===2)showWash()
+  if(i===3){if(!id('timetable').options.length)timetable(1);else showBells()}
+ }
+ tabs.forEach((k,i)=>id(k).onclick=()=>visible(i))
+ visible(0)
+}
+
+
+})();</script>
+</body>
+</html>

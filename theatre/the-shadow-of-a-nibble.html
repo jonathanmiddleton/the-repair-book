@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; script-src 'sha256-ZPAka5Uc/2CAtf3ZazhpjQAj5VcGBzyXRT2B7zDSaXs='; style-src 'sha256-2rRuuUQTcxdFNmGAI7ur4bNAb1fElISyYIJda070QxQ=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shadow of a Nibble · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172b3c;--tide:#085760;--seal:#a32c29;--milk:#fff9e9;--cream:#fff3d8;--gold:#ffca58}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 90% 4%,#266778 0,#0d434b 63%,#092e40);font:21px/1.45 Georgia,serif;min-height:100vh}
+main{max-width:1470px;margin:auto;padding:28px 4vw}
+header,footer{color:var(--milk)}
+header,nav,.row,.beneath{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between;margin-bottom:29px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.028em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(38px,4.2vw,67px);font-style:italic}
+h2{font-size:clamp(34px,3.2vw,49px);margin:8px 0 23px}
+p{margin:12px 0;text-wrap:pretty}
+.eyebrow,.small,button,select,summary,footer,.receipt,h3{font:600 16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.eyebrow,h3{letter-spacing:.155em;text-transform:uppercase;color:var(--seal);font-size:13px}
+h3{margin:19px 0 6px;font-size:14px}
+h3+p{margin-top:0}
+header .eyebrow{color:var(--gold);margin-bottom:6px}
+#book{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(440px,1fr);align-items:start;gap:3.5%;max-width:100%}
+#plate,article{min-width:0}
+#plate{position:sticky;top:14px}
+article{padding:clamp(22px,2.65vw,46px);border-radius:6px 19px 19px 6px;background:linear-gradient(90deg,#f7e6c7 0%,var(--milk) 4%,#fffcf1);box-shadow:0 5px 0 #e6b675,0 12px 17px #041e2d40}
+#frame{overflow:hidden;border-radius:19px 6px 6px 19px;box-shadow:0 5px 0 #d49048,0 12px 17px #041e2d40;background:var(--cream)}
+canvas{display:block;width:100%;height:auto}
+canvas.drag{touch-action:none;cursor:grab}
+canvas.drag:active{cursor:grabbing}
+:focus-visible{outline:3px solid #ed712b;outline-offset:3px}
+canvas:focus-visible{outline-offset:-5px}
+button,select{min-height:44px;font-size:15px;cursor:pointer;color:var(--tide);padding:10px 15px;border:1px solid #216e72a6;border-radius:24px;background:var(--milk)}
+button.primary,button[aria-pressed=true]:not(#motion){background:var(--seal);color:white;border-color:var(--seal)}
+button:hover,select:hover,button.primary:hover,button[aria-pressed=true]:hover:not(#motion){background:var(--gold);color:var(--ink);border-color:var(--gold)}
+header button,.beneath button{background:#123944;color:var(--milk);border-color:#9ad8d292}
+.beneath{margin:23px auto 0;justify-content:center}
+.beneath button{font-size:20px;padding:4px 0;min-width:45px}
+#pages{gap:0}
+#pages button{position:relative;min-width:36px;background:none;border:0}
+#pages button:before{content:"";position:absolute;inset:14px 11px;border-radius:50%;border:1px solid #ffebb9}
+#pages button[aria-current=page]:before{background:var(--gold);border:2px solid var(--gold);transform:scale(1.35)}
+#pages button:hover:before{background:var(--milk)}
+#onward{margin-top:15px;padding:11px 23px}
+#station p,#station details{font-size:18px;line-height:1.35}
+#station h2{margin-bottom:10px}
+#station .row,#station nav{gap:8px;margin:11px 0}
+.receipt{background:#fae8bb;border-left:4px solid var(--seal);padding:10px 13px;font-weight:400;font-size:16px;margin:17px 0}
+.receipt strong{color:#89251e}
+#station .small{font-size:15px;line-height:1.42;font-weight:400;color:var(--tide)}
+#station button,#station select{padding:9px 13px}
+.rack{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.rack button{border-radius:8px}
+summary{cursor:pointer;color:var(--seal);font-size:16px}
+footer{padding:19px 0;margin:30px 0 0;font-size:14px;border-top:1px solid #b5ddd848;color:#b8e3e1;font-weight:400}
+@media(max-width:1050px){
+ main{max-width:792px;margin:auto;padding:19px 5vw}
+ #book{display:block}
+ #plate{position:static}
+ header{margin-bottom:17px}
+ h1{font-size:clamp(33px,7.2vw,55px)}
+ article{margin-top:16px;padding:22px 27px;border-radius:7px 7px 17px 17px}
+ #frame{border-radius:17px 17px 7px 7px}
+ .beneath{margin-top:14px}
+}
+@media(max-width:550px){
+ main{padding:14px 4vw}
+ header{gap:13px}
+ h2{font-size:31px;margin:5px 0 14px}
+ article{padding:16px 17px;margin-top:11px;font-size:19px}
+ p{margin:9px 0}
+ #station button,#station select,button{font-size:14px;padding:9px 11px}
+ #station .rack button{padding:9px 4px}
+ #station .row,#station nav{gap:5px}
+ .beneath{gap:4px}
+ #pages button{min-width:30px}
+ #pages button:before{inset:16px 10px}
+ .small{font-size:14px}
+}
+@media(max-width:365px){
+ #station button,#station select{padding:7px 8px;font-size:13px}
+ article{padding:15px 12px}
+ .beneath button{min-width:40px}
+ #pages button{min-width:29px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div><div class="eyebrow">The Repair Book &nbsp; / &nbsp; 224</div><h1>The Shadow of a Nibble</h1></div>
+  <nav aria-label="Shortcuts"><button id="playbox">The letter box</button><button id="motion" aria-pressed="true">Pause</button></nav>
+ </header>
+ <div id="book">
+  <div id="plate">
+   <div id="frame"><canvas id="scene" width="1650" height="1140" role="img" aria-label="Snail meets a flying letter"></canvas></div>
+   <div class="row beneath">
+    <button id="prev" aria-label="Previous page">←</button>
+    <nav id="pages" aria-label="Pages"></nav>
+    <button id="next" aria-label="Next page">→</button>
+   </div>
+  </div>
+  <article>
+   <section id="text" aria-live="polite" aria-atomic="true"></section>
+   <section id="station" hidden>
+    <div class="eyebrow">03 &nbsp; / &nbsp; Shadow’s address</div>
+    <h2>Room 37</h2>
+    <p id="task">Set the keys, then post Duck’s letter. Can you reach 37 with all <strong>64 lines</strong> still reading the same?</p>
+    <div class="row gates">
+     <button id="left" aria-pressed="false">Turn L</button>
+     <button id="right" aria-pressed="false">Turn R</button>
+     <button class="primary" id="post">Post</button>
+     <button id="reset">Reset</button>
+    </div>
+    <div class="receipt" role="status" aria-atomic="true">
+     <strong id="headline"></strong><div id="result"></div>
+    </div>
+    <nav class="rack" aria-label="Look inside">
+     <button id="v0">Whole</button><button id="v1">Lower</button><button id="v2">Upper</button><button id="v3">Lamps</button>
+    </nav>
+    <div class="row" id="spin">
+     <button id="back" aria-label="Turn box left">↶</button>
+     <button id="forth" aria-label="Turn box right">↷</button>
+     <button id="above">From above</button><button id="straight">Front</button>
+    </div>
+    <div id="reader" hidden>
+     <div class="row">
+      <select aria-label="Lamp direction" id="lamp">
+       <option>Left</option><option>Front</option><option>Below</option>
+      </select>
+      <button id="rayPrev" aria-label="Previous ray">←</button>
+      <span id="which" class="small"></span>
+      <button id="rayNext" aria-label="Next ray">→</button>
+     </div>
+     <p id="data" class="small" aria-live="polite"></p>
+    </div>
+    <p class="small" id="guide"></p>
+    <details>
+     <summary>What the lamps can see</summary>
+     <p>Set the keys before each try. They stay still while the letter travels. The box measures 6 by 4 by 4. A letter moves through empty spaces, one face at a time. The 89 solid blocks stay put except for two pairs of gold blocks. Each key exchanges a pair with the two spaces across its square.</p>
+     <p>Look along a straight line of spaces. Count its blocks and note the positions of the first and last. Compare with the original reading. We do this for every line from the left, the front and below.</p>
+     <p>In Lamps the grid gives counts. The highlighted square shows which line you’re reading. The strips below show both interiors for that line. Gold edges mean solid blocks. Outlines in blue mean empty spaces.</p>
+    </details>
+   </section>
+   <button class="primary" id="onward">Follow the post →</button>
+  </article>
+ </div>
+ <footer>Little pip &amp; company &nbsp; · &nbsp; Codex writers &nbsp; · &nbsp; A silent picture book for one screen</footer>
+</main>
+
+<script>(()=>{
+'use strict'
+const el=k=>document.getElementById(k)
+const stage=el('scene')
+const surface=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const list=n=>Array.from({length:n},(_,i)=>i)
+
+
+'use strict'
+const {PI,sin,cos,max,min,exp,hypot}=Math,T=PI*2,S=stage.width/1100
+const night='#102537',pink='#f88e7a',gold='#ffda62'
+let c=stage.getContext('2d')
+c.lineCap='round';c.lineJoin='round'
+let seed=1
+const r=()=>((seed=(seed*16807)%2147483647)/2147483647)
+const clamp=x=>max(0,min(1,x))
+function b(x=0,y=0,a=0,s=1,o=1){c.save();c.translate(x,y);if(a)c.rotate(a);if(s!==1)c.scale(s,s);if(o!==1)c.globalAlpha*=clamp(o)}
+const e=()=>c.restore()
+function fill(f){c.fillStyle=f;c.fill()}
+function stroke(f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function R(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function C(x,y,u,v=u,a=0){c.beginPath();c.ellipse(x,y,u,v,a,0,T)}
+function O(x,y,u,v,f,a=0){C(x,y,u,v,a);fill(f)}
+function D(x,y,s,f){O(x,y,s,s,f)}
+function ring(x,y,s,f,w){C(x,y,s);stroke(f,w)}
+function A(x,y,s,dh,dw,f,w){c.beginPath();c.arc(x,y,s,dh,dw);stroke(f,w)}
+function P(...a){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])}
+function poly(f,...a){P(...a);c.closePath();fill(f)}
+function L(f,w,...a){P(...a);stroke(f,w)}
+function Q(f,w,x,y,u,v,p,q){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,p,q);stroke(f,w)}
+function curve(f,w,x,y,...a){c.beginPath();c.moveTo(x,y);c.bezierCurveTo(...a);stroke(f,w)}
+function blend(g,a){a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function grad(x,y,u,v,...a){return blend(c.createLinearGradient(x,y,u,v),a)}
+function light(x,y,z,...a){return blend(c.createRadialGradient(x,y,0,x,y,z),a)}
+function anise(x,y,size,col=gold){
+ b(x,y,.09,size);poly(col,0,-1,.14,-.18,.72,0,.14,.16,0,1,-.15,.15,-.72,0,-.16,-.11);e()
+}
+
+function box(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);fill(f)}
+const red='#e3422a',ink='#132338',milk='#fffae8',clay='#782f2b',copper='#bb612b',cream='#ffecbb',maple='#e4a347',scarlet='#ca392b'
+const {abs,round}=Math
+function oc(x,y,u,v,f,l,w,a=0){O(x,y,u,v,f,a);stroke(l,w)}
+function dot(x,y,u,f,l,w){D(x,y,u,f);stroke(l,w)}
+function word(v,x,y,w,f,family='Georgia',bold='',align='center'){
+ c.fillStyle=f;c.font=bold+' '+w+'px '+family;c.textAlign=align;c.fillText(v,x,y)
+}
+function join(x,y,w,h,rad,f,g,z=2){box(x,y,w,h,rad,f);stroke(g,z)}
+function star(x,y,s,f,a=.01){
+ b(x,y,a,s);c.beginPath()
+ for(let j=0;j<10;j++){let h=(j*PI/5)-PI/2,l=j%2?.46:1;c.lineTo(l*cos(h),l*sin(h))}
+ c.closePath();fill(f);e()
+}
+
+function shape(spec,f,out,w){
+ const p=new Path2D(spec)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(out){c.lineWidth=w;c.strokeStyle=out;c.stroke(p)}
+}
+
+function layer(w,h,q,paint){
+ const im=surface(round(w*q),round(h*q))
+ const saved=c;c=im.getContext('2d');c.lineJoin=c.lineCap='round';c.scale(q,q)
+ paint();c=saved
+ return im
+}
+
+const {atan2,sqrt,floor}=Math
+function ease(x){return clamp(x)*clamp(x)*(3-2*clamp(x))}
+const at=(v,l,h)=>ease((v-l)/(h-l))
+const mix=(v,w,a)=>v+(w-v)*a
+const soft='#ffeed3',honey='#fec854',coral='#fe815c',coal='#1e1834'
+
+const teal='#00585c',dark='#142f3a',taupe='#42262e',fir='#0a4143',snow='#fffeed',sun='#ffbb35',lemon='#ffe38d',flame='#d94324',aqua='#5cb6aa',sage='#a6d5c4'
+const crop=(x,y,w,h,k=0)=>{c.beginPath();c.roundRect(x,y,w,h,k);c.clip()}
+const wink=(u,h)=>max(.06,1-exp(-(((u-h)/.022)**2)))
+const pulse=(u,a,d)=>exp(-(((u-a)/d)**2))
+function move(x,y,a=0,sx=1,sy=1){b(x,y,a);c.scale(sx,sy)}
+const tex=[]
+function grain(w,h,seedno=31){
+ let tile=tex[seedno]
+ if(!tile){
+  seed=seedno
+  tile=tex[seedno]=surface(216,216)
+  let g=tile.getContext('2d'),p=g.createImageData(216,216)
+  for(let i=0;i<p.data.length;i+=4){
+   let v=r()<.52
+   p.data[i]=v?255:33;p.data[i+1]=v?246:16;p.data[i+2]=v?218:11;p.data[i+3]=r()**3*52
+  }
+  g.putImageData(p,0,0)
+ }
+ R(-2,-2,w+4,h+4,c.createPattern(tile,'repeat'))
+}
+
+const dusk='#161c36',brass='#c88a31',glint='#fff4a9',aquaIce='#b0faf5',ice='#89dfe7',mist='#eafeff',cobalt='#365484',wood='#622d28',nightBlue='#111f43',tau='#ed9551'
+let mod=(x,n)=>((x%n)+n)%n
+function starlet(x,y,size,a,col){
+ b(x,y,a)
+ for(let i=0;i<4;i++){
+  b(0,0,i*PI/4+(i>1?PI/2:0),size*(i%2?.53:1))
+  anise(0,0,1,col);e()
+ }
+ e()
+}
+function spray(x,y,n,size,a){
+ b(x,y,a,size)
+ for(let i=-n;i<=n;i++){
+  b(0,0,.225*i)
+  let h=102-abs(i)*9
+  L(wood,4,0,0,0,-h)
+  for(let j=0;j<5;j++){
+   let dx=j*1.5+6
+   for(let side of [-1,1]){
+    L(j%2?teal:fir,6,0,-h+10*j,side*dx,-h-13+10*j)
+    L(sage,1,0,-h+10*j,side*dx,-h-13+10*j)
+   }
+  }
+  if(i%2===0){dot(0,-h-9,10,flame,wood,2);D(-4,-13-h,2.5,cream)}
+  e()
+ }
+ e()
+}
+function glimmer(x,y,s,rot=0,d=1){
+ b(x,y,rot,s,d)
+ D(0,0,116,light(0,0,116,'#ffb533be','#fc84281c','#fda52200'))
+ for(let j=0;j<12;j++){
+  b(0,0,j*T/12)
+  L(lemon,1.4,0,-26,0,-(j%3?39:74))
+  D(0,-(j%3?44:78),j%3?1.8:3,glint)
+  e()
+ }
+ starlet(0,0,53,-.09,sun)
+ starlet(0,0,36,-.09,milk)
+ D(0,0,10,milk);e()
+}
+
+const edge='#301c32',rose='#ce3843'
+const berry='#c32a36',wine='#792639',moss='#81bc54',iris='#505a9f',bread='#f4cc91'
+function look(x,y,z,blink=1,dx=0,dz=0,smiling=true){
+ b(x,y,0,z)
+ for(let k of [-1,1]){
+  let u=k*31
+  O(k*52,16,14,8,'#ff8360b3',-.15*k)
+  if(blink>.12){
+   O(u+dx,-1+dz,8.4,10*blink,dusk)
+   D(u+dx-2,-1+dz-4*blink,2.9*blink,milk);D(u+dx+3,dz+2*blink,1.2*blink,ice)
+  }else{
+   Q(dusk,4.9,u-11,-1,u+1,10,u+11,-1)
+   L(dusk,2.7,u+9*k,0,u+15*k,3)
+  }
+ }
+ if(smiling)Q(dusk,4.6,-11,19,0,31,11,19)
+ else O(0,20,6,7,dusk)
+ e()
+}
+
+
+const plum='#442338',shell='#ffca86',ginger='#ff7929',sunny='#ffdd43',lagoon='#0d5266',cloud='#fff3ce',silk='#fcf4ca',umber='#ab532f',leaf='#03756a',peach='#ffb072'
+function eye(x,y,u,blink=1,dx=0,dy=0){
+ b(x,y)
+ if(blink<.22)Q(edge,5,-u,0,0,u,u,0)
+ else{
+  O(dx,dy,u,1.26*u*blink,edge)
+  D(dx-u*.36,dy-u*.56,u*.33,milk)
+  D(dx+u*.34,dy+u*.34,u*.16,cream)
+ }
+ e()
+}
+function duck(t,bl=1){
+ const q=sin(t*PI)
+ shape('M-71 29 Q-107 19 -105 6 Q-82 4 -66 -14 C-66 -54 50 -65 72 1 C100 82 -65 117 -71 29Z',grad(0,-36,35,87,'#fff198','#ffbc23'),edge,4)
+ O(37,45,36,29,cream)
+ b(9,-73,-.02+.076*q)
+ shape('M-47 -51 Q-84 -69 -60 -92 Q-34 -80 -19 -74 Q-48 -112 -21 -105 Q-3 -105 12 -73 C91 -90 126 60 36 70 C-59 100 -124 21 -47 -51Z',grad(-1,-94,61,66,'#fff599',sunny,'#ffb143'),edge,4)
+ O(61,44,31,18,cream)
+ O(-5,30,21,11,'#f48245')
+ for(let j of [-1,1])eye(42+27*j,-2,10,bl)
+ b(80,28,.06*q)
+ shape('M-16 3 Q12 -10 38 4 Q4 29 -16 3Z',red,edge,3)
+ shape('M-20 4 C-5 -17 6 -11 15 -8 Q49 -8 42 2 Q35 11 -20 4Z',ginger,edge,3)
+ D(4,-4,2.2,clay)
+ e();e()
+ Q(leaf,19,-48,-8,5,10,61,-14)
+ shape('M-45 10 C-72 -12 -81 26 -73 29 Q-74 47 -46 42 Q-12 41 2 13 Q-11 -3 -45 10Z',honey,edge,4)
+ for(let i of [0,1])Q(umber,2,-63,19+i*10,-50,11+i*11,-42,24+i*8)
+ for(let j of [-1,1]){
+  b(43*j,77)
+  oc(0,0,24,12,ginger,edge,3)
+  for(let i of [0,1])L(copper,2,15-i*9,9,14-8*i,2)
+  e()
+ }
+}
+function daisy(x,y,s,a){
+ b(x,y,a,s)
+ for(let i=0;i<7;i++)O(17*sin(i*T/7),17*cos(i*T/7),10,16,milk,-i*T/7)
+ dot(0,0,12,honey,copper,1.7);e()
+}
+function sunup(t){
+ b(0,0)
+ for(let i=0;i<22;i++){
+  b(0,0,i*T/22+t*.07)
+  L('#ffdb53',i%2?7:12,0,-136,0,i%2?-161:-180)
+  D(0,-195,4,cream)
+  e()
+ }
+ D(0,0,264,light(0,0,264,'#fff9a8','#fff4ab96','#ffd67b00'))
+ dot(0,0,115,grad(-39,-95,43,121,'#fff996',sunny,'#ffab32'),milk,6)
+ b(0,-7,.02,1.37);look(0,0,1,wink(t%3,1.15),0,3);e()
+ e()
+}const lilac='#704b9a',violet='#50305b',fur='#bc7856',furLight='#f8bd76',primrose='#ffde6a',buck='#713b3b',mint='#87d7bc',petrol='#173348'
+function heart(x,y,a,z,col,outline=null){
+ b(x,y,a,z)
+ shape('M0 53 C-11 37 -66 3 -46 -28 C-38 -46 -13 -44 0 -25 C12 -45 38 -46 47 -27 C65 6 14 34 0 53Z',col,outline,4)
+ e()
+}
+
+
+
+function hedges(t,h=600){
+ seed=134
+ R(0,0,1100,760,grad(0,0,0,620,'#4694c5','#88ddd4','#ffecbf'))
+ for(let j=0;j<7;j++){
+  const x=mod(255*j-t*44,1560)-160,y=98+cos(4.9*j)*65
+  for(let k=0;k<3;k++)box(x+k*39,y-15*k,178-60*k,25,17,cream)
+ }
+ for(let i=0;i<13;i++){
+  let x=mod(138*i-t*111,1780)-190
+  O(x,h-44,148,144+66*sin(i*3.8),i%2?'#41a48a':'#1a8791')
+ }
+ R(0,h-45,1100,805-h,'#82bb57')
+ for(let i=0;i<28;i++){
+  let x=mod(65*i-t*189,1820)-60,y=h-27+54*r()
+  Q(teal,4,x,y,x-12,y-12,x+5,y-28);daisy(x+5,y-28,.38+.12*r(),i)
+ }
+}
+function hat(t){
+ b(0,0,.04*sin(7*t))
+ for(let i of [-1,1]){
+  b(i*33,8,i*.26)
+  Q(rose,11,0,0,-5,54,i*19+12*sin(t*7),70)
+  e()
+ }
+ shape('M-99 5 Q-70 -9 -71 -48 C-54 -117 52 -107 73 -48 Q77 -4 103 5Z',grad(-55,-66,81,8,iris,lilac,violet),edge,5)
+ Q(rose,20,-74,-24,-3,-9,76,-27)
+ for(let j=0;j<9;j++)oc(-93+23*j,-5+8*sin(j*PI/8),16,14,cream,edge,3)
+ daisy(-45,-31,.92,.12);e()
+}
+
+
+function walker(t,dress=true,bite=0){
+
+ const line=ink
+ shape('M-251 55 C-264 144 -120 164 53 157 Q135 171 199 155 Q293 163 295 146 Q297 122 238 119 Q250 64 232 34 Q212 9 245 -11 Q299 -24 293 -59 Q286 -73 271 -72 Q257 -120 201 -127 C235 -234 185 -243 156 -126 Q67 -238 49 -171 Q40 -111 104 -138 Q111 -127 128 -111 Q74 -88 83 -13 Q-90 48 -236 33Z',grad(74,-103,74,151,'#4cd7c2','#78d698','#d8e058'),line,6)
+ for(let [x,y] of [[184,-185],[74,-151]]){
+  b(x,y,-.01,1)
+  c.scale(1,wink(t%3.7,2.77));b(-x,-y)
+  dot(x,y,29,milk,line,4);D(x+7,y-1,19,ink);D(x+12,y-11,6,milk);e();e()
+ }
+ if(bite>.18){oc(235,-36,23,bite*23,plum,ink,4);O(229,-28,13,bite*9,coral)}else Q(ink,6,197,-44,236,-8,262,-53)
+ O(186,-48,18,10,coral)
+ for(let j=0;j<19;j++)D(-204+23*j,105+3*sin(j*2),5.6,lagoon)
+ Q(teal,11,99,128,145,122,232,121)
+ dot(-72,-18,158,scarlet,line,8)
+ c.beginPath()
+ for(let i=0;i<=260;i++){
+  const a=i*.082+1.9,v=3+i*.542
+  c.lineTo(-72+v*cos(a),-18+v*sin(a))
+ }
+ stroke('#a7302f',26);stroke(sun,18)
+ shape('M-177 145 L-177 88 A39 39 0 0 1 -99 88 L-99 145Z',teal,ink,5)
+ dot(-138,88,21,cream,wood,4);L(copper,4,-137,68,-137,106);L(copper,4,-155,88,-120,88)
+ D(-113,118,6,honey)
+ dot(-256,69,34,sun,line,5);dot(-256,69,23,red,clay,3);D(-263,64,7,milk)
+ if(dress){b(-84,-145,-.21+.025*sin(t*4),1.44);hat(t);e()}
+
+}
+
+
+const aubergine='#342244',under='#322344',paper='#ffefce',apron='#083f51',duckblue='#036f7b',rust='#ad382b',peel='#ff9e36',rosewood='#8d3431'
+function envelope(x,y,a,z,seal=true){
+ b(x,y,a,z)
+ join(-116,-69,232,138,9,milk,ink,5)
+ P(-111,-65,111,-65,111,65,-111,65);c.closePath()
+ c.setLineDash([15,17]);stroke(rose,6);c.lineDashOffset=16;stroke(blueInk,6);c.setLineDash([])
+ if(seal){
+  P(-107,58,0,-13,106,58);stroke(brass,3)
+  poly(paper,-106,-61,106,-61,0,16)
+  L(brass,4,-106,-61,0,16,106,-61)
+  dot(0,8,29,berry,wood,3);heart(0,7,0,.36,cream)
+ }else{
+  join(52,-54,45,52,3,duckblue,ink,2);daisy(75,-28,.53,.08)
+  word('Shadow',-22,6,34,ink,'Georgia','italic')
+  Q(ink,2,-75,26,-27,32,64,24)
+  word('37',-21,51,18,ink,'Georgia','bold')
+ }
+ e()
+}
+const blueInk='#297298'
+function flower(x,y,s,t,col=milk){
+ b(x,y,sin(.22*x+3*t)*.054,s)
+ Q(leaf,11,0,104,-23,50,0,0)
+ O(-30,58,32,11,leaf,.61);O(10,74,34,14,teal,-.48)
+ for(let j=0;j<11;j++){
+  b(0,0,T*j/11)
+  oc(0,-31,12,25,col,'#d9853c',1.5)
+  e()
+ }
+ dot(0,0,23,honey,rust,2.5)
+ D(-7,-5,4,edge);D(7,-5,4,edge)
+ Q(edge,2.8,-5,5,0,12,5,5);e()
+}
+function ground(t,sx=119){
+ hedges(t*.05,529)
+ b(sx,111,.045,sx<200?.585:.72);sunup(t);e()
+ seed=79
+ R(0,559,1100,201,grad(0,555,0,722,lemon,'#f89d41'))
+ for(let i=0;i<74;i++)O(1100*r(),563+r()*188,6+14*r(),2+r()*3,i%2?milk:tau)
+}
+const shade='#392442',streak='#724979'
+function phantom(t,bite=0){
+ shape('M-297 115 C-241 93 -208 128 -192 41 A148 148 0 1 1 92 14 Q131 1 112 -42 Q60 -136 152 -135 C271 -135 259 -78 290 -65 Q319 -43 260 -9 Q225 2 238 59 L260 116 Q323 126 276 149 Q148 168 -150 147 Q-334 149 -297 115',shade)
+ for(let i of [-1,1]){
+  b(176+43*i,-105,.36*i+.052*sin(t*5+i))
+  L(shade,33,0,4,0,-83)
+  dot(0,-89,32,shade,shade,2);D(0,-89,22,milk)
+  b(2,-94);c.scale(1,wink(t%3.35,1.1))
+  D(4,-1,15,shade);D(8,-6,5,milk);e()
+  e()
+ }
+ c.beginPath()
+ for(let j=0;j<=171;j++){
+  const a=j*.117,v=2+j*.631
+  c.lineTo(-56+v*cos(a),-8+v*sin(a))
+ }
+ stroke(streak,11);D(-56,-8,9,lemon)
+ O(172,-51,21,11,'#ae5180')
+ if(bite>.09)oc(232,-30,26,4+30*bite,milk,shade,3,.04)
+ else Q(milk,7,201,-37,222,-11,250,-35)
+}
+function bricks(){
+ R(0,0,1100,760,grad(123,305,857,351,'#f5a356','#ffe6a6',milk))
+ seed=67
+ for(let k=0;k<8;k++)for(let i=-1;i<=6;i++){
+  const x=i*193-87*(k%2),y=k*79-31
+  join(x,y,188,75,11,r()<.3?'#f1813918':'#ffffff18','#db622815',3)
+ }
+ for(let v=0;v<3;v++){
+  const y=608+v*51
+  R(0,y,1100,50,v===0?'#de7639':v===1?'#99352b':apron)
+  L(ink,5,0,y,1100,y)
+ }
+}
+function lamp(x,y,t){
+ b(x,y,-.067+.05*sin(2*t),1)
+ R(-6,-230,12,230,edge);ring(0,-79,22,edge,8)
+ D(0,0,175,light(0,0,175,'#fffbc1','#ffd65c66','#feb73800'))
+ join(-58,-59,116,139,21,grad(0,-59,0,72,milk,lemon,honey),ink,7)
+ for(let j of [-1,1])L(copper,4,36*j,-59,32*j,72)
+ heart(0,0,0,.55,red)
+ join(-74,-76,148,23,10,teal,ink,6);join(-63,68,126,23,10,teal,ink,6)
+ dot(0,94,12,honey,edge,3)
+ e()
+}
+
+function third(t){
+ ground(t)
+ let u=sin(t*PI/4),x=369+42*u
+ O(x+64,589,340,39,'#49204062')
+ for(let j=0;j<3;j++)flower(50+j*224,681+10*cos(j),.91,t)
+ b(x,407,.019*sin(t*PI),1.078);walker(t);e()
+ b(907,396,.02,1)
+ L(edge,39,0,-288,0,219);L(wood,32,0,-288,0,215);L(tau,8,-8,-282,-8,214)
+ dot(0,-293,25,lemon,wood,5)
+ join(-129,-243,261,116,15,grad(0,-240,0,-120,'#fb512e','#b62f33'),ink,7)
+ join(-118,-233,238,94,11,red,cream,3)
+ word('POST',0,-164,62,milk,'Georgia','bold')
+ e()
+ const a=sin(t*PI/2),v=cos(t*PI/2)
+ let dx=888+32*a,dy=412+35*v
+ for(let i of [-1,1]){
+  b(dx+102*i,dy-.9*24,-.51*i+.18*sin(t*PI*6)*i,.65)
+  c.scale(i,1)
+  shape('M-15 32 Q21 -41 103 -40 Q135 -21 89 -1 Q128 -4 111 21 Q107 49 3 52Z',milk,ink,6)
+  Q(tau,4,47,7,76,3,100,-7);e()
+ }
+ envelope(dx,dy,.15*a,.91,false)
+ glimmer(dx+100,dy-64,.53,t*.65)
+ flower(742,651,.94,t);flower(1021,620,1.33,t)
+}
+function signature(t){
+ bricks()
+ b(67,5,0,1)
+ for(let i=0;i<4;i++)flower(i*85-29,554+7*sin(2*i),.64,t)
+ e()
+ lamp(897,130,t)
+ b(392,427,-.02,1.12);phantom(t);e()
+ envelope(878,519,.14,1.43,false)
+ b(0,0,0,1,.91)
+ let u=.5-.5*cos(1.8*t)
+ c.beginPath()
+ for(let i=0;i<=round(260*u);i++){
+  let a=i/13,l=i*.054
+  c.lineTo(615+i*1.1+l*cos(a),293+24*sin(a)+i*.068)
+ }
+ stroke(aubergine,5);e()
+ glimmer(615+286*u+14*u*cos(20*u),293+24*sin(20*u)+17*u,.72,t*.8)
+}
+function draw(page,t=0,u){
+ b(0,0,0,S)
+ if(page===0)third(t)
+ if(page===1)signature(t)
+ if(page===2)mailbox(t,u)
+ if(page===3)openPost(t)
+ if(page===4)tea(t)
+ if(page===5)nibble(t)
+ grain(1100,760);e()
+}
+
+function sultana(x,y,z,taken=false,shadow=false){
+ b(x,y,0,z)
+ c.beginPath()
+ if(taken){
+  c.moveTo(-102,28);c.bezierCurveTo(-113,75,109,73,101,31)
+  c.bezierCurveTo(97,-60,26,-91,-52,-54)
+  c.quadraticCurveTo(-43,-19,-74,-17)
+  c.quadraticCurveTo(-41,16,-102,28)
+ }else c.ellipse(0,1,105,67,0,0,T)
+ c.closePath();fill(shadow?shade:grad(0,-55,0,63,honey,'#e97b29','#b5491e'));stroke(shadow?shade:wood,5)
+ if(!shadow){
+  Q(lemon,9,-46,-24,-22,-49,-13,-52)
+  Q(lemon,9,7,-16,21,-35,31,-43)
+  for(let [x1,y1] of [[-21,9],[28,16],[64,-19],[80,22],[-59,30],[3,-40]])oc(x1,y1,8,6,wood,clay,2,.2)
+ }
+ e()
+}
+function saucer(x,y,z){
+ b(x,y,0,z)
+ oc(0,36,159,46,cream,ink,5)
+ oc(0,29,147,35,cream,blueInk,6)
+ sultana(1,-3,1)
+ e()
+}
+function tea(t){
+ ground(t,540)
+ b(231,354,.015*sin(PI*t),.787);walker(t,false);e()
+ b(873,354,.036*sin(PI*t),1.34);c.scale(-1,1);duck(t,wink(t%3,1.18))
+ b(9,-145,.031,1);hat(t);e();e()
+ join(47,436,1006,247,70,grad(0,420,0,688,tau,cream),ink,10)
+ b(557,603,.02,.49);phantom(t);e()
+ for(let k of [-1,1]){
+  sultana(533+k*308,573,.74,false,true)
+  join(548+k*413,479,22,238,9,wood,ink,6)
+ }
+ join(38,412,1024,78,30,grad(0,418,0,482,milk,tau),ink,6)
+ for(let i=0;i<17;i++)box(i*61+45,425,27,53,8,rose)
+ saucer(355,389,.81);saucer(735,389,.81)
+ b(528,386,.01,.78)
+ oc(71,-55,39,34,cream,ink,6);oc(72,-55,22,19,teal,ink,4)
+ shape('M-68 -92 Q-68 29 5 15 Q67 13 65 -92Z',milk,ink,5)
+ heart(1,-40,0,.43,red)
+ oc(-1,-92,67,17,wood,ink,6);e()
+ for(let i=0;i<3;i++)flower(433+86*i,730-i*12,.61,t)
+}
+function nibble(t){
+ const sec=mod(t,5.6)
+ bricks()
+ R(0,490,1100,270,grad(0,488,0,761,'#ffdf85','#fd9860'))
+ seed=262
+ for(let i=0;i<25;i++)O(1100*r(),500+r()*260,6+12*r(),4,'#c45a3861')
+ let n=at(sec,.23,1.03)-at(sec,1.27,1.84)
+ b(210+87*n,169+11*n,.012*sin(t*5),.718)
+ walker(t,false,pulse(sec,1.04,.22));e()
+ sultana(539-37*n,217,.995,sec>1.1)
+ join(-22,290,1144,49,9,grad(0,294,0,334,tau,wood),edge,5)
+ R(0,299,1100,8,lemon)
+ flower(881,184,.91,t);flower(988,211,.67,t)
+ const arrival=at(sec,1.15,2.67),g=sin(arrival*PI)
+ const open=at(sec,1.6,2.4)-at(sec,2.73,3.1)
+ b(312,596-10*open,-.03-.14*open,.846)
+ phantom(t,open)
+ e()
+ sultana(801,502,.99,sec>1.17,true)
+ if(arrival>0&&arrival<1){
+  const x=mix(729,499,arrival),y=mix(492,528,arrival)-112*g
+  b(x,y,g*.84,1-.44*at(sec,2.45,2.67))
+  O(0,0,31,34,shade)
+  D(-15,-24,17,shade);D(18,20,12,shade)
+  star(0,0,9,lemon)
+  e()
+  for(let j=1;j<=3;j++)D(x+j*31*g,y+11*j,6-j,shade)
+ }
+ if(sec>2.8){
+  let v=at(sec,2.8,5.6)
+  for(let j=0;j<3;j++)heart(540+62*j,547-(108+46*sin(j*3.5))*v,.21*j,sin(PI*v)*.48,rose,milk)
+ }
+ for(let i=0;i<3;i++)flower(770+121*i,685+14*sin(i*2),.96,t)
+}
+
+function openPost(t){
+ bricks()
+ lamp(154,67,t)
+ lamp(966,67,t+1)
+ b(551,371,-.02+.014*sin(t*2),1)
+ join(-380,-243,760,485,7,milk,wood,6)
+ join(-365,-230,730,458,4,milk,teal,3)
+ for(let j of [-1,1])daisy(310*j,-183,.77,t*.31)
+ word('Dear Shadow,',0,-140,63,plum,'Georgia','italic')
+ word('you’re invited to tea, too!',0,-53,51,ink)
+ word('I’ve moved the table into the',0,15,50,ink)
+ word('sunshine so you can come.',0,83,50,ink)
+ word('Love, Duck',117,178,59,rosewood,'Georgia','italic')
+ heart(-98,159,.13,.46,rose)
+ e()
+ b(169,713,-.14,.93);phantom(t);e()
+ b(946,758,.14,.68);c.scale(-1,1);duck(t);e()
+}
+
+const dims=[6,4,4], ids=list(96)
+const coords=p=>[p>>4,(p>>2)&3,p&3]
+const index=([x,y,z])=>x*16+y*4+z
+const inBox=p=>p.every((v,k)=>v>=0&&v<dims[k])
+function solid(key){
+ const space=new Set([65,69,37])
+ for(let x of [1,3])for(let y of [1,2])for(let z of [1,2]){
+  if((y===z)===(x===3?!!(key&2):!(key&1)))space.add(index([x,y,z]))
+ }
+ return ids.map(i=>!space.has(i))
+}
+const boxes=list(4).map(solid)
+function neighbours(i){
+ const p=coords(i),arr=[]
+ for(let k of list(3))for(let dir of [-1,1]){
+  const q=p.slice();q[k]+=dir
+  if(inBox(q))arr.push(index(q))
+ }
+ return arr
+}
+function explore(B){
+ const order=[65],paths={65:[65]}
+ for(let i of order)for(let j of neighbours(i))if(!B[j]&&!paths[j]){
+  paths[j]=[...paths[i],j];order.push(j)
+ }
+ return {path:paths[37]||paths[order[order.length-1]],inside:order,ok:!!paths[37]}
+}
+const walks=boxes.map(explore)
+const views=[[1,2],[0,2],[0,1]]
+const lines=views.map(([a,b],d)=>list(dims[a]*dims[b]).map(i=>{
+ const pos=[0,0,0];pos[a]=i%dims[a];pos[b]=dims[b]-1-floor(i/dims[a])
+ return list(dims[d]).map(j=>{pos[d]=j;return index(pos)})
+}))
+function measure(B,ray){
+ const states=ray.map(i=>B[i])
+ return [states.filter(Boolean).length,states.indexOf(true)+1,states.lastIndexOf(true)+1]
+}
+function report(B){return lines.flat().map(ray=>measure(B,ray).join('/'))}
+const ledgers=boxes.map(report)
+const agreements=ledgers.map(a=>a.filter((v,j)=>v===ledgers[0][j]).length)
+const scan=(key,d,i)=>measure(boxes[key],lines[d][i])
+const letterBox={key:0,view:0,yaw:.47,pitch:.56,progress:0,axis:0,ray:9,trial:false}
+
+
+const sub=(p,q)=>p.map((v,i)=>v-q[i])
+const plus=(p,q)=>p.map((v,i)=>v+q[i])
+const scalar=(p,q)=>p.reduce((sum,v,i)=>sum+v*q[i],0)
+const times=(p,k)=>p.map(v=>v*k)
+const pos=i=>coords(i).map(x=>x+.5)
+function chest(t,state){
+ const {key,yaw,pitch,view,progress}=state
+ const lower=view===1,hi=view===2,top=lower?2:hi?3:4
+ const B=boxes[key],W=walks[key],calm=agreements[key]===64
+ const eye=[sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)]
+ const right=[cos(yaw),sin(yaw),0]
+ const down=[sin(yaw)*sin(pitch),-cos(yaw)*sin(pitch),-cos(pitch)]
+ const ctr=[3,2,top/2],spans=v=>[6,4,top].reduce((s,x,i)=>s+x*abs(v[i]),0)
+ const size=min(143,981/spans(right),580/spans(down))
+ function screen(p){
+  const q=sub(p,ctr)
+  return [549+size*scalar(q,right),380+size*scalar(q,down)]
+ }
+ function face(p,j,k,sign=1){
+  const [x,y]=screen(p)
+  c.save()
+  c.transform(size*right[j]*sign,size*down[j]*sign,size*right[k],size*down[k],x,y)
+ }
+ const floorZ=screen([eye[0]>0?6:0,eye[1]>0?4:0,0])[1]
+ O(556,floorZ-13,464,53,'#100f263f')
+ O(556,floorZ-11,379,33,'#0a102448')
+ const levels=[['#16475a','#0e344a','#092336'],['#218887','#105e71','#0e495d'],['#52cdb8','#2cae9e','#1a8488']]
+ const keys=[['#ad4626','#862f32','#67253a'],['#ea673a','#b24329','#8b3030'],['#ffca5c','#ed8231','#d64b2a']]
+ const mail=progress>0
+ const idx=progress*(W.path.length-1)
+ const n=floor(idx)
+ const order=ids.filter(i=>B[i]&&coords(i)[2]<top).map(i=>[i,pos(i)])
+ order.sort((a,b)=>scalar(sub(a[1],b[1]),eye))
+ function front(p,a,z,turn){
+  face(p,a,z,turn)
+  c.scale(1,1);c.lineWidth=.02
+ }
+ for(let [i,p] of order){
+  const [x,y,z]=p.map(floor)
+  const gate=(x===1||x===3)&&(y===1||y===2)&&(z===1||z===2)
+  for(let d=0;d<3;d++){
+   if(abs(eye[d])<.0001)continue
+   const sgn=Math.sign(eye[d]),width=.5
+   const a=p.slice();a[d]+=width*sgn
+   const [j,k]=views[d]
+   let neighbor=[x,y,z];neighbor[d]+=sgn
+   let outside=!inBox(neighbor)
+   if(!outside&&neighbor[2]<top&&B[index(neighbor)])continue
+   front(a,j,k,1)
+   let stone=gate?keys:levels
+   const bright=stone[d][0],middle=stone[d][1],darkest=stone[d][2]
+   R(-.504,-.504,1.008,1.008,ink)
+   join(-.485,-.485,.97,.97,.045,grad(-.5,.46,.52,-.5,bright,middle,darkest),ink,.012)
+   L('#fff3bb7a',.018,-.45,-.35,-.45,.422,.42,.422)
+   L('#042b4068',.025,-.40,-.43,.416,-.43,.416,.397)
+   if(outside){
+    if(d!==2&&z===0)R(-.49,-.29,.98,.115,brass)
+    if(d===1&&sgn===-1){
+     if(x===4&&z===2){
+      c.scale(1,-1)
+      dot(0,0,.393,ink,honey,.048)
+      word('37',0,.153,.48,lemon,'Georgia','bold')
+     }else if(z===2&&x%2===1){
+      c.scale(.011,-.011);daisy(0,0,.92,.01)
+     }else if(x===4&&z===0){
+      c.scale(1,-1);heart(0,-.021,.04,.005,pink)
+     }else if(z===3)R(-.48,.02,.96,.08,brass)
+     else if(z===1&&x===1)star(0,0,.226,gold,.02)
+     else D(0,0,.081,brass)
+    }else if(d===2){
+     if(y===0||y===3||x===0||x===5)star(0,0,.224,lemon,.1)
+     else{ring(0,0,.3,'#ffeb9aaa',.035);D(0,0,.087,lemon)}
+    }else if((z+x+y)%2)star(0,0,.217,tau,.3)
+   }
+   if(d===2&&lower&&z===1&&[1,3].includes(x)&&y===0){
+    dot(0,0,.31,ink,honey,.042);c.scale(1,-1)
+    word(x===1?'L':'R',0,.153,.44,milk,'Georgia','bold')
+   }
+   if(gate){
+    for(let f of [-.31,.31])for(let h of [-.31,.31])D(f,h,.037,honey)
+    star(0,0,.217,milk)
+   }
+   e()
+  }
+ }
+ function tag(i,label,lit){
+  const p=pos(i);p[2]=top+.072
+  const [x,y]=screen(p)
+  const tint=lit?milk:ice
+  dot(x,y,27,tint,ink,4)
+  word(label,x,y+10,27,ink,'Arial','bold')
+ }
+ if(lower){
+  let a=[65,69,53,37].map(i=>{let p=pos(i);p[2]=top+.03;return screen(p)})
+  const pts=W.path.map((v,i)=>a[i])
+  L('#042130',14,...pts.flat())
+  L(calm?gold:pink,6,...pts.flat())
+  for(let i of ids)if(!B[i]&&coords(i)[2]===1)tag(i,''+i,W.inside.includes(i))
+  if(mail){
+   let dx=pts[n],dy=pts[min(pts.length-1,n+1)]
+   const x=mix(dx[0],dy[0],idx-n),y=mix(dx[1],dy[1],idx-n)
+   dot(x,y,34,lemon,edge,4);envelope(x,y,0,.244)
+  }
+ }else if(!hi){
+  const [px,py]=screen([4.5,-.04,1.5])
+  if(eye[1]<-.17){
+   face([4.5,-.02,1.5],0,2)
+   c.beginPath();c.rect(-.50,-.50,1,1);stroke(honey,.071)
+   e()
+   if(!mail)envelope(px,py+8*sin(3*t),-.089,.39)
+  }
+ }else{
+  for(let i of ids)if(!B[i]&&coords(i)[2]===2)tag(i,''+i,false)
+ }
+}
+function mailbox(t,u=letterBox){
+ seed=5342
+ R(-1,-1,1102,762,grad(0,0,1100,720,'#123750','#132441','#361e43'))
+ for(let i=0;i<166;i++){
+  const x=r()*1100,y=r()*760
+  if(i%5===0)anise(x,y,3+6*r(),i%2?sage:honey);else D(x,y,r()*2.7,'#ffebb180')
+ }
+ join(17,17,1066,726,24,'#11213616','#b47a46',3)
+ if(u.view===3)lamps(u)
+ else{
+  chest(t,u)
+  word(['THE LETTER BOX','LOWER FLOOR   ·   Z = 1','UPPER FLOOR   ·   Z = 2'][u.view],550,64,28,milk,'Arial','bold')
+  const a=agreements[u.key]
+  word(a+' / 64 lines unchanged',550,721,30,a===64?ice:honey,'Georgia','italic')
+ }
+}
+
+const along=['Left','Front','Below']
+function lamps(u){
+ const {key,axis:d,ray:j}=u
+ const [a,b0]=views[d],w=dims[a],h=dims[b0],grid=lines[d],step=87
+ const fillList=grid[j].map(i=>boxes[key][i]),turned=grid[j].map(i=>boxes[0][i])
+ const changed=grid.map((v,k)=>scan(key,d,k).join()!=scan(0,d,k).join())
+ word('THE THREE LAMPS',550,73,38,cream,'Georgia','bold')
+ word(along[d]+'    /    '+(grid.length-changed.filter(Boolean).length)+' of '+grid.length+' lines match',550,123,32,ice,'Arial')
+ for(let r=0;r<h;r++)for(let z=0;z<w;z++){
+  let x=308+step*(z-(w-1)/2),y=352+step*(r-(h-1)/2),v=r*w+z
+  join(x-39,y-39,78,78,13,changed[v]?rosewood:apron,v===j?lemon:'#6ad6c4',v===j?7:2)
+  word(scan(key,d,v)[0]+'',x,y+16,47,v===j?lemon:milk,'Arial','bold')
+ }
+ const m=scan(key,d,j)
+ word('Count',677,204,32,ice,'Arial','bold')
+ word(m[0]+' blocks',817,261,55,cream)
+ word('First',679,345,32,ice,'Arial','bold')
+ word('Last',923,345,32,ice,'Arial','bold')
+ word(m[1]+'',678,423,67,gold)
+ word(m[2]+'',922,423,67,gold)
+ word('from 1 to '+grid[j].length,809,496,32,cream,'Georgia','italic')
+ for(let k=0;k<2;k++){
+  const old=k===0,y=573+84*k
+  word(old?'Before':'Now',245,y+14,34,milk,'Arial','bold','right')
+  for(let i=0;i<grid[j].length;i++){
+   let x=632+(i-(grid[j].length-1)/2)*104,on=(old?turned:fillList)[i]
+   join(x-43,y-34,86,68,11,on?on!==(old?fillList:turned)[i]?rosewood:teal:dusk,on?gold:blueInk,3)
+   word(''+(i+1),x,y+12,36,on?gold:sage,'Arial','bold')
+  }
+ }
+}
+
+
+const pages=[
+ ['Three whole daisies','Snail brings Duck her bonnet. A letter flutters up to meet him.',
+  'Duck’s bonnet blew off. Snail caught it. Duck says he’s been hurrying this way all morning.',
+  'Dear Snail, how far have you come now?',
+  ['Snail','Three whole daisies, Little Pip! And I’ve been going as fast as my tummy can slide!']],
+ ['A flourish','Snail’s shadow signs for an envelope addressed to Shadow, 37.',
+  ['Postman','I caught him halfway round the third daisy. His shadow signed for the letter with a flourish of one feeler.'],
+  'Dear Shadow, where does the letter go till you’re ready to read it?',
+  ['Shadow','I tuck it in the little room inside the letter box at Number 37. There it waits, snug in the dark, till I come creeping back.']],
+ ['Room 37','A turquoise box, six blocks wide, four high and four deep.'],
+ ['Two invitations','Shadow and Duck peek up over the edge of the page.',
+  'Dear Shadow, you’re invited to tea, too!',
+  'I’ve moved the table into the sunshine so you can come.',
+  'Love, Duck'],
+ ['Count the places','Snail and Duck sit in the sunshine with two buns. Shadow sits below with two bun shadows.',
+  'Dear Duck, how many places shall we lay at your table and what shall we put on them?',
+  ['Duck','Three, Little Pip! A bun for me, a bun for Snail, and two bun shadows for Shadow!']],
+ ['The shadow of a nibble','Snail bites a bun. A dark crumb comes off the bun’s shadow and falls into Shadow’s open mouth.',
+  'Dear Shadow, how do you eat a bun shadow?',
+  ['Shadow','I open wide when Snail takes a nibble. Pip! The shadow of that nibble drops right in.']]
+]
+const actions=['Follow the post →','Visit Number 37 →','Read Duck’s letter →','Set the table →','Take a nibble →','Start again ↻']
+const click=(k,fn)=>el(k).addEventListener('click',fn)
+const set=(k,txt)=>el(k).textContent=txt
+const make=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a}
+const press=(k,value)=>el(k).setAttribute('aria-pressed',String(value))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let motion=!reduced.matches,page=0,time=0,last=performance.now(),turnTime=null,frameId=0,drag=null
+const stills=[.37,1.83,0,1.3,1.17,1.97],st=letterBox
+function status(){
+ let path=walks[st.key],matched=agreements[st.key]===64
+ const ok=path.ok&&matched
+ let line=matched?'64 of 64 lines match.':'60 of 64 lines match.'
+ let result=st.key?'Post to try this arrangement.':'Try the slot. Then turn a key.'
+ if(st.trial){
+  if(st.progress<1)result='On the way…'
+  else if(!path.ok)result='The letter stops at 69. The next space towards 37 is blocked.'
+  else if(!matched)result='Room 37! Four lines have changed. Can you put their counts right?'
+  else {line='Delivered! All 64 lines match.';result='65 → 69 → 53 → 37. Shadow can read Duck’s letter now.'}
+ }
+ set('headline',line);set('result',result)
+ set('post',st.trial?'Post again':'Post')
+ el('post').disabled=turnTime!==null
+ const lampMode=st.view===3
+ el('spin').hidden=lampMode;el('reader').hidden=!lampMode
+ el('onward').textContent=ok&&st.progress===1?'Open the letter →':actions[2]
+ press('left',!!(st.key&1));press('right',!!(st.key&2))
+ list(4).forEach(i=>press('v'+i,i===st.view))
+ stage.classList.toggle('drag',!lampMode)
+ const side=along[st.axis],rays=lines[st.axis],row=scan(st.key,st.axis,st.ray)
+ const series=rays[st.ray]
+ const info=side+' line '+(st.ray+1)+'. '+row[0]+' blocks, first at '+row[1]+', last at '+row[2]+'.'
+ set('which',(st.ray+1)+' / '+rays.length)
+ set('data',info+' '+(scan(0,st.axis,st.ray).join()===row.join()?'Same reading.':'Changed reading.'))
+ const desc=lampMode?info+' Before '+series.map(i=>boxes[0][i]?'solid':'empty').join(', ')+'. Now '+series.map(i=>boxes[st.key][i]?'solid':'empty').join(', ')+'.':st.view===0?pages[2][1]:('Empty spaces on this floor are '+ids.filter(i=>!boxes[st.key][i]&&coords(i)[2]===st.view).join(', ')+'. The slot is 65.')
+ stage.setAttribute('aria-label',desc)
+ set('guide',[
+  'Drag to turn the box. Lower and Upper lift off the roof. L and R move the left and right panels.',
+  'Look down on the lower floor. The slot is 65. Gold blocks move with the keys. Drag to turn.',
+  'The upper floor has the other half of each panel. The same keys change both floors.',
+  'Tap a square or use the arrows. Only the left lamp can see a change in these counts.'
+ ][st.view])
+}
+function paint(){
+ cancelAnimationFrame(frameId)
+ draw(page,time)
+ if(motion&&(page!==2||st.view===0||turnTime!==null))frameId=requestAnimationFrame(tick)
+}
+function tick(now){
+ if(now-last<39){frameId=requestAnimationFrame(tick);return}
+ time+=min((now-last)/1000,.085);last=now
+ if(turnTime!==null){
+  st.progress=at(time-turnTime,0,.68*walks[st.key].path.length)
+  if(st.progress===1){turnTime=null;status()}
+ }
+ paint()
+}
+function stop(){
+ if(turnTime!==null){st.progress=1;turnTime=null;status()}
+}
+function view(i){
+ st.view=i
+ if(i!==3){st.yaw=.47;st.pitch=i===0?.56:.85}
+ status();paint()
+}
+function resetTrial(){
+ turnTime=null
+ st.trial=false;st.progress=0
+}
+function change(k){
+ resetTrial();st.key^=k
+ if(st.view===0)view(1)
+ else{status();paint()}
+}
+function show(i,scroll=true){
+ stop();page=i
+ const p=pages[i],box=page===2,body=el('text')
+ time=motion?0:stills[i];last=performance.now()
+ el('station').hidden=!box;body.hidden=box
+ stage.setAttribute('aria-label',p[1])
+ stage.tabIndex=box?0:-1
+ stage.classList.remove('drag')
+ if(box)status()
+ else{
+  let label=make('div','0'+(page+1)+'  /  06');label.className='eyebrow'
+  body.replaceChildren(label,make('h2',p[0]))
+  for(let entry of p.slice(2)){
+   if(Array.isArray(entry))body.append(make('h3',entry[0]),make('p',entry[1]))
+   else body.append(make('p',entry))
+  }
+  set('onward',actions[i])
+ }
+ for(let [j,btn] of Array.from(el('pages').children).entries()){
+  if(i===j)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')
+ }
+ el('prev').disabled=page===0
+ el('next').disabled=page===5
+ el('playbox').disabled=box
+ if(scroll&&el('book').getBoundingClientRect().top<0)el('book').scrollIntoView({block:'start'})
+ paint()
+}
+for(let [i,p] of pages.entries()){
+ let a=make('button','');a.setAttribute('aria-label','Page '+(i+1)+', '+p[0]);a.onclick=()=>show(i)
+ el('pages').append(a)
+}
+for(let i of list(4))click('v'+i,()=>view(i))
+click('next',()=>show(page+1))
+click('prev',()=>show(page-1))
+click('onward',()=>show((page+1)%6))
+click('playbox',()=>show(2))
+function motionLabel(){press('motion',motion);set('motion',motion?'Pause':'Animate')}
+click('motion',()=>{
+ motion=!motion
+ if(!motion)stop()
+ motionLabel();last=performance.now();paint()
+})
+click('left',()=>change(1))
+click('right',()=>change(2))
+click('reset',()=>{
+ resetTrial();st.key=0;st.axis=0;st.ray=9;el('lamp').selectedIndex=0;view(0)
+})
+click('post',()=>{
+ st.view=1;st.pitch=1.08;st.yaw=.21;st.trial=true
+ st.progress=motion?0:1;turnTime=motion?time:null
+ status();paint()
+})
+function shift(d){st.ray=mod(st.ray+d,lines[st.axis].length);status();paint()}
+el('lamp').onchange=()=>{st.axis=el('lamp').selectedIndex;st.ray=[9,15,15][st.axis];status();paint()}
+click('rayPrev',()=>shift(-1));click('rayNext',()=>shift(1))
+function spin(a,h=0){st.yaw+=a;st.pitch=max(.015,min(1.566,st.pitch+h));paint()}
+click('back',()=>spin(-PI/4))
+click('forth',()=>spin(PI/4))
+click('above',()=>{st.yaw=0;st.pitch=1.566;paint()})
+click('straight',()=>{st.yaw=0;st.pitch=.015;paint()})
+stage.addEventListener('keydown',event=>{
+ if(page!==2||!event.key.startsWith('Arrow'))return
+ event.preventDefault()
+ const i=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].indexOf(event.key)
+ if(st.view===3)shift([1,-1,-dims[views[st.axis][0]],dims[views[st.axis][0]]][i])
+ else spin([.19,-.19,0,0][i],[0,0,.1,-.1][i])
+})
+stage.addEventListener('pointerdown',ev=>{
+ if(page!==2)return
+ if(st.view===3){
+  const r=stage.getBoundingClientRect(),w=dims[views[st.axis][0]]
+  let i=floor(((ev.clientX-r.left)*1100/r.width-308)/87+w/2)
+  let j=floor(((ev.clientY-r.top)*760/r.height-352)/87+2)
+  if(i>=0&&i<w&&j>=0&&j<4){st.ray=j*w+i;status();paint()}
+  return
+ }
+ drag=[ev.pointerId,ev.clientX,ev.clientY];stage.setPointerCapture(ev.pointerId)
+})
+stage.addEventListener('pointermove',ev=>{
+ if(!drag||ev.pointerId!==drag[0]||page!==2)return
+ const k=4/stage.getBoundingClientRect().width
+ spin((ev.clientX-drag[1])*k,(drag[2]-ev.clientY)*k*.65)
+ drag[1]=ev.clientX;drag[2]=ev.clientY
+})
+stage.addEventListener('lostpointercapture',()=>{drag=null})
+motionLabel();show(0,false)
+
+})()
+</script>
+</body>
+</html>

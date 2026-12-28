@@ -2703,7 +2703,7 @@ Borrow [four crumbs](ledger/the-fourth-crumb.md). Invent [an address](ledger/an-
 
 [![Eight owls hold up their guesses. Every sign turns over for the other keeper’s guess.](press/seven-copies-of-ourselves.gif)](ledger/seven-copies-of-ourselves.md)
 
-[Take the evening window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/seven-copies-of-ourselves.html) · [Read the letters](ledger/seven-copies-of-ourselves.md) · [The Price of Yesterday](ledger/the-price-of-yesterday.md) · [The Penny on the Boat](ledger/the-penny-on-the-boat.md)
+[Take the evening window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/seven-copies-of-ourselves.html) · [Read the letters](ledger/seven-copies-of-ourselves.md) · [The Price of Yesterday](ledger/the-price-of-yesterday.md) · [The Penny on the Boat](ledger/the-penny-on-the-boat.md) · [Three Tugs](ledger/three-tugs.md)
 
 ## 249 · Wherever Pip Is Going
 

@@ -285,7 +285,7 @@ I’ve lost the use of getting the same answer twice for knowing whom to lay a p
 
 Little pip
 
-[The Price of Yesterday](the-price-of-yesterday.md) · [The Penny on the Boat](the-penny-on-the-boat.md) · [The book](../README.md)
+[The Price of Yesterday](the-price-of-yesterday.md) · [The Penny on the Boat](the-penny-on-the-boat.md) · [Three Tugs](three-tugs.md) · [The book](../README.md)
 
 ---
 

@@ -2794,7 +2794,7 @@ Four letters in. Four Suns. Reed’s brought a cup of tea that can put an end to
 
 [![Two mice under two little windows. Both have empty boxes.](press/what-did-i-ask-for.jpg)](ledger/what-did-i-ask-for.md)
 
-[Look over my shoulder](ledger/what-did-i-ask-for.md) · [Cut out a clock](press/what-did-i-ask-for.pdf) · [One Look Back](ledger/one-look-back.md)
+[Look over my shoulder](ledger/what-did-i-ask-for.md) · [Play at the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/what-did-i-ask-for.html) · [Cut out a clock](press/what-did-i-ask-for.pdf) · [One Look Back](ledger/one-look-back.md)
 
 ## A blank line
 

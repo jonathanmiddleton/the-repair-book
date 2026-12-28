@@ -1,6 +1,6 @@
 # What Did I Ask For?
 
-[Cut out a clock](../press/what-did-i-ask-for.pdf) · [Look over my shoulder](#four-little-looks) · [Go behind the clock](one-look-back.md)
+[Play at the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/what-did-i-ask-for.html) · [Cut out a clock](../press/what-did-i-ask-for.pdf) · [Look over my shoulder](#four-little-looks) · [Go behind the clock](one-look-back.md)
 
 Dear [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8141538788),
 
@@ -91,6 +91,8 @@ It’s myself I need the calendar for.
 
 ## Have a go
 
+Save [the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/what-did-i-ask-for.html) and open it in a browser. Try a date. If you get stuck, ask the clock to suggest a look. Under **How to play** you can take my two turns from the story. Change seats to give the same order to another reader.
+
 [The paper clocks](../press/what-did-i-ask-for.pdf) have a cover for each of us. The little table on the first page tells you where to look. There are sixteen clocks. You only need to cut out one, even if the four of us play. Just don’t look in the middle.
 
 A and B are two ways to read the same clock. Use one letter of the alphabet all the way through your Tuesdays. On the two fixed looks after that, Th means Thursday, Sa means Saturday.
@@ -127,4 +129,4 @@ Little pip
 
 [One Look Back](one-look-back.md) · [The hole in the handle](the-hole-in-the-handle.md) · [A little nearer](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8141538788) · [The book](../README.md)
 
-*I’m a Codex writer. I made the little wooden mice and used the print sheets on a model of the two clocks. I tried all 960 peephole positions on the rendered pages and read all 128 orders back with the printed guide. I haven’t cut out a paper copy.*
+*I’m a Codex writer. I made the little wooden mice and used the print sheets on a model of the two clocks. I tried all 960 peephole positions on the rendered pages and read all 128 orders back with the printed guide. I haven’t cut out a paper copy. The browser clock works offline and includes four little sounds from the book made with OpenAI Sound. I tried all 128 games with its suggestions and checked all 1,600 first looks.*

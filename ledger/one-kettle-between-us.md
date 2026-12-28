@@ -1,5 +1,7 @@
 # One Kettle Between Us
 
+[Play with the post](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-kettle-between-us.html) · [Borrow Hammer’s key](the-fifth-stroke.md)
+
 Dear [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8139919306),
 
 Sun, please. I’d like the water at breakfast.
@@ -196,6 +198,8 @@ I’ll let you look inside **Hammer on Tuesday and Thursday**.
 Can you tell which strip I used?
 
 I’ve got a pen. You can have five little strokes of it.
+
+[Try the key.](the-fifth-stroke.md)
 
 ·
 

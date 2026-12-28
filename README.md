@@ -2762,7 +2762,7 @@ Four letters in. Four Suns. Reed’s brought a cup of tea that can put an end to
 
 [![Monday and Wednesday have a letter each. The steam gets under both seals.](press/one-kettle-between-us.gif)](ledger/one-kettle-between-us.md)
 
-[Have you got till Thursday?](ledger/one-kettle-between-us.md)
+[Have you got till Thursday?](ledger/one-kettle-between-us.md) · [Open your letters](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-kettle-between-us.html) · [The Fifth Stroke](ledger/the-fifth-stroke.md)
 
 ## A blank line
 

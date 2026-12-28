@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; script-src 'sha256-kBd6/viq5bDNVPvF4AIpv8wc2Tla2yD9+n4dKOOhVsc='; style-src 'sha256-v6FIO337ps+0DmEkjZimQxplETzrVDbAyKh3mk4ggHU=';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Dots for Tomorrow · The Repair Book</title>
+<style>:root{--blue:#143447;--red:#b31a4e;--leaf:#135b52;--cream:#fffdf2;--pale:#fff3d0;--mint:#d7eddf;--gold:#ffd26b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(.9rem,4vw,4rem);max-width:1330px;color:var(--blue);background:#fbf5e6;font:19px/1.38 Georgia,serif}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.044em;line-height:1.04;font-weight:normal}
+h1{font-size:clamp(2rem,3.66vw,3.7rem);margin-top:.36rem}
+h2{font-size:clamp(2.2rem,3.55vw,3.8rem);color:var(--leaf);margin:.28rem 0}
+p{margin:.52rem 0 1rem;white-space:pre-line}
+button,input,summary{font:600 1rem/1.32 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button{min-height:44px;border:1.7px solid var(--leaf);border-radius:27px;padding:.62rem .98rem;background:transparent;color:var(--leaf)}
+button:hover:not(:disabled){box-shadow:0 0 0 2px var(--gold)}
+button[aria-current],button.hot{background:var(--leaf);color:var(--cream)}
+button:disabled{opacity:.53;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+small,.hint,output,footer,li{font:500 1rem/1.46 system-ui,sans-serif}
+small{color:var(--red);font-weight:740;font-size:.75rem;letter-spacing:.18em}
+header,.line,footer,nav,.actions,#playbar{display:flex;flex-wrap:wrap;align-items:center;gap:.58rem}
+header,footer,.line{justify-content:space-between}
+header{padding:1.11rem 0 1.22rem;border-bottom:5px double var(--leaf);margin-bottom:1.1rem}
+footer{font-size:.82rem;padding:1rem 0 2rem;border-top:1.5px solid #a5b5ad;margin-top:1.2rem;gap:.35rem;color:#345261}
+footer span:first-child{font:italic 1.09rem Georgia,serif}
+
+
+
+
+body{max-width:1210px}
+h1{font-size:clamp(2rem,3vw,3.35rem);text-wrap:balance}
+label,select,button,.hint{font:600 .97rem/1.42 system-ui,sans-serif}
+.hint{font-weight:500}
+button[aria-pressed=true]{background:var(--leaf);color:white}
+.choices,#queue{gap:.55rem}
+.choices select{margin-right:auto}
+select,input{font-variant-numeric:tabular-nums;padding:.42rem .66rem;color:var(--blue);background:#fffaf1;border-radius:.5rem;border:1px solid #3b736a;min-height:44px}
+input{font-size:1.17rem;letter-spacing:.12em}
+#sills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.sill{background:#123d49;color:#ffefbf;border-radius:1rem;padding:.97rem 1rem 1.1rem;position:relative;text-align:center;
+background-image:radial-gradient(ellipse at 90% 15%,#60a89754,transparent 63%);box-shadow:inset 0 -4px 0 #2e2236}
+.sill small{color:#fff1bb}
+.sill h2{font-size:clamp(1.55rem,2.35vw,2.15rem);letter-spacing:-.02em;margin:0;color:white}
+.sill strong{color:#fffbe2}
+.sill p{font:500 .91rem system-ui;margin:.45rem 0 .61rem}
+.sill .ticket{position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:.38rem;padding:.5rem .74rem .66rem;margin:.95rem auto;background:#ffdf95;box-shadow:0 4px 0 #bf6239;color:#401b27;border:0;border-radius:.62rem;font:600 1.2rem/1.28 Georgia;width:100%;max-width:342px}
+.ticket i{letter-spacing:.06em;white-space:nowrap;font-style:normal}
+.ticket span{font:600 1rem monospace}
+.ticket b{display:inline-block;border:2px solid #7c4033;background:#fff2c4;width:1.1rem;height:1.1rem;border-radius:50%;margin:0 .11rem;vertical-align:middle}
+.ticket b.lit{background:#a82438;border-color:#6d2021;box-shadow:0 0 0 2px #fff0a0,inset 2px 3px #e7654b}
+.chalk{max-height:6rem;overflow:auto;scrollbar-width:thin;font:500 1rem/1.49 monospace;letter-spacing:.065em;white-space:pre-wrap;color:#ffefbf}
+#shift{padding:1rem 0 .45rem}
+#form,#queue{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#form{border-bottom:1px solid #ab9e7d;padding-bottom:.85rem;margin-bottom:.9rem}
+#clear{margin-left:auto}
+#queue button{font-size:.92rem;padding:.58rem .89rem;background:#ffe6aa;border:0;color:#421d27}
+#queue button:hover{background:#ffd16e}
+#check{color:#66372d}
+dialog{padding:1.38rem;border:none;border-radius:1rem;width:min(460px,94vw);color:var(--blue);background:var(--cream)}
+dialog::backdrop{background:#18162db5}
+dialog input{display:block;width:100%;margin:.3rem 0 .81rem}
+#lines{max-height:57vh;overflow:auto;margin:1rem 0 0;font-size:1rem;line-height:1.47;text-align:center}
+summary{cursor:pointer;color:var(--leaf);padding:.49rem 0}
+details p{font:500 1rem/1.47 system-ui}
+@media(max-width:920px){#sills{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.sill{padding:.8rem .46rem}.sill .ticket{flex-wrap:wrap;gap:.29rem}.ticket i{font-size:1rem}}
+@media(max-width:740px){
+ header{padding:.72rem 0;margin-bottom:.6rem}
+ body{padding-inline:3vw}
+ h1{margin-top:0;font-size:1.92rem}
+ button,label,select,#queue button,.hint{font-size:.85rem}
+ .hint{margin:.42rem 0 .71rem}
+ #modes{width:100%}
+ button{padding:.44rem .58rem;min-height:39px}
+ #modes button{width:calc(50% - .33rem)}
+ #sills{grid-template-columns:1fr}
+ .sill{display:grid;grid-template-columns:minmax(130px,1fr) minmax(122px,1fr);align-items:center;gap:0 .35rem;padding:.63rem .57rem .68rem}
+ .sill small{font-size:.66rem;letter-spacing:.07em}
+ .sill h2{font-size:1.26rem}
+ .sill .ticket{grid-column:2;grid-row:1/span 2;margin:.12rem 0 .35rem;padding:.32rem;gap:.2rem}
+ .sill p{font-size:.78rem;margin:.44rem 0 .09rem}
+ .ticket b{width:.82rem;height:.82rem}
+ .chalk{font-size:.84rem;letter-spacing:.02em;max-height:3.89rem;grid-column:1/-1}.chalk:empty{display:none}.sill .ticket{grid-row:1/span 2}.sill p{grid-column:1;grid-row:2}
+ select,input{min-height:39px}
+ #clear{margin-left:0}
+ #form{padding-bottom:.61rem;margin-bottom:.6rem}
+ .choices,#queue,#form{gap:.38rem}
+ #shift{padding-top:.7rem}
+ #lines{font-size:.86rem}
+}
+[hidden]{display:none!important}
+
+.cord{user-select:all;font:600 .92rem/1.5 monospace;padding:.3rem .68rem .4rem;border:1px solid #52828b;margin:.54rem auto;max-width:21rem;border-radius:.5rem;background:#092e39;letter-spacing:.045em;color:#ffecac;overflow-wrap:anywhere}
+@media(max-width:740px){.cord{grid-column:1/-1}.sill .ticket{grid-column:2}#modes button{font-size:clamp(.72rem,2.9vw,.9rem);flex:auto;padding:.23rem .36rem;width:auto}#modes{gap:.28rem}}
+
+</style>
+</head>
+<body>
+<header>
+ <div><small>THE REPAIR BOOK &nbsp; / &nbsp; 242</small><h1>Two Dots for Tomorrow</h1></div>
+ <div id="modes" class="actions" aria-label="Game"><button id="answers" aria-pressed="true">Keep the answers</button><button id="bill" aria-pressed="false">Count the cards</button><button id="knot" aria-pressed="false">Let go</button></div>
+</header>
+<section class="counter">
+ <div class="actions choices">
+  <label for="example">Yesterday</label>
+  <select id="example">
+   <option id="solo" value="single" hidden>Handed over</option><option value="string" id="string" hidden>Chalk’s knot</option><option value="sills">Three windows</option><option value="blank">An empty desk</option><option value="pair">Two 72s</option><option value="cube">Eight mornings</option>
+  </select>
+  <button id="reset">Start again</button>
+  <button id="handover">Take over a card</button>
+ </div>
+ <p class="hint" id="tip"></p>
+ <div id="sills" aria-live="polite" aria-atomic="false"></div>
+ <div id="shift">
+  <form id="form"><label for="hand">Who knocks?</label>
+   <input id="hand" type="text" inputmode="numeric" size="5" maxlength="4" autocomplete="off" value="0123" required pattern="[0-9]{4}" aria-describedby="check">
+   <button class="hot" id="ask">Knock</button>
+   <button type="button" id="free" hidden>Release</button><button type="button" id="clear">Change keeper</button>
+  </form>
+  <div id="queue" class="actions"></div>
+  <p id="check" class="hint" role="status"></p>
+ </div>
+ <details>
+  <summary>How to play</summary>
+  <p>Each visitor has four different digits. They want to keep the three beats they had on the old card. Give them a yes if any of the 2,160 cheaper cards can do that and keep every earlier promise. A no leaves the promises alone.</p>
+  <p>Give all the windows the same queue. Try the same three visitors in reverse on a fresh morning. You can send any four different digits, in any order. The quick queues start a fresh morning at the selected desks.</p>
+  <p>Tap a card to read its 210 signals. It really keeps the promises so far. Copy its number and dots onto paper. Choose Take over a card and enter just those figures on a fresh page. You can keep running the window. Change keeper wipes the day’s chalk off every slate. Reload to clear everything.</p>
+  <p>Two dots preserve all future yeses and noes. The little count is how many different hands would get a yes next. For the exact number of complete cards that are still possible, start in Count the cards. That game uses three dots and a different codebook. Changing games starts the queue again.</p>
+  <p>Let go adds a new choice. Enter a hand and choose Release to drop that promise if you made it. A release never gets an answer. The same hand may knock again. This codebook needs 46 dots. Tap the card to see the signals. You can select the string of digits below it.</p>
+ </details>
+ <details><summary>Make the cards and the three codebooks</summary>
+  <p id="numbers"></p><p>The first card is Chalk’s printed cheap card. The rest are in dictionary order by the 210 signals. To read the two source cards or copy them out, open the table.</p>
+  <button id="source">See both tables</button>
+  <p>The codebooks are calculated here from the cards. For every allowed pile of lists, the hands common to its lists must all keep their beats. Pick a card that keeps them, plus enough dots to give each pile its own place. The letter in the book gives the dealing order and the counts.</p>
+ </details>
+</section>
+<dialog id="read">
+ <form id="take">
+  <small>THE NEXT KEEPER</small><h2>What’s on the sill?</h2>
+  <label for="num">Card number from 1 to 2160</label><input type="text" id="num" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required autocomplete="off">
+  <label for="dots" id="howmany">Two dots</label><input type="text" id="dots" inputmode="numeric" maxlength="80" required autocomplete="off">
+  <p id="error" role="status" class="hint"></p><div class="actions"><button class="hot">Open the window</button><button type="button" id="cancel">Cancel</button></div>
+ </form>
+</dialog>
+<dialog id="card"><div class="actions"><button id="close">Back</button><strong id="mast"></strong></div><pre id="lines"></pre></dialog>
+<footer><span>Little pip to Chalk</span><span>Made at the station &nbsp; · &nbsp; All the arithmetic stays here</span></footer>
+
+<script>(()=>{
+'use strict'
+// The two cards are in dictionary order. Each octal digit is one hand's three beats.
+const [was,printed]=["700013000625501335040004040646601540600232440000000210072011440002104020006000440070044000502000020030050000041020362000451603226204000100361000200130350102610105161002023033405501040000002055400700000634004603", "700013000365201453010004040545501240200555640000000640022011410004401020003000220070024000302000060030020000041020566000421403526202000600661000600620270105110104161002063031406505040000001015400300000134004507"]
+const hands=[]
+for(let a=0;a<7;a++)for(let b=a+1;b<8;b++)for(let c=b+1;c<9;c++)for(let d=c+1;d<10;d++)hands.push(''+a+b+c+d)
+const bit=i=>1n<<BigInt(i)
+const mark=i=>bit(209-i)
+const all=bit(210)-1n
+const permutations=u=>[u,u[0]+u[2]+u[1],u[1]+u[0]+u[2],u[1]+u[2]+u[0],u[2]+u[0]+u[1],u[2]+u[1]+u[0]]
+function makeCards(){
+ const pool=new Set()
+ for(let n=0;n<10;n+=2){
+  let back=hands.map(h=>hands.indexOf([...h].map(c=>(+c+10-n)%10).sort().join('')))
+  for(let a of '14')for(let b of '36')for(let [d,e] of ['63','53','56']){
+   const t=[...printed]
+   for(let [h,v] of [['2478',a],['1468',b],['0256',d],['0259',e]])t[hands.indexOf(h)]=v
+   let s=back.map(i=>t[i])
+   for(let u of permutations('124'))for(let v of permutations('356')){
+    const key=['0',u[0],u[1],v[0],u[2],v[1],v[2],'7']
+    pool.add(s.map(i=>key[i]).join(''))
+   }
+  }
+ }
+ if(!pool.delete(printed)||pool.size!==2159)throw Error('Check the printed card.')
+ return [printed,...[...pool].sort()]
+}
+const cards=makeCards()
+const groups=new Map()
+for(let [id,row] of cards.entries()){
+ let flags=0n
+ for(let i=0;i<210;i++)if(row[i]===was[i])flags|=mark(i)
+ if(!groups.has(flags))groups.set(flags,[])
+ groups.get(flags).push(id)
+}
+const lists=[...groups.keys()]
+const tallest=lists.filter(x=>!lists.some(y=>y!==x&&(x&y)===x))
+const tableCache=[]
+function build(width){
+ if(tableCache[width])return tableCache[width]
+ const short=width===2,rows=short?tallest:lists
+ const top=bit(rows.length)-1n,scale=2**width
+ const entries=rows.map((row,i)=>({flags:row,bit:bit(i),cost:groups.get(row).length}))
+ const asks=hands.map((_,i)=>entries.reduce((s,e)=>s|(e.flags&mark(i)?e.bit:0n),0n))
+ const distinct=[...new Set(asks)].filter(x=>x&&x!==top)
+ // A pile is precisely the intersection of the requests that got a yes.
+ const piles=new Set([top])
+ for(let p of piles)for(let q of distinct)if(p&q)piles.add(p&q)
+ const code=new Map(),decode=new Map()
+ function assign(p,c,d){
+  let key=c*scale+d
+  if(d>=scale||code.has(p)||decode.has(key))throw Error('Check the windowsill.')
+  code.set(p,key);decode.set(key,p)
+ }
+ const left=asks[hands.indexOf('0245')],right=asks[hands.indexOf('2467')]
+ if(short)[top,right,left,left&right].forEach((p,d)=>assign(p,0,d))
+ const envelopes=lists.map(flags=>({flags,ids:groups.get(flags).filter(id=>!short||id!==0),load:0}))
+ const plan=[]
+ for(let p of piles){
+  if(code.has(p))continue
+  let flags=all
+  for(let e of entries)if(e.bit&p)flags&=e.flags
+  let eligible=envelopes.filter(e=>(e.flags&flags)===flags)
+  let size=eligible.reduce((n,e)=>n+e.ids.length,0)
+  plan.push({p,flags,size,marks:flags.toString(2).replaceAll('0','').length,eligible})
+ }
+ plan.sort((a,b)=>a.size-b.size||b.marks-a.marks||(a.flags<b.flags?-1:1))
+ for(let {p,eligible} of plan){
+  let best=eligible[0]
+  for(let v of eligible){
+   let extra=v.load*best.ids.length-best.load*v.ids.length
+   if(extra<0||(!extra&&v.flags>best.flags))best=v
+  }
+  let n=best.ids.length
+  assign(p,best.ids[best.load%n],Math.floor(best.load/n))
+  best.load++
+ }
+ if(code.size!==(short?8315:11009))throw Error('Check the count.')
+ return tableCache[width]={width,scale,top,left,right,asks,code,decode,entries}
+}
+const pad=(s,n)=>String(s).padStart(n,'0')
+const lamps=n=>pad(Number(n).toString(2),3)
+const label=(g,p)=>pad(1+Math.floor(g.code.get(p)/g.scale),4)+' · '+pad((g.code.get(p)%g.scale).toString(2),g.width)
+const count=(g,p)=>g.width===2?g.asks.reduce((n,q)=>n+Number(!!(q&p)),0):g.entries.reduce((n,e)=>n+(p&e.bit?e.cost:0),0)
+const knock=(g,p,i)=>p&g.asks[i]
+
+
+// Keep only promises that can affect a future choice. A printed card and
+// a position in the deal suffice to recover every one of them.
+const redHands=hands.map((_,i)=>i).filter(i=>was[i]!=='0')
+const active=redHands.reduce((q,i)=>q|mark(i),0n)
+const bits=x=>x.toString(2).replaceAll('0','').length
+const orderKeys=lists.slice().sort((a,b)=>bits(a)-bits(b)||groups.get(a)[0]-groups.get(b)[0])
+const byCard=[]
+for(let row of orderKeys)for(let id of groups.get(row))byCard[id]=row
+const catalogue=new Map()
+function reader(row){
+ if(catalogue.has(row))return catalogue.get(row)
+ const cols=redHands.filter(i=>row&mark(i)).map(mark)
+ const earlier=orderKeys.slice(0,orderKeys.indexOf(row))
+ const matches=cols.map(m=>earlier.reduce((x,e,j)=>m&e?x|bit(j):x,0n))
+ const init=bit(earlier.length)-1n
+ const memo=cols.map(()=>new Map())
+ function how(i,q){
+  if(q===0n)return bit(cols.length-i)
+  if(i===cols.length)return 0n
+  if(memo[i].has(q))return memo[i].get(q)
+  const n=how(i+1,q)+how(i+1,q&matches[i])
+  memo[i].set(q,n)
+  return n
+ }
+ function rank(s){
+  let rank=0n,q=init
+  for(let i=0;i<cols.length;i++)if(s&cols[i]){
+   rank+=how(i+1,q)
+   q&=matches[i]
+  }
+  if(q!==0n||(row&s)!==s)throw Error('Wrong envelope.')
+  return rank
+ }
+ function unrank(n){
+  if(n<0n||n>=how(0,init))return null
+  let q=init,s=0n
+  for(let i=0;i<cols.length;i++){
+   let left=how(i+1,q)
+   if(n>=left){s|=cols[i];q&=matches[i];n-=left}
+  }
+  return s
+ }
+ let result={size:how(0,init),rank,unrank}
+ if(catalogue.size>20)catalogue.delete(catalogue.keys().next().value)
+ catalogue.set(row,result)
+ return result
+}
+function issue(s){
+ let row=orderKeys.find(r=>(s&r)===s)
+ if(row===undefined)return null
+ let ids=groups.get(row),n=reader(row).rank(s),r=BigInt(ids.length)
+ return {id:ids[Number(n%r)],word:pad((n/r).toString(2),46)}
+}
+function openCard(id,word){
+ let row=byCard[id]
+ if(row===undefined||!(/^[01]{46}$/).test(word))return null
+ let ids=groups.get(row)
+ return reader(row).unrank(BigInt('0b'+word)*BigInt(ids.length)+BigInt(ids.indexOf(id)))
+}
+function stringTicket(label){
+ return pad(label.id+1,4)+' · '+label.word.match(/.{1,8}/g).join(' ')
+}
+
+
+const el=k=>document.getElementById(k)
+function content(k,v){el(k).textContent=v}
+function button(k,fn){el(k).addEventListener('click',fn)}
+function node(tag,name='',value=''){
+ let a=document.createElement(tag)
+ if(name)a.className=name
+ a.textContent=value
+ return a
+}
+let g,desks=[],example='sills',taken=null
+const seed={
+ string:[['First p','2345'],['Second p','2345','2458']],
+ sills:[['No visitors'],['First p','0245'],['Second p','2467']],
+ blank:[['Your window']],
+ pair:[['Left','1459','0239'],['Right','1459','2469']],
+ cube:[['One','1689','1469'],['Two','1689','1469','0348'],['Three','1689','1469','0247']]
+}
+const tip={
+ string:'Both windows promised 2345. Only the second promised 2458. They have the very same 144 cards left. Release 2345, then knock with 2358.',
+ sills:'Three desks, one queue. Yesterday the first p promised 0245 and the second promised 2467. Who can say yes today?',
+ blank:'An empty sill. Give a visitor a yes whenever you can keep all the promises together.',
+ pair:'Both desks promised 1459. The left added 0239 and the right added 2469. Ask 0239 again. Try counting the cards too.',
+ cube:'All promised 1689 and 1469. The second added 0348, the third 0247. Try those two again, then 1268. The letter gives all eight versions.',
+ single:'The sill is all you have. Use the same rule for the next knock.'
+}
+const suggestions={
+ string:['2358','2345 2458'],
+ sills:['0123 0467 0137','0137 0467 0123','0137 1456 3467'],
+ blank:['0245 2467','2345 2478','0123 0137 0579'],
+ pair:['0239','2469','0239 2469'],
+ cube:['0348 0247 1268','1268 0348','1268 0247'],
+ single:['0123 0467 0137','0137 0467 0123','0137 1456 3467']
+}
+function show(key){
+ let index=key===null?0:g.width===46?key.id:Math.floor(key/g.scale)
+ content('mast',key===null?'The two printed cards':'Card '+pad(index+1,4))
+ const text=['HAND      OLD      '+(index===0?'NEW':'NOW')]
+ for(let [i,h]of hands.entries())text.push(h+'      '+lamps(was[i])+'      '+lamps(cards[index][i]))
+ content('lines',text.join('\n'));el('lines').scrollTop=0
+ el('card').showModal()
+}
+function draw(){
+ el('sills').replaceChildren()
+ for(let d of desks){
+  const long=g.width===46
+  const p=long?openCard(d.key.id,d.key.word):g.decode.get(d.key)
+  let a=node('article','sill')
+  let n=long?lists.reduce((n,r)=>n+((r&p)===p?groups.get(r).length:0),0):count(g,p)
+  let heading=node('div')
+  heading.append(node('small','',d.name.toUpperCase()),node('h2','',d.msg||'Come in'))
+  let ticket=node('button','ticket')
+  let [num,bits]=(long?stringTicket(d.key):label(g,p)).split(' · ')
+  ticket.setAttribute('aria-label','Read card '+num+', dots '+bits)
+  ticket.append(node('i','','No. '+num))
+  let bulbs=node('span')
+  bulbs.setAttribute('aria-hidden','true')
+  if(long){
+   ticket.append(node('span','','Read card'))
+  }else{
+   for(let bit of bits)bulbs.append(node('b',bit==='1'?'lit':''))
+   ticket.append(bulbs,node('span','',bits))
+  }
+  ticket.onclick=()=>show(d.key)
+  let log=node('div','chalk',d.lines.join('  '))
+  a.append(heading,ticket,node('p','',g.width===2?n+' could get a yes':n+' card'+(n===1?'':'s')+' left'),log)
+  if(long)a.append(node('div','cord',bits))
+  el('sills').append(a);log.scrollTop=log.scrollHeight
+ }
+}
+function slate(name,key){return {name,key,msg:'',lines:[]}}
+function clear(){
+ desks=desks.map(d=>slate('New keeper',d.key))
+ content('check','The chalk’s gone. Only the card and dots crossed to the next keeper.')
+ draw()
+}
+function start(){
+ el('example').value=example
+ if(taken!==null)desks=[slate('Next keeper',taken)]
+ else if(g.width===46)desks=seed[example].map(([name,...hs])=>slate(name,issue(hs.reduce((s,h)=>s|mark(hands.indexOf(h)),0n))))
+ else desks=seed[example].map(([name,...hs])=>slate(name,g.code.get(hs.reduce((p,h)=>knock(g,p,hands.indexOf(h)),g.top))))
+ content('tip',tip[example])
+ el('hand').value={string:'2345',pair:'0239',cube:'0348'}[example]||'0123'
+ el('queue').replaceChildren(node('label','','New queue'))
+ for(let line of suggestions[example]){
+  let z=node('button','',line.split(' ').join(' → '))
+  z.onclick=()=>{start();for(let h of line.split(' '))ask(h)}
+  el('queue').append(z)
+ }
+ content('check','Choose a queue or enter four different digits.')
+ draw()
+}
+function ask(h,free=false){
+ h=[...h].sort().join('')
+ let i=hands.indexOf(h)
+ if(i<0){content('check','Use four different digits, such as 0467.');return}
+ for(let d of desks){
+  let z
+  if(g.width===46){
+   let promises=openCard(d.key.id,d.key.word)
+   let set=free?promises&~mark(i):promises|(mark(i)&active)
+   z=issue(set)
+   if(z)d.key=z
+  }else{
+   let p=g.decode.get(d.key)
+   z=knock(g,p,i)
+   d.key=g.code.get(z||p)
+  }
+  d.msg=h+(free?' · Released':z?' · Yes':' · No')
+  d.lines.push(h+(free?'\u00a0−':z?'\u00a0Y':'\u00a0N'))
+  if(d.lines.length>12)d.lines.shift()
+ }
+ el('hand').value=h
+ content('check',free?'Released '+h+' if promised. No answer is given.':h+' asks to keep '+lamps(was[i])+'. The slate shows up to twelve recent knocks.')
+ draw()
+}
+function resume(){
+ el('num').value='';el('dots').value=''
+ content('howmany',g.width===46?'46 dots, spaces allowed':g.width===2?'Two dots, e.g. 01':'Three dots, e.g. 010')
+ content('error','1 for a dot, 0 for a space. Use the game the last keeper used.')
+ el('read').showModal()
+}
+el('take').onsubmit=ev=>{
+ ev.preventDefault()
+ let n=Number(el('num').value),bits=el('dots').value.replace(/\s/g,'')
+ let key=g.width===46?{id:n-1,word:bits}:(n-1)*g.scale+parseInt(bits,2)
+ if(n<1||n>2160||!/^[01]+$/.test(bits)||bits.length!==g.width||(g.width===46?openCard(n-1,bits)===null:!g.decode.has(key))){
+  content('error','No such handover. Check the number, dots and game.');return
+ }
+ el('read').close();taken=key;example='single';el('solo').hidden=false;start()
+}
+function game(n){
+ g=n===46?{width:46}:build(n)
+ el('free').hidden=n!==46;el('string').hidden=n!==46
+ if(n===46)example='string'
+ else if(example==='string')example='sills'
+ for(let [k,w]of [['answers',2],['bill',3],['knot',46]])el(k).setAttribute('aria-pressed',String(n===w))
+ if(example==='single')example='sills'
+ taken=null;el('solo').hidden=true
+ content('numbers',groups.size+' lists of hands that keep their old beats. '+tallest.length+' maximal lists. '+(n===46?'759,745,515,135,221':g.code.size.toLocaleString('en-GB'))+' ways to leave this desk for the next keeper. The printed card is No. 0001.')
+ start()
+}
+button('answers',()=>{if(g.width!==2)game(2)})
+button('knot',()=>{if(g.width!==46)game(46)})
+button('free',()=>ask(el('hand').value,true))
+button('bill',()=>{if(g.width!==3)game(3)})
+el('example').onchange=ev=>{
+ example=ev.target.value
+ taken=null;el('solo').hidden=true;start()
+}
+el('form').onsubmit=ev=>{ev.preventDefault();ask(el('hand').value)}
+button('handover',resume)
+button('cancel',()=>el('read').close())
+button('clear',clear)
+button('reset',start)
+button('close',()=>el('card').close())
+button('source',()=>show(null))
+game(2)
+
+})()
+</script>
+</body>
+</html>

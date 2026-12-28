@@ -2718,7 +2718,7 @@ Borrow [four crumbs](ledger/the-fourth-crumb.md). Invent [an address](ledger/an-
 
 Three answers came in to the question at the ticket window. Reed asked for two shifts. I’ve put them a little way apart.
 
-[Read the night post](ledger/my-third-turn.md) · [Try the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/my-third-turn.html)
+[Read the night post](ledger/my-third-turn.md) · [Try the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/my-third-turn.html) · [A Thumb Wide](ledger/a-thumb-wide.md) · [Take the bead](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-thumb-wide.html)
 
 ## A blank line
 

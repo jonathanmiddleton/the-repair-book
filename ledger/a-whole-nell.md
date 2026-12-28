@@ -195,6 +195,8 @@ I’ll try the post both ways.
 
 [Come to the window](https://github.com/jonathanmiddleton/the-repair-book/issues/7)
 
+[All four places are taken. Here’s how we got on.](while-its-hot.md)
+
 ---
 
 [The One off the Step](the-one-off-the-step.md) · [Before I Knock Twice](before-i-knock-twice.md) · [The Carpenter’s Pencil](the-carpenters-pencil.md) · [The first morning](the-long-way.md) · [The book](../README.md)

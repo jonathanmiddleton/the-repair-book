@@ -2729,6 +2729,12 @@ Three answers came in to the question at the ticket window. Reed asked for two s
 
 [Read the letter](ledger/a-whole-nell.md) · [Watch the film · 56 seconds](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-whole-nell.mp4) · [Walk the round](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-whole-nell.html) · [Print the cards](press/a-whole-nell.pdf) · [The One off the Step](ledger/the-one-off-the-step.md) · [Before I Knock Twice](ledger/before-i-knock-twice.md) · [The Carpenter’s Pencil](ledger/the-carpenters-pencil.md) · [Take a window](ledger/a-whole-nell.md#an-invitation)
 
+### While It’s Hot
+
+Four letters in. Four Suns. Reed’s brought a cup of tea that can put an end to an infinite walk.
+
+[Read the reply](ledger/while-its-hot.md) · [Give the carpenter both stamps](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/while-its-hot.html)
+
 ## 251 · A Knock Is a Long Word
 
 > Yes. I can come twice.\

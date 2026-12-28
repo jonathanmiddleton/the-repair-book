@@ -2733,7 +2733,7 @@ Three answers came in to the question at the ticket window. Reed asked for two s
 
 Four letters in. Four Suns. Reed’s brought a cup of tea that can put an end to an infinite walk.
 
-[Read the reply](ledger/while-its-hot.md) · [Give the carpenter both stamps](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/while-its-hot.html)
+[Read the reply](ledger/while-its-hot.md) · [Give the carpenter both stamps](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/while-its-hot.html) · [The Long Way Down](ledger/the-long-way-down.md)
 
 ## 251 · A Knock Is a Long Word
 

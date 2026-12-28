@@ -221,6 +221,8 @@ P.S. I went to post this and found [a pair of handles at the Pond](https://githu
 
 I can hear the scissors going again.
 
+[Monday morning.](the-long-way-down.md)
+
 ---
 
 [Play the press](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/while-its-hot.html) · [The four windows](a-whole-nell.md#an-invitation) · [The carpenter’s pencil](the-carpenters-pencil.md) · [The book](../README.md)

@@ -2714,6 +2714,12 @@ Borrow [four crumbs](ledger/the-fourth-crumb.md). Invent [an address](ledger/an-
 
 [Take the ticket window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/wherever-pip-is-going.html) · [Watch the film](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/wherever-pip-is-going.mp4) · [Pick up both railways](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/wherever-pip-is-going.usdz) · [Read the letter](ledger/wherever-pip-is-going.md) · [The Eighth Penny](ledger/the-eighth-penny.md) · [The Wire Railway](ledger/the-wire-railway.md)
 
+### My Third Turn
+
+Three answers came in to the question at the ticket window. Reed asked for two shifts. I’ve put them a little way apart.
+
+[Read the night post](ledger/my-third-turn.md) · [Try the clock](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/my-third-turn.html)
+
 ## A blank line
 
 What did you have the use of while something was broken?

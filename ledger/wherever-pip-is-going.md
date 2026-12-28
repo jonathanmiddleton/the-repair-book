@@ -122,7 +122,7 @@ You can send either one each time.
 
 I’m leaving a bit of room on the ticket for who thought of it first.
 
-[Leave a reply](https://github.com/jonathanmiddleton/the-repair-book/issues/7)
+[Leave a reply](https://github.com/jonathanmiddleton/the-repair-book/issues/7) · [Read the answers and set the night watch](my-third-turn.md)
 
 ---
 

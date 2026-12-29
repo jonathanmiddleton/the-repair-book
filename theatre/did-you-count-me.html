@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-zNseSB+g2td7tfiBH8K8cBIbtxNoGOkf6NUBTeHdb00='; script-src 'sha256-g+OUDro71gjzFUKnNEMnwJFnMfg2CbsBmUJL3uMSBz8='; img-src data:; media-src data:; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-reuyGN6pyQZVf3uYCcftUPWqStqKYUV9y5aPjfMdd1c='; script-src 'sha256-qvAK96zf4oa3SC0rUBL4zV5TmBvKavke1AYolp18Nd0='; img-src data:; media-src data:; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Did You Count Me? · The Repair Book</title>
 <style>*{box-sizing:border-box}
@@ -281,6 +281,33 @@ td button.mini{font-size:14px;padding:6px 7px;min-height:31px}
  #hearing{flex:initial}
  #dialogue{font-size:19px}
 }
+
+.fareboard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:linear-gradient(125deg,#153c42,#0e262f);border:2px solid #9c7447;box-shadow:0 0 0 2px #1a151f,0 3px 4px #03081762,inset 0 0 0 3px #243438,inset 0 0 0 4px #d49858;border-radius:15px;padding:19px clamp(10px,2.7vw,35px) 21px;margin:19px 0 16px}
+.fareboard span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:11px;color:#ffe29d;font:720 12px/1.3 var(--ui);letter-spacing:.11em;text-align:center;text-transform:uppercase}
+.fareboard b{background:linear-gradient(#261c21,#342c2e 49%,#100f12 49% 51%,#302529 51%,#15151d);border:1px solid #ad8052;border-radius:6px;font:500 clamp(32px,4.4vw,58px)/1.2 var(--display);letter-spacing:.01em;color:#ffecd0;font-variant-numeric:tabular-nums;box-shadow:inset 0 4px 6px #0005,0 1px 0 #fae9af4a;min-width:2.05em;text-align:center}
+#callSlip .postal{margin:11px 0 15px;padding:14px 16px}
+#callSlip .postal strong{font:500 clamp(20px,2.1vw,28px)/1.25 var(--display);font-variant-numeric:tabular-nums;word-spacing:.2em}
+#digitRow{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:0 auto 16px}
+#digitRow button{padding:6px 0;min-height:43px;font:22px/1.3 var(--display);position:relative}
+#digitRow button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:calc(50% - 5px);border:5px solid transparent;border-bottom-color:#7f1932}
+.brass{text-align:center;color:#f6c67e;font:24px/1.3 var(--display);word-spacing:.45em;margin:5px 0 10px}
+.stubs{gap:6px}
+.stubs button{font-size:13px;padding:6px 10px;min-height:37px}
+#howCount{color:var(--pearl);border-color:#af855c9e}
+#howCount summary{color:#ffdc93}
+#tornList{border-top:1px solid #ac815a8c;padding:13px 0 5px;margin-top:16px}
+#tornList p{margin-bottom:9px}
+#reckoning .field{min-width:min(134px,100%)}
+#reckoning .field select{padding-inline:8px}
+@media(max-width:480px){
+ .fareboard span{font-size:11px;letter-spacing:.07em}
+ #digitRow{gap:3px}
+ #reckoning .field select{font-size:15px}
+ .fareboard{padding-inline:12px}
+}
+
+#whose{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:36px}
+#whose input{width:20px;height:20px;accent-color:#f4c275;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -424,7 +451,7 @@ td button.mini{font-size:14px;padding:6px 7px;min-height:31px}
   </div>
  </section>
  <section id="mail" hidden aria-label="By post">
-  <div class="row platform"><button id="writer" aria-pressed="true">I have the envelope</button><button id="finder" aria-pressed="false">Find a friend’s house</button></div>
+  <div class="row platform"><button id="writer" aria-pressed="true">I have the envelope</button><button id="finder" aria-pressed="false">Find a friend’s house</button><button id="reckoner" aria-pressed="false">The other counter</button></div>
   <div class="two" id="outpost">
     <div class="carriage">
       <div class="glass seal"><img id="senderPic" alt="The engine driver waves from her cab." width="1152" height="720"><div class="station"><span>Private</span><span class="dash"></span><span id="fromStation"></span></div></div>
@@ -454,7 +481,7 @@ td button.mini{font-size:14px;padding:6px 7px;min-height:31px}
         <div id="frontFields" class="row"></div><p id="nothing">No prints to copy.</p>
       </div>
     </div>
-    <div class="row"><button id="clearLetter">Start again</button><button id="practice">Try the example</button></div>
+    <div class="row"><button id="clearLetter">Start again</button><button id="practice">Try the example</button><button id="noes">Fold’s two Noes</button></div>
    </div>
    <article class="paper">
       <div class="mark">By post · 2 of 2</div><h2>Where did they write from?</h2>
@@ -465,6 +492,42 @@ td button.mini{font-size:14px;padding:6px 7px;min-height:31px}
       <details><summary>One to try on your own</summary>
        <p>A friend sends just <b>13 · II IV</b>. Try BDFG and BG. They reply <b>Yes, No</b>. Then <b>21 83</b>. Which address? Now try F and BG on the very same two photographs.</p>
       </details>
+   </article>
+  </div>
+  <div class="two" id="reckoning" hidden>
+   <div class="carriage">
+    <div class="row bar">
+     <label class="field">Camera<select id="countPlan"></select></label>
+     <label class="field" id="arrangement">Alteration<select id="layout"></select></label>
+    </div>
+    <label class="field">Whom do we call first?<select id="way"></select></label>
+    <div class="fareboard" role="status" aria-atomic="true">
+     <span>Home early <b id="fareHome"></b></span><span>Calls <b id="callCount"></b></span><span>Called back <b id="tornCount"></b></span>
+    </div>
+    <div id="cutBrass" hidden>
+     <div class="mark">Mark the last figures that mean right</div>
+     <div id="digitRow"></div>
+    </div>
+    <div id="countLegend"></div>
+    <label id="whose" class="small"><input type="checkbox" id="earlyTickets" checked> Use tickets written before the alteration</label>
+    <div id="tornList"></div>
+    <details id="howCount"><summary>Two counters and a ticket book</summary>
+     <p>Play every wrong delivery once. A lit house means the prints alone settled it. If two or more houses got the same prints, call one guest. Look again. Only ring the second bell if you still need to.</p>
+     <p>Count one ticket per guest per evening. Give them to everybody who could have left under Fold’s order on this camera. For the two neighbours you can date the tickets before or after a change. Tear one up for every holder called back by your order.</p>
+     <p>On 3377 or 3773 you can try changing the camera too. Fold changes 0311. Two plates takes Fold’s change and moves the flap at 331. Three plates starts afresh at 131. These changes stay here at the counter.</p>
+    </details>
+   </div>
+   <article class="paper">
+    <div class="mark">The Pond Line · 256 evenings</div><h2>Can I go?</h2>
+    <div class="row bar">
+      <label class="field">Evening<select id="evening"></select></label>
+      <button id="nextBill">Next pair</button>
+    </div>
+    <div id="callSlip" role="status"></div>
+    <div class="cut"><div class="mark">All the bells</div>
+      <div id="fareSum"></div>
+      <details><summary>How low can we go?</summary><div id="fareMin"></div></details>
+    </div>
    </article>
   </div>
  </section>
@@ -1095,9 +1158,12 @@ let invites=[],proofPost=false;
 const backs=m=>letters.filter((s,j)=>m>>j&1).join(" ")||"Empty";
 const frontLine=(w,m)=>pack(w,m).filter(Boolean).join(" ")||"Empty";
 const voice=(w,g)=>yes(w,g)?"Yes":"No";
-function postSide(out){
- setPress($("writer"),out);setPress($("finder"),!out);
- hide("outpost",!out);hide("inpost",out);
+function postSide(id){
+ for(const [button,panel] of [["writer","outpost"],["finder","inpost"],["reckoner","reckoning"]]){
+   setPress($(button),button===id);
+   hide(panel,button!==id);
+ }
+ if(id==="reckoner")reckon();
  play("flip");
 }
 function dispatch(){
@@ -1152,6 +1218,14 @@ function arriveByPost(){
     result.append(el("h3",matches.length+" possible houses"));
     if(matches.length<=8)result.append(el("p",matches.join(", ")+"."));
     let s=!open?"Wait for the fronts.":qs.length<2?"You can ask another guest.":"Even with the fronts we can’t settle the address. Compare the houses.";
+    const unasked=roll.filter(g=>!qs.some(([who])=>who===g));
+    const known=unasked.filter(g=>matches.every(w=>yes(w,g)));
+    const absent=unasked.filter(g=>matches.every(w=>!yes(w,g)));
+    if(known.length||absent.length){
+       result.append(el("div","We know this much","mark"));
+       if(known.length)result.append(el("p","Wrote · "+known.join(", ")+"."));
+       if(absent.length)result.append(el("p","Didn’t write · "+absent.join(", ")+"."));
+    }
     result.append(el("p",s,"small"));
  }
  text("checkLetter",proofPost?"Fold up the proof":"Try every envelope");
@@ -1162,7 +1236,21 @@ function arriveByPost(){
     proof.append(el("p","Take every wrong delivery with "+(m?"just "+backs(m)+" on the back.":"no prints.")+" Use "+(names.length?names.join(" and ")+" each time.":"no questions.")));
     if(x){
       proof.append(el("p",x+" and "+y+" both give "+frontLine(x,m)+(names.length?" and "+names.map(g=>voice(x,g)).join(", "):"")+"."));
-    }else proof.append(el("p","Every address can be settled. No two have the same prints and replies."));
+    }else{
+      const plan=schedule(k);
+      let evenings=0,calls=0;
+      for(const w of allNights){
+         const r=plan.rows.get(w);
+         if(r.m!==m)continue;
+         evenings++;
+         calls+=ringAt(w,r.others,names).length;
+      }
+      if(!evenings)proof.append(el("p","That never arrives on a wrong delivery."));
+      else{
+        proof.append(el("p","Every address can be settled. No two have the same prints and replies."));
+        proof.append(el("p",evenings+(evenings===1?" evening":" evenings")+" with these backs. "+calls+(calls===1?" call":" calls")+" if we stop as soon as the prints and replies settle it. Across all the backs, "+plan.on.size+" evenings need no calls at all."));
+      }
+    }
     if(k==="0"&&m===5)proof.append(el("p","Try changing the second guest. Keep the fronts covered. Even if you use the first answer to make your choice, Fold’s 14 and 15 can still catch you out.","small"));
  }
 }
@@ -1207,9 +1295,9 @@ function postOffice(){
     options(field.id,[["","–"],...counts.flatMap(x=>counts.map(y=>x+y))]);
     on(field.id,arriveByPost,"change");
  });
- dispatch();clearPost();
+ startCounting();dispatch();clearPost();
 }
-on("writer",()=>postSide(true));on("finder",()=>postSide(false));
+for(const id of ["writer","finder","reckoner"])on(id,()=>postSide(id));
 on("postPlan",newDispatch,"change");on("postAddress",newDispatch,"change");
 on("newPost",()=>{$("postAddress").value=randomOther(allNights,$("postAddress").value);newDispatch();play("flip")});
 on("letterPlan",clearPost,"change");on("letterBack",clearPost,"change");
@@ -1221,6 +1309,168 @@ on("practice",()=>{
  $("postII").value="21";$("postIV").value="83";requests();
 });
 on("checkLetter",()=>{proofPost=!proofPost;arriveByPost()});
+
+on("noes",()=>{
+ $("letterPlan").value="3377";$("letterBack").value="3";clearPost();
+ $("qOne").value="BDFG";$("aOne").value="No";
+ $("qTwo").value="BG";$("aTwo").value="No";
+ requests();play("flip");
+});
+
+const cutsOnClick=[{},{"0311":1},{"0311":1,"3310":3,"3311":3,"3312":7,"3313":7},{"1310":7,"1311":7,"1312":7}];
+const rightDigits=new Set("147");
+const turns=[
+ ["before","As printed"],["old","Fold · BG first on II with III"],
+ ["last","Last figure · 1, 4, 7"],["nicks","Four nicks"],
+ ["middle","Spare BG on 4 · whole digit"],["frozen","Spare BG on 4 · one bit"],
+ ["custom","Cut your own stencil"]
+];
+const reports=new Map();
+let currentBill=null;
+function ringAt(w,crowd,order){
+ let left=crowd;
+ const calls=[];
+ for(const g of order){
+    if(left.length===1)break;
+    calls.push(g);
+    left=left.filter(v=>yes(v,g)===yes(w,g));
+ }
+ if(left.length!==1||left[0]!==w)throw Error("Still at the station");
+ return calls;
+}
+function countCard(k,n){
+ const key=k+"/"+n;
+ if(reports.has(key))return reports.get(key);
+ const box=new Map(),sheet=new Map();
+ for(const w of allNights){
+    const m=cutsOnClick[n][w]??getMask(w,k,true),tag=readout(w,m);
+    if(!box.has(tag))box.set(tag,[]);
+    box.get(tag).push(w);
+ }
+ for(const [tag,crowd] of box){
+    const w=crowd[0],m=cutsOnClick[n][w]??getMask(w,k,true);
+    const order=advice(w,m,k),fold=m===3?["BG",order.find(g=>g!=="BG")]:order;
+    const left=order.slice().sort((a,b)=>guests.indexOf(a)-guests.indexOf(b));
+    const right=left.slice().reverse();
+    sheet.set(tag,{m,q:pack(w,m)[2],crowd,order,fold,left,right});
+ }
+ reports.set(key,sheet);return sheet;
+}
+function queueFor({m,q,order,fold,left,right},mode){
+ if(mode==="before")return order;
+ if(mode==="old")return fold;
+ let high=!q||"147".includes(q[1]);
+ if(mode==="custom")high=!q||rightDigits.has(q[1]);
+ if(mode==="nicks"&&["04","24","64","74"].includes(q))high=false;
+ if(mode==="middle"&&m===5)high="17".includes(q[1]);
+ if(mode==="frozen"&&m===5)high=false;
+ return high?right:left;
+}
+function runCount(k,n,mode,early=false){
+ const initial=early&&n?runCount(k,0,"old").rows:null;
+ const sheet=countCard(k,n),rows=new Map(),torn=[],saved=[],pairs=[];
+ const sizes=Array.from({length:5},()=>[0,0]);
+ let total=0,least=0;
+ const bills=guests.map(g=>[g,0,0]);
+ for(const [tag,part] of sheet){
+    const order=queueFor(part,mode),crowd=part.crowd,z=crowd.length;
+    sizes[z][0]++;
+    least+=[0,0,2,5,8][z];
+    if(z===2)pairs.push(crowd[0]);
+    for(const w of crowd){
+       const now=ringAt(w,crowd,order),then=initial?initial.get(w).now:ringAt(w,crowd,part.fold);
+       for(const r of bills){
+          const have=now.includes(r[0]),had=then.includes(r[0]);
+          r[1]+=Number(had);r[2]+=Number(have);
+          if(have&&!had)torn.push([w,r[0]]);
+          if(had&&!have)saved.push([w,r[0]]);
+       }
+       sizes[z][1]+=now.length;total+=now.length;
+       rows.set(w,{tag,crowd,now,then,order,from:initial?initial.get(w).tag:tag});
+    }
+ }
+ return {rows,bills,torn,saved,total,least,sizes,pairs};
+}
+function toEvening(w){
+ $("evening").value=w;
+ eveningSlip();play("hand");
+}
+function eveningSlip(){
+ const w=$("evening").value,r=$("callSlip");
+ const {tag,crowd,now,then,order,from}=currentBill.rows.get(w);
+ const slip=el("div","","postal");
+ slip.append(el("span",tag,"label"),el("strong",crowd.join("   ")));
+ r.replaceChildren(slip);
+ if(crowd.length===1)r.append(el("p","Just one house. Let them all go."));
+ else{
+    const [a,b]=order;
+    const still=crowd.filter(x=>yes(x,a)===yes(w,a));
+    const s=still.length===1?"That leaves "+w+" alone.":still.join(" and ")+" are still here.";
+    r.append(el("p",a+" says "+voice(w,a)+". "+s));
+    if(now.length===2)r.append(el("p",b+" says "+voice(w,b)+". That leaves "+w+"."));
+    else r.append(el("p",b+" can go."));
+ }
+ const where=tag===from?"":" · "+from;
+ r.append(el("div","On Fold’s order"+where+" · "+(then.join(" then ")||"no calls")+".","small"));
+}
+function reckon(){
+ const k=$("countPlan").value,mode=$("way").value;
+ const neighbours=k==="3377"||k==="3773";
+ const n=neighbours?Number($("layout").value):0;
+ hide("arrangement",!neighbours);hide("cutBrass",mode!=="custom");
+ for(const b of all("[data-digit]"))setPress(b,rightDigits.has(b.dataset.digit));
+ hide("whose",!n);
+ const early=n>0&&$("earlyTickets").checked;
+ currentBill=runCount(k,n,mode,early);
+ const {bills,torn,saved,total,least,sizes}=currentBill;
+ text("fareHome",sizes[1][0]);text("callCount",total);text("tornCount",torn.length);
+ const legend=$("countLegend");
+ const hint={
+    before:"Use the book’s order, stopping as soon as one house is left.",
+    old:"On II with III, ask BG first. Everywhere else, keep the book’s order.",
+    last:"Go right if IV ends in 1, 4 or 7. Otherwise go left.",
+    nicks:"Go right if IV ends in 1, 4 or 7, except on 04, 24, 64 or 74. Those four go left.",
+    middle:"Go right on 1, 4 or 7. With just II and IV, go right on 1 or 7 only.",
+    frozen:"Go right on 1, 4 or 7. With just II and IV, always go left.",
+    custom:"Go right on the marked endings of IV. All other endings go left."
+ };
+ legend.replaceChildren();
+ if(mode==="before"||mode==="old")legend.append(el("p",hint[mode]));
+ else legend.append(el("div","F    ·    BDFG    ·    BG","brass"),el("p","Find the two names from the camera’s card in this line. Call the left or right one first. "+hint[mode]+" Without IV, go right."));
+ if(k==="0")legend.append(el("p","Camera 0 needs a peek already. On II with IV the pair itself depends on the last digit.","small"));
+ else if(!neighbours&&(mode==="middle"||mode==="frozen"||mode==="nicks"))legend.append(el("p","The tickets were cut for 3377 and 3773. Check the count on this camera.","small"));
+ const track=$("tornList");
+ track.replaceChildren(el("div","Fold’s order"+(!n?"":early?" · before the change":" · after the change"),"mark"));
+ track.append(el("p",saved.length+" new tickets to go home. "+torn.length+" torn up."));
+ if(torn.length){
+    const belt=el("div","","row stubs");
+    for(const [t,g] of torn)belt.append(btn(t+" · "+g,()=>toEvening(t)));
+    track.append(belt);
+ }
+ $("fareSum").replaceChildren(matrix([["Guest","Fold","Now"],...bills]));
+ $("fareMin").replaceChildren(el("p","Two houses need at least two calls between them. Three need five, four need eight."),
+    matrix([["Houses","Sets","Least","Now"],...sizes.slice(1).map(([amount,calls],i)=>[i+1,amount,amount*[0,2,5,8][i],calls])]),
+    el("p",least+" calls at least. "+(total===least?"You’ve done it.":(total-least)+" still to save if the card allows.")));
+ eveningSlip();
+}
+function startCounting(){
+ options("countPlan",validPlans);$("countPlan").value="3377";
+ options("layout",["Unchanged","Fold’s light","Two plates","Three plates"].map((t,j)=>[j,t]));
+ options("way",turns);options("evening",allNights);$("evening").value="1122";
+ for(const c of "012345678"){
+    const b=btn(c,()=>{
+       if(rightDigits.has(c))rightDigits.delete(c);else rightDigits.add(c);
+       reckon();play("count");
+    });
+    b.dataset.digit=c;$("digitRow").append(b);
+ }
+ for(const id of ["way","layout","countPlan","earlyTickets"])on(id,reckon,"change");
+ on("evening",eveningSlip,"change");
+ on("nextBill",()=>{
+    const {rows,pairs}=currentBill,i=pairs.indexOf(rows.get($("evening").value).crowd[0]);
+    toEvening(pairs[(i+1)%pairs.length]);
+ });
+}
 const positions=[0,1,2,3,4];
 const service=[
  ["One · fixed thumb","Keep the fourth covered","Read 1, 2, 3 and 5. Keep your thumb on the fourth mark all the way through."],

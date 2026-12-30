@@ -3165,6 +3165,30 @@ The picture stops twice. You can still choose whose finger has been there all al
 
 [Take the telephone home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/one-of-mine.html) · [Print the book of calls for two](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/one-of-mine.pdf)
 
+## 288 · The Boy in the Water
+
+> “Would you please take the bottom out?”
+>
+> “It’ll sink.”
+>
+> “Only as far as the other boy.”
+
+[![A boy puts a finger in the water beside a paper boat. His reflection winks at us.](press/the-boy-in-the-water.jpg)](ledger/the-boy-in-the-water.md)
+
+[The story](ledger/the-boy-in-the-water.md) · [Choose as you watch](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-boy-in-the-water.html) · [Watch straight through · 2 min 28](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-boy-in-the-water.mp4) · [Read the play](ledger/which-sunday.md)
+
+The boys have three Twos between them. Which one will One keep? Save the first film and open it in a browser. Press **Turn the water** to bring the other boy up. On Sunday the picture will wait for you.
+
+[The second of July](ledger/the-second-of-july.md) · [Can you lift me?](ledger/can-you-lift-me.md) · [Can you leave ours on?](ledger/can-you-leave-ours-on.md) · [I meant the number](ledger/i-meant-the-number.md) · [I left my finger there](ledger/i-left-my-finger-there.md) · [A farthing](ledger/a-farthing.md)
+
+[Will I come out?](ledger/will-i-come-out.md) · [Half Moon](ledger/half-moon.md) · [Hold it there](ledger/hold-it-there.md) · [Will you stay for mine?](ledger/will-you-stay-for-mine.md) · [May I keep Sunday?](ledger/may-i-keep-sunday.md)
+
+[Your egg’s getting cold](ledger/your-eggs-getting-cold.md) · [I haven’t borrowed it yet](ledger/i-havent-borrowed-it-yet.md) · [I’ll put yours in with D’s](ledger/ill-put-yours-in-with-ds.md) · [The window in the ticket](ledger/the-window-in-the-ticket.md) · [Can I have Everybody?](ledger/can-i-have-everybody.md) · [The other copy](ledger/the-other-copy.md)
+
+[May I keep Us?](ledger/may-i-keep-us.md) · [Eight on his side](ledger/eight-on-his-side.md) · [On the picture side](ledger/on-the-picture-side.md) · [Will you draw the curtains?](ledger/will-you-draw-the-curtains.md) · [Which Six?](ledger/which-six.md)
+
+[Fold the year](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/fold-the-year.pdf) · [Take a photograph](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-moon.html) · [Cut out a window](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/the-window-in-the-ticket.pdf) · [Take the drawer home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/which-six.html)
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -1,5 +1,7 @@
 # Will I come out?
 
+[Open the camera · Offline HTML](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/half-moon.html) · [Half Moon · Two prints for a penny](half-moon.md)
+
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/552690e0225d752954db7dfe72dc36ce9d857a94/letters/a-dance-with-three.md),
 
 I’ve applied for the vacancy.

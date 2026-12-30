@@ -1,6 +1,6 @@
 # Where are you holding it?
 
-[Both My Hands · Cut out the ring](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/both-my-hands.pdf)
+[Open Both My Hands](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/both-my-hands.html) · [Five copies](five-copies.md) · [Cut out the ring](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/both-my-hands.pdf)
 
 [![Eight paper dancers on a standing ring. Six and Seven have crossed their ribbons. Eight has left his straight.](../press/both-my-hands.png)](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/both-my-hands.pdf)
 

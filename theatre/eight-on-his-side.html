@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XFOZIsulYnuiEwXaaR8C5n6o7Z2Uzm+Q4+Au/ch//BM='; style-src 'sha256-6gV7noF4Ca+q116TXJo4bBdZInop2p5D+kXCAu7Cozs='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Eight on His Side · The Repair Book</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#162f36;--gold:#edbb61;--red:#922f27;--cream:#ffefce;--line:#ac9471;--teal:#186555;--back:#f8e8c8;--small:system-ui,-apple-system,sans-serif}
+body{margin:0;color:var(--ink);background-color:var(--back);background-image:repeating-linear-gradient(99deg,#b3916012 0 1px,transparent 1px 5px),radial-gradient(ellipse at 45% 19%,#fff8e8 10%,#f3dfb9 90%);font:18px/1.45 Georgia,'Times New Roman',serif}
+[hidden]{display:none!important}.sr,.cuts{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+main{max-width:1012px;padding:21px 27px 16px;margin:auto}
+header{text-align:center;margin-bottom:13px}
+.series,.heading,.strip span,.rail,.status,.readers span,footer{font:700 12px/1.5 var(--small);letter-spacing:.17em;text-transform:uppercase}
+.series{color:var(--red)}.series span,footer span{margin:0 .5em}
+h1,h2,p{margin:0}h1{font-size:clamp(37px,6.2vw,63px);letter-spacing:-.053em;font-weight:500;line-height:1.04;margin:.085em 0 .08em}
+h2{line-height:1.17;font-weight:500}header p{font-size:clamp(16px,2vw,19px)}
+button,summary,input{touch-action:manipulation;cursor:pointer;color:inherit}
+button{font:600 15px/1.16 var(--small);border:1px solid var(--line);background:#fffff333;padding:11px 16px;border-radius:7px;min-height:42px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #257c9c;outline-offset:3px}
+button:disabled{opacity:.46;cursor:default}button:hover:not(:disabled){background:#ffffff96}button:active:not(:disabled){transform:scale(.975)}
+.switch{display:flex;align-items:stretch;justify-content:center;gap:6px;border:0;margin:0 0 12px;padding:0;min-width:0}
+.switch button[aria-pressed="true"],#go,#go:hover{color:#fff3d9;border-color:var(--ink);background:var(--ink)}
+.room{position:relative;border:2px solid var(--ink);border-radius:22px 22px 10px 10px;background:var(--ink);box-shadow:0 5px 0 #8f6525,0 10px 20px #4b240825;isolation:isolate}
+.panels,.rack,.rail,.strip,.lines{display:grid;grid-template-columns:1fr 1fr;position:relative;text-align:center;align-items:stretch}
+.panels{border-radius:20px 20px 2px 2px;overflow:hidden}
+.face{color:var(--cream);background:radial-gradient(ellipse 80% 136% at 50% 110%,#267661,#16413f 76%);padding:10px 12px 8px;position:relative}
+.face:nth-child(2){background:radial-gradient(ellipse 80% 136% at 50% 110%,#a84138,#5f2529 76%)}
+.face:before{content:"";position:absolute;inset:5px;border:1px solid #edb34fa3;border-radius:16px 16px 3px 3px;pointer-events:none}
+.face h2{font-size:clamp(22px,3.4vw,32px);letter-spacing:-.025em;margin:5px 0}
+.face h2 small{font:italic .625em/1.15 Georgia,serif;letter-spacing:.005em;margin-left:.5em}
+.art{margin:0 auto;max-width:432px;line-height:0}.art svg{width:100%;height:auto;aspect-ratio:2.29}
+.wall{position:absolute;top:0;left:50%;height:100%;width:14px;transform:translateX(-50%);display:flex;flex-flow:column;justify-content:space-around;align-items:center;background:#47312a;border:2px solid #a56e34;color:#ffdda0}
+.wall i{height:5px;width:5px;border-radius:50%;background:var(--gold);box-shadow:0 2px #0006}.wall span{font-size:14px}
+.rack{padding:10px 0 12px;background:repeating-linear-gradient(5deg,#d87e3514 0 1px,transparent 2px 8px),linear-gradient(#311f1c,#654135);border-block:2px solid #9c682e}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);padding:0 6.25% 0 3.25%;gap:1.38%}
+.tray:nth-child(2){padding:0 3.25% 0 6.25%}
+.handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 clamp(17px,3.2vw,32px) Georgia;width:1.37em;height:1.37em;line-height:1.23;border-radius:50%;background:linear-gradient(#efc371,#c98737);border:2px solid #4b3126;color:#4b2719;box-shadow:0 0 0 2px #c98543,0 5px 8px #0006}
+.photo{position:relative;background:#ffefc8;color:#57241f;padding:5% 5% 3%;text-align:center;line-height:1;border-radius:4px;box-shadow:0 3px 4px #170b08a6;min-width:0}
+.photo svg{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--paper);border-radius:3px}
+.photo span{display:block;font-size:clamp(13px,2vw,18px);font-weight:bold;font-style:italic;margin-top:4%;font-variant-numeric:tabular-nums}
+.snail{--paper:#b7dad0}.edge{--paper:#ecd29f}.daisy{--paper:#dfa59b}
+.photo.fresh{background:#ffe89b;box-shadow:0 0 0 2px #f9bc43,0 6px 12px #250b09c9}
+.rail{padding:5px 0;color:#ffebc4;font-size:11px;letter-spacing:.064em}
+.strip{font-size:18px;letter-spacing:.02em;margin-top:17px}
+.strip span{display:block;color:var(--red);font-size:11px}.strip output{display:block;font:700 clamp(16px,2.7vw,24px)/1.35 ui-monospace,'Courier New',monospace;white-space:pre}
+.move{display:flex;gap:8px;align-items:center;margin-top:9px}.move input{min-width:32px;flex:1;accent-color:#ac6624;height:38px}
+.move button{width:46px;padding:3px;font-size:22px;background:#fff2da}.move #go{width:100px;font-size:17px}
+.status{display:flex;justify-content:space-between;align-items:center;margin:4px 0 9px;letter-spacing:.06em;font-size:11px}
+#eight{border:0;padding:5px 0;min-height:34px;color:var(--red);font-size:14px;background:none;text-decoration:underline;text-underline-offset:.2em}
+.facts{display:grid;grid-template-columns:58% 42%;border-block:3px double var(--line);padding:14px 0;margin-bottom:13px;min-height:157px}
+.reader{padding-right:27px}.reader h2{font-size:clamp(23px,3vw,31px);margin:.1em 0 .16em;letter-spacing:-.024em}
+.heading{color:var(--red);margin-bottom:3px}.readers{border-left:1px solid var(--line);padding-left:24px;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+.readers b{font-size:34px;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.06}.readers span{display:block;letter-spacing:.033em;font-size:11px}.readers p{grid-column:span 2;font-size:16px;font-style:italic}
+details{border-bottom:1px solid var(--line);margin:0}summary{font-size:20px;padding:10px 0;color:#7f271d}
+.words{max-width:680px;margin:4px auto 21px}.words p{margin-bottom:15px}
+table{border-spacing:0;width:100%;font-size:16px;margin-bottom:15px;text-align:center;font-variant-numeric:tabular-nums}
+th{font:700 12px/1.4 var(--small);letter-spacing:.04em;padding:6px 3px;border-bottom:1px solid var(--line)}
+td{padding:4px 3px}tr:nth-child(even){background:#fffffc54}
+.indexCode{font-family:'Courier New',monospace;font-size:.93em;letter-spacing:.05em;white-space:pre}
+#post p{margin:5px 0 13px}#post table{max-width:610px;margin:5px auto 18px}#post tr.live,#index tr.live{background:#ffe08f;box-shadow:inset 0 -1px #d49942}
+.lines{column-gap:21px}.menu h2{font-size:19px;font-weight:bold;margin:2px 0 8px}
+.menu>div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.menu button{padding:3px 0;line-height:1;background:#fff7e3}
+.menu button[aria-pressed=true]{color:#44331b;background:#ffd76a;box-shadow:inset 0 0 0 2px #986316;border-color:#5a4214}
+.menu button span{font-size:16px;line-height:1.2;display:block;margin-bottom:3px}
+#menus p{text-align:center;font-size:15px;font-style:italic;margin:7px 0 11px}
+footer{text-align:center;font-size:11px;letter-spacing:.15em;padding:24px 0}
+@media(max-width:690px){
+body{font-size:17px}main{padding:16px 13px}.series{letter-spacing:.09em;font-size:11px}h1{margin:5px 0}.switch{gap:4px}
+.switch button{padding:6px 8px;font-size:13px;flex:1}
+.face{padding:8px 8px 6px}.face h2 small{display:block;margin:.09em auto;font-size:.65em}
+.art svg{aspect-ratio:1.6}.tray,.tray:nth-child(2){grid-template-columns:repeat(3,1fr);gap:7px 5px;padding:0 11% 0 6%}
+.tray:nth-child(2){padding:0 6% 0 11%}.rack{padding:8px 0}.photo{padding:3px 3px 2px}.photo svg{aspect-ratio:1.34}
+.handle{font-size:20px}.rail{font-size:10px;letter-spacing:0}
+.strip{letter-spacing:0}.strip span{font-size:10px;letter-spacing:.07em}
+.move{gap:4px}.move button{width:38px}.move #go{width:64px;font-size:15px}
+.status{font-size:10px;letter-spacing:0}#eight{font-size:13px}.facts{display:block;padding:13px 0}
+.reader{padding:0 0 11px}.readers{border-left:0;border-top:1px dotted var(--line);padding:9px 0 0}
+.readers span{display:inline-block;max-width:8em;margin-left:6px;line-height:1.2;font-size:10px;letter-spacing:0}
+.readers b{font-size:32px}.lines{column-gap:5px}.menu h2{font-size:16px}.menu>div{gap:3px;grid-template-columns:repeat(3,1fr)}.menu button{font-size:14px;min-height:36px}.menu button span{display:inline;margin-right:3px;font-size:13px}
+td,th{font-size:13px;padding:5px 1px}summary{font-size:18px}
+}
+@media(max-width:375px){
+main{padding:11px 8px}.switch button{font-size:12px;padding-inline:4px}
+.strip output{font-size:14px}.readers span{max-width:7.5em}
+.rail{font-size:9px}.photo svg{aspect-ratio:1.1}.status{font-size:9px}
+}
+@media(min-width:691px) and (max-height:840px){
+ main{max-width:929px;padding:10px 23px}h1{font-size:42px}header{margin-bottom:8px}header p{font-size:16px}
+ .face{padding-block:5px 7px}.face h2{font-size:25px}.art{max-width:352px}
+ .photo svg{aspect-ratio:1.28}.photo span{font-size:15px}
+ .strip{margin-top:12px}.strip output{font-size:20px}.status{margin:0}.facts{padding:9px 0}
+}
+
+#fit{max-height:404px;overflow:auto;border-top:1px solid #a98e61}
+#fit thead{position:sticky;top:0;background:#faeccf}
+#fit tr.reply{color:#765444}
+#fit td:first-child{font-family:ui-monospace,'Courier New',monospace;white-space:pre}
+#fit b{color:var(--red)}#compare .live,#fit .live{background:#ffdf8a}
+@media(max-width:430px){.switch button{padding:3px;line-height:1.2}.switch button:nth-child(3){flex:.84}}
+
+#repeat{font:600 15px/1.4 var(--small);color:var(--ink);background:#fff9e8;border:1px solid var(--line);padding:9px 5px;max-width:100%;margin:2px 0 12px 5px}
+#holding{text-align:center;margin:3px auto 13px;font-size:17px}
+#ordinary{margin-left:.33em;font-size:14px;min-height:35px;padding:5px 9px}
+#pair label{white-space:nowrap}</style>
+</head>
+<body>
+<svg aria-hidden="true" class="cuts" xmlns="http://www.w3.org/2000/svg"><defs><g id="petal"><path d="M0 -4 C-13 -9 -7 -24 -2 -26 Q6 -29 5 -17 Q6 -10 0 -4" fill="#fffadd" stroke="#192c31" stroke-width="1.3"/><path d="M-1 -7L-1 -18 L1 -9" fill="#eab754"/></g><g id="daisy"><use href="#petal" transform="translate(0 0) rotate(0) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(36) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(72) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(108) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(144) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(180) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(216) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(252) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(288) scale(1)"/><use href="#petal" transform="translate(0 0) rotate(324) scale(1)"/><circle cx="0" cy="0" r="10" fill="#eab754" stroke="#192c31" stroke-width="1.3"/><circle cx="0" cy="0" r="6.6" fill="none" stroke="#ad532b" stroke-width="1.1"/><circle cx="4.0" cy="0.0" r="1.1" fill="#ad532b"/><circle cx="2.0000000000000004" cy="3.4641016151377544" r="1.1" fill="#ad532b"/><circle cx="-1.9999999999999993" cy="3.464101615137755" r="1.1" fill="#ad532b"/><circle cx="-4.0" cy="4.898587196589413e-16" r="1.1" fill="#ad532b"/><circle cx="-2.0000000000000018" cy="-3.4641016151377535" r="1.1" fill="#ad532b"/><circle cx="2.0000000000000004" cy="-3.4641016151377544" r="1.1" fill="#ad532b"/></g><g id="snail"><path d="M-26 10 Q-14 6 -9 -1 L15 -2 Q17 -18 23 -18 Q29 -19 30 -12 Q33 0 20 10 Q13 18 -20 16 Q-32 16 -26 10" fill="#ffde84" stroke="#192c31" stroke-width="1.9"/><path d="M19 -12 Q22 -23 18 -24 M26 -13 Q27 -20 32 -20" fill="none" stroke="#192c31" stroke-width="2"/><circle cx="18" cy="-24" r="2.65" fill="#192c31"/><circle cx="32" cy="-20" r="2.65" fill="#192c31"/><path d="M22 -8 Q23 -4 28 -7 M-20 11Q7 14 15 8" fill="none" stroke="#192c31" stroke-width="1.34"/><circle cx="-5" cy="-4" r="18" fill="#cf5030" stroke="#192c31" stroke-width="1.9"/><path d="M2.35 -17.76 L4.26 -16.35 L5.91 -14.69 L7.27 -12.81 L8.32 -10.77 L9.04 -8.62 L9.41 -6.41 L9.45 -4.19 L9.15 -2.02 L8.52 0.06 L7.6 1.99 L6.41 3.74 L4.98 5.27 L3.35 6.55 L1.57 7.55 L-0.32 8.26 L-2.27 8.66 L-4.23 8.76 L-6.16 8.56 L-8.01 8.08 L-9.75 7.33 L-11.32 6.33 L-12.71 5.12 L-13.87 3.73 L-14.8 2.21 L-15.47 0.58 L-15.88 -1.11 L-16.03 -2.81 L-15.91 -4.49 L-15.54 -6.11 L-14.93 -7.62 L-14.12 -9.01 L-13.11 -10.23 L-11.96 -11.26 L-10.67 -12.09 L-9.3 -12.7 L-7.88 -13.09 L-6.44 -13.25 L-5.02 -13.18 L-3.65 -12.91 L-2.37 -12.43 L-1.2 -11.77 L-0.16 -10.96 L0.72 -10.02 L1.42 -8.97 L1.95 -7.85 L2.28 -6.69 L2.43 -5.52 L2.39 -4.36 L2.18 -3.25 L1.81 -2.22 L1.29 -1.28 L0.65 -0.45 L-0.09 0.24 L-0.91 0.8 L-1.79 1.21 L-2.69 1.46 L-3.59 1.57 L-4.47 1.53 L-5.3 1.36 L-6.07 1.07 L-6.76 0.67 L-7.36 0.18 L-7.85 -0.38 L-8.22 -0.98 L-8.48 -1.62 L-8.63 -2.26 L-8.66 -2.89 L-8.59 -3.48 L-8.43 -4.03 L-8.18 -4.52 L-7.87 -4.93 L-7.51 -5.27 L-7.12 -5.51 L-6.72 -5.67 L-6.32 -5.74 L-5.94 -5.73 L-5.59 -5.65 L-5.29 -5.5 L-5.05 -5.3 L-4.88 -5.06 L-4.78 -4.8 L-4.76 -4.53 L-4.83 -4.27" fill="none" stroke="#f9e4a7" stroke-width="2.7"/></g><g id="edge"><path d="M-26 23 Q-11 18 24 23 Q19 27 -26 23" fill="#192c31"/><path d="M-11 -22 C-19 -9 -18 19 -9 23 L7 23 C17 17 16 -17 9 -22 Z" fill="#eab754" stroke="#192c31" stroke-width="2"/><path d="M-10 -19 C-15 -7 -14 11 -9 19 M7 -20 C2 -17 3 18 8 21" fill="none" stroke="#ad532b" stroke-width="2"/><path d="M-10 -17.6 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 -13.200000000000001 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 -8.8 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 -4.4 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 0.0 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 4.4 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 8.8 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 13.200000000000001 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M-10 17.6 l13 0.3" fill="none" stroke="#ad532b" stroke-width="1.32"/><path d="M10 -14 Q13 -1 10 10" fill="none" stroke="#f9e4a7" stroke-width="2"/></g><g id="spark"><path d="M0 -7 Q1 -1 6 0 Q1 1 0 7 Q-1 1 -6 0 Q-1 -1 0 -7" fill="#f9e4a7"/></g><g id="rim"><circle cx="0" cy="0" r="91" fill="#192c31" stroke="#eab754" stroke-width="2"/><circle cx="0" cy="0" r="87" fill="#ad532b" stroke="#eab754" stroke-width="1"/><circle cx="0" cy="0" r="81" fill="#f9e4a7" stroke="#192c31" stroke-width="2.6"/><circle cx="0" cy="0" r="77" fill="#ffefc9" stroke="#ad532b" stroke-width="0.82"/><circle cx="0" cy="0" r="56" fill="none" stroke="#bd924c" stroke-width="0.6"/><circle cx="0" cy="0" r="53" fill="none" stroke="#bd924c" stroke-width="0.52"/><circle cx="0" cy="0" r="8" fill="#eab754" stroke="#ad532b" stroke-width="1.1"/><path transform="rotate(0)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="84.0" cy="0.0" r="1.75" fill="#f9e4a7"/><text x="0.0" y="-57.8" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">12</text><path transform="rotate(6)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="83.53983921093496" cy="8.78039091448289" r="0.79" fill="#f9e4a7"/><path transform="rotate(12)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="82.16439846163968" cy="17.464582028691783" r="0.79" fill="#f9e4a7"/><path transform="rotate(18)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="79.88874736879289" cy="25.957427527495582" r="0.79" fill="#f9e4a7"/><path transform="rotate(24)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="76.73781844197848" cy="34.16587801836721" r="0.79" fill="#f9e4a7"/><path transform="rotate(30)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="72.74613391789285" cy="41.99999999999999" r="1.75" fill="#f9e4a7"/><text x="31.5" y="-49.36" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">1</text><path transform="rotate(36)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="67.95742752749558" cy="49.37396119256774" r="0.79" fill="#f9e4a7"/><path transform="rotate(42)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="62.42416534010112" cy="56.206970934144096" r="0.79" fill="#f9e4a7"/><path transform="rotate(48)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="56.206970934144096" cy="62.42416534010112" r="0.79" fill="#f9e4a7"/><path transform="rotate(54)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="49.37396119256774" cy="67.95742752749558" r="0.79" fill="#f9e4a7"/><path transform="rotate(60)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="42.00000000000001" cy="72.74613391789285" r="1.75" fill="#f9e4a7"/><text x="54.56" y="-26.3" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">2</text><path transform="rotate(66)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="34.16587801836723" cy="76.73781844197846" r="0.79" fill="#f9e4a7"/><path transform="rotate(72)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="25.957427527495586" cy="79.88874736879289" r="0.79" fill="#f9e4a7"/><path transform="rotate(78)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="17.464582028691776" cy="82.16439846163968" r="0.79" fill="#f9e4a7"/><path transform="rotate(84)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="8.78039091448289" cy="83.53983921093496" r="0.79" fill="#f9e4a7"/><path transform="rotate(90)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="2.3795263370121516e-14" cy="84.0" r="1.75" fill="#f9e4a7"/><text x="63.0" y="5.2" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">3</text><path transform="rotate(96)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-8.78039091448288" cy="83.53983921093497" r="0.79" fill="#f9e4a7"/><path transform="rotate(102)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-17.464582028691783" cy="82.16439846163968" r="0.79" fill="#f9e4a7"/><path transform="rotate(108)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-25.957427527495575" cy="79.8887473687929" r="0.79" fill="#f9e4a7"/><path transform="rotate(114)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-34.1658780183672" cy="76.73781844197848" r="0.79" fill="#f9e4a7"/><path transform="rotate(120)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-41.999999999999986" cy="72.74613391789285" r="1.75" fill="#f9e4a7"/><text x="54.56" y="36.7" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">4</text><path transform="rotate(126)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-49.373961192567734" cy="67.95742752749558" r="0.79" fill="#f9e4a7"/><path transform="rotate(132)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-56.20697093414407" cy="62.42416534010113" r="0.79" fill="#f9e4a7"/><path transform="rotate(138)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-62.4241653401011" cy="56.20697093414411" r="0.79" fill="#f9e4a7"/><path transform="rotate(144)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-67.95742752749558" cy="49.373961192567755" r="0.79" fill="#f9e4a7"/><path transform="rotate(150)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-72.74613391789285" cy="41.99999999999999" r="1.75" fill="#f9e4a7"/><text x="31.5" y="59.76" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">5</text><path transform="rotate(156)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-76.73781844197848" cy="34.1658780183672" r="0.79" fill="#f9e4a7"/><path transform="rotate(162)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-79.88874736879289" cy="25.95742752749559" r="0.79" fill="#f9e4a7"/><path transform="rotate(168)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-82.16439846163968" cy="17.464582028691783" r="0.79" fill="#f9e4a7"/><path transform="rotate(174)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-83.53983921093497" cy="8.780390914482876" r="0.79" fill="#f9e4a7"/><path transform="rotate(180)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-84.0" cy="4.759052674024303e-14" r="1.75" fill="#f9e4a7"/><text x="0.0" y="68.2" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">6</text><path transform="rotate(186)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-83.53983921093497" cy="-8.780390914482856" r="0.79" fill="#f9e4a7"/><path transform="rotate(192)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-82.16439846163968" cy="-17.464582028691762" r="0.79" fill="#f9e4a7"/><path transform="rotate(198)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-79.8887473687929" cy="-25.95742752749557" r="0.79" fill="#f9e4a7"/><path transform="rotate(204)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-76.73781844197848" cy="-34.165878018367216" r="0.79" fill="#f9e4a7"/><path transform="rotate(210)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-72.74613391789286" cy="-41.99999999999998" r="1.75" fill="#f9e4a7"/><text x="-31.5" y="59.76" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">7</text><path transform="rotate(216)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-67.95742752749558" cy="-49.373961192567734" r="0.79" fill="#f9e4a7"/><path transform="rotate(222)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-62.42416534010112" cy="-56.206970934144096" r="0.79" fill="#f9e4a7"/><path transform="rotate(228)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-56.20697093414411" cy="-62.4241653401011" r="0.79" fill="#f9e4a7"/><path transform="rotate(234)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-49.373961192567755" cy="-67.95742752749558" r="0.79" fill="#f9e4a7"/><path transform="rotate(240)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-42.000000000000036" cy="-72.74613391789282" r="1.75" fill="#f9e4a7"/><text x="-54.56" y="36.7" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">8</text><path transform="rotate(246)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-34.16587801836728" cy="-76.73781844197845" r="0.79" fill="#f9e4a7"/><path transform="rotate(252)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-25.957427527495597" cy="-79.88874736879289" r="0.79" fill="#f9e4a7"/><path transform="rotate(258)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-17.464582028691822" cy="-82.16439846163966" r="0.79" fill="#f9e4a7"/><path transform="rotate(264)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="-8.780390914482956" cy="-83.53983921093496" r="0.79" fill="#f9e4a7"/><path transform="rotate(270)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="-1.543054966925665e-14" cy="-84.0" r="1.75" fill="#f9e4a7"/><text x="-63.0" y="5.2" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">9</text><path transform="rotate(276)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="8.780390914482851" cy="-83.53983921093497" r="0.79" fill="#f9e4a7"/><path transform="rotate(282)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="17.464582028691794" cy="-82.16439846163966" r="0.79" fill="#f9e4a7"/><path transform="rotate(288)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="25.957427527495568" cy="-79.8887473687929" r="0.79" fill="#f9e4a7"/><path transform="rotate(294)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="34.16587801836718" cy="-76.73781844197849" r="0.79" fill="#f9e4a7"/><path transform="rotate(300)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="42.00000000000001" cy="-72.74613391789285" r="1.75" fill="#f9e4a7"/><text x="-54.56" y="-26.3" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">10</text><path transform="rotate(306)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="49.37396119256773" cy="-67.9574275274956" r="0.79" fill="#f9e4a7"/><path transform="rotate(312)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="56.20697093414411" cy="-62.4241653401011" r="0.79" fill="#f9e4a7"/><path transform="rotate(318)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="62.424165340101126" cy="-56.20697093414408" r="0.79" fill="#f9e4a7"/><path transform="rotate(324)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="67.95742752749558" cy="-49.37396119256776" r="0.79" fill="#f9e4a7"/><path transform="rotate(330)" d="M0 -76 v6" stroke="#192c31" stroke-width="2.67"/><circle cx="72.74613391789286" cy="-41.99999999999997" r="1.75" fill="#f9e4a7"/><text x="-31.5" y="-49.36" fill="#192c31" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">11</text><path transform="rotate(336)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="76.73781844197848" cy="-34.16587801836721" r="0.79" fill="#f9e4a7"/><path transform="rotate(342)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="79.88874736879289" cy="-25.957427527495604" r="0.79" fill="#f9e4a7"/><path transform="rotate(348)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="82.16439846163968" cy="-17.464582028691755" r="0.79" fill="#f9e4a7"/><path transform="rotate(354)" d="M0 -76 v5" stroke="#192c31" stroke-width="1.16"/><circle cx="83.53983921093496" cy="-8.780390914482886" r="0.79" fill="#f9e4a7"/></g><g id="pointer"><path d="M-1 17L-4 18L-3 6L-2 -29L-5 -33L0 -50L5 -33L2 -29L3 9L4 18L1 17" fill="#822b28" stroke="#192c31" stroke-width="1"/><circle cx="0" cy="0" r="5.7" fill="#eab754" stroke="#822b28" stroke-width="1.3"/><circle cx="0" cy="0" r="2.3" fill="#192c31"/></g><g id="vine"><path d="M1 8 Q-42 16 -56 -2 C-62 -13 -50 -24 -43 -17 C-37 -11 -42 -6 -47 -8 M-35 10 Q-23 7 -30 -8 Q-41 -18 -27 -35 Q-19 -41 -8 -36" fill="none" stroke="#eab754" stroke-width="1.55"/><path fill="#eab754" transform="translate(-4 9) rotate(40)" d="M0 0Q-9 -10 0 -20 Q7 -11 0 0"/><path fill="#eab754" transform="translate(-16 9) rotate(21)" d="M0 0Q-9 -10 0 -20 Q7 -11 0 0"/><path fill="#eab754" transform="translate(-30 -4) rotate(48)" d="M0 0Q-9 -10 0 -20 Q7 -11 0 0"/><path fill="#eab754" transform="translate(-29 -31) rotate(42)" d="M0 0Q-9 -10 0 -20 Q7 -11 0 0"/><path fill="#eab754" transform="translate(-38 11) rotate(115)" d="M0 0Q-9 -10 0 -20 Q7 -11 0 0"/><use href="#spark" transform="translate(-45 1) rotate(20) scale(0.72)"/></g><g id="scene0"><g transform="scale(1 1)"><use href="#vine" transform="translate(-105 -44) rotate(1) scale(1.06)"/><use href="#vine" transform="translate(-117 56) rotate(2) scale(0.83)"/><use href="#spark" transform="translate(-128 -70) rotate(0) scale(1.1428571428571428)"/><use href="#spark" transform="translate(-211 -4) rotate(0) scale(0.6666666666666666)"/><use href="#spark" transform="translate(-190 -42) rotate(0) scale(0.47619047619047616)"/><use href="#spark" transform="translate(-150 -8) rotate(0) scale(0.6190476190476191)"/><use href="#spark" transform="translate(-94 18) rotate(0) scale(0.9047619047619048)"/><use href="#spark" transform="translate(-160 71) rotate(0) scale(0.5238095238095238)"/><use href="#spark" transform="translate(-192 40) rotate(0) scale(0.7619047619047619)"/><use href="#spark" transform="translate(-135 -6) rotate(0) scale(1.0476190476190477)"/><path d="M-220 -92 Q-151 -81 -104 1 M-120 -88 L-120 -70 M-204 -66 L-151 -66 L-137 -52 H-210 Z" fill="none" stroke="#eab754" stroke-width="1.62"/><path d="M-215 27 H-91 L-89 30 H-215 M-215 36 H-90 V38H-215" fill="#eab754"/><path d="M-207 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-195 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-183 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-171 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-159 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-147 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-135 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-123 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-111 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-206 23 V-1 H-175 V-14 H-182 V-17 H-143 V-12 H-148 V3 H-129 V-14 H-132 V-18 H-115 V-14 H-119 V11 H-109 L-104 22Z" fill="#eab754"/><path d="M-168 -10 h13 v12 h-13Z M-202 2 h6 v9 h-6Z M-193 2 h6 v9 h-6Z M-184 2 h6 v9 h-6Z" fill="#192c31"/><circle cx="-199" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-199" cy="21" r="2.2" fill="#eab754"/><circle cx="-182" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-182" cy="21" r="2.2" fill="#eab754"/><circle cx="-164" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-164" cy="21" r="2.2" fill="#eab754"/><circle cx="-141" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-141" cy="21" r="2.2" fill="#eab754"/><circle cx="-123" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-123" cy="21" r="2.2" fill="#eab754"/><path d="M-125 -22 Q-140 -33 -149 -26 Q-163 -21 -171 -33 Q-188 -41 -199 -29" fill="none" stroke="#f9e4a7" stroke-width="1.5"/></g><g transform="scale(-1 1)"><use href="#vine" transform="translate(-105 -44) rotate(1) scale(1.06)"/><use href="#vine" transform="translate(-117 56) rotate(2) scale(0.83)"/><use href="#spark" transform="translate(-128 -70) rotate(0) scale(1.1428571428571428)"/><use href="#spark" transform="translate(-211 -4) rotate(0) scale(0.6666666666666666)"/><use href="#spark" transform="translate(-190 -42) rotate(0) scale(0.47619047619047616)"/><use href="#spark" transform="translate(-150 -8) rotate(0) scale(0.6190476190476191)"/><use href="#spark" transform="translate(-94 18) rotate(0) scale(0.9047619047619048)"/><use href="#spark" transform="translate(-160 71) rotate(0) scale(0.5238095238095238)"/><use href="#spark" transform="translate(-192 40) rotate(0) scale(0.7619047619047619)"/><use href="#spark" transform="translate(-135 -6) rotate(0) scale(1.0476190476190477)"/><path d="M-220 -92 Q-151 -81 -104 1 M-120 -88 L-120 -70 M-204 -66 L-151 -66 L-137 -52 H-210 Z" fill="none" stroke="#eab754" stroke-width="1.62"/><path d="M-215 27 H-91 L-89 30 H-215 M-215 36 H-90 V38H-215" fill="#eab754"/><path d="M-207 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-195 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-183 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-171 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-159 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-147 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-135 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-123 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-111 32 l6 -1 l-2 3 l-6 1Z" fill="#eab754"/><path d="M-206 23 V-1 H-175 V-14 H-182 V-17 H-143 V-12 H-148 V3 H-129 V-14 H-132 V-18 H-115 V-14 H-119 V11 H-109 L-104 22Z" fill="#eab754"/><path d="M-168 -10 h13 v12 h-13Z M-202 2 h6 v9 h-6Z M-193 2 h6 v9 h-6Z M-184 2 h6 v9 h-6Z" fill="#192c31"/><circle cx="-199" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-199" cy="21" r="2.2" fill="#eab754"/><circle cx="-182" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-182" cy="21" r="2.2" fill="#eab754"/><circle cx="-164" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-164" cy="21" r="2.2" fill="#eab754"/><circle cx="-141" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-141" cy="21" r="2.2" fill="#eab754"/><circle cx="-123" cy="21" r="6.4" fill="#192c31" stroke="#eab754" stroke-width="1.3"/><circle cx="-123" cy="21" r="2.2" fill="#eab754"/><path d="M-125 -22 Q-140 -33 -149 -26 Q-163 -21 -171 -33 Q-188 -41 -199 -29" fill="none" stroke="#f9e4a7" stroke-width="1.5"/></g><use href="#rim" transform="translate(0 0) rotate(0) scale(1)"/></g><g id="scene1"><g transform="scale(1 1)"><use href="#vine" transform="translate(-105 -44) rotate(1) scale(1.06)"/><use href="#vine" transform="translate(-117 56) rotate(2) scale(0.83)"/><use href="#spark" transform="translate(-128 -70) rotate(0) scale(1.1428571428571428)"/><use href="#spark" transform="translate(-211 -4) rotate(0) scale(0.6666666666666666)"/><use href="#spark" transform="translate(-190 -42) rotate(0) scale(0.47619047619047616)"/><use href="#spark" transform="translate(-150 -8) rotate(0) scale(0.6190476190476191)"/><use href="#spark" transform="translate(-94 18) rotate(0) scale(0.9047619047619048)"/><use href="#spark" transform="translate(-160 71) rotate(0) scale(0.5238095238095238)"/><use href="#spark" transform="translate(-192 40) rotate(0) scale(0.7619047619047619)"/><use href="#spark" transform="translate(-135 -6) rotate(0) scale(1.0476190476190477)"/><path d="M-225 -103 Q-220 -39 -193 -18 Q-188 30 -214 64 L-232 94Z" fill="#822b28" stroke="#eab754" stroke-width="1.52"/><path d="M-215 -91 Q-204 -12 -184 -20 M-193 -18 Q-144 -22 -104 -67 M-184 -15 Q-200 58 -222 62 M-150 -46 L-150 -24" fill="none" stroke="#eab754" stroke-width="1.47"/><path d="M-150 -30 Q-150 15 -174 4 L-174 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-174 -7) rotate(0) scale(0.85)"/><path d="M-174 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -162 4 L-162 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-162 -7) rotate(0) scale(0.85)"/><path d="M-162 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -150 4 L-150 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-150 -7) rotate(0) scale(0.85)"/><path d="M-150 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -138 4 L-138 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-138 -7) rotate(0) scale(0.85)"/><path d="M-138 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -126 4 L-126 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-126 -7) rotate(0) scale(0.85)"/><path d="M-126 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 l5 7 l-5 6 l-5 -6Z M-150 2 l6 17 l-6 14 l-6 -14Z" fill="#eab754"/><path d="M-205 64H-104M-215 71H-92" fill="none" stroke="#eab754" stroke-width="1.7"/></g><g transform="scale(-1 1)"><use href="#vine" transform="translate(-105 -44) rotate(1) scale(1.06)"/><use href="#vine" transform="translate(-117 56) rotate(2) scale(0.83)"/><use href="#spark" transform="translate(-128 -70) rotate(0) scale(1.1428571428571428)"/><use href="#spark" transform="translate(-211 -4) rotate(0) scale(0.6666666666666666)"/><use href="#spark" transform="translate(-190 -42) rotate(0) scale(0.47619047619047616)"/><use href="#spark" transform="translate(-150 -8) rotate(0) scale(0.6190476190476191)"/><use href="#spark" transform="translate(-94 18) rotate(0) scale(0.9047619047619048)"/><use href="#spark" transform="translate(-160 71) rotate(0) scale(0.5238095238095238)"/><use href="#spark" transform="translate(-192 40) rotate(0) scale(0.7619047619047619)"/><use href="#spark" transform="translate(-135 -6) rotate(0) scale(1.0476190476190477)"/><path d="M-225 -103 Q-220 -39 -193 -18 Q-188 30 -214 64 L-232 94Z" fill="#822b28" stroke="#eab754" stroke-width="1.52"/><path d="M-215 -91 Q-204 -12 -184 -20 M-193 -18 Q-144 -22 -104 -67 M-184 -15 Q-200 58 -222 62 M-150 -46 L-150 -24" fill="none" stroke="#eab754" stroke-width="1.47"/><path d="M-150 -30 Q-150 15 -174 4 L-174 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-174 -7) rotate(0) scale(0.85)"/><path d="M-174 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -162 4 L-162 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-162 -7) rotate(0) scale(0.85)"/><path d="M-162 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -150 4 L-150 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-150 -7) rotate(0) scale(0.85)"/><path d="M-150 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -138 4 L-138 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-138 -7) rotate(0) scale(0.85)"/><path d="M-138 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 Q-150 15 -126 4 L-126 -3" fill="none" stroke="#eab754" stroke-width="2"/><use href="#spark" transform="translate(-126 -7) rotate(0) scale(0.85)"/><path d="M-126 6 l3 10 l-3 6 l-3 -6Z" fill="#f9e4a7"/><path d="M-150 -30 l5 7 l-5 6 l-5 -6Z M-150 2 l6 17 l-6 14 l-6 -14Z" fill="#eab754"/><path d="M-205 64H-104M-215 71H-92" fill="none" stroke="#eab754" stroke-width="1.7"/></g><use href="#rim" transform="translate(0 0) rotate(0) scale(1)"/></g></defs></svg>
+<main>
+<header>
+<div class="series">The Repair Book <span>✳</span> The double drawer</div>
+<h1>Eight on his side</h1>
+<p>Twelve photographs. Two clocks, six hours apart.</p>
+</header>
+<fieldset id="mode" class="switch"><legend class="sr">Choose a message</legend>
+<button id="letter" aria-pressed="true">Four began</button>
+<button id="earlier" aria-pressed="false">Six began</button>
+<button id="rooms" aria-pressed="false">Orders</button>
+<button id="same" aria-pressed="false">Same word</button>
+</fieldset>
+<div id="holding" hidden><span id="subject"></span> <button id="ordinary">Back to the question</button></div>
+<div id="menus" hidden>
+  <div class="lines" id="orders"></div>
+  <p>Turn the lamps on for eggs. Everyone gets tea.</p>
+</div>
+<section class="room" aria-label="The two rooms">
+  <div class="panels">
+    <div class="face"><h2>Four <small>At the station</small></h2><div class="art" id="station"></div></div>
+    <div class="face"><h2>Six <small>In the ballroom</small></h2><div class="art" id="ball"></div></div>
+    <div class="wall" aria-hidden="true"><i></i><span>✳</span><i></i></div>
+  </div>
+  <div class="rack" id="rack">
+    <div class="tray" id="tray0" aria-label="Four’s six photographs"></div>
+    <div class="tray" id="tray1" aria-label="Six’s six photographs"></div>
+    <div class="handle" aria-hidden="true">⇄</div>
+  </div>
+  <div class="rail">
+    <span id="to0">Four’s side</span><span id="to1">Six’s side</span>
+  </div>
+</section>
+<div class="strip">
+  <div><span id="whofour">Four sends</span><output id="code0" aria-label="Four’s record"></output></div>
+  <div><span id="whosix">Six sends</span><output id="code1" aria-label="Six’s record"></output></div>
+</div>
+<div class="move">
+<button id="reset" title="Start again" aria-label="Start again">↺</button>
+<button id="prev" title="Previous hour" aria-label="Previous hour">−</button>
+<input type="range" min="0" max="18" step="1" value="0" id="time" aria-label="Hours gone by">
+<button id="next" title="Next hour" aria-label="Next hour">+</button>
+<button id="go">Play</button>
+</div>
+<div class="status"><span id="step"></span><button id="eight">Go to eight on his side</button></div>
+<section class="facts">
+<div class="reader" id="reader" aria-live="polite">
+<p class="heading">Through the wall</p>
+<h2 id="line"></h2>
+<p id="sub"></p>
+</div>
+<div class="readers">
+<div><b id="all"></b><span>in the book</span></div>
+<div><b id="first"></b><span>for an opening</span></div>
+<p id="meaning"></p>
+</div>
+</section>
+<details id="inspect">
+<summary id="possible">Read the lines that fit</summary>
+<div class="words">
+<p>Use only the part of Four’s line she’s sent. A visitor to the station has all the lines in the book. Someone who knows she began can use just the openings.</p>
+<p id="clue"></p>
+<div id="fit"></div>
+</div></details>
+<details id="pair">
+<summary>When did they begin?</summary>
+<div class="words">
+<p>Try <b>Four began</b> and <b>Six began</b> at the top. You can change between them at any hour. Listen in from just before Twelve on Four’s side.</p>
+<p>In one story, Six gives back the photographs in arrival order for six hours, then starts answering Four. In the other story he began six hours earlier. His message about rooms Five and Six looks exactly like giving everything back in order. Four is answering him for Four, Five and Six.</p>
+<p>The table gives the small pencil numbers. Four’s first, then Six’s. Even if you copied every number you might be ten hours into one story and thinking of the other.</p>
+<p>Now try <b>236</b>. Both stories are about eggs. The prints agree right to the end. Either of them might have started. I’ve put all twenty-five such mornings here.</p>
+<label for="repeat">On Four’s side</label>
+<select id="repeat"><option value="">Question or breakfast</option></select>
+<div id="compare"></div>
+</div></details>
+<details id="post">
+<summary>Down the two pipes</summary>
+<div id="tests"></div>
+</details>
+<details><summary>Play it with twelve slips of paper</summary>
+<div class="words">
+<p>Number two snails 1 and 2, six edges 3 to 8, four daisies 9 to 12. Start with 1 to 6 at the station, the rest in the ballroom. Keep them in arrival order. The numbers tell you which photograph you’ve got. They never change.</p>
+<p>Just before the hour each person chooses a print. Exchange them together. At Twelve and One send a snail. At Two through Seven send an edge. At Eight through Eleven send a daisy. Use the hours on your own side. You must return each print five, six or seven hours after you got it.</p>
+<p>Start each lot afresh. The digits in the record give <em>which arrived first, second, third</em> in that lot. You can swap neighbours in the queue as long as you never move anyone twice. If I get 2 and then 1, sending 2 and then 1 is my <b>12</b>. The clocks show the hour of the last exchange. At the start it’s just before Twelve on Four’s side.</p>
+<p>Four and Six play the game after breakfast. Each knows the orders on their own side. They’re trying to work out one way the cooks could have got those two breakfasts from the crossed pipes.</p>
+<p>Each starts a message at Twelve on their own clock. Whoever begins gets six hours’ start. Outside the messages, give the prints back in order. Move the slider to see what changed hands. Six photographs are enough to tell the time in either room. Cover the clock and count the snails and daisies.</p>
+</div></details>
+<details><summary>Why eight?</summary>
+<div class="words">
+<p>The book has 130 lines. Two orders for snails, thirteen for edges, five for daisies. Reserve a place for each of the 64 breakfasts and a place for the letters. Only the order of the snails changes between the two lines at a place.</p>
+<p>When Four begins, she can send one of 64 orders with the word her dial gives twice. Or she can ask a question. Under <em>Four began</em> Six knows she’s starting. The counts above follow her twelve prints, with and without that knowledge.</p>
+<p>Look at the <b>first snail</b> and the <b>first edge</b>. A 1 means I sent the first to arrive, a 2 the second. The second snail has to follow the first.</p>
+<table><thead><tr><th>Snail</th><th>Edge</th><th>For Six</th><th>Orders</th></tr></thead>
+<tbody><tr><td>1</td><td>1</td><td>You</td><td>39</td></tr><tr><td>1</td><td>2</td><td>Me</td><td>16</td></tr><tr><td>2</td><td>2</td><td>Us</td><td>9</td></tr><tr><td>2</td><td>1</td><td>Will you wait for me?</td><td>—</td></tr></tbody></table>
+<p>He gets the first edge at Eight. By then he can write his whole answer. If you don’t know who started, the very same prints might be part of a reply.</p>
+</div></details>
+<details><summary>Find a place in the book</summary><div class="words"><p>The same six edges and four daisies for both lines of a place. Read across to the order of the snails for the word that reaches the other kitchen. The word in bold goes with the opening message.</p>
+<div id="index"></div>
+</div></details>
+<footer>Little pip <span>✳</span> For Reed and Fold</footer>
+</main>
+<noscript>This paper clock needs JavaScript to move. The rules and the table above work on their own.</noscript>
+<script>"use strict";
+const [calls,roll]=[[[[[1,"N1"]],[[3,"N3"],[2,"N2"],[1,"N1"]],[[6,"N6"],[4,"N4"],[2,"N2"],[1,"N1"]]],[[[1,"N2"],[6,"Y1"]],[[3,"N4"],[2,"N3"],[1,"N2"],[5,"N6"]],[[6,"Y1"]]],[[[1,"N2"],[6,"N6"],[5,"Y1"]],[[3,"N4"],[2,"N3"],[1,"N2"],[5,"Y1"]],[[6,"N6"],[4,"N5"],[2,"N3"],[1,"N2"]]],[[[1,"N3"],[2,"N4"],[3,"N5"],[5,"Y1"]],[[3,"N5"],[2,"N4"],[5,"Y1"]],[[6,"Y2"],[1,"N3"],[4,"N6"]]],[[[1,"N2"],[6,"N6"],[5,"N5"],[3,"N4"]],[[3,"N4"],[2,"N3"],[1,"N2"],[5,"N5"]],[[6,"N6"],[4,"Y1"],[1,"N2"]]],[[[1,"N3"],[2,"N4"],[3,"N5"],[5,"N6"]],[[3,"N5"],[2,"N4"],[5,"N6"],[1,"N3"]],[[6,"Y2"],[1,"N3"],[4,"Y1"]]],[[[1,"N3"],[2,"N4"],[3,"N5"],[5,"Y2"]],[[3,"N5"],[2,"N4"],[5,"Y2"],[1,"N3"]],[[6,"N6"],[4,"Y1"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"N5"],[4,"Y1"]],[[3,"N6"],[2,"N5"],[1,"N4"]],[[6,"Y3"],[1,"N4"],[4,"Y1"]]],[[[1,"N2"],[6,"N6"],[5,"N5"],[3,"Y1"]],[[3,"Y1"],[4,"N4"]],[[6,"N6"],[4,"N4"],[2,"N3"],[1,"N2"]]],[[[1,"N3"],[2,"N4"],[3,"Y1"],[5,"N6"]],[[3,"Y1"],[4,"N5"],[5,"N6"]],[[6,"Y2"],[1,"N3"],[4,"N5"],[2,"N4"]]],[[[1,"N3"],[2,"N4"],[3,"Y1"],[5,"Y2"]],[[3,"Y1"],[4,"N5"],[5,"Y2"]],[[6,"N6"],[4,"N5"],[2,"N4"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"N5"],[4,"N6"]],[[3,"Y1"],[4,"N6"]],[[6,"Y3"],[1,"N4"],[4,"N6"],[2,"N5"]]],[[[1,"N3"],[2,"N4"],[3,"Y1"],[5,"N5"]],[[3,"Y1"],[4,"Y2"],[5,"N5"]],[[6,"N6"],[4,"Y2"],[2,"N4"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"N5"],[4,"Y2"]],[[3,"Y1"],[4,"Y2"],[5,"N6"]],[[6,"Y3"],[1,"N4"],[4,"Y2"],[2,"N5"]]],[[[1,"N4"],[6,"N6"],[4,"Y2"],[2,"N5"]],[[3,"Y1"],[4,"Y2"],[5,"Y3"],[1,"N4"]],[[6,"N6"],[4,"Y2"],[2,"N5"]]],[[[1,"N5"],[6,"Y4"],[4,"Y2"],[2,"N6"]],[[3,"Y1"],[4,"Y2"],[5,"Y3"],[1,"N5"]],[[6,"Y4"],[1,"N5"],[2,"N6"]]],[[[1,"N2"],[6,"N6"],[5,"N5"],[3,"N3"]],[[3,"N3"],[2,"Y1"]],[[6,"N6"],[4,"N4"],[2,"Y1"],[1,"N2"]]],[[[1,"N3"],[2,"Y1"],[3,"N4"],[5,"N6"]],[[3,"N4"],[2,"Y1"],[5,"N6"]],[[6,"Y2"],[1,"N3"],[4,"N5"],[2,"Y1"]]],[[[1,"N3"],[2,"Y1"],[3,"N4"],[5,"Y2"]],[[3,"N4"],[2,"Y1"],[5,"Y2"]],[[6,"N6"],[4,"N5"],[2,"Y1"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"Y1"],[4,"N6"]],[[3,"N5"],[2,"Y1"],[5,"Y2"]],[[6,"Y3"],[1,"N4"],[4,"N6"],[2,"Y1"]]],[[[1,"N3"],[2,"Y1"],[3,"N4"],[5,"N5"]],[[3,"N4"],[2,"Y1"],[5,"N5"]],[[6,"N6"],[4,"Y2"],[2,"Y1"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"Y1"],[4,"Y2"]],[[3,"N5"],[2,"Y1"],[5,"N6"]],[[6,"Y3"],[1,"N4"],[4,"Y2"],[2,"Y1"]]],[[[1,"N4"],[6,"N6"],[4,"Y2"],[2,"Y1"]],[[3,"N5"],[2,"Y1"],[5,"Y3"]],[[6,"N6"],[4,"Y2"],[2,"Y1"],[1,"N4"]]],[[[1,"N5"],[6,"Y4"],[4,"Y2"],[2,"Y1"]],[[3,"N6"],[2,"Y1"]],[[6,"Y4"],[1,"N5"],[2,"Y1"],[4,"Y2"]]],[[[1,"N3"],[2,"Y1"],[3,"Y2"]],[[3,"Y2"],[5,"N5"],[2,"Y1"],[1,"N3"]],[[6,"N6"],[4,"N4"],[2,"Y1"],[1,"N3"]]],[[[1,"N4"],[6,"Y3"],[2,"Y1"],[4,"N5"]],[[3,"Y2"],[5,"N6"],[2,"Y1"],[1,"N4"]],[[6,"Y3"],[1,"N4"],[4,"N5"]]],[[[1,"N4"],[6,"N6"],[4,"N5"]],[[3,"Y2"],[5,"Y3"],[2,"Y1"],[1,"N4"]],[[6,"N6"],[4,"N5"],[2,"Y1"],[1,"N4"]]],[[[1,"N5"],[6,"Y4"],[4,"N6"]],[[3,"Y2"],[5,"Y3"],[2,"Y1"],[1,"N5"]],[[6,"Y4"],[1,"N5"],[2,"Y1"],[4,"N6"]]],[[[1,"N4"],[6,"N6"],[4,"Y3"]],[[3,"Y2"],[5,"N5"],[2,"Y1"],[1,"N4"]],[[6,"N6"],[4,"Y3"],[2,"Y1"],[1,"N4"]]],[[[1,"N5"],[6,"Y4"],[4,"Y3"]],[[3,"Y2"],[5,"N6"],[2,"Y1"],[1,"N5"]],[[6,"Y4"],[1,"N5"],[2,"Y1"],[4,"Y3"]]],[[[1,"N5"],[6,"N6"]],[[3,"Y2"],[5,"Y4"],[6,"N6"],[1,"N5"]],[[6,"N6"],[4,"Y3"],[2,"Y1"],[1,"N5"]]],[[[1,"N6"]],[[3,"Y2"],[5,"Y4"],[6,"Y5"],[1,"N6"]],[[6,"Y5"],[1,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"N3"],[2,"N2"]],[[3,"N3"],[2,"N2"],[1,"Y1"]],[[6,"N6"],[4,"N4"],[2,"N2"],[1,"Y1"]]],[[[1,"Y1"],[5,"N6"],[3,"N4"],[2,"N3"]],[[3,"N4"],[2,"N3"],[1,"Y1"],[5,"N6"]],[[6,"Y2"],[1,"Y1"]]],[[[1,"Y1"],[5,"Y2"],[2,"N3"]],[[3,"N4"],[2,"N3"],[1,"Y1"],[5,"Y2"]],[[6,"N6"],[4,"N5"],[2,"N3"],[1,"Y1"]]],[[[1,"Y1"],[5,"Y2"],[2,"N4"]],[[3,"N5"],[2,"N4"],[5,"Y2"],[1,"Y1"]],[[6,"Y3"],[1,"Y1"],[4,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"N4"],[2,"N3"]],[[3,"N4"],[2,"N3"],[1,"Y1"],[5,"N5"]],[[6,"N6"],[4,"Y2"],[2,"N3"]]],[[[1,"Y1"],[5,"N6"],[3,"N5"],[2,"N4"]],[[3,"N5"],[2,"N4"],[5,"N6"],[1,"Y1"]],[[6,"Y3"],[1,"Y1"],[4,"Y2"]]],[[[1,"Y1"],[5,"Y3"],[6,"N6"],[3,"N5"]],[[3,"N5"],[2,"N4"],[5,"Y3"]],[[6,"N6"],[4,"Y2"],[2,"N4"],[1,"Y1"]]],[[[1,"Y1"],[5,"Y3"],[6,"Y4"],[3,"N6"]],[[3,"N6"],[2,"N5"],[1,"Y1"]],[[6,"Y4"],[1,"Y1"],[2,"N5"],[4,"Y2"]]],[[[1,"Y1"],[5,"N5"],[3,"Y2"],[2,"N3"]],[[3,"Y2"],[5,"N5"],[2,"N3"]],[[6,"N6"],[4,"N4"],[2,"N3"],[1,"Y1"]]],[[[1,"Y1"],[5,"N6"],[3,"Y2"],[2,"N4"]],[[3,"Y2"],[5,"N6"],[2,"N4"]],[[6,"Y3"],[1,"Y1"],[4,"N5"],[2,"N4"]]],[[[1,"Y1"],[5,"Y3"],[6,"N6"],[3,"Y2"]],[[3,"Y2"],[5,"Y3"],[2,"N4"]],[[6,"N6"],[4,"N5"],[2,"N4"],[1,"Y1"]]],[[[1,"Y1"],[5,"Y3"],[6,"Y4"],[3,"Y2"]],[[3,"Y2"],[5,"Y3"],[2,"N5"]],[[6,"Y4"],[1,"Y1"],[2,"N5"],[4,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"Y2"],[2,"N4"]],[[3,"Y2"],[5,"N5"],[2,"N4"]],[[6,"N6"],[4,"Y3"],[2,"N4"]]],[[[1,"Y1"],[5,"N6"],[3,"Y2"],[2,"N5"]],[[3,"Y2"],[5,"N6"],[2,"N5"]],[[6,"Y4"],[1,"Y1"],[2,"N5"],[4,"Y3"]]],[[[1,"Y1"],[5,"Y4"],[6,"N6"],[3,"Y2"]],[[3,"Y2"],[5,"Y4"],[6,"N6"],[1,"Y1"]],[[6,"N6"],[4,"Y3"],[2,"N5"]]],[[[1,"Y1"],[5,"Y4"],[6,"Y5"],[3,"Y2"]],[[3,"Y2"],[5,"Y4"],[6,"Y5"],[1,"Y1"]],[[6,"Y5"],[1,"Y1"],[2,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"N3"],[2,"Y2"]],[[3,"N3"],[2,"Y2"]],[[6,"N6"],[4,"N4"],[2,"Y2"],[3,"N3"]]],[[[1,"Y1"],[5,"N6"],[3,"N4"],[2,"Y2"]],[[3,"N4"],[2,"Y2"],[5,"N6"]],[[6,"Y3"],[1,"Y1"],[4,"N5"],[2,"Y2"]]],[[[1,"Y1"],[5,"Y3"],[6,"N6"],[3,"N4"]],[[3,"N4"],[2,"Y2"],[5,"Y3"]],[[6,"N6"],[4,"N5"],[2,"Y2"],[3,"N4"]]],[[[1,"Y1"],[5,"Y3"],[6,"Y4"],[3,"N5"]],[[3,"N5"],[2,"Y2"],[5,"Y3"]],[[6,"Y4"],[1,"Y1"],[2,"Y2"],[4,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"N4"],[2,"Y2"]],[[3,"N4"],[2,"Y2"],[5,"N5"]],[[6,"N6"],[4,"Y3"],[2,"Y2"],[3,"N4"]]],[[[1,"Y1"],[5,"N6"],[3,"N5"],[2,"Y2"]],[[3,"N5"],[2,"Y2"],[5,"N6"]],[[6,"Y4"],[1,"Y1"],[2,"Y2"],[4,"Y3"]]],[[[1,"Y1"],[5,"Y4"],[6,"N6"],[3,"N5"]],[[3,"N5"],[2,"Y2"],[5,"Y4"]],[[6,"N6"],[4,"Y3"],[2,"Y2"],[3,"N5"]]],[[[1,"Y1"],[5,"Y4"],[6,"Y5"],[3,"N6"]],[[3,"N6"],[2,"Y2"]],[[6,"Y5"],[1,"Y1"],[2,"Y2"],[4,"Y3"]]],[[[1,"Y1"],[5,"N5"],[3,"Y3"],[4,"N4"]],[[3,"Y3"],[4,"N4"]],[[6,"N6"],[4,"N4"],[2,"Y2"],[3,"Y3"]]],[[[1,"Y1"],[5,"N6"],[3,"Y3"],[4,"N5"]],[[3,"Y3"],[4,"N5"],[5,"N6"]],[[6,"Y4"],[1,"Y1"],[2,"Y2"],[4,"N5"]]],[[[1,"Y1"],[5,"Y4"],[6,"N6"],[3,"Y3"]],[[3,"Y3"],[4,"N5"],[5,"Y4"]],[[6,"N6"],[4,"N5"],[2,"Y2"],[3,"Y3"]]],[[[1,"Y1"],[5,"Y4"],[6,"Y5"],[3,"Y3"]],[[3,"Y3"],[4,"N6"]],[[6,"Y5"],[1,"Y1"],[2,"Y2"],[4,"N6"]]],[[[1,"Y1"],[5,"N5"],[3,"Y3"],[4,"Y4"]],[[3,"Y3"],[4,"Y4"],[5,"N5"]],[[6,"N6"],[4,"Y4"],[5,"N5"]]],[[[1,"Y1"],[5,"N6"],[3,"Y3"],[4,"Y4"]],[[3,"Y3"],[4,"Y4"],[5,"N6"]],[[6,"Y5"],[1,"Y1"],[2,"Y2"],[4,"Y4"]]],[[[1,"Y1"],[5,"Y5"],[6,"N6"]],[[3,"Y3"],[4,"Y4"],[5,"Y5"],[6,"N6"]],[[6,"N6"],[4,"Y4"],[5,"Y5"]]],[[[1,"Y1"],[5,"Y5"],[6,"Y6"]],[[3,"Y3"],[4,"Y4"],[5,"Y5"],[6,"Y6"]],[[6,"Y6"]]]],[3,8,9,7,null,10,11,12,13,16,17,18,19,20,21,22,23,32,38,39,40,41,42,43,44,45,48,49,50,51,52,53,54,55,56,57,58,59,60,61,1,4,5,6,14,15,25,31,33,35,36,37,46,47,62,63,0,2,24,26,27,28,29,30,34]];
+const $=id=>document.getElementById(id);
+const words=["Me","Us","You"],everyone=calls.map((_,i)=>i),rooms=[1,2,3,4,5,6];
+const lit=(x,n)=>Boolean(x&(1<<(6-n)));
+const order=x=>rooms.filter(i=>lit(x,i)).join("")||"Nobody";
+const dial=calls.map(row=>row.map((path,i)=>(i+1+Number(path.length===4))%3));
+const pair=dial.map(row=>[2,1].map(n=>row.find(x=>row.filter(y=>x===y).length===n)));
+const prints=(n,j=1)=>!n?[""]:[...prints(n-1,j+1).map(s=>j+s),...(n>1?prints(n-2,j+2).map(s=>String(j+1)+j+s):[])];
+const places=prints(6).flatMap(e=>prints(4).map(d=>e+d));
+const message=(x,r)=>(r!==(pair[x][0]===1)?"21":"12")+places[roll.indexOf(x)];
+const question="21"+places[4],answer="12"+places[4];
+const opens=[question,...everyone.map(x=>message(x,false))];
+const all=[...opens,answer,...everyone.map(x=>message(x,true))];
+const decode=new Map(everyone.flatMap(x=>[false,true].map(r=>[message(x,r),{x,w:pair[x][+r],r}])));
+const key={"11":2,"12":0,"22":1,"21":3};
+const wordFrom=s=>key[s[0]+s[2]];
+const actual=(s,y)=>wordFrom(s)===3?answer:message(y,wordFrom(s)===pair[y][0]);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const short=s=>s.slice(0,2)+" "+s.slice(2,8)+" "+s.slice(8);
+const kind=n=>n<=2?"snail":n<=8?"edge":"daisy";
+const markup=(tag,html,classes="")=>"<"+tag+(classes?' class="'+classes+'"':"")+">"+html+"</"+tag+">";
+const svg=(ref,box="-38 -36 76 72")=>'<svg aria-hidden="true" viewBox="'+box+'"><use href="#'+ref+'"/></svg>';
+const phases=["letter","earlier","rooms","same"];
+const quiet=matchMedia("(prefers-reduced-motion: reduce)");
+let chosen=null,x=null,y=25,pick="letter",beat=0,timer=null,tour,first,last;
+function schedule(a,b){
+  const bags=[[1,2,3,4,5,6],[7,8,9,10,11,12]];
+  const seq=[a+"12123456", "561234"+b];
+  const live=[];
+  const frames=[{bags:bags.map(p=>p.slice()),send:[]}];
+  for(let n=0;n<18;n++){
+    const out=[0,1].map(i=>{
+      const h=(n+6*i)%12;
+      if(!n||[0,2,8].includes(h)){
+        const type=h<2?"snail":h<8?"edge":"daisy";
+        live[i]=bags[i].filter(id=>kind(id)===type);
+        if(!n&&i)live[i].unshift(0,0,0,0);
+      }
+      return live[i][Number(seq[i][n])-1];
+    });
+    for(let i=0;i<2;i++){
+      const j=bags[i].indexOf(out[i]);
+      if(j<0)throw Error("Missing print");
+      bags[i].splice(j,1);
+      bags[i].push(out[1-i]);
+    }
+    frames.push({bags:bags.map(p=>p.slice()),send:out});
+  }
+  return frames;
+}
+function art(){
+  ["station","ball"].forEach((id,i)=>{
+    $(id).innerHTML='<svg role="img" viewBox="-218 -95 436 190" preserveAspectRatio="xMidYMid slice"><use href="#scene'+i+'"/><use id="needle'+i+'" href="#pointer"/></svg>';
+  });
+}
+function paint(glide){
+  const now=tour[beat];
+  const spots=glide&&!quiet.matches?Array.from(document.querySelectorAll(".photo"),p=>[p.id,p.getBoundingClientRect()]):[];
+  const due=beat>0;
+  for(const i of [0,1]){
+    const h=(Math.max(0,beat-1)+6*i)%12||12;
+    const needle=$("needle"+i);
+    needle.ownerSVGElement.setAttribute("aria-label",(due?"":"Just before ")+h+" o’clock");
+    needle.setAttribute("transform","rotate("+(h*30)+")");
+    $("tray"+i).innerHTML=now.bags[i].map(id=>{
+      const what=kind(id);
+      return '<div role="img" id="print'+id+'" aria-label="'+what+" "+id+'" class="photo '+what+(id===now.send[1-i]?" fresh":"")+'">'+svg(what)+'<span>'+id+'</span></div>';
+    }).join("");
+    const person=i?"Six":"Four";
+    const put=now.send[i];
+    $("to"+i).textContent=due?person+" gave "+kind(put)+" "+put:person+" is ready";
+    const seen=Math.max(0,Math.min(12,beat+(pick==="earlier"?6:-6)*i));
+    $("code"+i).textContent=short((i?last:first).slice(0,seen).padEnd(12,"·"));
+  }
+  for(const [id,box] of spots){
+    const el=$(id);
+    if(!el.animate)break;
+    const rect=el.getBoundingClientRect(), dx=box.left-rect.left,dy=box.top-rect.top;
+    const crossing=Math.abs(dx)>rect.width*1.9;
+    el.animate([
+      {transform:"translate("+dx+"px,"+dy+"px)"},
+      {transform:"translate("+(dx*.5)+"px,"+(dy*.5+(crossing?Math.sign(dx)*rect.height*.51:0))+"px) rotate("+(crossing?-Math.sign(dx)*9:0)+"deg)"},
+      {transform:"none"}
+    ],{duration:crossing?570:340,easing:"cubic-bezier(.49,.07,.17,1)"});
+    if(crossing)el.animate([{zIndex:5},{zIndex:5}],{duration:570});
+  }
+  $("prev").disabled=beat===0;
+  $("next").disabled=beat===18;
+  $("reset").disabled=beat===0&&!timer;
+  $("step").textContent=beat===0?"Just before Twelve":beat+" of 18 exchanges";
+  $("time").value=String(beat);
+  $("time").setAttribute("aria-valuetext",$("step").textContent);
+  $("go").textContent=timer?"Pause":beat===18?"Again":"Play";
+  scene();
+}
+function scene(){
+  const visible=first.slice(0,beat);
+  const fits=s=>s.startsWith(visible);
+  const library=all.filter(fits);
+  const left=opens.filter(fits);
+  const options=new Set(left.map(s=>actual(s,y)));
+  $("all").textContent=library.length;
+  $("first").textContent=left.length;
+  const write=(heading,line,sub,meaning)=>{
+    document.querySelector(".heading").textContent=heading;
+    $("line").textContent=line;$("sub").textContent=sub;$("meaning").textContent=meaning;
+  };
+  listLines(visible,library,left);
+  compare();
+  if(chosen!==null){
+    const six=pick==="earlier";
+    return write(six?"Six started six hours earlier":"Four started at Twelve",six?"She took his word for it.":"He took her word for it.",
+      "Four sends "+words[pair[chosen][0]]+". Six sends You. "+(six?"Her answer is the very line she’d have opened with.":"He owes her an answer. Giving the prints back in order does it."),
+      "Change who began. You can keep the pencil numbers on both sides, for as many hours as you like.");
+  }
+  if(pick==="earlier")return before(write);
+  const amount=left.length===1?"One opening remains.":left.length+" openings remain.";
+  const comment=beat>=3?(x===null?"Without knowing she began, he could still be reading a list of eggs.":"He has her word. "+amount):"Six knows Four is starting. That rules out the replies.";
+  if(!beat)return write("The waiting room","Which snail goes first?",x===null?"Watch the numbers on the prints. After a few hours try Six began.":"It’s after breakfast. Each knows the orders in their own kitchen. Four is writing to Six.",comment);
+  if(beat<3){
+    const clue=visible[0]==="2"?"It could be Us or it could be a question.":"It could be You or it could be Me.";
+    return write("On his side · "+(beat===1?"six":"seven"),beat===1?"He’s got snail "+visible[0]+".":"Of course it’s the other snail.",clue+" "+(beat===1?"He knows which snail will come next.":"The second tells him nothing new."),options.size===1?"With his order he can already choose his reply. Other orders may have to wait.":comment);
+  }
+  const sub=beat<7?"He knows his whole reply. "+(beat===3?"His first snail isn’t due for another four hours.":"His first snail is due at Twelve."):"";
+  const over=beat>=12;
+  const opening=x===null?"“Will you wait for me?”":"She’s sending "+words[pair[x][0]]+".";
+  const sent=last.slice(0,Math.max(0,beat-6));
+  const any=all.filter(s=>s.startsWith(sent));
+  const tip=beat<7?(beat===6?"At the next exchange he starts.":sub):"He began his reply at Twelve.";
+  if(beat<=7){
+    const note=beat===7?"Six gives back the "+(sent[0]==="1"?"first":"second")+" snail he received. He’s started his answer.":tip;
+    return write(beat===3?"Eight on his side":"Six has read the first edge",opening,note,comment);
+  }
+  if(x===null){
+    const rest=any.length===1?"The last daisy is already spoken for.":(any.length-1)+" breakfast "+(any.length===2?"record could":"records could")+" still begin the way his answer does.";
+    const head=beat>=17?"“I will.”":over?"It’s her turn to wait.":"The two letters cross.";
+    const desc=beat>=17?(beat===17?"It’s Four on her clock. She can read his answer in the prints.":"He’s handed back the last daisy. His two snails made all the difference."):rest;
+    const note=library.length===1?"Every reader can see her question now.":"She could be writing to say who wants an egg, if the first message were allowed to be a reply.";
+    return write("Four reads his prints",head,desc,note);
+  }
+  const a=pair[x][0],b=decode.get(last).w;
+  if(over){
+    const extra=(calls[x][b].length===4?"Four":"Six")+" had the fourth call.";
+    return write(beat===18?"Two kitchens · one morning":"Six has her order",beat===18?"“"+words[b]+".”  “"+words[a]+".”":x===0?"Nobody ordered eggs.":"Eggs for "+order(x)+".",beat===18?extra+" The dials bring both words back. Open the two pipes below.":"He’s still sending his. His word for Four is "+words[b]+".","Her twelve photographs have all gone through. "+(any.length===1?"His line is clear too.":any.length+" full lines still fit his prints."));
+  }
+  return write("Six is writing",a===pair[y][0]?"They both wanted to send "+words[a]+".":"Each sends the word that comes up twice.",a===pair[y][0]?"Six has to send the other word on his dial. He sends "+words[b]+".":"Four sends "+words[a]+". Six sends "+words[b]+".",comment);
+}
+function table(columns,entries){
+  return '<table><thead><tr>'+columns.map(h=>markup("th",h)).join("")+'</tr></thead><tbody>'+entries.join("")+'</tbody></table>';
+}
+function row(data,live=false){
+  return markup("tr",data.map(t=>markup("td",t)).join(""),live?"live":"");
+}
+function showIndex(){
+  $("index").innerHTML=table(["Place","Eggs","Edges · daisies","12","21"],roll.map((x,i)=>{
+    const q=places[i];
+    const label=s=>{
+      if(s===question)return "<b>Will you?</b>";
+      if(s===answer)return "I will";
+      const d=decode.get(s);
+      return d.r?words[d.w]:markup("b",words[d.w]);
+    };
+    return row([i+1,x===null?"—":order(x),markup("span",q.slice(0,6)+" "+q.slice(6),"indexCode"),label("12"+q),label("21"+q)],x===null?first===question:first!==question&&(x===decode.get(first).x||x===y));
+  }));
+}
+function pipes(){
+  const intro="<p>Use the three words round a circle. <b>Me → Us → You → Me.</b> The cook takes the calls on the incoming word. If a fourth call is needed, the boy moves on one word. The dial moves on one more in every case. The other kitchen gets the result.</p>";
+  if(x===null){
+    $("tests").innerHTML=intro+"<p>These two lines are letters. Choose two breakfasts above to see the cooks’ calls.</p>";
+    return;
+  }
+  const a=decode.get(first).w,b=decode.get(last).w;
+  const show=(z,w,side)=>{
+    const start=markup("p","<b>"+side+"</b> · "+(z?"Eggs for "+order(z):"Nobody ordered eggs")+" · The dial gives "+words[pair[z][0]]+" twice.");
+    return start+table(["In","Rooms called and replies","Boy writes","Out"],calls[z].map((turn,i)=>row([words[i],turn.map(([r,v])=>r+" "+v).join(" · "),words[(i+Number(turn.length===4))%3],words[dial[z][i]]],w===i)));
+  };
+  const good=words.flatMap((w,i)=>dial[y][dial[x][i]]===i?[w+" and "+words[dial[x][i]]]:[]);
+  $("tests").innerHTML=intro+show(x,b,"Four")+show(y,a,"Six")+"<p>The two kitchens can wake up with "+good.join(" or with ")+", Four’s word first. The prints give the gold rows. Each room number comes before the answer. Y means Yes and N means No. The number after it is the ticket number.</p>";
+}
+function listLines(visible,library,left){
+  const detail=$("inspect");
+  const n=library.length;
+  $("possible").textContent=n===1?"Read the only line that fits":"Read the "+n+" lines that fit";
+  if(!detail.open)return;
+  const clue=visible.startsWith("211")&&question.startsWith(visible);
+  $("clue").textContent=clue?(n===1?"No order fits any longer.":"Try making any of these orders a reply to Five and Six. The earlier message is just the prints going back in order."):"An opening can sometimes be used as a reply too. Bold digits have already crossed the wall.";
+  const readings=library.map(s=>{
+    const open=opens.includes(s);
+    const known=short(s);
+    const k=visible.length+Number(visible.length>2)+Number(visible.length>8);
+    const label=markup("b",known.slice(0,k))+known.slice(k);
+    const d=decode.get(s);
+    const cells=[label,d?(order(d.x)+" · "+words[d.w]):s===question?"Will you wait?":"I will",open?"Yes":"—"];
+    return markup("tr",cells.map(t=>markup("td",t)).join(""),!open?"reply":"");
+  });
+  $("fit").innerHTML=table(["Four’s line","Eggs · out","Opens?"],readings);
+  $("fit").scrollTop=0;
+}
+function compare(){
+  if(!$("pair").open)return;
+  const still=message(3,false);
+  const begin=chosen===null?schedule(question,answer):schedule(message(chosen,false),actual(message(chosen,false),3));
+  const other=schedule(actual(still,chosen===null?7:chosen),still);
+  $("compare").innerHTML=table(["Four’s hour","Four began","Six began"],range(18).map(i=>row([(i%12||12),begin[i+1].send.join(" · "),other[i+1].send.join(" · ")],beat===i+1)));
+}
+function before(write){
+  const intro="Six sent You for rooms Five and Six. His first six photographs looked exactly like the last six of an ordinary day.";
+  const same="Switch to Four began. Neither clock will move. Every print will stay in the same hand.";
+  if(beat<3)return write("Six began six hours earlier","She’s answering him.",intro,same);
+  if(beat<11)return write("In the waiting room","She’s sending Me.","The station has orders for Four, Five and Six. Its dial would give You twice. He sent You already, so she takes the other word.",same);
+  if(beat<14)return write("The third daisy","She gave back Eleven.","Four would have sent Twelve to ask him to wait. The breakfast and the question have parted company.","A fourth daisy on its own can never tell you anything new.");
+  return write("The waiting room","Eggs for Four, Five and Six.","Six has the whole line. He can put the question out of his mind.","If he’d been answering her, he’d have to write I will. He’s simply giving everything back in order.");
+}
+function choose(n,m,hold=false){
+  stop();
+  x=n;y=m;
+  first=(x===null?question:message(x,false));last=actual(first,y);
+  const early=pick==="earlier";
+  if(early){last=message(y,false);first=actual(last,x)}
+  tour=schedule(first,last);
+  $("whofour").textContent=early?"Four replies":"Four opens";
+  $("whosix").textContent=early?"Six opened":"Six replies";
+  phases.forEach(name=>$(name).setAttribute("aria-pressed",name===pick));
+  $("menus").hidden=x===null||early||chosen!==null;
+  $("holding").hidden=chosen===null;
+  if(chosen!==null)$("subject").textContent="Four · "+order(chosen)+"     /     Six · 56";
+  if(x!==null)[x,y].forEach((z,i)=>{
+    rooms.forEach(r=>{
+      const btn=$("t"+i+"-"+r);
+      const on=lit(z,r);
+      btn.setAttribute("aria-pressed",on);
+      btn.firstChild.textContent=on?"✸":"○";
+    });
+  });
+  pipes();showIndex();
+  if(!hold)beat=0;
+  paint(false);
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null}
+function seek(n,play=false){
+  const step=Math.abs(n-beat)===1;
+  beat=n;
+  if(!play||beat===18)stop();
+  paint(step);
+}
+function select(name){
+  const hold=["letter","earlier"].includes(pick)&&name!==pick;
+  pick=name;
+  if(name==="rooms"||name==="same"){chosen=null;$("repeat").value=""}
+  if(chosen!==null){choose(chosen,3,hold);return}
+  if(name==="letter")choose(null,25,hold);
+  if(name==="earlier")choose(7,3,hold);
+  if(name==="rooms")choose(7,25);
+  if(name==="same")choose(7,3);
+}
+function menu(i){
+  const wrap=document.createElement("div");
+  wrap.className="menu";
+  const heading=document.createElement("h2");
+  const who=i?"Six":"Four";
+  heading.textContent=who+"’s order";
+  const line=document.createElement("div");
+  for(const r of rooms){
+    const button=document.createElement("button");
+    button.id="t"+i+"-"+r;
+    button.setAttribute("aria-label",who+", room "+r+", egg");
+    button.append(document.createElement("span"),String(r));
+    button.onclick=()=>{
+      pick="rooms";
+      chosen=null;$("repeat").value="";
+      const mask=1<<(6-r);
+      choose(i?x:x^mask,i?y^mask:y);
+    };
+    line.append(button);
+  }
+  wrap.append(heading,line);
+  $("orders").append(wrap);
+}
+$("inspect").ontoggle=()=>{if($("inspect").open){stop();paint(false)}};
+$("pair").ontoggle=()=>{if($("pair").open){stop();paint(false)}};
+for(const n of [25,...everyone.filter(v=>pair[v][0]!==2&&v!==25)]){
+  $("repeat").add(new Option("Eggs · "+order(n),String(n)));
+}
+$("repeat").onchange=()=>{
+  if(!["letter","earlier"].includes(pick))pick="letter";
+  const early=pick==="earlier";
+  chosen=$("repeat").value===""?null:Number($("repeat").value);
+  choose(chosen!==null?chosen:early?7:null,3,true);
+};
+$("ordinary").onclick=()=>{chosen=null;$("repeat").value="";pick="letter";choose(null,25,true)};
+art();
+menu(0);menu(1);
+phases.forEach(n=>$(n).onclick=()=>select(n));
+$("time").oninput=()=>seek(Number($("time").value));
+$("reset").onclick=()=>seek(0);
+$("next").onclick=()=>seek(Math.min(18,beat+1));
+$("prev").onclick=()=>seek(Math.max(0,beat-1));
+$("eight").onclick=()=>seek(3);
+$("go").onclick=()=>{
+  if(timer!==null){stop();paint(false);return}
+  if(beat===18)seek(0);
+  timer=setInterval(()=>seek(beat+1,true),2050);
+  seek(beat+1,true);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){stop();paint(false)}});
+select("letter");</script>
+</body></html>

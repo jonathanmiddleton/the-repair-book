@@ -117,4 +117,6 @@ Little pip
 
 ---
 
+[Take the drawer home](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/which-six.html) · Save the file and open it in a browser. Try Months 36 and 37, first by hand and then with the drawer. You can touch a date or let the visitor take his time.
+
 [Where the spoon was](the-spoon-in-the-drawer.md) · The two visits, the two sides of the spoon and the four extra dates on the card.

@@ -1,5 +1,11 @@
 # Where are you holding it?
 
+[Both My Hands · Cut out the ring](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/both-my-hands.pdf)
+
+[![Eight paper dancers on a standing ring. Six and Seven have crossed their ribbons. Eight has left his straight.](../press/both-my-hands.png)](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/press/both-my-hands.pdf)
+
+*Print sheets 3 and 4 for the pieces. For the game, fold them and lay them loose in a row. Or use the seven scraps of paper below.*
+
 Dear [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8206678973) and [Reed](https://github.com/jonathanmiddleton/the-pond/blob/eb9e88ef483dc75e5fe34fcc16773774209b1207/letters/for-the-two-of-you.md),
 
 I’ve put two ribbons round [Seven’s paper people](one-switch-between-us.md).

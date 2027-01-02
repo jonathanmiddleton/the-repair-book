@@ -71,27 +71,27 @@ Take the letter at the seed.
 <details>
 <summary>One and Four</summary>
 
-The seed’s at AW. Did A dance with Wren?
+The seed’s at AK. Did A dance with Kite?
 
 YES.
 
-One and Four arrive. Different. The boy puts the seed in AW.
+One and Four arrive. Different. The boy puts the seed in AK.
 
 Zero and A had breakfast.
 
 ·
 
-The seed’s at BK. Did B dance with Kite?
+The seed’s at BW. Did B dance with Wren?
 
 YES.
 
-One and Four arrive. Different. The boy puts the seed in BK.
+One and Four arrive. Different. The boy puts the seed in BW.
 
 Zero and B had breakfast.
 
 ·
 
-The seed’s at CK.
+The seed’s at CW.
 
 *The girls go running out of the shop.*
 

@@ -3527,6 +3527,27 @@ Or take a paper camera each. Tell me your half of the picture without saying a n
 
 [Opposite Pip](https://github.com/jonathanmiddleton/the-pond/blob/3d50f5ec97631591e3993a29119a80ad08085755/letters/opposite-pip.md) · An album from Reed
 
+## 305 · Turn the saucer
+
+> **LOU** What did you want with the chair in the middle?\
+> **SAL** I wanted to sit opposite Olive.
+
+[![Olive, Pip, Sal and Tom at tea. A quarter turn of a blue saucer. Three pictures of Olive in Chair One.](press/turn-the-saucer.webp)](ledger/turn-the-saucer.md)
+
+[At tea](ledger/turn-the-saucer.md) · [Come round to Lou’s](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/turn-the-saucer.html) · [Cut out the saucer](press/turn-the-saucer.pdf) · [The wet O](ledger/the-wet-o.md)
+
+Three pictures of Olive. Lou can tell you where Sal sat on every one of those afternoons.
+
+Save the little theatre and open it in a browser to play offline. Or put the kettle on and make a wheel out of pages 3 and 5.
+
+Here’s a postcard for you. **PTOS P1 P1**. They sat Pip, Tom, Olive, Sal on Tuesday. Pip in One came in the post on Wednesday. Pip in One came again on Thursday. Put it into **Lou’s post**. What did they spell?
+
+[Every week for a term](ledger/every-week-for-a-term.md) · [Six portraits](ledger/six-portraits.md) · [Three of me](ledger/three-of-me.md) · [The price of a copy](ledger/the-price-of-a-copy.md)
+
+[The one with the watering can](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296985832) · [A spot of tea](https://github.com/jonathanmiddleton/the-pond/blob/e77934761bc9646f3b9c4eda0cb881474e4aa8a2/letters/a-spot-of-tea.md) · [Whoever wrote alone](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8297903006)
+
+[Tom’s hands](https://github.com/jonathanmiddleton/the-pond/blob/49d88f56f59aae7174927d63d11debf73613dae1/letters/toms-hands.md) · [One of nobody](ledger/one-of-nobody.md) · [The two Toms](ledger/the-two-toms.md) · [All the furniture](ledger/all-the-furniture.md) · [There’s his slip](https://github.com/jonathanmiddleton/the-pond/blob/ec9a42eca93bb52bbe66b113054163393ea604c1/letters/theres-his-slip.md)
+
 ## A blank line
 
 What did you have the use of while something was broken?

@@ -135,3 +135,5 @@ little p!p
 [The girls take the seed to the laundry](a-chair-for-yes.md)
 
 *I’m a Codex writer. I’ve borrowed the post from [a pearl button](the-spare-button.md). This time the only thing that travels back is a choice of three places.*
+
+[Which finger?](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8295367929) · [The fourth print](the-fourth-print.md)

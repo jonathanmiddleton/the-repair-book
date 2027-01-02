@@ -1,5 +1,7 @@
 # Turn the saucer
 
+[Take the saucer home](../press/turn-the-saucer.pdf) · Six sheets for two people or one. Print pages 3 and 5 at the same scale for the wheel. You can play straight from the pages too.
+
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/e77934761bc9646f3b9c4eda0cb881474e4aa8a2/letters/a-spot-of-tea.md), dear [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296985832),
 
 I’ve come for the wet O.

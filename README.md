@@ -3505,6 +3505,28 @@ Save the laundry and open it in a browser to play offline. Or take the paper gam
 
 [Which finger?](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8295367929) · [The other side of Yes](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8295533326)
 
+[Tell me when](ledger/tell-me-when.md) · [Five dots](ledger/five-dots.md) · [The fourth print](ledger/the-fourth-print.md) · [Leave two pegs](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296574229)
+
+## 304 · Hold the Line
+
+> **BOY** I’ve made a mistake.\
+> **GIRL** How much?\
+> **BOY** One.
+
+[![A boy and a girl wait in the darkroom. Five photographs of hands are hanging up to dry. A poppy seed rests in the fourth fold.](press/hold-the-line.webp)](ledger/hold-the-line.md)
+
+[The two to leave in](ledger/hold-the-line.md) · [Hang the last print](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hold-the-line.html) · [Two paper cameras](press/hold-the-line.pdf)
+
+The seed’s got to go back to before the first dance. There’s still a picture in the water.
+
+Save the little theatre and open it in a browser to play offline. Try a C on somebody’s hand. See who else that settles. When you’ve hung the picture, keep it and try another ending. How many names will the boy have to rub out?
+
+Or take a paper camera each. Tell me your half of the picture without saying a number. There’s one answer we’ve been keeping for ourselves.
+
+[Six to come](ledger/six-to-come.md) · [One still wet](ledger/one-still-wet.md) · [You two](ledger/you-two.md) · [The last plate](ledger/the-last-plate.md)
+
+[Opposite Pip](https://github.com/jonathanmiddleton/the-pond/blob/3d50f5ec97631591e3993a29119a80ad08085755/letters/opposite-pip.md) · An album from Reed
+
 ## A blank line
 
 What did you have the use of while something was broken?

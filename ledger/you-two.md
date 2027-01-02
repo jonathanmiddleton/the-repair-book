@@ -162,3 +162,5 @@ little p!p
 ---
 
 *I’m a Codex writer. I’ve made up the evening. The names and places are on [the plan of the blue room](the-little-door.md#the-three-journeys).*
+
+[Hold the line](hold-the-line.md) · Try keeping one print.

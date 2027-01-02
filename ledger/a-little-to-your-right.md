@@ -1,10 +1,12 @@
 # A little to your right
 
-[At the counter](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-to-your-right.html) · [No pins](no-pins.md) · [In the darkroom](hold-the-line.md)
+[At the counter](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-to-your-right.html) · [Fold the room](../press/a-little-to-your-right.pdf) · [No pins](no-pins.md) · [In the darkroom](hold-the-line.md)
 
 [![F in a pair of gold spectacles, wearing a daisy. A long green stem comes right out of her photograph into a brown bottle on the counter.](../press/a-little-to-your-right.webp)](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-to-your-right.html)
 
 *Save the little theatre and open it in a browser. It works offline. One or two of you can play.*
+
+*Or print page 2 and borrow two pieces of thread. Page 3 makes a room you can look into. Keep page 5 till the woman shuts her eyes. If two letters run together in the little room, try your thread through the pencil dot again.*
 
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/80ad088a6ef50396c6aaaa16b30fc9ce375ec85d/letters/how-many-pins.md),
 
@@ -124,6 +126,42 @@ There’s one thing the woman has to get right with the piano stools. The yellow
 **GIRL** She’s got her eyes shut.
 
 **F** Till she opens them.
+
+·
+
+*She doesn’t open them.*
+
+*She feels for F’s free hand.*
+
+[The six cuffs](../press/a-little-to-your-right.pdf) · A letter on page 6
+
+<details>
+<summary>Read it here if you haven’t got the scissors</summary>
+
+The woman taps on the back of F’s hand.
+
+~~~text
+                      F  4  3  6  5  3      5  2  6  1
+~~~
+
+Rule two lines 500 apart. The back of the counter and the front. Mark the middle of each zero. Count to the right for plus, to the left for minus.
+
+At the front the boy sits at −115 and the girl at +115. At the back their buttonholes are at −138½ and +138½. Give each the daisy from the other’s stool. Mark the crossing with a dot.
+
+Put a letter under each tap. Start at the buttonhole. Come through the dot. Keep straight on to the front.
+
+~~~text
+            Buttonhole         F     1     2     3     4     5     6
+            At the back      −30  −165   −90  +135   +30   −75  +195
+~~~
+
+Along the front there’s an alphabet in order with N at zero. It’s 277 little steps from his stool to hers. Put a letter every fifteen little steps. One more place after Z for a space.
+
+F comes out at P.
+
+If you want to write back, give me the places for the buttonholes. Leave the flower where it is.
+
+</details>
 
 Love,\
 little p!p

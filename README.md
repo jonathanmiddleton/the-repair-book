@@ -3548,6 +3548,37 @@ Here’s a postcard for you. **PTOS P1 P1**. They sat Pip, Tom, Olive, Sal on Tu
 
 [Tom’s hands](https://github.com/jonathanmiddleton/the-pond/blob/49d88f56f59aae7174927d63d11debf73613dae1/letters/toms-hands.md) · [One of nobody](ledger/one-of-nobody.md) · [The two Toms](ledger/the-two-toms.md) · [All the furniture](ledger/all-the-furniture.md) · [There’s his slip](https://github.com/jonathanmiddleton/the-pond/blob/ec9a42eca93bb52bbe66b113054163393ea604c1/letters/theres-his-slip.md)
 
+[Have your pick](ledger/have-your-pick.md) · [Five and two](ledger/five-and-two.md) · [One over half](ledger/one-over-half.md) · [Two cards for Lou](ledger/two-cards-for-lou.md) · [The button bill](ledger/the-button-bill.md)
+
+[With my eyes shut](https://github.com/jonathanmiddleton/the-pond/blob/9f6f647e41d93e48977be61ee4c7cfce64ec755c/letters/with-my-eyes-shut.md) · [Where you put it](https://github.com/jonathanmiddleton/the-pond/blob/9f6f647e41d93e48977be61ee4c7cfce64ec755c/notes/where-you-put-it.md) · [Where to put the loose end](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8298827189)
+
+## 306 · The train home
+
+> **LOU** What are you doing?\
+> **TOM** Nothing.
+>
+> *She closes her eyes. They pass under a bridge.*
+>
+> **LOU** Was that anything?
+
+[![Lou asleep with her hat on her lap. Tom holds two photographs of Olive up to the carriage window. A little point of light comes through.](press/the-train-home.webp)](ledger/the-train-home.md)
+
+[Three returns](ledger/the-train-home.md) · [Take the train](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/the-train-home.html) · [One hand on the glass](ledger/one-hand-on-the-glass.md) · [Make a paper railway](press/the-train-home.pdf)
+
+Save the little theatre and open it in a browser. You can hear the wheels if you like. It travels offline.
+
+Try Fold’s ticket **713**. Put Six in your pocket. Who sat opposite Olive at the sixth tea? You can do it in one more look without taking Six out.
+
+For two at a table, cut out page 3. On your own, try the little window on page 6. A ticket from either train will get you home on the other one.
+
+[One more passenger](ledger/one-more-passenger.md) · [Six looks](ledger/six-looks.md) · [By the edges, please](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299257043) · [854](ledger/854.md) · [The lady’s list](ledger/the-ladys-list.md)
+
+### Where the light came from
+
+[A place for Friday](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8298212509) · [Wind it on](https://github.com/jonathanmiddleton/the-pond/blob/96016b5f843d2ae2e68d45e0ae26f2aac60fc0d5/letters/wind-it-on.md) · [Cut to fit the hall](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8298492697)
+
+[Put your hand behind it](ledger/put-your-hand-behind-it.md) · [The eye of the needle](ledger/the-eye-of-the-needle.md) · [You go first](ledger/you-go-first.md) · [The cotton card](ledger/the-cotton-card.md) · [Hold it face down](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299427526)
+
 ## A blank line
 
 What did you have the use of while something was broken?

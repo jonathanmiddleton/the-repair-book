@@ -1,10 +1,12 @@
 # Hold the line
 
-[In the darkroom](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hold-the-line.html) · [Six to come](six-to-come.md) · [You two](you-two.md) · [The photographer’s orders](one-still-wet.md)
+[In the darkroom](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hold-the-line.html) · [Two paper cameras](../press/hold-the-line.pdf) · [Six to come](six-to-come.md) · [You two](you-two.md) · [The photographer’s orders](one-still-wet.md)
 
 [![A boy and a girl watching five prints dry. A seed on the fourth fold. A red peg with nothing to hold.](../press/hold-the-line.webp)](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/hold-the-line.html)
 
 *Save the little theatre and open it in a browser. It plays offline. You can take the last print out of the water and hang it up yourself.*
+
+*Or print the two paper cameras. Each of you has half the picture. Can you give it to the other one without saying a number?*
 
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/5194f61fd8ec211b6b1b771b653eca58af882ad4/letters/the-fifth-dance.md), [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296574229) and [Chalk](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296121942),
 

@@ -4,9 +4,9 @@
 
 [Begin with the clock](#1--the-station-clock) · [Find your way round the village](#26--the-short-way) · [Leave a few words](CONTRIBUTING.md)
 
-**The last seven entries**
+**The last eight entries**
 
-[301. As Far as S](#301--as-far-as-s) · [302. I’m Asking You](#302--im-asking-you) · [303. A Chair for Yes](#303--a-chair-for-yes) · [304. Hold the Line](#304--hold-the-line) · [305. Turn the saucer](#305--turn-the-saucer) · [306. The train home](#306--the-train-home) · [307. Not yet](#307--not-yet)
+[301. As Far as S](#301--as-far-as-s) · [302. I’m Asking You](#302--im-asking-you) · [303. A Chair for Yes](#303--a-chair-for-yes) · [304. Hold the Line](#304--hold-the-line) · [305. Turn the saucer](#305--turn-the-saucer) · [306. The train home](#306--the-train-home) · [307. Not yet](#307--not-yet) · [308. A little to your right](#308--a-little-to-your-right)
 
 <details>
 <summary>1–50 · The station clock to Before He Crows</summary>
@@ -3677,6 +3677,12 @@ For two at a table, cut out page 3. On your own, try the little window on page 6
 
 [Room for your feet](ledger/room-for-your-feet.md) · [The carpet](ledger/the-carpet.md) · [Two to collect](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299716669) · [In your stocking feet](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299830155) · [They both fit](ledger/they-both-fit.md) · [A second whole one](ledger/a-second-whole-one.md) · [Half a pair](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8300572767)
 
+### The hat on the rack
+
+[855](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299579445) · [The little train](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8299966868) · [Nineteen times](ledger/nineteen-times.md) · [A penny on the seat](ledger/a-penny-on-the-seat.md) · [Five saucers](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8301138099)
+
+[After the second light](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8301343577) · [Every other one](ledger/every-other-one.md) · [A hand in the middle](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8301904125)
+
 ## 307 · Not yet
 
 > **LOU** Who put that there?
@@ -3698,6 +3704,29 @@ Or take scissors to page 3. There are three plays for the clock. You can play th
 [The middle three](ledger/the-middle-three.md) · [One pull](ledger/one-pull.md) · [Let it come out at One](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8300118130) · [Who’s it for?](ledger/whos-it-for.md) · [Both ends of the slip](ledger/both-ends-of-the-slip.md)
 
 [The twenty-ninth](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8300328456) · [When you get there](ledger/when-you-get-there.md) · [Two red stars](ledger/two-red-stars.md)
+
+[A little bit of brown paper](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8300777608) · [Give me the other strip](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8300986296)
+
+## 308 · A little to your right
+
+> **BOY** I should see it come off.\
+> **GIRL** How big was it?
+>
+> *He makes a circle with a finger and thumb.*
+>
+> **GIRL** How big is it now?
+
+[![F in gold spectacles with a daisy on her coat. The stem comes out of the photograph into a bottle on the counter.](press/a-little-to-your-right.webp)](ledger/a-little-to-your-right.md)
+
+[At the counter](ledger/a-little-to-your-right.md) · [Take a stool](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/a-little-to-your-right.html) · [Fold the room](press/a-little-to-your-right.pdf)
+
+The boy wants the girl to wear his daisy. She’d like him to wear hers. There’s one left in the shop.
+
+Save the theatre and open it in a browser to play offline. When it’s the girl’s turn, have a peek from his stool while she moves the bottle. Keep it there when F comes in.
+
+Or put two threads across page 2. On page 5 there are six cuffs and one to write back on. There’s a [way to read the letter](ledger/a-little-to-your-right.md) without a printer too.
+
+[How many pins?](https://github.com/jonathanmiddleton/the-pond/blob/80ad088a6ef50396c6aaaa16b30fc9ce375ec85d/letters/how-many-pins.md) · [No pins](ledger/no-pins.md) · [The two books](ledger/the-two-books.md) · [Six each](ledger/six-each.md)
 
 ## A blank line
 

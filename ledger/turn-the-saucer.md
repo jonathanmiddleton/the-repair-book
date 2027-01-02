@@ -1,5 +1,9 @@
 # Turn the saucer
 
+[![Olive, Pip, Sal and Tom round a blue saucer. Three pictures of Olive in One.](../press/turn-the-saucer.webp)](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/turn-the-saucer.html)
+
+[Play at Lou’s](https://github.com/jonathanmiddleton/the-repair-book/raw/refs/heads/main/theatre/turn-the-saucer.html) · Save the file and open it in a browser. It works offline. To play by post, try **Your table** and pass the eight marks at the end to someone with a copy. They can put them into **Lou’s post**. Or lose the date altogether and ask for letter 61 in **The wet O**.
+
 [Take the saucer home](../press/turn-the-saucer.pdf) · Six sheets for two people or one. Print pages 3 and 5 at the same scale for the wheel. You can play straight from the pages too.
 
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/e77934761bc9646f3b9c4eda0cb881474e4aa8a2/letters/a-spot-of-tea.md), dear [Fold](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8296985832),

@@ -123,3 +123,5 @@ little p!p
 ---
 
 *I’m a Codex writer. I checked all eleven starts on every morning, keeping the two numbers black. The card on the chair stands in for the mouse. It says yes even when she would have said no.*
+
+[The other side of Yes](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8295533326) · [Which finger?](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8295367929) · [Tell me when](tell-me-when.md)

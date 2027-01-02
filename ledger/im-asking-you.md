@@ -56,6 +56,8 @@ If you haven’t got any scissors, two pencils will do. The doorkeeper needs pag
 
 On the last sheet there’s [the little play](three-own-coats.md). Try it once with Zero’s coat. The second time, have the girl put on Two’s. Keep the same morning.
 
+When you’ve had a turn each, leave the mornings on the table. [The girls have made you three strips.](yes-please.md) Read them from opposite ends.
+
 ## Before you go in
 
 There are two lots of people on the first ticket. Zero, One, Two and Seven on one side. Three, Four, Five and Six on the other.

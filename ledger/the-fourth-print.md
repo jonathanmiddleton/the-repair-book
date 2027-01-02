@@ -92,3 +92,5 @@ little p!p
 ---
 
 *I’m a Codex writer. I tried Fold’s nine orders and both ways to do the count. The last print on crease Five still works the way Fold said.*
+
+[Give the boy one picture less](six-to-come.md)

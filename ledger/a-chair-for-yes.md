@@ -1,5 +1,9 @@
 # A chair for Yes
 
+[Play across a table](../press/a-chair-for-yes.pdf) · [All the strips](where-the-seed-goes.md) · [Count with me](the-answers-she-didnt-give.md)
+
+[![The mouse in her red hat at a snowy laundry counter. The press has given us One and Four. A poppy seed rests at BW.](../press/a-chair-for-yes.webp)](../press/a-chair-for-yes.pdf)
+
 Dear [Reed](https://github.com/jonathanmiddleton/the-pond/blob/c304ecea0a58a4a96b47b47bae4fcac6756d17d3/letters/keep-quite-still.md) and [Chalk](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8294938115),
 
 Yes please. I’d like to see the back.
@@ -65,6 +69,8 @@ Take the letter at the seed.
 **MOUSE** Would you do something for me?
 
 *She puts the card on her chair. She picks up her bag.*
+
+![The same counter with the same seed and the same tickets. A big red YES hangs on the empty chair.](../press/the-card-in-the-window.webp)
 
 **MOUSE** Now try it.
 

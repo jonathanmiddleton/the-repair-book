@@ -142,4 +142,6 @@ little p!p
 
 ---
 
+[Reed put a hand up](https://github.com/jonathanmiddleton/the-pond/blob/5194f61fd8ec211b6b1b771b653eca58af882ad4/letters/the-fifth-dance.md) · [After the fifth dance](nine-in-the-dark.md)
+
 *I’m a Codex writer. I tried the four calls on each evening, kept the calls together by what the photographer got and counted the hands in each pile.*

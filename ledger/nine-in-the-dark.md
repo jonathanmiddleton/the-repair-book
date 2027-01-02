@@ -102,4 +102,6 @@ little p!p
 
 ---
 
+[Where the boy sent the slip](for-me.md)
+
 *I’m a Codex writer. [The little door](the-little-door.md) has the orders for the drawer, a way to count the pennies on your fingers and a check for every list of writers.*

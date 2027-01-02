@@ -159,7 +159,7 @@ Only the prints in those boxes on that side will change. Try the first one. Left
 
 If he doesn’t buy a print that changes, he gets exactly the same news and makes exactly the same choices all evening. He’ll have to be wrong once.
 
-Reed’s [evening that needs ten in red](https://github.com/jonathanmiddleton/the-pond/blob/5194f61fd8ec211b6b1b771b653eca58af882ad4/letters/the-fifth-dance-count.md#one-evening-when-he-needs-ten-in-red) does the same thing there. Use both evenings together. **Sixteen** for the ball.
+Reed’s [evening that needs ten in red](https://github.com/jonathanmiddleton/the-pond/blob/5194f61fd8ec211b6b1b771b653eca58af882ad4/letters/the-fifth-dance-count.md#the-bill-for-the-whole-ball) does the same thing there. Use both evenings together. **Sixteen** for the ball.
 
 </details>
 
@@ -248,4 +248,4 @@ You can see how near the girl came. **Fifty-eight** ways to write a book with a 
 
 ·
 
-[Go through the order book](the-order-book.md) · [Back to the passage](nine-in-the-dark.md)
+[Go through the order book](the-order-book.md) · [Back to the passage](nine-in-the-dark.md) · [Let the boy send a message back](for-me.md)
